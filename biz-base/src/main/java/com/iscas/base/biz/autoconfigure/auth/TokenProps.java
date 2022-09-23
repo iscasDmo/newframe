@@ -19,7 +19,6 @@ import java.time.temporal.ChronoUnit;
  * @since jdk1.8
  */
 @Data
-@ConstructorBinding
 @ConfigurationProperties(prefix = "token")
 public class TokenProps {
 
@@ -39,6 +38,7 @@ public class TokenProps {
      * */
     private JWTUtils.AlgorithmType creatorMode;
 
+    @ConstructorBinding
     public TokenProps(@DurationUnit(ChronoUnit.MINUTES) @DefaultValue("1440m") Duration expire,
                       @DefaultValue("-1") int cookieExpire, @DefaultValue("true") boolean cookieStore,
                       @DefaultValue("hmac256") String creatorMode) {

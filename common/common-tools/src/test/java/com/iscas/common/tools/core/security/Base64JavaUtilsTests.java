@@ -8,7 +8,7 @@ import java.io.IOException;
 
 /**
  *
- * <b>这里只测试了部分函数，还有些函数的使用见{@link com.iscas.common.tools.core.security.Base64Utils}<b/>
+ * <b>这里只测试了部分函数，还有些函数的使用见{@link Base64Utils}<b/>
  *
  * @author: zhuquanwen
  * @date: 2018/7/13 16:37

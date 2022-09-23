@@ -5,7 +5,6 @@ import com.iscas.common.redis.tools.impl.JedisClient;
 import com.iscas.common.redis.tools.impl.standalone.JedisStandAloneConnection;
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import redis.clients.jedis.ListPosition;
 import redis.clients.jedis.Tuple;

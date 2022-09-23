@@ -7,8 +7,6 @@ import com.iscas.base.biz.aop.enable.*;
 import com.iscas.base.biz.config.norepeat.submit.NoRepeatSubmitLockType;
 import com.iscas.base.biz.config.stomp.WsPushType;
 import com.iscas.base.biz.util.SpringUtils;
-import com.iscas.biz.flowable.enable.EnableFlowable;
-import com.iscas.biz.mp.aop.enable.EnableDruidMonitor;
 import com.iscas.biz.mp.aop.enable.EnableMybatis;
 import com.iscas.biz.mp.aop.enable.EnableQuartz;
 import com.iscas.common.tools.core.runtime.RuntimeUtils;
@@ -33,7 +31,6 @@ import org.springframework.core.env.Environment;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -56,7 +53,7 @@ import java.io.OutputStream;
 @ComponentScan(basePackages = {"com.iscas"}
         , excludeFilters = {
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.test.*"),
-        @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.mp.test.*"),
+//        @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.mp.test.*"),
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.base.biz.test.*")
 }
 )
@@ -69,7 +66,7 @@ import java.io.OutputStream;
 @EnableWebsocketStomp(pushType = WsPushType.SIMPLE) //开启websocketstomp支持
 @EnableLog //允许日志记录
 @EnableXssConfig //开启Xss过滤器
-@EnableDruidMonitor //开启Druid监控（未使用biz-mp或biz-jpa模块时无法使用）
+//@EnableDruidMonitor //开启Druid监控（未使用biz-mp或biz-jpa模块时无法使用）
 //@EnableSecurity //是否开启rsa接口请求以及返回值的加解密，可在非https下使用，需要在接口使用注解
 @EnableHealthCheck //开启健康检测 readiness liveness
 @EnableDatasongClientPlus //是否开启Datasongclient客户端
@@ -85,7 +82,7 @@ import java.io.OutputStream;
 //@EnableCheckReferer //是否校验referer，需配合配置文件内的域名白名单
 @RetrofitScan("com.iscas.biz.test.retrofit") //扫描retrofit的包
 @EnableQuartz // 允许quartz
-@EnableFlowable // 允许flowable工作流引擎
+//@EnableFlowable // 允许flowable工作流引擎
 @Slf4j
 public class BizApp extends SpringBootServletInitializer {
 

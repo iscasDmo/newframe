@@ -1,6 +1,7 @@
 package com.iscas.templet.view.validator;
 
-import lombok.*;
+import lombok.Data;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;

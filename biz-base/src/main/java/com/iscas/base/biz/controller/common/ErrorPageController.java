@@ -4,18 +4,16 @@ import com.iscas.base.biz.util.AuthContextHolder;
 import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.AuthenticationRuntimeException;
-import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.Exceptions;
 import io.swagger.annotations.Api;
 import io.undertow.server.handlers.form.MultiPartParserDefinition;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.servlet.http.HttpServletRequest;
 
 /**
  * @author zhuquanwen
@@ -67,7 +65,7 @@ public class ErrorPageController {
     public ResponseEntity to500() throws Exception {
         AuthContextHolder.removeContext();
         HttpServletRequest request = SpringUtils.getRequest();
-        Object attribute = request.getAttribute("javax.servlet.error.exception");
+        Object attribute = request.getAttribute("jakarta.servlet.error.exception");
         //如果是文件太大了异常 抛处错误给前台
         if (attribute instanceof IllegalStateException) {
             IllegalStateException exception = (IllegalStateException) attribute;

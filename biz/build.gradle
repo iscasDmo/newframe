@@ -27,10 +27,10 @@ dependencies {
 
     api project(":special:datasong-connect-java")
 
-    api "org.flowable:flowable-spring-boot-starter-basic:${flowableVersion}"
-    api group: 'org.flowable', name: 'flowable-rest', version: "${flowableVersion}"
-    api "org.flowable:flowable-spring-boot-starter-process-rest:${flowableVersion}"
-//    api "io.github.markixy:flowable-swagger:1.0.0"
+//    api "org.flowable:flowable-spring-boot-starter-basic:${flowableVersion}"
+//    api ("org.flowable:flowable-rest:${flowableVersion}")
+//    api "org.flowable:flowable-spring-boot-starter-process-rest:${flowableVersion}"
+
     api group: 'javax.annotation', name: 'javax.annotation-api', version: "${annotationApiVersion}"
 
     api group: 'org.eweb4j', name: 'fel', version: "${felVersion}"
@@ -44,7 +44,7 @@ dependencies {
 
 //    annotationProcessor 'org.springframework:spring-context-indexer'
     testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
-    implementation group: 'org.openjdk.jol', name: 'jol-core', version: '0.16'
+    implementation group: 'org.openjdk.jol', name: 'jol-core', version: "${jolCoreVersion}"
 
 
     //devTools 默认不使用

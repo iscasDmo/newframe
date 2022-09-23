@@ -26,13 +26,7 @@ protobuf {
 
 dependencies {
     api group: 'com.alipay.sofa', name: 'sofa-rpc-all', version: "${sofaVersion}"
-
     api group: 'io.grpc', name: 'grpc-all', version: "${grpcVersion}"
-
     api group: 'org.apache.thrift', name: 'libthrift', version: "${libthriftVersion}"
     api group: 'com.squareup.okio', name: 'okio', version: "${okioVersion}"
-
-
-
-
 }

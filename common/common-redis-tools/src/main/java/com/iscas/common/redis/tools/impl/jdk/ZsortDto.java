@@ -2,12 +2,9 @@ package com.iscas.common.redis.tools.impl.jdk;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.TreeSet;
 
 /**
  *

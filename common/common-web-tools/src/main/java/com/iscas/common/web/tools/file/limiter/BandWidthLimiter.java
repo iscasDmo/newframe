@@ -1,7 +1,5 @@
 package com.iscas.common.web.tools.file.limiter;
 
-import com.iscas.common.web.tools.file.FileDownloadUtils;
-
 /**
  * 下载限流工具类
  *

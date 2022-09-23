@@ -3,8 +3,8 @@ package com.iscas.base.biz.util;
 import com.google.gson.Gson;
 import com.iscas.templet.common.ResponseEntity;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 

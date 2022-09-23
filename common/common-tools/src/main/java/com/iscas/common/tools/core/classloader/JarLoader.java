@@ -200,11 +200,11 @@ public class JarLoader extends URLClassLoader {
                 if (MapUtils.isNotEmpty(cacheMap)) {
                     byte[] bytes = cacheMap.get(name);
                     if (bytes != null) {
-                        Class<?> aClassx = this.defineClass(name, bytes, 0, bytes.length);
-                        if (aClassx != null) {
-                            System.out.println("读取到缓存.....");
-                            return aClassx;
-                        }
+                       Class<?> aClassx = this.defineClass(name, bytes, 0, bytes.length);
+                       if (aClassx != null) {
+                           System.out.println("读取到缓存.....");
+                           return aClassx;
+                       }
                     }
                 }
             }

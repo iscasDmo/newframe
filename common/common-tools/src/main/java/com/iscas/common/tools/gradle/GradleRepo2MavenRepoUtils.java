@@ -1,12 +1,13 @@
 package com.iscas.common.tools.gradle;
 
 import cn.hutool.core.io.IoUtil;
-import lombok.Cleanup;
-import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 
 /**
  * <p>gradle本地仓库转为maven仓库的结构</p>

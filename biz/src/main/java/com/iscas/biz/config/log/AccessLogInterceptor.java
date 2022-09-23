@@ -3,13 +3,13 @@ package com.iscas.biz.config.log;
 import com.iscas.base.biz.config.Constants;
 import com.iscas.base.biz.util.AccessLogUtils;
 import com.iscas.common.tools.constant.HttpStatus;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.lang.Nullable;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.util.Objects;
 
 /**

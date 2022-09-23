@@ -1,7 +1,6 @@
 package com.iscas.common.minio.service;
 
 import com.iscas.common.minio.exception.MinioServiceException;
-import com.iscas.common.minio.tools.MinioClientUtils;
 import io.minio.Result;
 import io.minio.StatObjectResponse;
 import io.minio.errors.*;

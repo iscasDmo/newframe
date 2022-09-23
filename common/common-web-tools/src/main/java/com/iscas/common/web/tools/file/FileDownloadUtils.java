@@ -2,9 +2,9 @@ package com.iscas.common.web.tools.file;
 
 import com.iscas.common.web.tools.file.limiter.BandWidthLimiter;
 import com.iscas.common.web.tools.file.limiter.LimiterOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;

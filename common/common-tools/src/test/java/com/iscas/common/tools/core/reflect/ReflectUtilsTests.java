@@ -1,6 +1,9 @@
 package com.iscas.common.tools.core.reflect;
 
-import com.iscas.common.tools.core.reflect.reflectTest.*;
+import com.iscas.common.tools.core.reflect.reflectTest.A;
+import com.iscas.common.tools.core.reflect.reflectTest.A1;
+import com.iscas.common.tools.core.reflect.reflectTest.A11;
+import com.iscas.common.tools.core.reflect.reflectTest.A2;
 import lombok.Data;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -84,7 +87,7 @@ public class ReflectUtilsTests {
     @Test
     public void test3() throws NoSuchFieldException, IllegalAccessException {
         System.out.println("--------反射测试3 begin---------");
-        Integer a = new Integer(4);
+        Integer a = 4;
         boolean flag = ReflectUtils.isWrapClass(a.getClass());
         Assertions.assertEquals(flag, true);
         boolean flag1 = ReflectUtils.isWrapClass(A.class);
@@ -136,7 +139,7 @@ public class ReflectUtilsTests {
     @Test
     public void test7() throws NoSuchMethodException {
         HashMap<Object, Object> map = new HashMap<>();
-        Constructor<? extends HashMap> constructor = ReflectUtils.getConstructor(map.getClass(), false, Integer.class);
+        Constructor<? extends HashMap> constructor = ReflectUtils.getConstructor(map.getClass(), false, int.class);
         System.out.println(constructor);
     }
 
@@ -196,6 +199,7 @@ public class ReflectUtilsTests {
 
     /**
      * 获取属性值
+     *
      * */
     @Test
     public void test12() throws IllegalAccessException {
@@ -287,6 +291,8 @@ public class ReflectUtilsTests {
         ReflectUtils.setValue(bbbField, testM, 2);
         System.out.println(testM);
     }
+
+
 
     /**
      *  实例化数组

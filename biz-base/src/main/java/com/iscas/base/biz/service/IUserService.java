@@ -3,8 +3,8 @@ package com.iscas.base.biz.service;
 import com.iscas.base.biz.model.auth.User;
 import com.iscas.templet.common.ResponseEntity;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * 用户认证、权限认证service接口

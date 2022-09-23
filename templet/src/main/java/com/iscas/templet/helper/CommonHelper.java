@@ -1,6 +1,5 @@
 package com.iscas.templet.helper;
 
-import com.iscas.templet.exception.BaseRuntimeException;
 import com.iscas.templet.exception.Exceptions;
 
 import java.lang.reflect.Field;

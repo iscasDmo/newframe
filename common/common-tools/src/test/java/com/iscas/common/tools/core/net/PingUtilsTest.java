@@ -2,8 +2,6 @@ package com.iscas.common.tools.core.net;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 /**
  * 健康检测工具类测试
  *

@@ -1,4 +1,7 @@
-
 dependencies {
-    api group: 'cglib', name: 'cglib', version: "${cglibVersion}"
+    api ("cglib:cglib:${cglibVersion}") {
+        exclude group: 'org.ow2.asm', module: 'asm'
+    }
+    api group: 'org.ow2.asm', name: 'asm', version: "${asmVersion}"
+
 }

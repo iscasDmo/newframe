@@ -131,6 +131,14 @@ dependencies {
 
     api group: 'io.springfox', name: 'springfox-boot-starter', version:"${swaggerVersion}"
 
+//    api group: 'org.webjars', name: 'swagger-ui', version: '4.14.0'
+//    api group: 'io.swagger.core.v3', name: 'swagger-annotations', version: '2.2.2'
+//    api group: 'io.swagger.core.v3', name: 'swagger-core', version: '2.2.2'
+//    api group: 'io.swagger.core.v3', name: 'swagger-models', version: '2.2.2'
+
+
+
+
     api group: 'org.springframework.retry', name: 'spring-retry'
 
     //定时任务锁
@@ -146,15 +154,20 @@ dependencies {
 
 
     //引入cas-client
-    api group: 'org.jasig.cas.client', name: 'cas-client-core', version: "${casClientVersion}"
+//    api group: 'org.jasig.cas.client', name: 'cas-client-core', version: "${casClientVersion}"
 
     //retrofit
     api group: 'com.github.lianjiatech', name: 'retrofit-spring-boot-starter', version: "${retrofitVersion}"
     api 'org.springframework.boot:spring-boot-starter-log4j2'
 //    annotationProcessor 'org.springframework:spring-context-indexer'
 
-    api group: 'javax.el', name: 'javax.el-api', version: "${elVersion}"
-    api group: 'org.glassfish', name: 'javax.el', version: "${elVersion}"
+//    api group: 'javax.el', name: 'javax.el-api', version: "${elVersion}"
+//    api group: 'org.glassfish', name: 'javax.el', version: "${elVersion}"
+    api group: 'jakarta.el', name: 'jakarta.el-api', version: '5.0.1'
+    api group: 'org.glassfish', name: 'jakarta.el', version: '5.0.0-M1'
+    api group: 'javax.validation', name: 'validation-api', version: '2.0.1.Final'
+
+
 
     //scribejava-apis
     api group: 'com.github.scribejava', name: 'scribejava-apis', version: "${scribejavaVersion}"
@@ -170,6 +183,8 @@ dependencies {
                 exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
             }
     api group: 'io.github.resilience4j', name: 'resilience4j-spring-boot2', version: "${resilience4jSpringBoot2Version}"
+
+    api group: 'jakarta.transaction', name: 'jakarta.transaction-api', version: "${jakartaTransactionVersion}"
 
 
 

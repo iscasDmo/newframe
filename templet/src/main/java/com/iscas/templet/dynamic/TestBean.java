@@ -3,6 +3,7 @@ package com.iscas.templet.dynamic;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
+import net.sf.cglib.beans.BeanGenerator;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -10,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- *
+ * 使用了动态代理，需要添加VM 参数 --add-opens java.base/java.lang=ALL-UNNAMED
  * @author zhuquanwen
  * @version 1.0
  * @date 2019/4/8 14:56
@@ -58,4 +59,5 @@ public class TestBean extends  DynamicBean{
         System.out.println("aaa:" + aaa);
         System.out.println(testBean.convertToMap());
     }
+
 }

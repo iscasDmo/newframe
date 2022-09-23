@@ -20,6 +20,7 @@ buildscript {
             url "${aliyunGradlePluginUrl}"
             allowInsecureProtocol = true
         }
+        gradlePluginPortal()
         maven {
             url "${aliyunSpringUrl}"
             allowInsecureProtocol = true
@@ -57,17 +58,6 @@ buildscript {
     }
 }
 
-//task wrapper(type: Wrapper) {
-//    gradleVersion = '6.7.1'
-//}
-
-//allprojects {
-//    task cleanBuildDir(type: Delete) {
-//        delete "${projectDir}/build"
-//        delete "${projectDir}/out"
-//    }
-//}
-
 
 subprojects {
     apply plugin: 'java'
@@ -92,20 +82,11 @@ subprojects {
     sourceCompatibility = "${javaVersion}"
     targetCompatibility = "${javaVersion}"
 
-
-//    configurations.all {
-//        resolutionStrategy {
-//            force 'com.google.guava:guava:29.0-android'
-//        }
-//    }
-//    configurations {
-//        api.exclude group: 'org.springframework.boot', module: 'spring-boot-starter-tomcat'
-//        api.exclude group: 'org.apache.tomcat'
-//        api.exclude group: 'org.apache.tomcat.embed'
-////        api.exclude group: 'com.zaxxer', module:'HikariCP'
-////        api.exclude group: 'ch.qos.logback'
-////        api.exclude group: 'org.slf4j', module:'slf4j-api'
-//    }
+    configurations {
+        compileOnly {
+            extendsFrom annotationProcessor
+        }
+    }
 
     repositories {
 //        maven {
@@ -313,7 +294,6 @@ subprojects {
     }
 }
 
-
 def bootJarModules() {
     subprojects.findAll { (it.name == 'biz')/* || it.name.equals("rule-engine")*/ }
 }
@@ -353,3 +333,5 @@ task cacheToLocalMavenRepository(type: Copy) {
     }
     includeEmptyDirs false
 }
+
+

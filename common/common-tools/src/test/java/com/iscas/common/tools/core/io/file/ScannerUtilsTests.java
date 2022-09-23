@@ -1,4 +1,4 @@
-//package com.iscas.common.tools.core.io.file;
+package com.iscas.common.tools.core.io.file;//package com.iscas.common.tools.core.io.file;
 //import jdk.internal.org.objectweb.asm.ClassReader;
 //import jdk.internal.org.objectweb.asm.tree.*;
 ///**
