@@ -16,6 +16,10 @@ import com.iscas.templet.view.table.TableSearchRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -34,7 +38,7 @@ import java.util.Map;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes"})
-@Tag(name = "用户管理")
+@Tag(name = "用户管理-MyUserController")
 @RestController
 @RequestMapping("/user")
 @Validated
@@ -62,48 +66,37 @@ public class MyUserController extends BaseController {
     @Operation(summary = "查询用户数据", description = "查询用户数据，提交TableSearchRequest")
     @Parameters(
             {
-                    @Parameter(name = "request", description = "查询条件", required = true),
                     @Parameter(name = "orgId", description = "组织机构ID, 带组织机构查询的时候传入")
             }
     )
     @PostMapping
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "表格查询条件", content = @Content(schema = @Schema(implementation = TableSearchRequest.class)))
     public ResponseEntity getData(@RequestBody TableSearchRequest request, @RequestParam(required = false) Integer orgId)
             throws ValidDataException {
         return userService.search(request, orgId);
     }
 
     @Operation(summary = "删除用户数据", description = "根据主键删除数据")
-    @Parameters(
-            {
-                    @Parameter(name = "ids", description = "id的集合", required = true)
-            }
-    )
+//    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "删除用户的ID集合", content = @Content(mediaType = "application/json", schema = @Schema(type = "object"), examples = @ExampleObject("[123, 124, 125]")))
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "删除用户的ID集合", content = @Content(mediaType = "application/json"))
     @PostMapping("/del")
-    public ResponseEntity deleteData(@RequestBody List<Object> ids)
-            throws ValidDataException {
+    public ResponseEntity deleteData(@RequestBody List<Object> ids) throws ValidDataException {
         userService.deleteCache(ids);
         return tableDefinitionService.batchDeleteData(tableIdentity, ids);
     }
 
     @Operation(summary = "新增用户数据", description = "插入")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "新增的数据", required = true)
-            }
-    )
     @PostMapping("/data")
-    public ResponseEntity saveData(@RequestBody @UserConstraint Map<String, Object> data)
+    public ResponseEntity saveData(@Parameter(name = "data", description = "新增用户的数据，结构为一个对象或map", schema = @Schema(example = "{\"key1\":\"value1\", \"key2\":\"value2\"}"))
+                                   @RequestBody @UserConstraint Map<String, Object> data)
             throws ValidDataException, NoSuchAlgorithmException {
         userService.deleteOneUserCache((String) data.get("user_name"));
         return userService.add(data);
     }
 
     @Operation(summary = "修改用户数据-2021-02-22", description = "更新-create by 朱全文")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的数据(未变动的数据也传)",
+            content = @Content(schema = @Schema(example = "{\"key1\":\"value1\", \"key2\":\"value2\"}")))
     @PutMapping("/data")
     public ResponseEntity editData(@RequestBody @UserConstraint Map<String, Object> data) throws ValidDataException {
         //先删除缓存
@@ -117,14 +110,15 @@ public class MyUserController extends BaseController {
         return userService.edit(data);
     }
 
-    @Operation(summary = "修改密码-2021-02-23", description = "更新-create by 朱全文")
+    @Operation(summary = "修改密码", description = "更新-create by 朱全文")
     @Parameters(
             {
-                    @Parameter(name = "userId", description = "用户ID", required = true),
-                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
+                    @Parameter(name = "userId", description = "用户ID", required = true)
             }
     )
     @PutMapping("/pwd/{userId:[0-9]+}")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的数据",
+            content = @Content(schema = @Schema(example = "{\"oldPwd\":\"xxx\", \"newPwd\":\"yyy\"}")))
     public ResponseEntity changePwd(@PathVariable Integer userId, @RequestBody @UserPwdConstraint Map<String, Object> data)
             throws BaseException, NoSuchAlgorithmException {
         userService.changePwd(userId, data);

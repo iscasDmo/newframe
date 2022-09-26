@@ -11,7 +11,10 @@ import com.iscas.templet.view.table.TableSearchRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.apache.regexp.RE;
 import org.springframework.http.MediaType;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -28,7 +31,7 @@ import java.security.Principal;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes"})
-@Tag(name = "消息管理")
+@Tag(name = "消息管理-WsDataController")
 @RestController
 @RequestMapping("/wsData")
 @ConditionalOnMybatis
@@ -49,11 +52,8 @@ public class WsDataController extends BaseController {
     }
 
     @Operation(summary="查询数据", description="查询角色数据，提交TableSearchRequest")
-    @Parameters(
-            {
-                    @Parameter(name = "request", description = "查询条件", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "查询条件",
+            content = @Content(schema = @Schema(implementation = TableSearchRequest.class)))
     @PostMapping
     public ResponseEntity getData(@RequestBody TableSearchRequest request)
             throws ValidDataException {

@@ -135,7 +135,8 @@ dependencies {
    // 参考 https://www.cnblogs.com/jddreams/p/15922674.html
     //    https://blog.csdn.net/renpeng301/article/details/124660893
 //    api group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.6.11'
-    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: '2.0.0-M5'
+    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: "${springDocStarterVersion}"
+    api group: 'com.github.xiaoymin', name: 'knife4j-springdoc-ui', version: '3.0.3'
 
 
 

@@ -11,6 +11,10 @@ import com.jcraft.jsch.JSchException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -31,53 +35,44 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/ssh/connect")
-@Tag(name = "SSH连接控制器")
+@Tag(name = "SSH连接控制器-WebSSHController")
 public class WebSSHCotroller extends BaseController {
     @Autowired
     private SSHService sshService;
 
+    /**
+     * 开启一个新的会话连接窗口,sshData是连接信息
+     */
     @MessageMapping("/connect")
-    @Operation(summary="开启一个新的会话连接窗口-2020-12-27", description="create by:朱全文")
-    @Parameters(
-            {
-                    @Parameter(name = "sshData", description = "连接信息", required = true)
-            }
-    )
     public ResponseEntity connect(Principal user, WebSSHData sshData) throws IOException, JSchException {
         sshService.initConnection(sshData.getConnectionId(), user);
         sshService.recvHandle(sshData);
         return getResponse();
     }
 
+    /**
+     * 开启一个新的会话连接窗口，WebSSHData是命令信息
+     */
     @MessageMapping("/command")
-    @Operation(summary="开启一个新的会话连接窗口-2020-12-27", description="create by:朱全文")
-    @Parameters(
-            {
-                    @Parameter(name = "sshData", description = "命令信息", required = true)
-            }
-    )
     public ResponseEntity command(Principal user, WebSSHData sshData) throws IOException, JSchException {
         sshService.recvHandle(sshData);
         return getResponse();
     }
 
+    /**
+     * 心跳的响应，connectionId是连接的ID
+     */
     @MessageMapping("/pong")
-    @Operation(summary="心跳的响应-2021-01-12", description="create by:朱全文")
-    @Parameters(
-            {
-                    @Parameter(name = "connectionId", description = "连接ID", required = true)
-            }
-    )
     public ResponseEntity command(Principal user, String connectionId) throws IOException, JSchException {
         sshService.pong(connectionId);
         return getResponse();
     }
 
 
-    @Operation(summary = "获取远程服务器的文件列表-2021-04-03", description = "create by zqw")
+    @Operation(summary = "获取远程服务器的文件列表", description = "create by zqw")
     @Parameters({
             @Parameter(name = "connectionId", description = "连接ID", required = true),
-            @Parameter(name = "dir", description="目录，如果不传，默认使用/", required = false)
+            @Parameter(name = "dir", description = "目录，如果不传，默认使用/", schema = @Schema(example = "/opt"))
 
     })
     @GetMapping("/list")
@@ -92,10 +87,10 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @Operation(summary = "从远程服务器下载文件-2021-04-03", description = "create by zqw")
+    @Operation(summary = "从远程服务器下载文件", description = "create by zqw")
     @Parameters({
             @Parameter(name = "connectionId", description = "连接ID", required = true),
-            @Parameter(name = "path", description="文件目录", required = true)
+            @Parameter(name = "path", description = "文件目录", required = true, schema = @Schema(example = "/opt"))
 
     })
     @GetMapping("/download")
@@ -109,15 +104,14 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @Operation(summary = "向远程服务器传输数据-2021-04-03", description = "create by zqw")
-    @Parameters({
-            @Parameter(name = "connectionId", description = "连接ID", required = true),
-            @Parameter(name = "files", description="上传的文件", required = true),
-            @Parameter(name = "dest", description="目标目录", required = true)
-
-    })
+    @Operation(summary = "向远程服务器传输数据", description = "create by zqw")
     @PostMapping("/upload")
-    public ResponseEntity upload(String connectionId, @RequestParam("files") MultipartFile[] files, String dest) throws BaseException {
+    @RequestBody(content = @Content(mediaType = "multipart/form-data", schema = @Schema(type = "object"), schemaProperties = {
+            @SchemaProperty(name = "files", schema = @Schema(type = "string", format = "binary")),
+            @SchemaProperty(name = "connectionId", schema = @Schema(type = "string")),
+            @SchemaProperty(name = "dest", schema = @Schema(type = "string", example = "/opt", defaultValue = "/opt"))
+    }))
+    public ResponseEntity upload(String connectionId,  MultipartFile[] files, String dest) throws BaseException {
         try {
             sshService.upload(connectionId, files, dest);
             return getResponse();
@@ -128,11 +122,11 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @Operation(summary = "创建文件夹-2021-05-06", description = "create by zqw")
+    @Operation(summary = "创建文件夹", description = "create by zqw")
     @Parameters({
             @Parameter(name = "connectionId", description = "连接ID", required = true),
-            @Parameter(name = "path", description="父级目录", required = true),
-            @Parameter(name = "dirName", description="文件夹名称", required = true)
+            @Parameter(name = "path", description = "父级目录", required = true, schema = @Schema(example = "/opt")),
+            @Parameter(name = "dirName", description = "文件夹名称", required = true, schema = @Schema(example = "/opt"))
 
     })
     @PutMapping("/dir")
@@ -150,7 +144,7 @@ public class WebSSHCotroller extends BaseController {
     @Operation(summary = "删除文件或文件夹-2021-05-06", description = "create by zqw")
     @Parameters({
             @Parameter(name = "connectionId", description = "连接ID", required = true),
-            @Parameter(name = "path", description="文件或文件夹路径", required = true)
+            @Parameter(name = "path", description = "文件或文件夹路径", required = true)
 
     })
     @DeleteMapping("/path")
