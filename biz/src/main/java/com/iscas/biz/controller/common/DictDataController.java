@@ -15,10 +15,10 @@ import com.iscas.templet.exception.AuthenticationRuntimeException;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.ValidDataException;
 import com.iscas.templet.view.table.TableSearchRequest;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +36,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/dictData")
-@Api(tags = "字典管理")
+@Tag(name = "字典管理")
 @ConditionalOnMybatis
 public class DictDataController extends BaseController {
 
@@ -46,16 +46,16 @@ public class DictDataController extends BaseController {
     @Autowired
     private DictDataService dictDataService;
 
-    @ApiOperation(value = "获取表头", notes = "不带数据，带下拉列表")
+    @Operation(summary = "获取表头", description = "不带数据，带下拉列表")
     @GetMapping(value = "/getHeader", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getTableHeaderWithOption() throws BaseException {
         return tableDefinitionService.getHeaderWithOption(TABLE_IDENTITY);
     }
 
-    @ApiOperation(value = "查询表格数据", notes = "不带表头")
-    @ApiImplicitParams(
+    @Operation(summary = "查询表格数据", description = "不带表头")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "request", value = "查询条件", required = true, dataType = "TableSearchRequest")
+                    @Parameter(name = "request", description = "查询条件", required = true)
             }
     )
     @PostMapping(value = "/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
@@ -64,10 +64,10 @@ public class DictDataController extends BaseController {
         return tableDefinitionService.getData(TABLE_IDENTITY, request, null);
     }
 
-    @ApiOperation(value = "删除字典数据", notes = "根据主键删除数据")
-    @ApiImplicitParams(
+    @Operation(summary = "删除字典数据", description = "根据主键删除数据")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "ids", value = "id的集合", required = true, dataType = "List")
+                    @Parameter(name = "ids", description = "id的集合", required = true)
             }
     )
     @PostMapping("/del")
@@ -79,10 +79,10 @@ public class DictDataController extends BaseController {
         return responseEntity;
     }
 
-    @ApiOperation(value = "新增字典数据", notes = "插入")
-    @ApiImplicitParams(
+    @Operation(summary = "新增字典数据", description = "插入")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "data", value = "新增的数据", required = true, dataType = "Map")
+                    @Parameter(name = "data", description = "新增的数据", required = true)
             }
     )
     @PostMapping("/data")
@@ -92,10 +92,10 @@ public class DictDataController extends BaseController {
         return tableDefinitionService.saveData(TABLE_IDENTITY, data, false, null, forceItem);
     }
 
-    @ApiOperation(value = "修改字典数据", notes = "更新")
-    @ApiImplicitParams(
+    @Operation(summary = "修改字典数据", description = "更新")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "data", value = "修改的数据(未变动的数据也传)", required = true, dataType = "Map")
+                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
             }
     )
     @PutMapping("/data")

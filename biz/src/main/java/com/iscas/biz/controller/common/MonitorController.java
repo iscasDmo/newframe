@@ -5,8 +5,8 @@ import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.Exceptions;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,13 +22,13 @@ import org.springframework.web.bind.annotation.RestController;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/monitor")
-@Api(tags = "监控管理")
+@Tag(name = "监控管理")
 public class MonitorController extends BaseController {
 
     @Autowired
     private MonitorService monitorService;
 
-    @ApiOperation(value = "获取系统监控数据", notes = "获取系统监控数据")
+    @Operation(summary = "获取系统监控数据", description = "获取系统监控数据")
     @GetMapping(value = "/system/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getSystemData() throws BaseException {
         ResponseEntity response = getResponse();
@@ -42,7 +42,7 @@ public class MonitorController extends BaseController {
         return response;
     }
 
-    @ApiOperation(value = "获取JVM监控数据", notes = "获取JVM监控数据")
+    @Operation(summary = "获取JVM监控数据", description = "获取JVM监控数据")
     @GetMapping(value = "/jvm/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getJvmData() throws BaseException {
         ResponseEntity response = getResponse();

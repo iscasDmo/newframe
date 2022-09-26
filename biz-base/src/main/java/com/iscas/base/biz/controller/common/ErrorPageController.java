@@ -5,7 +5,7 @@ import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.AuthenticationRuntimeException;
 import com.iscas.templet.exception.Exceptions;
-import io.swagger.annotations.Api;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import io.undertow.server.handlers.form.MultiPartParserDefinition;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @SuppressWarnings({"unused", "rawtypes"})
 @RestController
-@Api(tags = "全局异常处理")
+@Tag(name = "全局异常处理")
 public class ErrorPageController {
     @Value("${spring.servlet.multipart.max-file-size:10485760000}")
     private String maxFileSize;
@@ -62,7 +62,7 @@ public class ErrorPageController {
 
     @RequestMapping(value = "/500", produces = {MediaType.APPLICATION_JSON_VALUE})
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ResponseEntity to500() throws Exception {
+    public ResponseEntity to500() throws Throwable {
         AuthContextHolder.removeContext();
         HttpServletRequest request = SpringUtils.getRequest();
         Object attribute = request.getAttribute("jakarta.servlet.error.exception");
@@ -77,7 +77,7 @@ public class ErrorPageController {
         } else if (attribute instanceof AuthenticationRuntimeException) {
             throw (AuthenticationRuntimeException) attribute;
         }
-        throw (Exception) attribute;
+        throw (Throwable) attribute;
     }
 
 }

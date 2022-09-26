@@ -8,10 +8,10 @@ import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.ValidDataException;
 import com.iscas.templet.view.table.TableSearchRequest;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +27,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes"})
 @RestController
 @RequestMapping("/logInfo")
-@Api(tags = "访问日志")
+@Tag(name = "访问日志")
 @ConditionalOnMybatis
 public class LogInfoController extends BaseController {
 
@@ -37,16 +37,16 @@ public class LogInfoController extends BaseController {
     @Autowired
     private LogInfoService logInfoService;
 
-    @ApiOperation(value = "获取表头", notes = "不带数据，带下拉列表")
+    @Operation(summary = "获取表头", description = "不带数据，带下拉列表")
     @GetMapping(value = "/getHeader", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getTableHeaderWithOption() throws BaseException {
         return tableDefinitionService.getHeaderWithOption(TABLE_IDENTITY);
     }
 
-    @ApiOperation(value = "查询表格数据", notes = "不带表头")
-    @ApiImplicitParams(
+    @Operation(summary = "查询表格数据", description = "不带表头")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "request", value = "查询条件", required = true, dataType = "TableSearchRequest")
+                    @Parameter(name = "request", description = "查询条件", required = true)
             }
     )
     @PostMapping(value = "/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
@@ -56,10 +56,10 @@ public class LogInfoController extends BaseController {
     }
 
 
-    @ApiOperation(value = "删除数据", notes = "删除某个时间点之前的数据")
-    @ApiImplicitParams(
+    @Operation(summary = "删除数据", description = "删除某个时间点之前的数据")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "period", value = "保存周期，保存多久的数据，例如，'period':'1s'（1秒）、1m（1分钟）、1h（1小时）、1d（1天） 等", required = true, dataType = "String")
+                    @Parameter(name = "period", description = "保存周期，保存多久的数据，例如，'period':'1s'（1秒）、1m（1分钟）、1h（1小时）、1d（1天） 等", required = true)
             }
     )
     @PostMapping(value = "/deleteData", produces = {MediaType.APPLICATION_JSON_VALUE})

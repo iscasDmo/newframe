@@ -12,10 +12,10 @@ import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.ValidDataException;
 import com.iscas.templet.view.table.TableSearchRequest;
 import com.iscas.templet.view.tree.TreeResponseData;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Caching;
@@ -35,7 +35,7 @@ import java.util.Map;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Api(tags = "角色管理")
+@Tag(name = "角色管理")
 @RestController
 @RequestMapping("/role")
 @Validated
@@ -51,16 +51,16 @@ public class RoleController extends BaseController {
     }
 
     @SkipAuthentication
-    @ApiOperation(value="获取表头", notes="不带数据，带下拉列表")
+    @Operation(summary="获取表头", description="不带数据，带下拉列表")
     @GetMapping(value = "/header", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getTableHeaderWithOption() throws BaseException {
         return tableDefinitionService.getHeaderWithOption(tableIdentity);
     }
 
-    @ApiOperation(value="查询角色数据", notes="查询角色数据，提交TableSearchRequest")
-    @ApiImplicitParams(
+    @Operation(summary="查询角色数据", description="查询角色数据，提交TableSearchRequest")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "request", value = "查询条件", required = true, dataType = "TableSearchRequest")
+                    @Parameter(name = "request", description = "查询条件", required = true)
             }
     )
     @PostMapping
@@ -69,10 +69,10 @@ public class RoleController extends BaseController {
         return tableDefinitionService.getData(tableIdentity, request, null);
     }
 
-    @ApiOperation(value="获取角色的菜单树", notes="获取角色的菜单树")
-    @ApiImplicitParams(
+    @Operation(summary="获取角色的菜单树", description="获取角色的菜单树")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "roleId", value = "角色id", required = true, dataType = "Integer")
+                    @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
     @GetMapping("/menu/tree")
@@ -81,11 +81,11 @@ public class RoleController extends BaseController {
     }
 
 
-    @ApiOperation(value="修改角色的菜单树", notes="修改角色的菜单树")
-    @ApiImplicitParams(
+    @Operation(summary="修改角色的菜单树", description="修改角色的菜单树")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "treeResponseData", value = "角色菜单树", required = true, dataType = "TreeResponseData"),
-                    @ApiImplicitParam(name = "roleId", value = "角色id", required = true, dataType = "Integer")
+                    @Parameter(name = "treeResponseData", description = "角色菜单树", required = true),
+                    @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
     @PutMapping("/menu/tree")
@@ -99,10 +99,10 @@ public class RoleController extends BaseController {
         return getResponse();
     }
 
-    @ApiOperation(value="获取角色对应的操作权限", notes="获取角色对应的操作权限")
-    @ApiImplicitParams(
+    @Operation(summary="获取角色对应的操作权限", description="获取角色对应的操作权限")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "roleId", value = "角色id", required = true, dataType = "Integer")
+                    @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
     @GetMapping("/opration")
@@ -110,11 +110,11 @@ public class RoleController extends BaseController {
         return getResponse().setValue(roleService.getOprations(roleId));
     }
 
-    @ApiOperation(value="修改角色对应的操作权限", notes="修改角色对应的操作权限")
-    @ApiImplicitParams(
+    @Operation(summary="修改角色对应的操作权限", description="修改角色对应的操作权限")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "oprations", value = "操作权限", required = true, dataType = "List"),
-                    @ApiImplicitParam(name = "roleId", value = "角色id", required = true, dataType = "Integer")
+                    @Parameter(name = "oprations", description = "操作权限", required = true),
+                    @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
     @PutMapping("/opration")
@@ -128,10 +128,10 @@ public class RoleController extends BaseController {
         return getResponse();
     }
 
-    @ApiOperation(value="删除角色数据", notes="根据主键删除数据")
-    @ApiImplicitParams(
+    @Operation(summary="删除角色数据", description="根据主键删除数据")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "ids", value = "id的集合", required = true, dataType = "List")
+                    @Parameter(name = "ids", description = "id的集合", required = true)
             }
     )
     @PostMapping("/del")
@@ -145,10 +145,10 @@ public class RoleController extends BaseController {
         return tableDefinitionService.batchDeleteData(tableIdentity, ids);
     }
 
-    @ApiOperation(value="新增角色数据", notes="插入")
-    @ApiImplicitParams(
+    @Operation(summary="新增角色数据", description="插入")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "data", value = "新增的数据", required = true, paramType = "body", dataTypeClass = Map.class)
+                    @Parameter(name = "data", description = "新增的数据", required = true)
             }
     )
     @PostMapping("/data")
@@ -162,10 +162,10 @@ public class RoleController extends BaseController {
         return tableDefinitionService.saveData(tableIdentity, data, false);
     }
 
-    @ApiOperation(value="修改角色数据", notes="更新")
-    @ApiImplicitParams(
+    @Operation(summary="修改角色数据", description="更新")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "data", value = "修改的数据(未变动的数据也传)", required = true, dataType = "Map")
+                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
             }
     )
     @PutMapping("/data")

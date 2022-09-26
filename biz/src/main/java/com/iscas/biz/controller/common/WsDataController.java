@@ -8,10 +8,10 @@ import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.ValidDataException;
 import com.iscas.templet.view.table.TableSearchRequest;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -28,7 +28,7 @@ import java.security.Principal;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes"})
-@Api(tags = "消息管理")
+@Tag(name = "消息管理")
 @RestController
 @RequestMapping("/wsData")
 @ConditionalOnMybatis
@@ -42,16 +42,16 @@ public class WsDataController extends BaseController {
         this.wsService = wsService;
     }
 
-    @ApiOperation(value="获取表头", notes="不带数据，带下拉列表")
+    @Operation(summary="获取表头", description="不带数据，带下拉列表")
     @GetMapping(value = "/header", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getTableHeaderWithOption() throws BaseException {
         return tableDefinitionService.getHeaderWithOption(tableIdentity);
     }
 
-    @ApiOperation(value="查询数据", notes="查询角色数据，提交TableSearchRequest")
-    @ApiImplicitParams(
+    @Operation(summary="查询数据", description="查询角色数据，提交TableSearchRequest")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "request", value = "查询条件", required = true, dataType = "TableSearchRequest")
+                    @Parameter(name = "request", description = "查询条件", required = true)
             }
     )
     @PostMapping
@@ -60,10 +60,10 @@ public class WsDataController extends BaseController {
         return tableDefinitionService.getData(tableIdentity, request, null);
     }
 
-    @ApiOperation(value="重新发送", notes="重新发送")
-    @ApiImplicitParams(
+    @Operation(summary="重新发送", description="重新发送")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "id", value = "id", required = true, dataType = "Integer")
+                    @Parameter(name = "id", description= "id", required = true)
             }
     )
     @PutMapping("/send/{id}")
@@ -75,10 +75,10 @@ public class WsDataController extends BaseController {
     /**
      * 接收消息回执
      * */
-    @ApiOperation(value="消息回执-websocket消息")
-    @ApiImplicitParams(
+    @Operation(summary="消息回执-websocket消息")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "msgId", value = "消息ID", required = true, dataType = "String")
+                    @Parameter(name = "msgId", description = "消息ID", required = true)
             }
     )
     @MessageMapping(value = "/ack/{msgId}")

@@ -8,10 +8,10 @@ import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.view.tree.TreeResponse;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Caching;
@@ -29,7 +29,7 @@ import java.util.List;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Api(tags = "组织机构管理")
+@Tag(name = "组织机构管理")
 @RestController
 @RequestMapping("/org")
 @Validated
@@ -41,16 +41,16 @@ public class OrgController extends BaseController {
         this.orgService = orgService;
     }
 
-    @ApiOperation(value="[组织机构]获取组织机构树", notes="create by:朱全文 2021-02-20")
+    @Operation(summary="[组织机构]获取组织机构树", description="create by:朱全文 2021-02-20")
     @GetMapping
     public TreeResponse get() throws BaseException {
         return getTreeResponse().setValue(orgService.getTree());
     }
 
-    @ApiOperation(value="[组织机构]新增组织机构节点", notes="create by:朱全文 2021-02-20")
-    @ApiImplicitParams(
+    @Operation(summary="[组织机构]新增组织机构节点", description="create by:朱全文 2021-02-20")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "org", value = "组织机构数据", required = true, dataType = "Org")
+                    @Parameter(name = "org", description = "组织机构数据", required = true)
             }
     )
     @PostMapping("/node")
@@ -58,10 +58,10 @@ public class OrgController extends BaseController {
         return getResponse().setValue(orgService.addOrg(org));
     }
 
-    @ApiOperation(value="[组织机构]修改组织机构节点", notes="create by:朱全文 2021-02-20")
-    @ApiImplicitParams(
+    @Operation(summary="[组织机构]修改组织机构节点", description="create by:朱全文 2021-02-20")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "org", value = "组织机构数据", required = true, dataType = "Org")
+                    @Parameter(name = "org", description = "组织机构数据", required = true)
             }
     )
     @PutMapping("/node")
@@ -69,10 +69,10 @@ public class OrgController extends BaseController {
         return getResponse().setValue(orgService.editOrg(org));
     }
 
-    @ApiOperation(value="[组织机构]删除组织机构节点", notes="create by:朱全文 2021-02-20")
-    @ApiImplicitParams(
+    @Operation(summary="[组织机构]删除组织机构节点", description="create by:朱全文 2021-02-20")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "orgIds", value = "组织机构Id", required = true, dataType = "List")
+                    @Parameter(name = "orgIds", description = "组织机构Id", required = true)
             }
     )
     @PostMapping("/node/del")

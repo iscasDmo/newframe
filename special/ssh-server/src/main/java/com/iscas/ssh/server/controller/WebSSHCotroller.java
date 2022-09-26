@@ -8,10 +8,10 @@ import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.Exceptions;
 import com.jcraft.jsch.JSchException;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.web.bind.annotation.*;
@@ -31,16 +31,16 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/ssh/connect")
-@Api(tags = "SSH连接控制器")
+@Tag(name = "SSH连接控制器")
 public class WebSSHCotroller extends BaseController {
     @Autowired
     private SSHService sshService;
 
     @MessageMapping("/connect")
-    @ApiOperation(value="开启一个新的会话连接窗口-2020-12-27", notes="create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary="开启一个新的会话连接窗口-2020-12-27", description="create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "sshData", value = "连接信息", required = true, dataType = "WebSSHData")
+                    @Parameter(name = "sshData", description = "连接信息", required = true)
             }
     )
     public ResponseEntity connect(Principal user, WebSSHData sshData) throws IOException, JSchException {
@@ -50,10 +50,10 @@ public class WebSSHCotroller extends BaseController {
     }
 
     @MessageMapping("/command")
-    @ApiOperation(value="开启一个新的会话连接窗口-2020-12-27", notes="create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary="开启一个新的会话连接窗口-2020-12-27", description="create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "sshData", value = "命令信息", required = true, dataType = "WebSSHData")
+                    @Parameter(name = "sshData", description = "命令信息", required = true)
             }
     )
     public ResponseEntity command(Principal user, WebSSHData sshData) throws IOException, JSchException {
@@ -62,10 +62,10 @@ public class WebSSHCotroller extends BaseController {
     }
 
     @MessageMapping("/pong")
-    @ApiOperation(value="心跳的响应-2021-01-12", notes="create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary="心跳的响应-2021-01-12", description="create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String")
+                    @Parameter(name = "connectionId", description = "连接ID", required = true)
             }
     )
     public ResponseEntity command(Principal user, String connectionId) throws IOException, JSchException {
@@ -74,10 +74,10 @@ public class WebSSHCotroller extends BaseController {
     }
 
 
-    @ApiOperation(value = "获取远程服务器的文件列表-2021-04-03", notes = "create by zqw")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "dir", value="目录，如果不传，默认使用/", required = false, dataType = "String")
+    @Operation(summary = "获取远程服务器的文件列表-2021-04-03", description = "create by zqw")
+    @Parameters({
+            @Parameter(name = "connectionId", description = "连接ID", required = true),
+            @Parameter(name = "dir", description="目录，如果不传，默认使用/", required = false)
 
     })
     @GetMapping("/list")
@@ -92,10 +92,10 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @ApiOperation(value = "从远程服务器下载文件-2021-04-03", notes = "create by zqw")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "path", value="文件目录", required = true, dataType = "String")
+    @Operation(summary = "从远程服务器下载文件-2021-04-03", description = "create by zqw")
+    @Parameters({
+            @Parameter(name = "connectionId", description = "连接ID", required = true),
+            @Parameter(name = "path", description="文件目录", required = true)
 
     })
     @GetMapping("/download")
@@ -109,11 +109,11 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @ApiOperation(value = "向远程服务器传输数据-2021-04-03", notes = "create by zqw")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "files", value="上传的文件", required = true, dataType = "MultipartFile[]"),
-            @ApiImplicitParam(name = "dest", value="目标目录", required = true, dataType = "String")
+    @Operation(summary = "向远程服务器传输数据-2021-04-03", description = "create by zqw")
+    @Parameters({
+            @Parameter(name = "connectionId", description = "连接ID", required = true),
+            @Parameter(name = "files", description="上传的文件", required = true),
+            @Parameter(name = "dest", description="目标目录", required = true)
 
     })
     @PostMapping("/upload")
@@ -128,11 +128,11 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @ApiOperation(value = "创建文件夹-2021-05-06", notes = "create by zqw")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "path", value="父级目录", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "dirName", value="文件夹名称", required = true, dataType = "String")
+    @Operation(summary = "创建文件夹-2021-05-06", description = "create by zqw")
+    @Parameters({
+            @Parameter(name = "connectionId", description = "连接ID", required = true),
+            @Parameter(name = "path", description="父级目录", required = true),
+            @Parameter(name = "dirName", description="文件夹名称", required = true)
 
     })
     @PutMapping("/dir")
@@ -147,10 +147,10 @@ public class WebSSHCotroller extends BaseController {
         }
     }
 
-    @ApiOperation(value = "删除文件或文件夹-2021-05-06", notes = "create by zqw")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "connectionId", value = "连接ID", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "path", value="文件或文件夹路径", required = true, dataType = "String")
+    @Operation(summary = "删除文件或文件夹-2021-05-06", description = "create by zqw")
+    @Parameters({
+            @Parameter(name = "connectionId", description = "连接ID", required = true),
+            @Parameter(name = "path", description="文件或文件夹路径", required = true)
 
     })
     @DeleteMapping("/path")

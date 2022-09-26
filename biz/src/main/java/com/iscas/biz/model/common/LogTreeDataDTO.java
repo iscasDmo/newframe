@@ -1,7 +1,6 @@
 package com.iscas.biz.model.common;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -15,12 +14,12 @@ import lombok.experimental.Accessors;
  */
 @Data
 @Accessors(chain = true)
-@ApiModel("日志树的属性")
+@Schema(name = "日志树的属性")
 public class LogTreeDataDTO {
-    @ApiModelProperty("是否为文件，false代表是文件夹")
+    @Schema(name = "是否为文件，false代表是文件夹")
     private boolean isFile;
-    @ApiModelProperty("文件路径")
+    @Schema(name = "文件路径")
     private String filePath;
-    @ApiModelProperty("文件名")
+    @Schema(name = "文件名")
     private String fileName;
 }

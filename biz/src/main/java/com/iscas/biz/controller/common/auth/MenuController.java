@@ -8,10 +8,10 @@ import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.view.tree.TreeResponse;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +26,7 @@ import java.util.List;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Api(tags = "菜单管理")
+@Tag(name = "菜单管理")
 @RestController
 @RequestMapping("/menu")
 @ConditionalOnMybatis
@@ -37,16 +37,16 @@ public class MenuController extends BaseController {
         this.menuService = menuService;
     }
 
-    @ApiOperation(value = "[菜单管理]获取菜单树-2021-02-22", notes = "create by:朱全文")
+    @Operation(summary = "[菜单管理]获取菜单树-2021-02-22", description = "create by:朱全文")
     @GetMapping
     public TreeResponse get() throws BaseException {
         return getTreeResponse().setValue(menuService.getTree());
     }
 
-    @ApiOperation(value = "[菜单管理]新增组织机构节点-2021-02-22", notes = "create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary = "[菜单管理]新增组织机构节点-2021-02-22", description = "create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "menu", value = "菜单数据", required = true, dataType = "Menu")
+                    @Parameter(name = "menu", description = "菜单数据", required = true)
             }
     )
     @PostMapping("/node")
@@ -54,10 +54,10 @@ public class MenuController extends BaseController {
         return getResponse().setValue(menuService.addMenu(menu));
     }
 
-    @ApiOperation(value = "[菜单管理]修改菜单节点-2021-02-22", notes = "create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary = "[菜单管理]修改菜单节点-2021-02-22", description = "create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "menu", value = "菜单数据", required = true, dataType = "Menu")
+                    @Parameter(name = "menu", description = "菜单数据", required = true)
             }
     )
     @PutMapping("/node")
@@ -65,10 +65,10 @@ public class MenuController extends BaseController {
         return getResponse().setValue(menuService.editMenu(menu));
     }
 
-    @ApiOperation(value = "[菜单管理]删除菜单节点-2021-02-22", notes = "create by:朱全文")
-    @ApiImplicitParams(
+    @Operation(summary = "[菜单管理]删除菜单节点-2021-02-22", description = "create by:朱全文")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "menuIds", value = "菜单Ids", required = true, dataType = "List")
+                    @Parameter(name = "menuIds", description = "菜单Ids", required = true)
             }
     )
     @PostMapping("/node/del")

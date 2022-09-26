@@ -6,10 +6,10 @@ import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.BaseException;
 import com.iscas.templet.exception.Exceptions;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,22 +31,22 @@ import java.util.List;
 @RestController
 @RequestMapping("/files")
 @RequiredArgsConstructor
-@Api(tags = "文件上传示例-支持断点续传")
+@Tag(name = "文件上传示例-支持断点续传")
 public class FragmentFileServerController extends BaseController {
     private final FileInfoService fileInfoService;
 
     @PostMapping("/upload")
-    @ApiOperation(value = "文件上传", notes = "文件上传")
-    @ApiImplicitParams(
+    @Operation(summary = "文件上传", description = "文件上传")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "file", value = "上传的文件", required = true, dataType = "MultipartFile"),
-                    @ApiImplicitParam(name = "suffix", value = "文件后缀", required = true, dataType = "String"),
-                    @ApiImplicitParam(name = "shardIndex", value = "分片索引号", required = true, dataType = "Integer"),
-                    @ApiImplicitParam(name = "shardSize", value = "当前上传分片大小", required = true, dataType = "Integer"),
-                    @ApiImplicitParam(name = "shardTotal", value = "分片数目", required = true, dataType = "Integer"),
-                    @ApiImplicitParam(name = "size", value = "文件大小", required = true, dataType = "Integer"),
-                    @ApiImplicitParam(name = "key", value = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true, dataType = "String"),
-                    @ApiImplicitParam(name = "name", value = "文件名称", required = true, dataType = "String")
+                    @Parameter(name = "file", description = "上传的文件", required = true),
+                    @Parameter(name = "suffix", description = "文件后缀", required = true),
+                    @Parameter(name = "shardIndex", description = "分片索引号", required = true),
+                    @Parameter(name = "shardSize", description = "当前上传分片大小", required = true),
+                    @Parameter(name = "shardTotal", description = "分片数目", required = true),
+                    @Parameter(name = "size", description = "文件大小", required = true),
+                    @Parameter(name = "key", description = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true),
+                    @Parameter(name = "name", description = "文件名称", required = true)
             }
     )
     public ResponseEntity upload(MultipartFile file, String suffix, int shardIndex, int shardSize,
@@ -60,10 +60,10 @@ public class FragmentFileServerController extends BaseController {
     }
 
     @PostMapping("/check")
-    @ApiOperation(value = "文件上传", notes = "文件上传")
-    @ApiImplicitParams(
+    @Operation(summary = "文件上传", description = "文件上传")
+    @Parameters(
             {
-                    @ApiImplicitParam(name = "key", value = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true, dataType = "String")
+                    @Parameter(name = "key", description = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true)
             }
     )
     public ResponseEntity check(String key) throws BaseException {

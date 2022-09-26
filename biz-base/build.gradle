@@ -127,9 +127,18 @@ dependencies {
     api group: 'io.github.openfeign.form', name: 'feign-form', version: "${feignFormVersion}"
 
     //knife4j,替代swagger
-    api "com.github.xiaoymin:knife4j-spring-boot-starter:${knife4jVersion}"
+//    api "com.github.xiaoymin:knife4j-spring-boot-starter:${knife4jVersion}"
+//
+//    api group: 'io.springfox', name: 'springfox-boot-starter', version:"${swaggerVersion}"
 
-    api group: 'io.springfox', name: 'springfox-boot-starter', version:"${swaggerVersion}"
+
+   // 参考 https://www.cnblogs.com/jddreams/p/15922674.html
+    //    https://blog.csdn.net/renpeng301/article/details/124660893
+//    api group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.6.11'
+    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: '2.0.0-M5'
+
+
+
 
 //    api group: 'org.webjars', name: 'swagger-ui', version: '4.14.0'
 //    api group: 'io.swagger.core.v3', name: 'swagger-annotations', version: '2.2.2'
