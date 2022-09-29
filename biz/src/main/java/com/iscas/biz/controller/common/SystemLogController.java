@@ -28,7 +28,7 @@ import java.io.IOException;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Tag(name = "系统日志")
+@Tag(name = "系统日志-SystemLogController")
 @RestController
 @RequestMapping("/system/log")
 @Validated

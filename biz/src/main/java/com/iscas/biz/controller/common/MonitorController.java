@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/monitor")
-@Tag(name = "监控管理")
+@Tag(name = "监控管理-MonitorController")
 public class MonitorController extends BaseController {
 
     @Autowired

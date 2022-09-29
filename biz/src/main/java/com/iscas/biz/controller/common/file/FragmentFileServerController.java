@@ -9,6 +9,10 @@ import com.iscas.templet.exception.Exceptions;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,24 +35,22 @@ import java.util.List;
 @RestController
 @RequestMapping("/files")
 @RequiredArgsConstructor
-@Tag(name = "文件上传示例-支持断点续传")
+@Tag(name = "文件上传示例-支持断点续传-FragmentFileServerController")
 public class FragmentFileServerController extends BaseController {
     private final FileInfoService fileInfoService;
 
     @PostMapping("/upload")
     @Operation(summary = "文件上传", description = "文件上传")
-    @Parameters(
-            {
-                    @Parameter(name = "file", description = "上传的文件", required = true),
-                    @Parameter(name = "suffix", description = "文件后缀", required = true),
-                    @Parameter(name = "shardIndex", description = "分片索引号", required = true),
-                    @Parameter(name = "shardSize", description = "当前上传分片大小", required = true),
-                    @Parameter(name = "shardTotal", description = "分片数目", required = true),
-                    @Parameter(name = "size", description = "文件大小", required = true),
-                    @Parameter(name = "key", description = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true),
-                    @Parameter(name = "name", description = "文件名称", required = true)
-            }
-    )
+    @RequestBody(content = @Content(mediaType = "multipart/form-data", schema = @Schema(type = "object"), schemaProperties = {
+            @SchemaProperty(name = "file", schema = @Schema(type = "string", format = "binary", description = "上传的文件")),
+            @SchemaProperty(name = "suffix", schema = @Schema(type = "string", description = "文件后缀")),
+            @SchemaProperty(name = "shardIndex", schema = @Schema(type = "string", description = "分片索引号")),
+            @SchemaProperty(name = "shardSize", schema = @Schema(type = "string", description = "当前上传分片大小")),
+            @SchemaProperty(name = "shardTotal", schema = @Schema(type = "string", description = "分片数目")),
+            @SchemaProperty(name = "size", schema = @Schema(type = "string", description = "文件大小")),
+            @SchemaProperty(name = "key", schema = @Schema(type = "string", description = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码")),
+            @SchemaProperty(name = "name", schema = @Schema(type = "string", description = "文件名称"))
+    }))
     public ResponseEntity upload(MultipartFile file, String suffix, int shardIndex, int shardSize,
                                  int shardTotal, int size, String key, String name) throws BaseException {
         try {
@@ -60,7 +62,7 @@ public class FragmentFileServerController extends BaseController {
     }
 
     @PostMapping("/check")
-    @Operation(summary = "文件上传", description = "文件上传")
+    @Operation(summary = "文件检测", description = "文件检测")
     @Parameters(
             {
                     @Parameter(name = "key", description = "文件的key,MD5码：文件名 + 文件大小 + 文件类型 + 文件最后修改时间的MD5码", required = true)

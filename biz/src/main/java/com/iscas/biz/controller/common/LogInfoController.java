@@ -11,6 +11,9 @@ import com.iscas.templet.view.table.TableSearchRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -27,7 +30,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes"})
 @RestController
 @RequestMapping("/logInfo")
-@Tag(name = "访问日志")
+@Tag(name = "访问日志-LogInfoController")
 @ConditionalOnMybatis
 public class LogInfoController extends BaseController {
 
@@ -44,11 +47,8 @@ public class LogInfoController extends BaseController {
     }
 
     @Operation(summary = "查询表格数据", description = "不带表头")
-    @Parameters(
-            {
-                    @Parameter(name = "request", description = "查询条件", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "查询条件",
+            content = @Content(schema = @Schema(implementation = TableSearchRequest.class)))
     @PostMapping(value = "/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getData(@RequestBody TableSearchRequest request)
             throws ValidDataException {
@@ -57,11 +57,8 @@ public class LogInfoController extends BaseController {
 
 
     @Operation(summary = "删除数据", description = "删除某个时间点之前的数据")
-    @Parameters(
-            {
-                    @Parameter(name = "period", description = "保存周期，保存多久的数据，例如，'period':'1s'（1秒）、1m（1分钟）、1h（1小时）、1d（1天） 等", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "保存周期，保存多久的数据，例如，'period':'1s'（1秒）、1m（1分钟）、1h（1小时）、1d（1天） 等",
+            content = @Content(examples = @ExampleObject(value="{\"key\":\"value\"}")))
     @PostMapping(value = "/deleteData", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity deleteData(@RequestBody Map requestParam) {
 

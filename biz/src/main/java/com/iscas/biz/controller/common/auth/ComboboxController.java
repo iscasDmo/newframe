@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/combobox")
-@Tag(name = "下拉列表")
+@Tag(name = "下拉列表-ComboboxController")
 @ConditionalOnMybatis
 public class ComboboxController extends BaseController {
     private final RoleService roleService;

@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @SuppressWarnings({"unused", "rawtypes"})
 @RestController
-@Tag(name = "验证码控制器")
+@Tag(name = "验证码控制器-VerificationCodeController")
 @Slf4j
 @ConditionalOnProperty(havingValue = "true", value = "kaptcha.enabled")
 @Validated

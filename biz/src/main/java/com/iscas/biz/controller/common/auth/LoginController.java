@@ -14,6 +14,8 @@ import com.iscas.templet.common.ResponseEntity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -37,7 +39,7 @@ import java.util.Map;
  */
 @SuppressWarnings({"rawtypes", "unused", "unchecked"})
 @RestController
-@Tag(name = "登陆控制器")
+@Tag(name = "登陆控制器-LoginController")
 @SkipAuthentication
 @Validated
 @ConditionalOnMybatis
@@ -72,11 +74,8 @@ public class LoginController extends BaseController implements Constants {
     }
 
     @Operation(summary="[登录控制器]登录", description="create by:朱全文 2020-02-21")
-    @Parameters(
-            {
-                    @Parameter(name = "user", description = "用户名密码等信息", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "用户名密码等信息",
+            content = @Content(examples = @ExampleObject(value = "{\"username\":\"zhangsan\", \"password\":\"iscas123\", \"key\":\"dewetwet\"}")))
     @PostMapping(value = "/login", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity login(HttpServletResponse response, @RequestBody @LoginConstraint Map<String,String> user) throws Exception {
         ResponseEntity responseEntity = new ResponseEntity();

@@ -8,6 +8,10 @@ import com.iscas.templet.exception.Exceptions;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.SchemaProperty;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -29,7 +33,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/file")
-@Tag(name="文件上传")
+@Tag(name="文件上传-FileServerController")
 public class FileServerController extends BaseController {
     @Autowired
     private FileServerService fileServerService;
@@ -40,6 +44,9 @@ public class FileServerController extends BaseController {
                     @Parameter(name = "files", description = "上传的文件(RequestBody),支持多个文件，文件的key为file", required = true)
             }
     )
+    @RequestBody(content = @Content(mediaType = "multipart/form-data", schema = @Schema(type="object"), schemaProperties={
+            @SchemaProperty(name = "files", schema = @Schema(type="string", format = "binary", description = "要上传的文件"))
+    }))
     @PostMapping("/upload")
     public ResponseEntity upload(@RequestParam("file") MultipartFile[] files) throws BaseException {
         ResponseEntity response = getResponse();
