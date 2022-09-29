@@ -2,6 +2,7 @@ package com.iscas.biz.service.common;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.iscas.biz.domain.common.DictData;
+import com.iscas.templet.exception.BaseException;
 
 import java.util.List;
 
@@ -14,6 +15,6 @@ import java.util.List;
 @SuppressWarnings("AlibabaAbstractMethodOrInterfaceMethodMustUseJavadoc")
 public interface DictDataService extends IService<DictData> {
 
-    boolean deleteByIds(List<Object> ids);
+    boolean deleteByIds(List<Object> ids) throws BaseException;
 
 }

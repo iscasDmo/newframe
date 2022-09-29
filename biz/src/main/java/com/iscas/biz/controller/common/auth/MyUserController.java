@@ -16,10 +16,7 @@ import com.iscas.templet.view.table.TableSearchRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.ExampleObject;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.SchemaProperty;
+import io.swagger.v3.oas.annotations.media.*;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -69,16 +66,17 @@ public class MyUserController extends BaseController {
                     @Parameter(name = "orgId", description = "组织机构ID, 带组织机构查询的时候传入")
             }
     )
-    @PostMapping
     @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "表格查询条件", content = @Content(schema = @Schema(implementation = TableSearchRequest.class)))
+    @PostMapping
     public ResponseEntity getData(@RequestBody TableSearchRequest request, @RequestParam(required = false) Integer orgId)
             throws ValidDataException {
         return userService.search(request, orgId);
     }
 
     @Operation(summary = "删除用户数据", description = "根据主键删除数据")
-//    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "删除用户的ID集合", content = @Content(mediaType = "application/json", schema = @Schema(type = "object"), examples = @ExampleObject("[123, 124, 125]")))
-    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "删除用户的ID集合", content = @Content(mediaType = "application/json"))
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "删除用户的ID集合", content = @Content(mediaType = "application/json", array = @ArraySchema, examples = {
+            @ExampleObject(value = "[123, 124]")
+    }))
     @PostMapping("/del")
     public ResponseEntity deleteData(@RequestBody List<Object> ids) throws ValidDataException {
         userService.deleteCache(ids);
@@ -86,9 +84,12 @@ public class MyUserController extends BaseController {
     }
 
     @Operation(summary = "新增用户数据", description = "插入")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "新增用户的数据，结构为一个对象或map",
+            content = @Content(mediaType = "application/json", examples = {
+                    @ExampleObject(value = "{\"prop1\": \"val1\", \"prop2\": \"val2\"}")
+            }))
     @PostMapping("/data")
-    public ResponseEntity saveData(@Parameter(name = "data", description = "新增用户的数据，结构为一个对象或map", schema = @Schema(example = "{\"key1\":\"value1\", \"key2\":\"value2\"}"))
-                                   @RequestBody @UserConstraint Map<String, Object> data)
+    public ResponseEntity saveData(@RequestBody @UserConstraint Map<String, Object> data)
             throws ValidDataException, NoSuchAlgorithmException {
         userService.deleteOneUserCache((String) data.get("user_name"));
         return userService.add(data);
@@ -116,9 +117,9 @@ public class MyUserController extends BaseController {
                     @Parameter(name = "userId", description = "用户ID", required = true)
             }
     )
-    @PutMapping("/pwd/{userId:[0-9]+}")
     @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的数据",
             content = @Content(schema = @Schema(example = "{\"oldPwd\":\"xxx\", \"newPwd\":\"yyy\"}")))
+    @PutMapping("/pwd/{userId:[0-9]+}")
     public ResponseEntity changePwd(@PathVariable Integer userId, @RequestBody @UserPwdConstraint Map<String, Object> data)
             throws BaseException, NoSuchAlgorithmException {
         userService.changePwd(userId, data);

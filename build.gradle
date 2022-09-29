@@ -29,10 +29,10 @@ buildscript {
             url "${aliyunSpringPluginUrl}"
             allowInsecureProtocol = true
         }
-        maven {
-            url "${springUrl}"
-            allowInsecureProtocol = true
-        }
+//        maven {
+//            url "${springUrl}"
+//            allowInsecureProtocol = true
+//        }
         maven {
             url "${spring2Url}"
             allowInsecureProtocol = true
@@ -109,10 +109,10 @@ subprojects {
             url "${aliyunSpringUrl}"
             allowInsecureProtocol = true
         }
-        maven {
-            url "${springUrl}"
-            allowInsecureProtocol = true
-        }
+//        maven {
+//            url "${springUrl}"
+//            allowInsecureProtocol = true
+//        }
         maven {
             url "${spring2Url}"
             allowInsecureProtocol = true

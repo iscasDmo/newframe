@@ -136,7 +136,9 @@ dependencies {
     //    https://blog.csdn.net/renpeng301/article/details/124660893
 //    api group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.6.11'
     api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: "${springDocStarterVersion}"
-    api group: 'com.github.xiaoymin', name: 'knife4j-springdoc-ui', version: '3.0.3'
+
+    /**knife4j与springdoc整合后有些参数显示不出来，兼容有些问题，暂时先去掉*/
+//    api group: 'com.github.xiaoymin', name: 'knife4j-springdoc-ui', version: '3.0.3'
 
 
 
@@ -166,8 +168,8 @@ dependencies {
     //引入cas-client
 //    api group: 'org.jasig.cas.client', name: 'cas-client-core', version: "${casClientVersion}"
 
-    //retrofit
-    api group: 'com.github.lianjiatech', name: 'retrofit-spring-boot-starter', version: "${retrofitVersion}"
+    //retrofit 当前没有能与springboot3.0匹配的版本，先注释掉
+//    api group: 'com.github.lianjiatech', name: 'retrofit-spring-boot-starter', version: "${retrofitVersion}"
     api 'org.springframework.boot:spring-boot-starter-log4j2'
 //    annotationProcessor 'org.springframework:spring-context-indexer'
 

@@ -62,6 +62,10 @@ public class AutoConfigurationExclusionFilter implements AutoConfigurationImport
                 //判断是否注册redis
                 String property = environment.getProperty("spring.cache.type");
                 matches[i] = Objects.equals("redis", property);
+            } else if (Objects.equals("org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration", autoConfigurationClasses[i])) {
+                matches[i] = false;
+            } else if (Objects.equals("com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration", autoConfigurationClasses[i])) {
+                matches[i] = false;
             } else {
                 matches[i] = true;
             }

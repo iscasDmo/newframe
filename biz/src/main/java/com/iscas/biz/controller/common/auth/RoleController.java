@@ -15,6 +15,10 @@ import com.iscas.templet.view.tree.TreeResponseData;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.cache.annotation.CacheEvict;
@@ -35,7 +39,7 @@ import java.util.Map;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Tag(name = "角色管理")
+@Tag(name = "角色管理-RoleController")
 @RestController
 @RequestMapping("/role")
 @Validated
@@ -51,25 +55,22 @@ public class RoleController extends BaseController {
     }
 
     @SkipAuthentication
-    @Operation(summary="获取表头", description="不带数据，带下拉列表")
+    @Operation(summary = "获取表头", description = "不带数据，带下拉列表")
     @GetMapping(value = "/header", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getTableHeaderWithOption() throws BaseException {
         return tableDefinitionService.getHeaderWithOption(tableIdentity);
     }
 
-    @Operation(summary="查询角色数据", description="查询角色数据，提交TableSearchRequest")
-    @Parameters(
-            {
-                    @Parameter(name = "request", description = "查询条件", required = true)
-            }
-    )
+    @Operation(summary = "查询角色数据", description = "查询角色数据，提交TableSearchRequest")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "查询条件",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TableSearchRequest.class)))
     @PostMapping
     public ResponseEntity getData(@RequestBody TableSearchRequest request)
             throws ValidDataException {
         return tableDefinitionService.getData(tableIdentity, request, null);
     }
 
-    @Operation(summary="获取角色的菜单树", description="获取角色的菜单树")
+    @Operation(summary = "获取角色的菜单树", description = "获取角色的菜单树")
     @Parameters(
             {
                     @Parameter(name = "roleId", description = "角色id", required = true)
@@ -81,25 +82,26 @@ public class RoleController extends BaseController {
     }
 
 
-    @Operation(summary="修改角色的菜单树", description="修改角色的菜单树")
+    @Operation(summary = "修改角色的菜单树", description = "修改角色的菜单树")
     @Parameters(
             {
-                    @Parameter(name = "treeResponseData", description = "角色菜单树", required = true),
                     @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的树结构值",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TreeResponseData.class)))
     @PutMapping("/menu/tree")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),
             @CacheEvict(value = "auth", key = "'menus'"),
             @CacheEvict(value = "auth", key = "'role_map'")
     })
-    public ResponseEntity updateMenuTree(@RequestBody TreeResponseData treeResponseData, @NotNull(message = "{role.id.null.constraint.message}") Integer roleId) {
+    public ResponseEntity updateMenuTree(@RequestBody TreeResponseData treeResponseData, @RequestParam @NotNull(message = "{role.id.null.constraint.message}") Integer roleId) {
         roleService.updateMenuTree(treeResponseData, roleId);
         return getResponse();
     }
 
-    @Operation(summary="获取角色对应的操作权限", description="获取角色对应的操作权限")
+    @Operation(summary = "获取角色对应的操作权限", description = "获取角色对应的操作权限")
     @Parameters(
             {
                     @Parameter(name = "roleId", description = "角色id", required = true)
@@ -110,30 +112,29 @@ public class RoleController extends BaseController {
         return getResponse().setValue(roleService.getOprations(roleId));
     }
 
-    @Operation(summary="修改角色对应的操作权限", description="修改角色对应的操作权限")
+    @Operation(summary = "修改角色对应的操作权限", description = "修改角色对应的操作权限")
     @Parameters(
             {
-                    @Parameter(name = "oprations", description = "操作权限", required = true),
                     @Parameter(name = "roleId", description = "角色id", required = true)
             }
     )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "操作权限", content = @Content(mediaType = "application/json",
+            array = @ArraySchema(schema = @Schema(implementation = Opration.class))))
     @PutMapping("/opration")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),
             @CacheEvict(value = "auth", key = "'menus'"),
             @CacheEvict(value = "auth", key = "'role_map'")
     })
-    public ResponseEntity editOpration(@RequestBody List<Opration> oprations, @NotNull(message = "{role.id.null.constraint.message}") Integer roleId) {
+    public ResponseEntity editOpration(@RequestBody List<Opration> oprations, @RequestParam @NotNull(message = "{role.id.null.constraint.message}") Integer roleId) {
         roleService.editOpration(oprations, roleId);
         return getResponse();
     }
 
-    @Operation(summary="删除角色数据", description="根据主键删除数据")
-    @Parameters(
-            {
-                    @Parameter(name = "ids", description = "id的集合", required = true)
-            }
-    )
+    @Operation(summary = "删除角色数据", description = "根据主键删除数据")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "id的集合", content = @Content(mediaType = "application/json", examples = {
+            @ExampleObject(value = "[123, 124]")
+    }))
     @PostMapping("/del")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),
@@ -145,36 +146,30 @@ public class RoleController extends BaseController {
         return tableDefinitionService.batchDeleteData(tableIdentity, ids);
     }
 
-    @Operation(summary="新增角色数据", description="插入")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "新增的数据", required = true)
-            }
-    )
+    @Operation(summary = "新增角色数据", description = "插入")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "新增的数据", content = @Content(mediaType = "application/json",
+            examples = @ExampleObject(value = "{\"key1\":\"val1\", \"key2\":\"val2\"}")))
     @PostMapping("/data")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),
             @CacheEvict(value = "auth", key = "'menus'"),
             @CacheEvict(value = "auth", key = "'role_map'")
     })
-    public ResponseEntity saveData(@RequestBody @RoleConstraint Map<String,Object> data)
+    public ResponseEntity saveData(@RequestBody @RoleConstraint Map<String, Object> data)
             throws ValidDataException {
         return tableDefinitionService.saveData(tableIdentity, data, false);
     }
 
-    @Operation(summary="修改角色数据", description="更新")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
-            }
-    )
+    @Operation(summary = "修改角色数据", description = "更新")
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的数据", content = @Content(mediaType = "application/json",
+            examples = @ExampleObject(value = "{\"key1\":\"val1\", \"key2\":\"val2\"}")))
     @PutMapping("/data")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),
             @CacheEvict(value = "auth", key = "'menus'"),
             @CacheEvict(value = "auth", key = "'role_map'")
     })
-    public ResponseEntity editData(@RequestBody @RoleConstraint Map<String,Object> data)
+    public ResponseEntity editData(@RequestBody @RoleConstraint Map<String, Object> data)
             throws ValidDataException {
         return tableDefinitionService.saveData(tableIdentity, data, false, null, null);
     }

@@ -1,8 +1,6 @@
 package com.iscas.biz;
 
 import cn.hutool.core.io.IoUtil;
-import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
-import com.github.lianjiatech.retrofit.spring.boot.annotation.RetrofitScan;
 import com.iscas.base.biz.aop.enable.*;
 import com.iscas.base.biz.config.norepeat.submit.NoRepeatSubmitLockType;
 import com.iscas.base.biz.config.stomp.WsPushType;
@@ -12,7 +10,6 @@ import com.iscas.biz.mp.aop.enable.EnableQuartz;
 import com.iscas.common.tools.core.runtime.RuntimeUtils;
 import com.iscas.templet.exception.Exceptions;
 import lombok.extern.slf4j.Slf4j;
-import org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.actuate.autoconfigure.jdbc.DataSourceHealthContributorAutoConfiguration;
 import org.springframework.boot.actuate.autoconfigure.metrics.amqp.RabbitMetricsAutoConfiguration;
@@ -47,13 +44,13 @@ import java.io.OutputStream;
 @Configuration
 //暂时抛除rabbitmq的自动注册，如果使用代理websocket推送需要去掉
 @EnableAutoConfiguration(exclude = {RabbitAutoConfiguration.class, RabbitMetricsAutoConfiguration.class,
-        RabbitMetricsAutoConfiguration.class, DataSourceAutoConfiguration.class, MybatisAutoConfiguration.class,
-        MybatisPlusAutoConfiguration.class, DataSourceHealthContributorAutoConfiguration.class, XADataSourceAutoConfiguration.class})
+        RabbitMetricsAutoConfiguration.class, DataSourceAutoConfiguration.class, /*MybatisAutoConfiguration.class,
+        MybatisPlusAutoConfiguration.class, */DataSourceHealthContributorAutoConfiguration.class, XADataSourceAutoConfiguration.class})
 @ServletComponentScan //自动扫描servletBean
 @ComponentScan(basePackages = {"com.iscas"}
         , excludeFilters = {
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.test.*"),
-//        @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.mp.test.*"),
+        @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.biz.mp.test.*"),
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.iscas.base.biz.test.*")
 }
 )
@@ -80,7 +77,7 @@ import java.io.OutputStream;
 @EnableSpringBootAdminClient //是否开启springboot-admin客户端，如果不使用可以关闭，防止一直连接admin服务
 //@EnableCustomCasClient //是否开启自定义的Cas客户端
 //@EnableCheckReferer //是否校验referer，需配合配置文件内的域名白名单
-@RetrofitScan("com.iscas.biz.test.retrofit") //扫描retrofit的包
+//@RetrofitScan("com.iscas.biz.test.retrofit") //扫描retrofit的包
 @EnableQuartz // 允许quartz
 //@EnableFlowable // 允许flowable工作流引擎
 @Slf4j

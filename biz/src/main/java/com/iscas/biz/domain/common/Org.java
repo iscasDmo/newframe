@@ -16,40 +16,40 @@ import java.util.List;
  */
 @Data
 @Accessors(chain = true)
-@Schema(name = "组织结构")
+@Schema(title = "组织结构")
 @TableName(value = "org", excludeProperty = {"roleNames", "roleIds"})
 public class Org {
 
-    @Schema(name="ID")
+    @Schema(title="ID")
     @TableId(type = IdType.AUTO)
     private Integer orgId;
 
-    @Schema(name="名称")
+    @Schema(title="名称")
     @NotEmpty(message = "{org.name.empty.constraint.message}")
     @Size(min = 2, max = 50, message = "{org.name.size.constraint.message}")
     @TableField(updateStrategy = FieldStrategy.IGNORED)
     private String orgName;
 
-    @Schema(name="父ID")
+    @Schema(title="父ID")
     @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Integer orgPid;
 
-    @Schema(name="创建时间")
+    @Schema(title="创建时间")
     @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Date orgCreateTime;
 
-    @Schema(name="修改时间")
+    @Schema(title="修改时间")
     @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Date orgUpdateTime;
 
-    @Schema(name="描述")
+    @Schema(title="描述")
     @TableField(updateStrategy = FieldStrategy.IGNORED)
     private String orgDesc;
 
-    @Schema(name="角色(显示)")
+    @Schema(title="角色(显示)")
     private String roleNames;
 
-    @Schema(name="角色ID(不显示)")
+    @Schema(title="角色ID(不显示)")
     private List<Integer> roleIds = new ArrayList<>();
 
 }

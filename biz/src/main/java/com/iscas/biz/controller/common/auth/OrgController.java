@@ -11,6 +11,9 @@ import com.iscas.templet.view.tree.TreeResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.cache.annotation.CacheEvict;
@@ -29,7 +32,7 @@ import java.util.List;
  * @since jdk1.8
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
-@Tag(name = "组织机构管理")
+@Tag(name = "组织机构管理-OrgController")
 @RestController
 @RequestMapping("/org")
 @Validated
@@ -48,33 +51,23 @@ public class OrgController extends BaseController {
     }
 
     @Operation(summary="[组织机构]新增组织机构节点", description="create by:朱全文 2021-02-20")
-    @Parameters(
-            {
-                    @Parameter(name = "org", description = "组织机构数据", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "组织机构数据",
+            content = @Content(schema = @Schema(implementation = Org.class)))
     @PostMapping("/node")
     public ResponseEntity addNode(@Valid @RequestBody Org org) throws BaseException {
         return getResponse().setValue(orgService.addOrg(org));
     }
 
     @Operation(summary="[组织机构]修改组织机构节点", description="create by:朱全文 2021-02-20")
-    @Parameters(
-            {
-                    @Parameter(name = "org", description = "组织机构数据", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "组织机构数据",
+            content = @Content(schema = @Schema(implementation = Org.class)))
     @PutMapping("/node")
     public ResponseEntity editNode(@Valid @RequestBody Org org) {
         return getResponse().setValue(orgService.editOrg(org));
     }
 
     @Operation(summary="[组织机构]删除组织机构节点", description="create by:朱全文 2021-02-20")
-    @Parameters(
-            {
-                    @Parameter(name = "orgIds", description = "组织机构Id", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "组织机构ID集合", content = @Content(examples = @ExampleObject(value = "[123, 124]")))
     @PostMapping("/node/del")
     @Caching(evict = {
             @CacheEvict(value = "auth", key = "'url_map'"),

@@ -19,6 +19,9 @@ import com.iscas.templet.view.table.TableSearchRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
@@ -38,7 +41,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @RestController
 @RequestMapping("/dictDataType")
-@Tag(name = "字典数据")
+@Tag(name = "字典数据-DictDataTypeController")
 @ConditionalOnMybatis
 public class DictDataTypeController extends BaseController {
     private final static String TABLE_IDENTITY = "dict_data_type";
@@ -54,11 +57,7 @@ public class DictDataTypeController extends BaseController {
     }
 
     @Operation(summary = "查询表格数据", description = "不带表头")
-    @Parameters(
-            {
-                    @Parameter(name = "request", description = "查询条件", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "查询条件", content = @Content(schema = @Schema(implementation = TableSearchRequest.class)))
     @PostMapping(value = "/getData", produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity getData(@RequestBody TableSearchRequest request)
             throws ValidDataException {
@@ -66,11 +65,7 @@ public class DictDataTypeController extends BaseController {
     }
 
     @Operation(summary = "删除字典类型数据", description = "根据主键删除数据")
-    @Parameters(
-            {
-                    @Parameter(name = "ids", description = "id的集合", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "id的集合", content = @Content(examples = @ExampleObject(value = "[123, 124]")))
     @PostMapping("/del")
     @LogRecord(type = LogType.SYSTEM, desc = "删除字典类型数据", operateType = OperateType.delete)
     public ResponseEntity deleteData(@RequestBody List<Object> ids) {
@@ -82,11 +77,7 @@ public class DictDataTypeController extends BaseController {
     }
 
     @Operation(summary = "新增缓存类型数据", description = "插入")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "新增的数据", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "新增的数据", content = @Content(examples = @ExampleObject(value = "{\"key\":\"val\"}")))
     @PostMapping("/data")
     @LogRecord(type = LogType.SYSTEM, desc = "新增字典类型数据", operateType = OperateType.add)
     public ResponseEntity saveData(@RequestBody Map<String, Object> data) throws ValidDataException {
@@ -95,11 +86,7 @@ public class DictDataTypeController extends BaseController {
     }
 
     @Operation(summary = "修改缓存类型数据", description = "更新")
-    @Parameters(
-            {
-                    @Parameter(name = "data", description = "修改的数据(未变动的数据也传)", required = true)
-            }
-    )
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "修改的数据(未变动的数据也传)", content = @Content(examples = @ExampleObject(value = "{\"key\":\"val\"}")))
     @PutMapping("/data")
     @CacheEvict(value = Constants.CACHE_DICT_NAME, key = "#data.get(\"dict_data_type\")")
     @LogRecord(type = LogType.SYSTEM, desc = "修改字典类型数据", operateType = OperateType.update)

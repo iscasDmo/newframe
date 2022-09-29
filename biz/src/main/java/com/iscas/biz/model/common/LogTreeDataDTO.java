@@ -14,12 +14,12 @@ import lombok.experimental.Accessors;
  */
 @Data
 @Accessors(chain = true)
-@Schema(name = "日志树的属性")
+@Schema(title = "日志树的属性")
 public class LogTreeDataDTO {
-    @Schema(name = "是否为文件，false代表是文件夹")
+    @Schema(title = "是否为文件，false代表是文件夹")
     private boolean isFile;
-    @Schema(name = "文件路径")
+    @Schema(title = "文件路径")
     private String filePath;
-    @Schema(name = "文件名")
+    @Schema(title = "文件名")
     private String fileName;
 }
