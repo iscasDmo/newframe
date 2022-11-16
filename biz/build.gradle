@@ -81,6 +81,7 @@ dependencies {
 
 // 打胖包配置
 bootJar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes 'Start-Class': 'com.iscas.biz.BizApp'
     }
