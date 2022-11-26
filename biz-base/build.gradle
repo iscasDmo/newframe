@@ -43,7 +43,7 @@ dependencies {
     api group: 'org.springframework.boot', name: 'spring-boot-starter-aop'
     api group: 'org.springframework.boot', name: 'spring-boot-starter-cache'
     api group: 'org.springframework.boot', name: 'spring-boot-starter-websocket'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-mail'
+//    api group: 'org.springframework.boot', name: 'spring-boot-starter-mail'
     api group: 'org.springframework.boot', name: 'spring-boot-starter-thymeleaf'
 
     // https://mvnrepository.com/artifact/org.springframework/spring-tx
