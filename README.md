@@ -10,6 +10,16 @@
 版本更新日志
 ===================================================
 
+- 3.0.0-20221130-1
+
+  - 1、继承2.1.3-20221116-1版本的大部分功能
+  - 2、Springboot版本升级至3.0.0并做相应适配
+  - 3、将使用的第三方依赖未提供对@AutoConfiguration支持的starter配置到META/INF下的org.springframework.boot.autoconfigure.AutoConfiguration.imports中
+  - 4、添加Tess4J工具类模块，提供图片识别支持
+  - 5、添加aspose.pdf的包，新增word行复制等工具
+  - 6、调整一些包的日志级别为info
+-----------------------------------------------
+
 - 2.1.3-20221116-1
 
   - 1、添加SpringDoc配置
