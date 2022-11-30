@@ -18,7 +18,7 @@ import org.luaj.vm2.LuaValue;
 public class LuaCallJavaTests {
     @Test
     public void test() {
-        String filePath = "C:\\Users\\m1531\\IdeaProjects\\newframe\\special\\common-lua-tools\\luaCallJava.lua";
+        String filePath = "D:\\ideaProjects\\newframe-branch-v3\\special\\common-lua-tools\\luaCallJava.lua";
         Globals globals = LuaJUtils.loadScriptFromFile(filePath);
 
         //测试无参

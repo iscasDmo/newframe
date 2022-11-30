@@ -41,7 +41,7 @@ public class JdkNoneRedisClientTests {
     /**
      * 测试分布式锁
      * */
-    @org.junit.jupiter.api.Test
+    @Test
     public void test32() throws InterruptedException {
         //JVM 锁
         final Object lock = new Object();

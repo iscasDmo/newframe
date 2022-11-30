@@ -3,10 +3,10 @@ package com.iscas.base.biz.util;
 import com.iscas.base.biz.config.Constants;
 import com.iscas.base.biz.model.access.AccessLog;
 import com.iscas.base.biz.model.auth.AuthContext;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 
 /**

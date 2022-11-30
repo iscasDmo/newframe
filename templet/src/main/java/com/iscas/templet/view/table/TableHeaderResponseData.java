@@ -1,7 +1,10 @@
 package com.iscas.templet.view.table;
 
 import com.iscas.templet.exception.Exceptions;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.io.*;
 import java.util.List;

@@ -3,8 +3,6 @@ package com.iscas.common.tools.thread;
 import net.openhft.affinity.AffinityLock;
 import org.junit.jupiter.api.Test;
 
-import java.awt.geom.AffineTransform;
-
 /**
  * 测试线程亲和性调度
  * @author zhuquanwen

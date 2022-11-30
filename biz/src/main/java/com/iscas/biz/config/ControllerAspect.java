@@ -4,6 +4,7 @@ import com.iscas.base.biz.config.StaticInfo;
 import com.iscas.base.biz.util.AuthContextHolder;
 import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -11,7 +12,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 
 /**

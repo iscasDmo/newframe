@@ -1,11 +1,9 @@
 package com.iscas.common.tools.hutool.core.img;
 
-import cn.hutool.core.img.Img;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.FileVisitOption;

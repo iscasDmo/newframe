@@ -92,4 +92,23 @@ public class JarClassloaderTests {
         classLoaderSwapper2.restoreCurrentThreadClassLoader();
     }
 
+    /**
+     * 测试classloader
+     * */
+    @Test
+    public void testx() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
+        JarLoader jarLoader2 = new JarLoader(new String[]{"C:\\ideaProjects\\data-middle-office-branch-test\\dmo-biz\\dmo-db\\dmo-db-invoke\\src\\main\\" +
+                "resources\\dboperates\\dmo-db-sftp-0.0.1.jar"});
+        ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
+        classLoaderSwapper2.setCurrentThreadClassLoader(jarLoader2);
+        Class<?> bClass = JarLoader.outerLoadClass("cn.ac.iscas.dmo.db.sftp.SftpOperate");
+        Object o2 = bClass.getDeclaredConstructor().newInstance();
+
+        classLoaderSwapper2.restoreCurrentThreadClassLoader();
+        Method initMethod = bClass.getDeclaredMethod("dbAlreadyInitialized", String.class);
+        Object invoke2 = initMethod.invoke(o2, "test");
+        System.out.println(invoke2);
+
+    }
+
 }

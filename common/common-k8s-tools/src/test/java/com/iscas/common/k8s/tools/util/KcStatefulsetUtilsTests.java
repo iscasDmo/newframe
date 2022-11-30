@@ -27,7 +27,7 @@ public class KcStatefulsetUtilsTests {
     @Before
     public void before() throws IOException {
         //初始化
-        String configYAML = String.join("\n", Files.readAllLines(new File("C:\\ideaProjects\\cpaas-manager\\kube-config").toPath()));
+        String configYAML = String.join("\n", Files.readAllLines(new File("D:\\ideaProjects\\cpaas-manager\\kube-config").toPath()));
         Config config = Config.fromKubeconfig(configYAML);
         config.setTrustCerts(true);
         K8sClient.setFabric8Config(config);

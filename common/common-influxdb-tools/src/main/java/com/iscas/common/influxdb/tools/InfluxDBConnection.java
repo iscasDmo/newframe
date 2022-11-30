@@ -1,10 +1,12 @@
 package com.iscas.common.influxdb.tools;
 
+import okhttp3.OkHttpClient;
 import org.influxdb.InfluxDB;
 import org.influxdb.InfluxDBFactory;
 import org.influxdb.dto.*;
 import org.influxdb.dto.Point.Builder;
 
+import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -97,7 +99,7 @@ public class InfluxDBConnection {
 
     public InfluxDB initInfluxDb() {
         if (influxDB == null) {
-            influxDB = InfluxDBFactory.connect(openurl, username, password);
+            influxDB = InfluxDBFactory.connect(openurl, username, password, new OkHttpClient.Builder().readTimeout(Duration.ofMinutes(2)));
         }
         try {
             // if (!influxDB.databaseExists(database)) {

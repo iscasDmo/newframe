@@ -5,7 +5,6 @@ import com.aspose.words.Document;
 import com.aspose.words.SaveFormat;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;

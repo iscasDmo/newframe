@@ -1,7 +1,7 @@
 package com.iscas.common.aspose.tools;
 
-import com.aspose.words.Shape;
 import com.aspose.words.*;
+import com.aspose.words.Shape;
 
 import java.awt.*;
 import java.io.InputStream;

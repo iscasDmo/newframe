@@ -1,7 +1,10 @@
 package com.iscas.templet.view.table;
 
 import com.iscas.templet.view.validator.Rule;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;

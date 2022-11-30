@@ -1,9 +1,9 @@
 package com.iscas.common.tools.pdfword;
 
 import com.jacob.activeX.ActiveXComponent;
+import com.jacob.com.ComThread;
 import com.jacob.com.Dispatch;
 import com.jacob.com.Variant;
-import com.jacob.com.ComThread;
 
 /**
  * @author admin

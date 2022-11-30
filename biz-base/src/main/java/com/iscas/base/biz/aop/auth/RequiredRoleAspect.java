@@ -7,9 +7,8 @@ import com.iscas.base.biz.model.auth.Role;
 import com.iscas.base.biz.service.AbstractAuthService;
 import com.iscas.base.biz.util.AuthUtils;
 import com.iscas.base.biz.util.SpringUtils;
-import com.iscas.templet.exception.AuthorizationException;
 import com.iscas.templet.exception.Exceptions;
-import kotlin.io.ExceptionsKt;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -19,7 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.stereotype.Component;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**

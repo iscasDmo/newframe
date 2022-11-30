@@ -1,10 +1,7 @@
 
 dependencies {
-    testImplementation "org.junit.jupiter:junit-jupiter-api:${jupiterVersion}"
-    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${jupiterVersion}"
     //minio客户端
     api group: 'io.minio', name: 'minio', version: "${minioVersion}"
     api group: 'com.squareup.okio', name: 'okio', version: "${okioVersion}"
-
 }
 

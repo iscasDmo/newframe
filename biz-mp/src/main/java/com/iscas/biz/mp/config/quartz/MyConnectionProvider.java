@@ -1,10 +1,10 @@
 package com.iscas.biz.mp.config.quartz;
 
 import com.alibaba.druid.pool.DruidDataSource;
-import com.atomikos.jdbc.AtomikosDataSourceBean;
 import org.quartz.utils.ConnectionProvider;
 
-import javax.sql.DataSource;
+import
+        javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -29,10 +29,11 @@ public class MyConnectionProvider implements ConnectionProvider {
     public void shutdown() {
         if (datasource instanceof DruidDataSource) {
             ((DruidDataSource) datasource).close();
-        } else if (datasource instanceof AtomikosDataSourceBean) {
-            AtomikosDataSourceBean atomikosDataSourceBean = (AtomikosDataSourceBean) datasource;
-            atomikosDataSourceBean.close();
         }
+//        else if (datasource instanceof AtomikosDataSourceBean) {
+//            AtomikosDataSourceBean atomikosDataSourceBean = (AtomikosDataSourceBean) datasource;
+//            atomikosDataSourceBean.close();
+//        }
     }
 
     @Override

@@ -8,6 +8,7 @@ import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.biz.domain.common.LogInfo;
 import com.iscas.common.tools.core.date.DateSafeUtils;
 import com.iscas.templet.exception.AuthenticationRuntimeException;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -15,7 +16,6 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 
 /**

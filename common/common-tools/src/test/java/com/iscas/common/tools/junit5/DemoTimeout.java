@@ -1,6 +1,5 @@
 package com.iscas.common.tools.junit5;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 

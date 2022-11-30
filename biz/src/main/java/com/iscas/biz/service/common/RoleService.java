@@ -13,10 +13,10 @@ import com.iscas.common.tools.core.string.StringRaiseUtils;
 import com.iscas.common.tools.exception.lambda.Lambdas;
 import com.iscas.templet.view.table.ComboboxData;
 import com.iscas.templet.view.tree.TreeResponseData;
+import jakarta.transaction.Transactional;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

@@ -6,8 +6,6 @@ import org.junit.jupiter.api.Test;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 /**
  *
  * @author zhuquanwen

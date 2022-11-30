@@ -52,8 +52,6 @@ dependencies {
 
     api group: 'org.mybatis.generator', name: 'mybatis-generator-core', version: "${mybatisGeneratorVersion}"
 
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-jta-atomikos'
-
     api group: 'org.springframework.boot', name: 'spring-boot-starter-quartz'
 
     api group: 'org.springframework', name: 'spring-jdbc'

@@ -2,8 +2,6 @@ package com.iscas.common.tools.spire;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 /**
  *
  *

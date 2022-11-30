@@ -3,8 +3,6 @@ package com.iscas.common.web.tools.echarts;
 import com.github.abel533.echarts.Legend;
 import com.github.abel533.echarts.Option;
 import com.github.abel533.echarts.Title;
-import com.github.abel533.echarts.axis.CategoryAxis;
-import com.github.abel533.echarts.axis.ValueAxis;
 import com.github.abel533.echarts.code.Orient;
 import com.github.abel533.echarts.code.Tool;
 import com.github.abel533.echarts.code.Trigger;

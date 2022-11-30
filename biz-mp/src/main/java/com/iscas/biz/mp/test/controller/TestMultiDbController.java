@@ -46,4 +46,65 @@ public class TestMultiDbController {
     public List<TestEntity> test4() {
         return testService1.get2();
     }
+
+    @GetMapping("/testInsert")
+    public String testInsert() {
+        testService1.insert();
+        return "success";
+    }
+
+    @GetMapping("/testMulti")
+    public String testMulti() {
+        testService1.testMulti();
+        return "success";
+    }
+
+    @GetMapping("/testMulti2")
+    public String testMulti2() {
+        testService1.testMultiWithTransctional();
+        return "success";
+    }
+
+    @GetMapping("/testMulti3")
+    public String testMulti3() {
+        testService1.testMultiWithTransctional2();
+        return "success";
+    }
+
+    @GetMapping("/testMulti4")
+    public String testMulti4() {
+        testService1.testMultiWithTransctional3();
+        testService2.testMultiWithTransctional();
+        return "success";
+    }
+
+    @GetMapping("/testMulti5")
+    public String testMulti5() {
+        testService1.testMultiWithTransctional4();
+        testService2.testMultiWithTransctional2();
+        return "success";
+    }
+
+    @GetMapping("/testMulti6")
+    public String testMulti6() {
+        try {
+            testService1.testMultiWithTransctional5();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        testService2.testMultiWithTransctional();
+        return "success";
+    }
+
+    @GetMapping("/testMulti7")
+    public String testMulti7() {
+        try {
+            testService1.testMultiWithTransctional6();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        testService2.testMultiWithTransctional();
+        return "success";
+    }
+
 }

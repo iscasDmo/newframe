@@ -165,7 +165,7 @@ public class ArrayUtils {
     /**
      * The index value when an element is not found in a list or array: {@code -1}.
      * This value is returned by methods in this class and can also be used in comparisons with values returned by
-     * various method from {@link java.util.List}.
+     * various method from {@link List}.
      */
     public static final int INDEX_NOT_FOUND = -1;
 
@@ -8907,8 +8907,8 @@ public class ArrayUtils {
     // To map
     //-----------------------------------------------------------------------
     /**
-     * <p>Converts the given array into a {@link java.util.Map}. Each element of the array
-     * must be either a {@link java.util.Map.Entry} or an Array, containing at least two
+     * <p>Converts the given array into a {@link Map}. Each element of the array
+     * must be either a {@link Map.Entry} or an Array, containing at least two
      * elements, where the first element is used as key and the second as
      * value.
      *
@@ -8923,13 +8923,13 @@ public class ArrayUtils {
      *
      * <p>This method returns {@code null} for a {@code null} input array.
      *
-     * @param array  an array whose elements are either a {@link java.util.Map.Entry} or
+     * @param array  an array whose elements are either a {@link Map.Entry} or
      *  an Array containing at least two elements, may be {@code null}
      * @return a {@code Map} that was created from the array
      * @throws IllegalArgumentException  if one element of this Array is
      *  itself an Array containing less then two elements
      * @throws IllegalArgumentException  if the array contains elements other
-     *  than {@link java.util.Map.Entry} and an Array
+     *  than {@link Map.Entry} and an Array
      */
     public static Map<Object, Object> toMap(final Object[] array) {
         if (array == null) {

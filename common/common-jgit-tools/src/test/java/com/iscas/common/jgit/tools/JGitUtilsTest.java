@@ -3,12 +3,10 @@ package com.iscas.common.jgit.tools;
 import com.iscas.common.jgit.tools.exception.JGitException;
 import com.iscas.common.jgit.tools.model.CompareResult;
 import org.eclipse.jgit.api.Status;
-import org.eclipse.jgit.api.errors.GitAPIException;
 import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 
@@ -29,7 +27,7 @@ public class JGitUtilsTest {
     @Test
     public void cloneTest() throws JGitException {
         JGitUtils.gitClone("http://172.16.10.190:8090/zhuquanwen/data-collect.git",
-                "d:/tmp/jgit", "master", "zhuquanwen", "zhuquanwen");
+                "d:/tmp/jgit2", "master", "zhuquanwen", "zhuquanwen");
     }
 
     @Test

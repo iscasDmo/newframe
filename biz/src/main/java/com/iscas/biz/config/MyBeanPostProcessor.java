@@ -56,8 +56,8 @@ public class MyBeanPostProcessor implements BeanPostProcessor {
 //            }
 //        }
 //    }
-
-
+//
+//
 //    private void handleServerEndPoint(Object bean) {
 //        //获取serverEndpoint
 //        ServerEndpoint serverEndpoint = AnnotationUtils.findAnnotation(bean.getClass(), ServerEndpoint.class);

@@ -2,8 +2,8 @@ package com.iscas.biz.validator;
 
 import com.iscas.biz.validator.anno.UserPwdConstraint;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import java.util.Map;
 
 /**

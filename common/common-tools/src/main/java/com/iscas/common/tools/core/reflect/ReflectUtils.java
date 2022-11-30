@@ -9,6 +9,7 @@ import java.lang.annotation.Annotation;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.lang.invoke.VarHandle;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -23,6 +24,24 @@ import java.util.stream.Collectors;
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 public class ReflectUtils {
+
+//    private static final VarHandle MODIFIERS;
+//
+//    static {
+//        // ⽤于消除⾮法访问警告，仅⽤于未命名模块
+////        Module javaBase = Field.class.getModule();
+////        Module my = ReflectUtils.class.getModule();
+////        javaBase.addOpens("java.lang.reflect", my);
+////        javaBase.addOpens("java.util", my);
+//        try {
+//            var lookup = MethodHandles.privateLookupIn(Field.class, MethodHandles.lookup());
+//            MODIFIERS = lookup.findVarHandle(Field.class, "modifiers", int.class);
+//        } catch (IllegalAccessException | NoSuchFieldException ex) {
+//            throw new RuntimeException(ex);
+//        }
+//    }
+
+
     /**
      * 私有构造方法，防止被实例化使用
      */
@@ -101,15 +120,38 @@ public class ReflectUtils {
      * 使final的field可修改
      * 注意的是基本数据类型和String不可修改，除非使用包装类或String初始值为new String
      *
+     * JDK17修改属性的方式做了修改，以前的方式无法使用
+     * 使用此方法在JDK17下需要添加JVM参数--add-opens java.base/java.lang.reflect=ALL-UNNAMED
+     *
      * @param field field
      * @date 2022/6/29
      * @since jdk1.8
      */
+//    public static void makeFinalModifiers(Field field) throws NoSuchFieldException, IllegalAccessException {
+//        field.setAccessible(true);
+//        Field modifiersField = Field.class.getDeclaredField("modifiers");
+//        modifiersField.setAccessible(true);
+//        modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+//    }
     public static void makeFinalModifiers(Field field) throws NoSuchFieldException, IllegalAccessException {
         field.setAccessible(true);
-        Field modifiersField = Field.class.getDeclaredField("modifiers");
-        modifiersField.setAccessible(true);
-        modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+        int mods = field.getModifiers();
+        if (Modifier.isFinal(mods)) {
+            var lookup = MethodHandles.privateLookupIn(Field.class, MethodHandles.lookup());
+            VarHandle modifiers = lookup.findVarHandle(Field.class, "modifiers", int.class);
+            modifiers.set(field, mods & ~Modifier.FINAL);
+        }
+    }
+
+    public static class TestM {
+        private Integer id;
+        private String name;
+        public final String aaa = new String("xxx");
+        public final Integer bbb = 1;
+
+        public void test() {
+            System.out.println(2222);
+        }
     }
 
     /**
@@ -594,7 +636,7 @@ public class ReflectUtils {
     /**
      * 查询某个Method上所有注解，包括其接口、父类
      *
-     * @param method 方法
+     * @param method   方法
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
@@ -623,7 +665,7 @@ public class ReflectUtils {
     /**
      * 查询某个Field上所有注解，包括其接口、父类
      *
-     * @param field 属性
+     * @param field    属性
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
@@ -1092,6 +1134,7 @@ public class ReflectUtils {
 
     /**
      * 通过field获取值,默认使用缓存
+     * 使用JDK17需要设置JVM参数--add-opens java.base/java.lang=ALL-UNNAMED
      *
      * @param obj       对象，如果获取静态属性，传空
      * @param clazz     class
@@ -1603,5 +1646,6 @@ public class ReflectUtils {
         }
         return true;
     }
+
 
 }

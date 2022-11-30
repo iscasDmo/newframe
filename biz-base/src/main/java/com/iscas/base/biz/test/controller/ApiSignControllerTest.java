@@ -1,12 +1,10 @@
 package com.iscas.base.biz.test.controller;
 
-import com.iscas.base.biz.util.ApiSignUtils;
 import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
-import com.iscas.templet.exception.BaseRuntimeException;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.Map;
 

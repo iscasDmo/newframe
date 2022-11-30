@@ -19,6 +19,9 @@ public class IndexController {
     @Value("${welcome.page.info}")
     private String welcomePageInfo;
 
+    @Value("${welcome.page.info}")
+    private String welcomePageInfo;
+
     @GetMapping("/")
     @ResponseBody
     public String index() {

@@ -1,7 +1,9 @@
 package com.iscas.templet.view.table;
 
 import com.iscas.templet.common.ResponseEntity;
-import lombok.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.io.Serializable;
 

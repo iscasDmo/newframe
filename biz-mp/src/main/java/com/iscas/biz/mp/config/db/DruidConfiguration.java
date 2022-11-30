@@ -11,7 +11,6 @@ import com.alibaba.druid.pool.DruidDataSource;
 import com.alibaba.druid.pool.xa.DruidXADataSource;
 import com.alibaba.druid.wall.WallConfig;
 import com.alibaba.druid.wall.WallFilter;
-import com.atomikos.jdbc.AtomikosDataSourceBean;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
@@ -29,6 +28,7 @@ import com.iscas.common.tools.constant.CommonConstant;
 import com.iscas.common.tools.constant.StrConstantEnum;
 import com.iscas.common.tools.core.reflect.ReflectUtils;
 import com.iscas.templet.exception.Exceptions;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jsqlparser.expression.Alias;
 import net.sf.jsqlparser.expression.Expression;
@@ -39,10 +39,12 @@ import net.sf.jsqlparser.statement.select.SelectExpressionItem;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.jdbc.ScriptRunner;
 import org.apache.ibatis.session.SqlSessionFactory;
+import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandler;
 import org.jetbrains.annotations.NotNull;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.mybatis.spring.transaction.SpringManagedTransactionFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -58,7 +60,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.lang.NonNull;
 
-import javax.annotation.PostConstruct;
 import javax.sql.DataSource;
 import javax.sql.XADataSource;
 import java.io.FileInputStream;
@@ -66,7 +67,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.text.MessageFormat;
@@ -122,7 +122,7 @@ public class DruidConfiguration implements EnvironmentAware {
         String db = environment.getProperty("spring.datasource.names");
 
         Map<Object, Object> targetDataSources = new LinkedHashMap<>(2 << 2);
-        Map<String, Object> enableAtomikosMap = context.getBeansWithAnnotation(EnableAtomikos.class);
+//        Map<String, Object> enableAtomikosMap = context.getBeansWithAnnotation(EnableAtomikos.class);
         if (db != null) {
             List<String> dbNames = Arrays.asList(db.split(","));
             if (CollectionUtil.isNotEmpty(dbNames)) {
@@ -130,17 +130,17 @@ public class DruidConfiguration implements EnvironmentAware {
                     //初始化数据源
                     //update by zqw 20210520 添加Atomikos支持
                     DruidDataSource dataSource = initOneDatasource(dbName);
-                    if (MapUtil.isNotEmpty(enableAtomikosMap)) {
-                        //如果开启了Atomikos
-                        AtomikosDataSourceBean atomikosDataSourceBean = new AtomikosDataSourceBean();
-                        atomikosDataSourceBean.setXaDataSource((XADataSource) dataSource);
-                        //必须设置uniqueResourceName
-                        atomikosDataSourceBean.setUniqueResourceName(dbName);
-                        targetDataSources.put(dbName, atomikosDataSourceBean);
-                    } else {
+//                    if (MapUtil.isNotEmpty(enableAtomikosMap)) {
+//                        //如果开启了Atomikos
+//                        AtomikosDataSourceBean atomikosDataSourceBean = new AtomikosDataSourceBean();
+//                        atomikosDataSourceBean.setXaDataSource((XADataSource) dataSource);
+//                        //必须设置uniqueResourceName
+//                        atomikosDataSourceBean.setUniqueResourceName(dbName);
+//                        targetDataSources.put(dbName, atomikosDataSourceBean);
+//                    } else {
                         //如果没开启Atomikos
                         targetDataSources.put(dbName, dataSource);
-                    }
+//                    }
                     //运行初始化脚本 add by zqw 2021-12-26
                     String path = basePath + dbName + ".";
                     String value = environment.getProperty(path + "initialization-mode");
@@ -401,6 +401,7 @@ public class DruidConfiguration implements EnvironmentAware {
         }
         factory.setGlobalConfig(globalConfiguration());
         factory.setTransactionFactory(new MultiDataSourceTransactionFactory());
+//        factory.setTransactionFactory(new JdbcTransactionFactory());
         //mapper config path
         String mpMapperLocations = environment.getProperty("mybatis-plus.mapper-locations");
         if (StringUtils.isNotEmpty(mpMapperLocations)) {

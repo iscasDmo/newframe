@@ -2,8 +2,6 @@ package com.iscas.common.tools.core.net;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 /**
  * @author zhuquanwen
  * @version 1.0
@@ -13,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class UriUtilsTest {
     @Test
     public void test() {
-        UriUtils.UriInfo hostPort = UriUtils.getHostPort("http://www.baidu.com");
+        UriUtils.UriInfo hostPort = UriUtils.getHostPort("http://www.baidu.com/a/b/c");
         System.out.println(hostPort);
     }
 }

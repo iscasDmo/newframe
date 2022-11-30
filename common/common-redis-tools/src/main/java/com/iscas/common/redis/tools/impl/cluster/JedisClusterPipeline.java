@@ -1,4 +1,4 @@
-//package com.iscas.common.redis.tools.impl.cluster;
+package com.iscas.common.redis.tools.impl.cluster;//package com.iscas.common.redis.tools.impl.cluster;
 //
 ///**
 // *

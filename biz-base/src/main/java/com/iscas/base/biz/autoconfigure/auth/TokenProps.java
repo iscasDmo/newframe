@@ -6,6 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.ConstructorBinding;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.boot.convert.DurationUnit;
+import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -19,8 +20,8 @@ import java.time.temporal.ChronoUnit;
  * @since jdk1.8
  */
 @Data
-@ConstructorBinding
 @ConfigurationProperties(prefix = "token")
+@Component
 public class TokenProps {
 
     /**token过期时间(分钟)*/
@@ -39,13 +40,14 @@ public class TokenProps {
      * */
     private JWTUtils.AlgorithmType creatorMode;
 
-    public TokenProps(@DurationUnit(ChronoUnit.MINUTES) @DefaultValue("1440m") Duration expire,
-                      @DefaultValue("-1") int cookieExpire, @DefaultValue("true") boolean cookieStore,
-                      @DefaultValue("hmac256") String creatorMode) {
-        this.expire = expire;
-        this.cookieExpire = cookieExpire;
-        this.cookieStore = cookieStore;
-        this.creatorMode = JWTUtils.AlgorithmType.getEnum(creatorMode);
-    }
+//    @ConstructorBinding
+//    public TokenProps(@DurationUnit(ChronoUnit.MINUTES) @DefaultValue("1440m") Duration expire,
+//                      @DefaultValue("-1") int cookieExpire, @DefaultValue("true") boolean cookieStore,
+//                      @DefaultValue("hmac256") String creatorMode) {
+//        this.expire = expire;
+//        this.cookieExpire = cookieExpire;
+//        this.cookieStore = cookieStore;
+//        this.creatorMode = JWTUtils.AlgorithmType.getEnum(creatorMode);
+//    }
 
 }
