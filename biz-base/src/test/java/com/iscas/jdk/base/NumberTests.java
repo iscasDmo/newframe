@@ -15,7 +15,7 @@ public class NumberTests {
     public void test1() {
         Number number1 = 45.7;
         Number number2 = 45;
-        Number number3 = new Float(2.5f);
+        Number number3 = Float.valueOf(2.5f);
         Number number4 = (byte) 3;
 
         System.out.println(number1);
