@@ -33,7 +33,7 @@ import java.util.UUID;
 @Slf4j
 @EnableScheduling
 @ConditionalOnMybatis
-public class WebSoketDemoController {
+public class WebSocketDemoController {
 
     @Autowired
     private SimpUserRegistry userRegistry;
