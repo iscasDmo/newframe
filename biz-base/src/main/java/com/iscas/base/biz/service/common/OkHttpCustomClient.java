@@ -115,6 +115,15 @@ public class OkHttpCustomClient {
         return doGetWithBody(url, null);
     }
 
+    public Response doGetBody(String url, Map<String, String> headerMap) throws IOException {
+        Call call = baseGetCall(url, headerMap);
+        return call.execute();
+    }
+
+    public Response doDeleteBody(String url, Map<String, String> headerMap) throws IOException {
+        Call call = baseDeleteCall(url, headerMap);
+        return call.execute();
+    }
 
     /**
      * 异步GET请求
