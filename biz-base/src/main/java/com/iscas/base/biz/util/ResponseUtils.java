@@ -35,37 +35,17 @@ public class ResponseUtils {
     public static void returnStream(InputStream is, HttpServletResponse response) throws IOException, BaseException {
         byte[] buf = new byte[FileTypeUtils.FILE_PREFIX_LENGTH];
         is.read(buf);
-        String contentType;
+
         FileTypeEnum fileType = FileTypeUtils.getFileType(buf);
-        switch (fileType) {
-            case JPEG: {
-                contentType = MediaType.IMAGE_JPEG_VALUE;
-                break;
-            }
-            case PNG: {
-                contentType = MediaType.IMAGE_PNG_VALUE;
-                break;
-            }
-            case GIF: {
-                contentType = MediaType.IMAGE_GIF_VALUE;
-                break;
-            }
-            case XML: {
-                contentType = MediaType.APPLICATION_XML_VALUE;
-                break;
-            }
-            case HTML: {
-                contentType = MediaType.TEXT_HTML_VALUE;
-                break;
-            }
-            case ADOBE_ACROBAT: {
-                contentType = MediaType.APPLICATION_PDF_VALUE;
-                break;
-            }
-            default: {
-                throw Exceptions.formatBaseException("不支持的文件类型:{}", fileType);
-            }
-        }
+        String contentType = switch (fileType) {
+            case JPEG ->  MediaType.IMAGE_JPEG_VALUE;
+            case PNG -> MediaType.IMAGE_PNG_VALUE;
+            case GIF -> MediaType.IMAGE_GIF_VALUE;
+            case XML -> MediaType.APPLICATION_XML_VALUE;
+            case HTML -> MediaType.TEXT_HTML_VALUE;
+            case ADOBE_ACROBAT ->  MediaType.APPLICATION_PDF_VALUE;
+            default -> throw Exceptions.formatBaseException("不支持的文件类型:{}", fileType);
+        };
         //现将读到的前几个字符传出去
         ServletOutputStream outputStream = response.getOutputStream();
         outputStream.write(buf);

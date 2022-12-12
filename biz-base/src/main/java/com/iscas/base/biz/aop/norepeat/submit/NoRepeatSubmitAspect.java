@@ -54,23 +54,21 @@ public class NoRepeatSubmitAspect implements Constants {
         key = token + "->" + request.getRequestURI();
         if (noRepeatSubmitBean != null) {
             switch (noRepeatSubmitBean.getLockType()) {
-                case JVM: {
+                case JVM ->  {
                     synchronized (key.intern()) {
                         if (CaffCacheUtils.get(key) != null) {
                             throw Exceptions.repeatSubmitException("重复提交的请求", String.format("请求：[%s]，重复提交", request.getRequestURI()));
                         }
                         CaffCacheUtils.set(key, new Object());
                     }
-                    break;
                 }
-                case REDIS: {
+                case REDIS -> {
                     INoRepeatSubmitRedisHandler redisHandler = applicationContext.getBean(INoRepeatSubmitRedisHandler.class);
                     if (!redisHandler.check(key)) {
                         throw Exceptions.repeatSubmitException("重复提交的请求", String.format("请求：[%s]，重复提交", request.getRequestURI()));
                     }
-                    break;
                 }
-                default: throw Exceptions.formatRepeatSubmitException("不支持的类型:[{}]", noRepeatSubmitBean.getLockType());
+                default -> throw Exceptions.formatRepeatSubmitException("不支持的类型:[{}]", noRepeatSubmitBean.getLockType());
             }
         }
 
@@ -90,17 +88,13 @@ public class NoRepeatSubmitAspect implements Constants {
     private void removeKey(NoRepeatSubmitBean noRepeatSubmitBean, String key) {
         if (noRepeatSubmitBean != null && key != null) {
             switch (noRepeatSubmitBean.getLockType()) {
-                case JVM: {
+                case JVM -> {
                     synchronized (key.intern()) {
                         CaffCacheUtils.remove(key);
                     }
-                    break;
                 }
-                case REDIS: {
-                    applicationContext.getBean(INoRepeatSubmitRedisHandler.class).remove(key);
-                    break;
-                }
-                default:
+                case REDIS -> applicationContext.getBean(INoRepeatSubmitRedisHandler.class).remove(key);
+                default -> {}
             }
         }
     }

@@ -23,17 +23,10 @@ public class NoRepeatSubmitLockTypeImportSelector implements ImportSelector {
         AnnotationAttributes attributes = AnnotationAttributes.fromMap(importingClassMetadata.getAnnotationAttributes(EnableNoRepeatSubmit.class.getName(), false));
         assert attributes != null;
         NoRepeatSubmitLockType lockType = attributes.getEnum("lockType");
-        switch (lockType) {
-            case JVM: {
-                return new String[] {NoRepeatSubmitJVMConfig.class.getName()};
-            }
-            case REDIS: {
-                return new String[] {NoRepeatSubmitRedisConfig.class.getName()};
-            }
-            default: {
-                return new String[] {NoRepeatSubmitNoneConfig.class.getName()};
-            }
-        }
-
+        return switch (lockType) {
+            case JVM -> new String[] {NoRepeatSubmitJVMConfig.class.getName()};
+            case REDIS -> new String[] {NoRepeatSubmitRedisConfig.class.getName()};
+            default -> new String[] {NoRepeatSubmitNoneConfig.class.getName()};
+        };
     }
 }

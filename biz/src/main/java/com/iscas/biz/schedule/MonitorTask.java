@@ -346,11 +346,9 @@ public class MonitorTask {
         PlatformEnum platform = SystemInfo.getCurrentPlatformEnum();
         String filePath = linuxPath;
         switch (platform) {
-            case LINUX:
-                break;
-            case WINDOWS:
-                filePath = winPath;
-                break;
+            case LINUX -> {
+            }
+            case WINDOWS -> filePath = winPath;
         }
         FileUtil.appendUtf8String(key + ": " + JSONUtil.toJsonStr(obj), filePath);
     }

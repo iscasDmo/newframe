@@ -573,29 +573,15 @@ public class ExcelUtils {
                         if (cell == null) {
                             continue;
                         }
-                        Object value = null;
-                        switch (cell.getCellType()) {
-                            case NUMERIC:
-                                value = cell.getNumericCellValue();
-                                break;
-                            case STRING: // 字符串
-                                value = cell.getStringCellValue();
-                                break;
-                            case BOOLEAN: // Boolean
-                                value = cell.getBooleanCellValue();
-                                break;
-                            case FORMULA: // 公式
-                                value = cell.getCellFormula() + "";
-                                break;
-                            case BLANK: // 空值
-                                value = "";
-                                break;
-                            case ERROR: // 故障
-                                value = "非法字符";
-                                break;
-                            default:
-                                break;
-                        }
+                        Object value = switch (cell.getCellType()) {
+                            case NUMERIC -> cell.getNumericCellValue();
+                            case STRING -> cell.getStringCellValue();
+                            case BOOLEAN -> cell.getBooleanCellValue();
+                            case FORMULA -> cell.getCellFormula() + "";
+                            case BLANK -> "";
+                            case ERROR -> "非法字符";
+                            default -> null;
+                        };
                         String key = xssfSheet.getRow(0).getCell(c).getStringCellValue();
                         map.put(key, value);
                     }
@@ -634,29 +620,15 @@ public class ExcelUtils {
                         if (cell == null) {
                             continue;
                         }
-                        Object value = null;
-                        switch (cell.getCellType()) {
-                            case NUMERIC:
-                                value = cell.getNumericCellValue();
-                                break;
-                            case STRING: // 字符串
-                                value = cell.getStringCellValue();
-                                break;
-                            case BOOLEAN: // Boolean
-                                value = cell.getBooleanCellValue();
-                                break;
-                            case FORMULA: // 公式
-                                value = cell.getCellFormula() + "";
-                                break;
-                            case BLANK: // 空值
-                                value = "";
-                                break;
-                            case ERROR: // 故障
-                                value = "非法字符";
-                                break;
-                            default:
-                                break;
-                        }
+                        Object value = switch (cell.getCellType()) {
+                            case NUMERIC -> cell.getNumericCellValue();
+                            case STRING -> cell.getStringCellValue();
+                            case BOOLEAN -> cell.getBooleanCellValue();
+                            case FORMULA -> cell.getCellFormula() + "";
+                            case BLANK -> "";
+                            case ERROR -> "非法字符";
+                            default -> null;
+                        };
                         String key = xssfSheet.getRow(0).getCell(c).getStringCellValue();
                         map.put(key, value);
                     }
@@ -698,29 +670,15 @@ public class ExcelUtils {
                         if (cell == null) {
                             continue;
                         }
-                        Object value = null;
-                        switch (cell.getCellType()) {
-                            case NUMERIC:
-                                value = cell.getNumericCellValue();
-                                break;
-                            case STRING: // 字符串
-                                value = cell.getStringCellValue();
-                                break;
-                            case BOOLEAN: // Boolean
-                                value = cell.getBooleanCellValue();
-                                break;
-                            case FORMULA: // 公式
-                                value = cell.getCellFormula() + "";
-                                break;
-                            case BLANK: // 空值
-                                value = "";
-                                break;
-                            case ERROR: // 故障
-                                value = "非法字符";
-                                break;
-                            default:
-                                break;
-                        }
+                        Object value = switch (cell.getCellType()) {
+                            case NUMERIC -> cell.getNumericCellValue();
+                            case STRING -> cell.getStringCellValue();
+                            case BOOLEAN -> cell.getBooleanCellValue();
+                            case FORMULA -> cell.getCellFormula() + "";
+                            case BLANK -> "";
+                            case ERROR -> "非法字符";
+                            default -> null;
+                        };
                         String key = xssfSheet.getRow(0).getCell(c).getStringCellValue();
                         map.put(key, value);
                     }
@@ -767,29 +725,15 @@ public class ExcelUtils {
                         if (cell == null) {
                             continue;
                         }
-                        Object value = null;
-                        switch (cell.getCellType()) {
-                            case NUMERIC:
-                                value = cell.getNumericCellValue();
-                                break;
-                            case STRING: // 字符串
-                                value = cell.getStringCellValue();
-                                break;
-                            case BOOLEAN: // Boolean
-                                value = cell.getBooleanCellValue();
-                                break;
-                            case FORMULA: // 公式
-                                value = cell.getCellFormula() + "";
-                                break;
-                            case BLANK: // 空值
-                                value = "";
-                                break;
-                            case ERROR: // 故障
-                                value = "非法字符";
-                                break;
-                            default:
-                                break;
-                        }
+                        Object value = switch (cell.getCellType()) {
+                            case NUMERIC -> cell.getNumericCellValue();
+                            case STRING -> cell.getStringCellValue();
+                            case BOOLEAN -> cell.getBooleanCellValue();
+                            case FORMULA -> cell.getCellFormula() + "";
+                            case BLANK -> "";
+                            case ERROR -> "非法字符";
+                            default -> null;
+                        };
                         String key = xssfSheet.getRow(0).getCell(c).getStringCellValue();
                         map.put(key, value);
                     }

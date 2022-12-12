@@ -352,19 +352,14 @@ public class DruidConfiguration implements EnvironmentAware {
                 continue;
             }
             filter = filter.trim();
-            Filter filterInstance;
-            switch (filter) {
-                case "stat":
-                    filterInstance = statFilter(path + "stat.");
-                    break;
-                case "wall":
-                    filterInstance = wallFilter(path + "wall.");
-                    break;
-                case "slf4j":
-                    filterInstance = logFilter(path + "slf4j.");
-                    break;
-                default:
-                    continue;
+            Filter filterInstance = switch (filter) {
+                case "stat" -> statFilter(path + "stat.");
+                case "wall" -> wallFilter(path + "wall.");
+                case "slf4j" -> logFilter(path + "slf4j.");
+                default -> null;
+            };
+            if (filterInstance == null) {
+                continue;
             }
             filterList.add(filterInstance);
         }

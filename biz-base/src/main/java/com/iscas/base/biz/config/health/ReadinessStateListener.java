@@ -13,15 +13,11 @@ public class ReadinessStateListener extends HealthBaseListener {
     @EventListener
     public void onStateChange(AvailabilityChangeEvent<ReadinessState> event) {
         switch (event.getState()) {
-            case ACCEPTING_TRAFFIC:
-                // create file /tmp/healthy
-                getHealthCheckHandler().readinessAccept();
-                break;
-            case REFUSING_TRAFFIC:
-                // remove file /tmp/healthy
-                getHealthCheckHandler().readinessRefuse();
-                break;
-            default:
+            // create file /tmp/healthy
+            case ACCEPTING_TRAFFIC -> getHealthCheckHandler().readinessAccept();
+            // remove file /tmp/healthy
+            case REFUSING_TRAFFIC -> getHealthCheckHandler().readinessRefuse();
+            default -> {}
         }
     }
 

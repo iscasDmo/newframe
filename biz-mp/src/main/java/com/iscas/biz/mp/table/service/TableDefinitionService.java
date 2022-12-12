@@ -496,13 +496,11 @@ public class TableDefinitionService {
                 if (!StringUtils.isEmpty(request.getSortField())) {
                     dataSql = String.format(dataSql + " ORDER BY %s %s ", request.getSortField(), request.getSortOrder().name().toUpperCase());
                 }
-                switch (TableDefinitionSqlCreatorConfig.mode) {
-                    case "mysql":
-                    case "oscar":
-                        dataSql = String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
-                                request.getPageSize());
-                        break;
-                    case "oracle":
+                dataSql = switch (TableDefinitionSqlCreatorConfig.mode) {
+                    case "mysql", "oscar" ->
+                            String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
+                                    request.getPageSize());
+                    case "oracle" -> {
                         String str = "SELECT * FROM (SELECT ROWNUM AS rowno, t.*\n" +
                                 "\n" +
                                 "\tFROM (@sql@) t\n" +
@@ -512,13 +510,13 @@ public class TableDefinitionService {
                                 " WHERE table_alias.rowno >= @start@";
                         int s = (request.getPageNumber() - 1) * request.getPageSize() + 1;
                         int e = request.getPageNumber() * request.getPageSize();
-                        dataSql = str.replace("@sql@", dataSql)
+                        yield str.replace("@sql@", dataSql)
                                 .replace("@start@", String.valueOf(s))
                                 .replace("@end@", String.valueOf(e));
-                        break;
-                    default:
-                        throw Exceptions.unsupportedOperationException("不支持的数据源类型:[" + TableDefinitionSqlCreatorConfig.mode + "]");
-                }
+                    }
+                    default ->
+                            throw Exceptions.unsupportedOperationException("不支持的数据源类型:[" + TableDefinitionSqlCreatorConfig.mode + "]");
+                };
                 log.debug("get data sql : " + sql);
                 List<Map<String, Object>> datas = tableDefinitionMapper.getDataBySql(dataSql, paramMap);
                 tableResponseData.setData(datas);
@@ -785,13 +783,11 @@ public class TableDefinitionService {
                 if (!StringUtils.isEmpty(request.getSortField())) {
                     dataSql = String.format(dataSql + " ORDER BY %s %s ", request.getSortField(), request.getSortOrder().name().toUpperCase());
                 }
-                switch (TableDefinitionSqlCreatorConfig.mode) {
-                    case "mysql":
-                    case "oscar":
-                        dataSql = String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
-                                request.getPageSize());
-                        break;
-                    case "oracle":
+                dataSql = switch (TableDefinitionSqlCreatorConfig.mode) {
+                    case "mysql", "oscar" ->
+                            String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
+                                    request.getPageSize());
+                    case "oracle" -> {
                         String str = "SELECT * FROM (SELECT ROWNUM AS rowno, t.*\n" +
                                 "\n" +
                                 "\tFROM (@sql@) t\n" +
@@ -801,13 +797,13 @@ public class TableDefinitionService {
                                 " WHERE table_alias.rowno >= @start@";
                         int s = (request.getPageNumber() - 1) * request.getPageSize() + 1;
                         int e = request.getPageNumber() * request.getPageSize();
-                        dataSql = str.replace("@sql@", dataSql)
+                        yield str.replace("@sql@", dataSql)
                                 .replace("@start@", String.valueOf(s))
                                 .replace("@end@", String.valueOf(e));
-                        break;
-                    default:
-                        throw Exceptions.unsupportedOperationException("不支持的数据源类型:[" + TableDefinitionSqlCreatorConfig.mode + "]");
-                }
+                    }
+                    default ->
+                            throw Exceptions.unsupportedOperationException("不支持的数据源类型:[" + TableDefinitionSqlCreatorConfig.mode + "]");
+                };
                 log.debug("get data sql : " + sql);
                 List<Map<String, Object>> datas = tableDefinitionMapper.getDataBySql(dataSql, paramMap);
                 //下划线转为驼峰

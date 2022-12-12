@@ -227,13 +227,11 @@ public class ReferenceConcurrentMap<K, V> implements ConcurrentMap<K, V>, Iterab
      * @return {@link Reference}
      */
     private Reference<K> ofKey(K key, ReferenceQueue<? super K> queue) {
-        switch (keyType) {
-            case WEAK:
-                return new WeakKey<>(key, queue);
-            case SOFT:
-                return new SoftKey<>(key, queue);
-        }
-        throw new IllegalArgumentException("Unsupported key type: " + keyType);
+        return switch (keyType) {
+            case WEAK -> new WeakKey<>(key, queue);
+            case SOFT -> new SoftKey<>(key, queue);
+            default -> throw new IllegalArgumentException("Unsupported key type: " + keyType);
+        };
     }
 
     /**

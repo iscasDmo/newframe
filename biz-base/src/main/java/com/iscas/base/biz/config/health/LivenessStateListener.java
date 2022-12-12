@@ -14,16 +14,11 @@ public class LivenessStateListener extends HealthBaseListener {
     @EventListener
     public void onStateChange(AvailabilityChangeEvent<LivenessState> event) {
         switch (event.getState()) {
-            case CORRECT:
-                // create file /tmp/healthy
-                getHealthCheckHandler().livenessCorrect();
-                break;
-            case BROKEN:
-                // remove file /tmp/healthy
-                getHealthCheckHandler().livenessBroken();
-                break;
-            default:
-        }
+            // create file /tmp/healthy
+            case CORRECT -> getHealthCheckHandler().livenessCorrect();
+            // remove file /tmp/healthy
+            case BROKEN -> getHealthCheckHandler().livenessBroken();
+            default -> {}
+        };
     }
-
 }

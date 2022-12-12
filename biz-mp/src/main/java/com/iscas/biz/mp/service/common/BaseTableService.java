@@ -37,17 +37,17 @@ public class BaseTableService {
                         if (searchType.get(field) != null) {
                             //构建查询方式(like prefix 等)
                             switch (searchType.get(field)) {
-                                case like:
+                                case like -> {
                                     //如果模糊匹配
                                     sb.append(" like '%");
                                     sb.append(value.get(0)).append("%'");
-                                    break;
-                                case prefix:
+                                }
+                                case prefix -> {
                                     //如果是前缀查询
                                     sb.append(" like '");
                                     sb.append(value.get(0)).append("%'");
-                                    break;
-                                case range:
+                                }
+                                case range -> {
                                     //如果是范围查询
                                     Object v1 = value.get(0);
                                     Object v2 = value.get(1);
@@ -66,13 +66,13 @@ public class BaseTableService {
                                         sb.append(" < '");
                                         sb.append(v2).append("'");
                                     }
-                                    break;
-                                case exact:
-                                default:
+                                }
+                                case exact -> {}
+                                default -> {
                                     //如果是精确查询
                                     sb.append(" = '");
                                     sb.append(value.get(0)).append("'");
-                                    break;
+                                }
                             }
                         }
                     } else {

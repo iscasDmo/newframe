@@ -104,16 +104,12 @@ public class JWTUtils {
             throw Exceptions.validTokenException("登录凭证校验失败", "token:" + token + "不存在或已经被注销");
         }
         Algorithm algorithm = getVerifyAlgorithm(type);
-        JWTVerifier jwtVerifier;
-        switch (type) {
-            case HMAC256:
-                jwtVerifier = JWT.require(algorithm).build();
-                break;
-            case RSA:
-                jwtVerifier = JWT.require(algorithm).withIssuer(ISS).build();
-                break;
-            default: throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
-        }
+        JWTVerifier jwtVerifier = switch (type) {
+            case HMAC256 -> JWT.require(algorithm).build();
+            case RSA -> JWT.require(algorithm).withIssuer(ISS).build();
+            //noinspection UnnecessaryDefault
+            default -> throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
+        };
 
         DecodedJWT decodedJWT;
         try {
@@ -195,19 +191,16 @@ public class JWTUtils {
         } else {
             username = userIdAndName;
         }
-        switch (type) {
-            case HMAC256:
-                algorithm = Algorithm.HMAC256(SECRET);
-                return JWT.create()
-                        .withHeader(map)
-                        .withClaim("username", username)
-                        .withClaim("userId", userId)
-                        .withClaim("date", iatDate)
-                        .withExpiresAt(expiresDate)
-                        .withIssuedAt(iatDate)
-                        .sign(algorithm);
-            case RSA:
-                return JWT.create()
+        return switch (type) {
+            case HMAC256 -> JWT.create()
+                    .withHeader(map)
+                    .withClaim("username", username)
+                    .withClaim("userId", userId)
+                    .withClaim("date", iatDate)
+                    .withExpiresAt(expiresDate)
+                    .withIssuedAt(iatDate)
+                    .sign(Algorithm.HMAC256(SECRET));
+            case RSA -> JWT.create()
                         .withHeader(map)
                         .withIssuer(ISS)
                         .withClaim("username", username)
@@ -218,20 +211,18 @@ public class JWTUtils {
                         .withExpiresAt(expiresDate)
                         .withIssuedAt(iatDate)
                         .sign(createRsaAlgorithm(true));
-            default:
-                throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
-        }
+            //noinspection UnnecessaryDefault
+            default -> throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
+        };
     }
 
     private static Algorithm getVerifyAlgorithm(AlgorithmType type) throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
-        switch (type) {
-            case HMAC256:
-                return Algorithm.HMAC256(SECRET);
-            case RSA:
-                return createRsaAlgorithm(false);
-            default:
-                throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
-        }
+        return switch (type) {
+            case HMAC256 -> Algorithm.HMAC256(SECRET);
+            case RSA -> createRsaAlgorithm(false);
+            //noinspection UnnecessaryDefault
+            default -> throw Exceptions.formatUnsupportedOperationException("不支持的加密算法类型:[{}]", type);
+        };
     }
 
 }
