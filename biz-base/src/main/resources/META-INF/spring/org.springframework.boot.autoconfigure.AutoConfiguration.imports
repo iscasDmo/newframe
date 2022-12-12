@@ -28,3 +28,4 @@ org.springdoc.core.configuration.SpringDocDataRestConfiguration
 cn.shuibo.config.SecretKeyConfig
 com.ulisesbocchio.jasyptspringboot.JasyptSpringBootAutoConfiguration
 com.iscas.base.biz.autoconfigure.charset.CharsetAutoConfiguration
+com.iscas.base.biz.autoconfigure.undertow.UndertowAutoConfiguration
