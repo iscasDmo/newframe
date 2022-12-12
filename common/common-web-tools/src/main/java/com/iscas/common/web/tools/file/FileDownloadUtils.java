@@ -2,6 +2,7 @@ package com.iscas.common.web.tools.file;
 
 import com.iscas.common.web.tools.file.limiter.BandWidthLimiter;
 import com.iscas.common.web.tools.file.limiter.LimiterOutputStream;
+import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -69,6 +70,11 @@ public class FileDownloadUtils {
         response.setContentType("application/octet-stream");
         response.setHeader("content-type", "application/octet-stream");
         response.setHeader("content-disposition", getContentDispositionVal(request, name));
+        String origin = request.getHeader("Origin");
+        if (origin == null || "".equals(origin) || "null".equals(origin)) {
+            origin = "*";
+        }
+        response.setHeader("Access-Control-Allow-Origin", origin);
     }
 
 
@@ -223,12 +229,13 @@ public class FileDownloadUtils {
                                     String name) throws IOException {
 //        name = transFileName(name, request);
         setResponseHeader(request, response, name);
+        ServletOutputStream outputStream = response.getOutputStream();
         try (
                 BufferedInputStream bis = new BufferedInputStream(inputStream);
                 // 输出流
-                BufferedOutputStream bos = new BufferedOutputStream(response.getOutputStream())
+                BufferedOutputStream bos = new BufferedOutputStream(outputStream)
         ) {
-            bis.transferTo(bos);
+            bis.transferTo(outputStream);
         }
     }
 }
