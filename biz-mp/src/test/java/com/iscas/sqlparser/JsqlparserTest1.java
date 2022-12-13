@@ -379,8 +379,7 @@ public class JsqlparserTest1 {
         // 3.解析WHERE条件
         String insertSql = "INSERT INTO test ( c1,c2) VALUES ( 001,002)";
         Statement statement = CCJSqlParserUtil.parse(insertSql);
-        if (statement instanceof Insert) {
-            Insert insert = (Insert) statement;
+        if (statement instanceof Insert insert) {
             // 添加新列
             insert.addColumns(new Column("c3 "));
             // 添加新插入值
@@ -400,8 +399,7 @@ public class JsqlparserTest1 {
     public void testUpdateParser() throws JSQLParserException {
         String updateSql = "UPDATE Person SET FirstName = 'Fred' WHERE LastName = 'Wilson' ";
         Statement statement = CCJSqlParserUtil.parse(updateSql);
-        if (statement instanceof Update) {
-            Update update = (Update) statement;
+        if (statement instanceof Update update) {
             Expression where = update.getWhere(); // 获取WHERE表达式=》LastName = 'Wilson'
             System.err.println(where);
             List<Column> columns = update.getColumns(); // 获取修改列=》 FirstName

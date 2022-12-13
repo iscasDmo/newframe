@@ -53,8 +53,7 @@ public class ControllerAspect {
             Object result = joinPoint.proceed();
             if (request != null) {
                 //如果是ResponseEntity类型那么直接注入值
-                if (result instanceof ResponseEntity) {
-                    ResponseEntity responseEntity = (ResponseEntity) result;
+                if (result instanceof ResponseEntity responseEntity) {
                     responseEntity.setTookInMillis(System.currentTimeMillis() - start);
                     //注入requestURL
                     responseEntity.setRequestURL(request.getRequestURI());

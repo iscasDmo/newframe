@@ -35,12 +35,12 @@ public class TokenVerifyUserAccessor implements UserAccessor {
     @Override
     public void accessor(Message<?> message, StompHeaderAccessor accessor) {
         Object raw = message.getHeaders().get(SimpMessageHeaderAccessor.NATIVE_HEADERS);
-        if (raw instanceof Map) {
+        if (raw instanceof Map rawMap) {
             //这里就是token
-            Object name = ((Map) raw).get(Constants.TOKEN_KEY);
-            if (name instanceof List) {
+            Object name = rawMap.get(Constants.TOKEN_KEY);
+            if (name instanceof List list) {
                 // 设置当前访问器的认证用户
-                String token = ((List) name).get(0).toString();
+                String token = list.get(0).toString();
                 //todo 暂时先这样通过前缀判断是否为ssh的websocket//todo 暂时先这样通过前缀判断是否为ssh的websocket
                 if (token != null && token.startsWith(SSH)) {
                     User user = new User();

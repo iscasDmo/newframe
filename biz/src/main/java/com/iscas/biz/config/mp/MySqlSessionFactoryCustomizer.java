@@ -26,8 +26,7 @@ import java.lang.reflect.Field;
 public class MySqlSessionFactoryCustomizer implements SqlSessionFactoryCustomizer {
     @Override
     public void customize(Configuration configuration, FactoryBean sessionFactory) {
-        if (sessionFactory instanceof MybatisSqlSessionFactoryBean) {
-            MybatisSqlSessionFactoryBean mssfb = (MybatisSqlSessionFactoryBean) sessionFactory;
+        if (sessionFactory instanceof MybatisSqlSessionFactoryBean mssfb) {
             try {
                 GlobalConfig globalConfig = (GlobalConfig) ReflectUtils.getValue(mssfb, MybatisSqlSessionFactoryBean.class, "globalConfig");
                 globalConfig.setMetaObjectHandler(new MyMetaObjectHandler());

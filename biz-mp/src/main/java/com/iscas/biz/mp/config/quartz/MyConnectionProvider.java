@@ -27,8 +27,8 @@ public class MyConnectionProvider implements ConnectionProvider {
 
     @Override
     public void shutdown() {
-        if (datasource instanceof DruidDataSource) {
-            ((DruidDataSource) datasource).close();
+        if (datasource instanceof DruidDataSource druidDataSource) {
+            druidDataSource.close();
         }
 //        else if (datasource instanceof AtomikosDataSourceBean) {
 //            AtomikosDataSourceBean atomikosDataSourceBean = (AtomikosDataSourceBean) datasource;

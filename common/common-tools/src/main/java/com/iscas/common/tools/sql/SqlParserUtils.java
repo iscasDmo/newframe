@@ -228,8 +228,8 @@ public class SqlParserUtils {
     @SuppressWarnings("rawtypes")
     public static Map selectSubSelect(SelectBody selectBody) {
         Map<String, String> map = new HashMap<>(16);
-        if (selectBody instanceof PlainSelect) {
-            List<SelectItem> selectItems = ((PlainSelect) selectBody).getSelectItems();
+        if (selectBody instanceof PlainSelect plainSelect) {
+            List<SelectItem> selectItems = plainSelect.getSelectItems();
             for (SelectItem selectItem : selectItems) {
                 if (selectItem.toString().contains("(") && selectItem.toString().contains(")")) {
                     map.put("selectItemsSubselect", selectItem.toString());
@@ -249,9 +249,9 @@ public class SqlParserUtils {
             if (fromItem instanceof SubSelect) {
                 map.put("fromItemSubselect", fromItem.toString());
             }
-        } else if (selectBody instanceof WithItem) {
+        } else if (selectBody instanceof WithItem selectBodyWithItem) {
             //???
-            SqlParserUtils.selectSubSelect(((WithItem) selectBody).getSubSelect().getSelectBody());
+            SqlParserUtils.selectSubSelect(selectBodyWithItem.getSubSelect().getSelectBody());
         }
         return map;
     }
@@ -260,12 +260,12 @@ public class SqlParserUtils {
      * 判断是否为多级子查询
      */
     public static boolean isMultiSubSelect(SelectBody selectBody) {
-        if (selectBody instanceof PlainSelect) {
-            FromItem fromItem = ((PlainSelect) selectBody).getFromItem();
-            if (fromItem instanceof SubSelect) {
-                SelectBody subBody = ((SubSelect) fromItem).getSelectBody();
-                if (subBody instanceof PlainSelect) {
-                    FromItem subFromItem = ((PlainSelect) subBody).getFromItem();
+        if (selectBody instanceof PlainSelect plainSelect) {
+            FromItem fromItem = plainSelect.getFromItem();
+            if (fromItem instanceof SubSelect subSelect) {
+                SelectBody subBody = subSelect.getSelectBody();
+                if (subBody instanceof PlainSelect subPlainSelect) {
+                    FromItem subFromItem = subPlainSelect.getFromItem();
                     return subFromItem instanceof SubSelect;
                 }
             }

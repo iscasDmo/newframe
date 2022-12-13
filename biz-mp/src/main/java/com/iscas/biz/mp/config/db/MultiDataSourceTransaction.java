@@ -44,8 +44,8 @@ public class MultiDataSourceTransaction implements Transaction {
     public Connection getConnection() throws SQLException {
         String databaseIdentification = DbContextHolder.getDbType();
         // 如果databaseIdentification为空，使用默认数据源（第一个数据源）
-        if (Objects.isNull(databaseIdentification) && dataSource instanceof DynamicDataSource) {
-            Map<Object, DataSource> resolvedDataSources = ((DynamicDataSource) dataSource).getResolvedDataSources();
+        if (Objects.isNull(databaseIdentification) && dataSource instanceof DynamicDataSource dynamicDataSource) {
+            Map<Object, DataSource> resolvedDataSources = dynamicDataSource.getResolvedDataSources();
             databaseIdentification = (String) resolvedDataSources.entrySet().iterator().next().getKey();
         }
 

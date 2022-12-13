@@ -272,8 +272,8 @@ public class ExcelUtils {
                         for (int j = 0; j < headers.length; j++) {
                             Cell newCell = dataRow.createCell(j);
                             Object cellValue;
-                            if (t instanceof Map) {
-                                cellValue = ((Map) t).get(headers[j]);
+                            if (t instanceof Map tMap) {
+                                cellValue = tMap.get(headers[j]);
                             } else {
                                 //如果是Java对象，利用反射
                                 MethodHandle getterMethodHandle = getMehodHandle(t.getClass(), headers[j], cacheMethod);
@@ -362,8 +362,8 @@ public class ExcelUtils {
                         for (int j = 0; j < headers.length; j++) {
                             HSSFCell newCell = dataRow.createCell(j);
                             Object cellValue;
-                            if (t instanceof Map) {
-                                cellValue = ((Map) t).get(headers[j]);
+                            if (t instanceof Map tMap) {
+                                cellValue = tMap.get(headers[j]);
                             } else {
 
                                 MethodHandle getterMethodHandle = getMehodHandle(t.getClass(), headers[j], cacheMethod);
@@ -400,14 +400,12 @@ public class ExcelUtils {
         // IO流读取文件
         try {
             Workbook wb = WorkbookFactory.create(inputStream);
-            if (wb instanceof XSSFWorkbook) {
-                XSSFWorkbook xssfWb = (XSSFWorkbook) wb;
+            if (wb instanceof XSSFWorkbook xssfWb) {
                 LinkedHashMap<String, List<String>> headerMap = readXLSXHeader(xssfWb);
                 LinkedHashMap<String, List<LinkedHashMap>> data = readXLSXData(xssfWb);
                 result.put("header", headerMap);
                 result.put("data", data);
-            } else if (wb instanceof HSSFWorkbook) {
-                HSSFWorkbook hssfWb = (HSSFWorkbook) wb;
+            } else if (wb instanceof HSSFWorkbook hssfWb) {
                 LinkedHashMap<String, List<String>> headerMap = readXLSHeader(hssfWb);
                 LinkedHashMap<String, List<LinkedHashMap>> data = readXLSData(hssfWb);
                 result.put("header", headerMap);
@@ -451,10 +449,10 @@ public class ExcelUtils {
         LinkedHashMap<String, List<String>> headerMap = new LinkedHashMap<>();
         try {
             Workbook wb = WorkbookFactory.create(is);
-            if (wb instanceof XSSFWorkbook) {
-                headerMap = readXLSXHeader((XSSFWorkbook) wb);
-            } else if (wb instanceof HSSFWorkbook) {
-                headerMap = readXLSHeader((HSSFWorkbook) wb);
+            if (wb instanceof XSSFWorkbook xssfWorkbook) {
+                headerMap = readXLSXHeader(xssfWorkbook);
+            } else if (wb instanceof HSSFWorkbook hssfWorkbook) {
+                headerMap = readXLSHeader(hssfWorkbook);
             }
         } catch (Exception e) {
             throw new ExcelHandlerException(e);
@@ -488,10 +486,10 @@ public class ExcelUtils {
         Workbook wb;
         try {
             wb = WorkbookFactory.create(inputStream);
-            if (wb instanceof XSSFWorkbook) {
-                readXLSXToListMap((XSSFWorkbook) wb, resultMap);
-            } else if (wb instanceof HSSFWorkbook) {
-                readXLSToListMap((HSSFWorkbook) wb, resultMap);
+            if (wb instanceof XSSFWorkbook xssfWorkbook) {
+                readXLSXToListMap(xssfWorkbook, resultMap);
+            } else if (wb instanceof HSSFWorkbook hssfWorkbook) {
+                readXLSToListMap(hssfWorkbook, resultMap);
             } else {
                 throw new ExcelHandlerException("excel文件格式错误，必须是xls或xlsx格式");
             }

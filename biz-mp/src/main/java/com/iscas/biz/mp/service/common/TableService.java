@@ -180,8 +180,8 @@ public class TableService extends BaseTableService {
         List<Map> ids = tableMapMapper.dynamicSelect(new DynamicSql(getIdSql));
         Map map = ids.get(0);
         Object idObj = map.get("id");
-        if (idObj instanceof BigInteger) {
-            result = ((BigInteger) idObj).intValue();
+        if (idObj instanceof BigInteger bigInteger) {
+            result = bigInteger.intValue();
         } else {
             result = idObj;
         }
@@ -217,8 +217,8 @@ public class TableService extends BaseTableService {
                 Rule rule = tableField.getRule();
                 if (rule != null) {
                     Object value;
-                    if (saveData instanceof Map) {
-                        value = ((Map) saveData).get(tableField.getField());
+                    if (saveData instanceof Map saveDataMap) {
+                        value = saveDataMap.get(tableField.getField());
                     } else {
                         value = ReflectUtils.invokeGet(saveData, tableField.getField());
                     }

@@ -119,8 +119,8 @@ public class CsvUtils {
                 header.keySet().stream()
                         .map(s -> {
                             Object o;
-                            if (t instanceof Map) {
-                                o = ((Map) t).get(s);
+                            if (t instanceof Map tMap) {
+                                o = tMap.get(s);
                             } else {
                                 try {
                                     MethodHandle methodHandle = methodHandleMap.compute(new ClassField(t.getClass(), s), (k, v) -> {
