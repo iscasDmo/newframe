@@ -172,7 +172,7 @@ public class JdkNoneRedisCommonClient {
             Pattern pa = Pattern.compile(pattern);
             //删除正则表达式匹配到得key
             List<String> keys = set.stream().filter(key -> pa.matcher(key).matches())
-                    .collect(Collectors.toList());
+                    .toList();
             if (CollectionUtil.isNotEmpty(keys)) {
                 keys.forEach(jdkNoneRedisConnection.objectCache::remove);
             }
@@ -225,7 +225,7 @@ public class JdkNoneRedisCommonClient {
 
     protected <T> List<T> doMget(Class<T> tClass, String... keys) {
         return Arrays.stream(keys).map(key -> doGet(tClass, key))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     protected boolean doMset(Object... keysvalues) {
@@ -572,7 +572,7 @@ public class JdkNoneRedisCommonClient {
                 return null;
             }
             return Arrays.stream(fields).map(field -> (T) map.get(field))
-                    .collect(Collectors.toList());
+                    .toList();
         }
     }
 

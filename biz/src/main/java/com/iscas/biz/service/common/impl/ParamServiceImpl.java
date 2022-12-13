@@ -42,7 +42,7 @@ public class ParamServiceImpl extends ServiceImpl<ParamMapper, Param> implements
         wrapper.ne("param_type", "系统类");
         List<Param> paramList = paramMapper.selectList(wrapper);
         List<String> keys = Optional.ofNullable(paramList)
-                .map(params -> params.stream().map(Param::getParamKey).collect(Collectors.toList()))
+                .map(params -> params.stream().map(Param::getParamKey).toList())
                 .orElse(new ArrayList<>());
         CacheUtils.evictCache(Constants.CACHE_PARAM_NAME, keys);
         return this.remove(wrapper);

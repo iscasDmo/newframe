@@ -426,7 +426,7 @@ public class ResultSetImpl implements ResultSet {
     public ResultSetMetaData getMetaData() {
         List<Integer> indexes = new ArrayList<>(headerMapping.keySet());
         indexes.sort(Integer::compareTo);
-        List<String> headers = indexes.stream().map(index -> headerMapping.get(index)).collect(Collectors.toList());
+        List<String> headers = indexes.stream().map(index -> headerMapping.get(index)).toList();
         return new ResultSetMetaDataImpl(headers);
     }
 

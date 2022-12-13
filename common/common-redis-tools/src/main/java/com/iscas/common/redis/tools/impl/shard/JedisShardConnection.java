@@ -42,7 +42,7 @@ public class JedisShardConnection implements JedisConnection {
                                 redisInfo.getTimeout());
                         jedisShardInfo.setPassword(redisInfo.getPwd());
                         return jedisShardInfo;
-                    }).collect(Collectors.toList());
+                    }).toList();
 
                     jedisPool = new ShardedJedisPool(jedisPoolConfig, shardInfos);
                 }

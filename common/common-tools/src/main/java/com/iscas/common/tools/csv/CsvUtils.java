@@ -173,7 +173,7 @@ public class CsvUtils {
                             int[] i = new int[1];
                             header.forEach(h -> dataMap.put(h, csvRow.get(i[0]++)));
                             return dataMap;
-                        }).collect(Collectors.toList())
+                        }).toList()
                 );
         return optionalMaps.orElse(null);
     }
@@ -195,7 +195,7 @@ public class CsvUtils {
         Optional<List<List<String>>> optional = Optional.of(csvData.getRows())
                 .map(vd -> vd.stream()
                         .map(CsvRow::getRawList)
-                        .collect(Collectors.toList())
+                        .toList()
                 );
         return optional.orElse(null);
     }

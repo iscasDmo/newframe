@@ -221,7 +221,7 @@ public class TableAssoService extends BaseTableService {
             } else {
                 return -1;
             }
-        }).collect(Collectors.toList());
+        }).toList();
 //        MapResponseData<String, String> usedTables = new HashMap<>();
         int i = 0;
         for (Map<String, String> assoMap : assoList) {

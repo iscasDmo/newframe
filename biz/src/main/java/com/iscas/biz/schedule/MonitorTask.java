@@ -335,7 +335,7 @@ public class MonitorTask {
                     .setFreeInodes(freeInodes)
                     .setUsedInodes(usedInodes)
                     .setInodesUseRate(MathUtils.double2Percent((double) usedInodes / totalInodes, 2));
-        }).collect(Collectors.toList());
+        }).toList();
 
     }
 
@@ -428,7 +428,7 @@ public class MonitorTask {
                     .setIpv4(network.getIPv4addr())
                     .setSubnetMasks(network.getSubnetMasks())
                     .setIpv6(network.getIPv6addr());
-        }).collect(Collectors.toList());
+        }).toList();
 
     }
 
@@ -470,7 +470,7 @@ public class MonitorTask {
                     .setWrites(writes)
                     .setIops(reads + writes)
                     .setThrought(readBytes + writeBytes);
-        }).collect(Collectors.toList());
+        }).toList();
     }
 
 

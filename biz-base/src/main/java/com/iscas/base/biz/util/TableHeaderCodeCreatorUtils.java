@@ -77,7 +77,7 @@ public class TableHeaderCodeCreatorUtils {
         StringBuilder sb = new StringBuilder();
         sb.append("{\"cols\": ").append(changeLine);
         sb.append("[").append(changeLine);
-        List<String> fields = Arrays.stream(ReflectUtils.getFields(clazz)).map(Field::getName).collect(Collectors.toList());
+        List<String> fields = Arrays.stream(ReflectUtils.getFields(clazz)).map(Field::getName).toList();
         sb.append("\t").append("{").append(changeLine);
         sb.append("\t").append("\"field\": \"").append("no").append("\"").append(",").append(changeLine);
         sb.append("\t").append("\"header\": \"").append("no").append("\"").append(",").append(changeLine);

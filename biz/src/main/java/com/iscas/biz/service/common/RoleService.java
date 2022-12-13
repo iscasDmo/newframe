@@ -53,7 +53,7 @@ public class RoleService extends ServiceImpl<RoleMapper, Role> {
                     .setLabel(role.getRoleName())
                     .setValue(role.getRoleId())
                     .setData(role)
-            )).collect(Collectors.toList());
+            )).toList();
         }
         return new ArrayList<>();
     }
@@ -66,7 +66,7 @@ public class RoleService extends ServiceImpl<RoleMapper, Role> {
         List<RoleMenuKey> roleMenuKeys = roleMenuMapper.selectList(new QueryWrapper<RoleMenuKey>().lambda()
                 .eq(RoleMenuKey::getRoleId, roleId));
         if (CollectionUtils.isNotEmpty(roleMenuKeys)) {
-            List<Integer> menuIds = roleMenuKeys.stream().map(RoleMenuKey::getMenuId).collect(Collectors.toList());
+            List<Integer> menuIds = roleMenuKeys.stream().map(RoleMenuKey::getMenuId).toList();
             selectTree(tree, menuIds);
         }
         return tree;
@@ -123,7 +123,7 @@ public class RoleService extends ServiceImpl<RoleMapper, Role> {
         AssertObjUtils.assertNotEquals(role.getRoleName(), Constants.SUPER_ROLE_KEY, "超级管理员角色不允许修改");
         roleOprationMapper.deleteByRoleId(roleId);
         if (CollectionUtils.isNotEmpty(oprations)) {
-            List<RoleOprationKey> roleOprationKeys = oprations.stream().map(opration -> new RoleOprationKey(roleId, opration.getOpId())).collect(Collectors.toList());
+            List<RoleOprationKey> roleOprationKeys = oprations.stream().map(opration -> new RoleOprationKey(roleId, opration.getOpId())).toList();
             roleOprationMapper.insertBatch(roleOprationKeys);
         }
     }

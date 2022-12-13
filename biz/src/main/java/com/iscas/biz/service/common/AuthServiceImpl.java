@@ -89,7 +89,7 @@ public class AuthServiceImpl extends AbstractAuthService {
     public List<Menu> getMenus() {
         return Optional.ofNullable(menuMapper.selectList(null))
                 .map(dbMenus -> dbMenus.stream().map(Lambdas.wrapperFunction(m ->
-                        new Menu().setName(m.getMenuName()).setKey(String.valueOf(m.getMenuId())))).collect(Collectors.toList()))
+                        new Menu().setName(m.getMenuName()).setKey(String.valueOf(m.getMenuId())))).toList())
                 .orElse(List.of());
     }
 
@@ -101,7 +101,7 @@ public class AuthServiceImpl extends AbstractAuthService {
         return Optional.ofNullable(userMapper.selectUserRoleByUsername(username))
                 .map(userRoleMaps -> userRoleMaps.stream()
                         .filter(userRoleMap -> getOneRole(userRoleMap, auth) != null)
-                        .map(userRoleMap -> getOneRole(userRoleMap, auth)).collect(Collectors.toList()))
+                        .map(userRoleMap -> getOneRole(userRoleMap, auth)).toList())
                 .orElse(List.of());
     }
 
@@ -244,7 +244,7 @@ public class AuthServiceImpl extends AbstractAuthService {
             if (CollectionUtils.isNotEmpty(menuList)) {
                 menuList.add(new Menu("-1", "首页"));
                 //获取菜单名并去重
-                menus = menuList.stream().map(Menu::getName).distinct().collect(Collectors.toList());
+                menus = menuList.stream().map(Menu::getName).distinct().toList();
                 //修改返回菜单的数据结构
                 TreeResponseData<com.iscas.biz.domain.common.Menu> tree = menuService.getTree();
                 TreeResponseData<com.iscas.biz.domain.common.Menu> finalMenus = getFinalMenus(tree, menus);

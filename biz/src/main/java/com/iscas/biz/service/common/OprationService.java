@@ -31,7 +31,7 @@ public class OprationService extends ServiceImpl<OprationMapper, Opration> {
             comboboxDatas = oprations.stream().map(opration -> new ComboboxData<Opration>()
                     .setLabel(opration.getOpName())
                     .setValue(opration.getOpId())
-                    .setData(opration)).collect(Collectors.toList());
+                    .setData(opration)).toList();
         }
         return comboboxDatas;
     }

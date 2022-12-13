@@ -62,7 +62,7 @@ public class ExecuteDelete {
                 List<String> deleteIds = deleteData.stream()
                         .filter(deleteDatum -> deleteDatum.containsKey("_id"))
                         .map(deleteDatum -> (String) deleteDatum.get("_id"))
-                        .collect(Collectors.toList());
+                        .toList();
                 dataService.batchDeleteData(dbName, tableName, deleteIds);
             } else {
                 break;

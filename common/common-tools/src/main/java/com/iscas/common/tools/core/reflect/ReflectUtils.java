@@ -916,7 +916,7 @@ public class ReflectUtils {
             boolean contains = fieldNames.contains(field.getName());
             fieldNames.add(field.getName());
             return !contains;
-        }).collect(Collectors.toList());
+        }).toList();
     }
 
     /**

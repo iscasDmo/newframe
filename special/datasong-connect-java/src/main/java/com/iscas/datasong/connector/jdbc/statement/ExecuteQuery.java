@@ -73,7 +73,7 @@ public class ExecuteQuery {
                                 // todo 暂时抛出运行时异常
                                 throw new RuntimeException(e);
                             }
-                        }).collect(Collectors.toList());
+                        }).toList();
                         // 解析结果
                         ResultParser.parse(searchData, searchResult.getStatistic(), request.getValue2(), request.getValue3());
                         // 将结果放在ResultSet中
@@ -176,7 +176,7 @@ public class ExecuteQuery {
                     Column column = new Column();
                     column.setName("_id");
                     headers.add(0, column);
-                    return headers.stream().map(Column::getName).collect(Collectors.toList());
+                    return headers.stream().map(Column::getName).toList();
                 }
             }
         }

@@ -43,7 +43,7 @@ public class DictDataServiceImpl extends ServiceImpl<DictDataMapper, DictData> i
             List<DictData> paramList = dictDataMapper.selectList(wrapper);
             List<String> dictDataTypes = Optional.ofNullable(paramList)
                     .filter(params -> params.size() > 0)
-                    .map(params -> params.stream().map(DictData::getDictDataType).collect(Collectors.toList()))
+                    .map(params -> params.stream().map(DictData::getDictDataType).toList())
                     .orElse(new ArrayList<>());
             //清理缓存
             CacheUtils.evictCache(Constants.CACHE_DICT_NAME, dictDataTypes);

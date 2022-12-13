@@ -128,7 +128,7 @@ public class WordOperateUtils {
     public static java.util.List<Bookmark> getBookMarks(Document doc) throws Exception {
         BookmarkCollection bookmarkCollection = doc.getRange().getBookmarks();
         java.util.List<Bookmark> bookmarks = new ArrayList<>();
-        return StreamSupport.stream(bookmarkCollection.spliterator(), false).collect(Collectors.toList());
+        return StreamSupport.stream(bookmarkCollection.spliterator(), false).toList();
     }
 
 

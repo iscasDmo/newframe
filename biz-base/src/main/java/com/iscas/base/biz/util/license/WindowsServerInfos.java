@@ -22,7 +22,7 @@ public class WindowsServerInfos extends AbstractServerInfos {
         List<InetAddress> inetAddresses = getLocalAllInetAddress();
 
         if(CollectionUtils.isNotEmpty(inetAddresses)){
-            result = inetAddresses.stream().map(InetAddress::getHostAddress).distinct().map(String::toLowerCase).collect(Collectors.toList());
+            result = inetAddresses.stream().map(InetAddress::getHostAddress).distinct().map(String::toLowerCase).toList();
         }
 
         return result;
@@ -37,7 +37,7 @@ public class WindowsServerInfos extends AbstractServerInfos {
 
         if(CollectionUtils.isNotEmpty(inetAddresses)){
             //2. 获取所有网络接口的Mac地址
-            result = inetAddresses.stream().map(this::getMacByInetAddress).distinct().collect(Collectors.toList());
+            result = inetAddresses.stream().map(this::getMacByInetAddress).distinct().toList();
         }
 
         return result;

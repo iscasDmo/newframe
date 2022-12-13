@@ -454,7 +454,7 @@ public class DruidConfiguration implements EnvironmentAware {
     @Bean
     @ConditionalOnMissingBean
     public SqlSessionFactoryCustomizers sqlSessionFactoryCustomizers(ObjectProvider<SqlSessionFactoryCustomizer<?, ?>> customizers) {
-        return new SqlSessionFactoryCustomizers(customizers.stream().collect(Collectors.toList()));
+        return new SqlSessionFactoryCustomizers(customizers.stream().toList());
     }
 
     /**

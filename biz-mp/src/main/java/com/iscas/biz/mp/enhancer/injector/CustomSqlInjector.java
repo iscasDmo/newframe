@@ -41,7 +41,7 @@ public class CustomSqlInjector extends DefaultSqlInjector {
         return ScannerUtils.getClasses(methodsPackageName)
                 .stream().filter(AbstractMethod.class::isAssignableFrom)
                 .map(Lambdas.wrapperFunction(clazz -> (AbstractMethod) clazz.getDeclaredConstructor().newInstance()))
-                .collect(Collectors.toList());
+                .toList();
     }
 
 }

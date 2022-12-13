@@ -493,7 +493,7 @@ public class KcDeploymentUtils {
                     throw new RuntimeException(e);
                 }
                 return volume;
-            }).collect(Collectors.toList());
+            }).toList();
         }
         return new ArrayList<>();
     }

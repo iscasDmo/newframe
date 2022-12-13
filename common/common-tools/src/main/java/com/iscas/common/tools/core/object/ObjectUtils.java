@@ -365,7 +365,7 @@ public class ObjectUtils {
             }
 
             //其他的都认为是对象
-            List<Field> declaredFieldList = Arrays.stream(ReflectUtils.getFields(targetClass)).collect(Collectors.toList());
+            List<Field> declaredFieldList = Arrays.stream(ReflectUtils.getFields(targetClass)).toList();
             Field[] declaredFields = declaredFieldList.toArray(Field[]::new);
             if (ArrayUtils.isNotEmpty(declaredFields)) {
                 T targetObj = targetClass.getDeclaredConstructor().newInstance();

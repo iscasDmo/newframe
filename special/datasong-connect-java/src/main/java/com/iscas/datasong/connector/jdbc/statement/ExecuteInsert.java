@@ -47,10 +47,10 @@ public class ExecuteInsert {
             SearchDataResponse searchDataResponse = dataService.search(dbName, tableName, request);
             List<com.iscas.datasong.lib.common.column.Column> headers = searchDataResponse.getHeaders();
             if (CollectionUtils.isNotEmpty(headers)) {
-                keys = headers.stream().map(com.iscas.datasong.lib.common.column.Column::getName).collect(Collectors.toList());
+                keys = headers.stream().map(com.iscas.datasong.lib.common.column.Column::getName).toList();
             }
         } else {
-            keys = columns.stream().map(Column::getColumnName).collect(Collectors.toList());
+            keys = columns.stream().map(Column::getColumnName).toList();
         }
         ItemsList itemsList = insert.getItemsList();
         List<List<Object>> data = new ArrayList<>();

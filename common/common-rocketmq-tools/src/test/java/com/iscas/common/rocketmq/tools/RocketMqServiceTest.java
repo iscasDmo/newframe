@@ -34,7 +34,7 @@ public class RocketMqServiceTest {
     public void test() throws Exception {
         List<String> msgs = Stream.of(1, 2, 3, 4, 5)
                 .map(i -> "msg" + i)
-                .collect(Collectors.toList());
+                .toList();
         List<SendResult> sendResults = rocketMqService.send("test-group", msgs);
         rocketMqService.pull("test-consumer", new RocketMqService.HeaderInterface() {
             @Override
@@ -52,7 +52,7 @@ public class RocketMqServiceTest {
     public void test2() throws Exception {
         List<String> msgs = Stream.of(1, 2, 3, 4, 5)
                 .map(i -> "msg" + i)
-                .collect(Collectors.toList());
+                .toList();
 
         List<SendResult> sendResults = rocketMqService.send("test-group", msgs,
                 true,  1000, 0);

@@ -1161,7 +1161,7 @@ public class TableDefinitionService {
                         }
                     }
                     if (CollectionUtils.isNotEmpty(comboboxDatas)) {
-                        comboboxDatas = comboboxDatas.stream().distinct().collect(Collectors.toList());
+                        comboboxDatas = comboboxDatas.stream().distinct().toList();
                     }
                     responseEntity.setValue(comboboxDatas);
                 }

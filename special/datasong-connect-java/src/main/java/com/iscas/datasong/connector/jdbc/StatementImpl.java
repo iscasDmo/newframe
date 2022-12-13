@@ -268,7 +268,7 @@ public class StatementImpl implements DsStatement {
                     Map<String, Object> header = new HashMap<>(1);
                     header.put("_id", id);
                     return header;
-                }).collect(Collectors.toList());
+                }).toList();
                 rs.setCacheData(data);
             }
             rs.setHeaderMapping(new HashMap<>(1){{put(0, "_id");}});

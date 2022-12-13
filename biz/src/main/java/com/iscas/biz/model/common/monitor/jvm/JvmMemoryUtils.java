@@ -170,7 +170,7 @@ public class JvmMemoryUtils {
      */
     public static List<MemoryUsage> getCodeCacheMemoryUsage() {
         return Optional.ofNullable(codeCache)
-                .map(caches -> caches.stream().map(cache -> getMemoryPoolUsage(cache)).collect(Collectors.toList()))
+                .map(caches -> caches.stream().map(cache -> getMemoryPoolUsage(cache)).toList())
                 .orElse(Collections.emptyList());
     }
 
@@ -179,7 +179,7 @@ public class JvmMemoryUtils {
      */
     public static List<MemoryUsage> getAndResetCodeCacheMemoryPeakUsage() {
         return Optional.ofNullable(codeCache)
-                .map(caches -> caches.stream().map(cache -> getAndResetMemoryPoolPeakUsage(cache)).collect(Collectors.toList()))
+                .map(caches -> caches.stream().map(cache -> getAndResetMemoryPoolPeakUsage(cache)).toList())
                 .orElse(Collections.emptyList());
     }
 

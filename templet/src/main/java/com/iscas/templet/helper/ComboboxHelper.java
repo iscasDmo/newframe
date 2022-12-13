@@ -37,7 +37,7 @@ public class ComboboxHelper {
                 Object labelObj = CommonHelper.getVal(datum, labelKey, fieldCache);
                 String label = Objects.isNull(labelObj) ? null : String.valueOf(labelObj);
                 return new ComboboxData<T>().setValue(value).setLabel(label).setData(datum);
-            }).collect(Collectors.toList());
+            }).toList();
         }
         return new ArrayList<>();
     }

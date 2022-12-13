@@ -30,7 +30,7 @@ public abstract class ExpressionService {
      */
     protected List<Boolean> addExpression(List<Expression> expressions) {
         AssertCollectionUtils.assertCollectionNotEmpty(expressions, "规则表达式不能为空");
-        return expressions.stream().map(this::addExpression).collect(Collectors.toList());
+        return expressions.stream().map(this::addExpression).toList();
     }
 
     /**
