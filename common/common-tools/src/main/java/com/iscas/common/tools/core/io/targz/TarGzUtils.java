@@ -48,6 +48,15 @@ public class TarGzUtils {
         }
     }
 
+    /**
+     * 将一个目录压缩为tar.gz
+     *
+     * @param sourceDir  原始资源目录
+     * @param targetFile 压缩后的目标文件
+     * @return void
+     * @date 2022/12/27
+     * @since jdk1.8
+     */
     public static void compress(File sourceDir, File targetFile) throws IOException {
         try (
                 OutputStream os = Files.newOutputStream(targetFile.toPath());
