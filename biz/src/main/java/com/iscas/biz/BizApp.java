@@ -93,7 +93,7 @@ public class BizApp extends SpringBootServletInitializer {
         SpringApplication springApplication = new SpringApplication(BizApp.class);
         springApplication.run(args);
         stopWatch.stop();
-        log.info("服务已启动，启动耗时：{}ms,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(),
+        log.info("服务已启动，启动耗时：{}秒,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(),
                 SpringUtils.getBean(Environment.class).getProperty("server.port"));
         try (OutputStream os = new FileOutputStream("newframe.pid")) {
             IoUtil.writeUtf8(os, true, RuntimeUtils.getCurrentPid());
@@ -114,7 +114,7 @@ public class BizApp extends SpringBootServletInitializer {
         stopWatch.start();
         SpringApplicationBuilder sources = builder.sources(BizApp.class);
         stopWatch.stop();
-        log.info("服务已启动，启动耗时：{}ms,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(), serverPort);
+        log.info("服务已启动，启动耗时：{}秒,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(), serverPort);
         try (OutputStream os = new FileOutputStream("newframe.pid")) {
             IoUtil.writeUtf8(os, true, RuntimeUtils.getCurrentPid());
         } catch (IOException e) {
