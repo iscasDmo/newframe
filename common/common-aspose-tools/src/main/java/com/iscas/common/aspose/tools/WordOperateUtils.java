@@ -8,10 +8,8 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /**
@@ -270,6 +268,22 @@ public class WordOperateUtils {
     }
 
     /**
+     * 拼接多个word，在每个尾部另起一页按顺序拼接
+     * @since jdk1.8
+     * @date 2022/12/28
+     * @param docs 待拼接的Document
+     * @return com.aspose.words.Document
+     */
+    public static Document appendWordAuto(Document... docs) throws Exception {
+        Document resDoc = new Document();
+        resDoc.removeAllChildren();
+        for (Document doc : docs) {
+            resDoc.appendDocument(doc, ImportFormatMode.USE_DESTINATION_STYLES);
+        }
+        return resDoc;
+    }
+
+    /**
      * 拼接pdf，如果bookmark为空，从最后拼接，如果bookmark不为空，从此书签位置拼接
      *
      * @param mainDoc    主文件
@@ -345,7 +359,6 @@ public class WordOperateUtils {
             }
         }
     }
-
 
 
     /**
