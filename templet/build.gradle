@@ -3,5 +3,6 @@ dependencies {
         exclude group: 'org.ow2.asm', module: 'asm'
     }
     api group: 'org.ow2.asm', name: 'asm', version: "${asmVersion}"
+    api group: 'com.alibaba', name: 'fastjson', version: "${fastJsonVersion}"
 
 }
