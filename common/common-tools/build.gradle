@@ -14,7 +14,7 @@ dependencies {
     // https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml
     api group: 'org.apache.poi', name: 'poi-ooxml', version: "${poiOoxmlVersion}"
     // https://mvnrepository.com/artifact/org.apache.xmlbeans/xmlbeans
-//    api group: 'org.apache.xmlbeans', name: 'xmlbeans'
+    api group: 'org.apache.xmlbeans', name: 'xmlbeans', version:"${xmlbeansVersion}"
 
     // https://mvnrepository.com/artifact/commons-io/commons-io
     api group: 'commons-io', name: 'commons-io', version:"${commonsIoVersion}"
@@ -117,5 +117,5 @@ dependencies {
     api group: 'javax.activation', name: 'activation', version: "${activationVersion}"
     api group: 'javax.xml', name: 'jaxb-impl', version: "${jaxbImplVersion}"
     api group: 'javax.xml.bind', name: 'jaxb-api', version: "${jaxbApiVersion}"
-    api group: 'com.github.liaochong', name: 'myexcel', version: "${myexcelVersion}"
+//    api group: 'com.github.liaochong', name: 'myexcel', version: "${myexcelVersion}"
 }
