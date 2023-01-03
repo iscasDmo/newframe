@@ -30,6 +30,4 @@ public class LocalDateConverterConfig {
             builder.deserializers(new LocalDateDeserializer(DateTimeFormatter.ofPattern(DATE_FORMAT)));
         };
     }
-
-
 }
