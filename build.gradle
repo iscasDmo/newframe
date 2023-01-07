@@ -70,6 +70,7 @@ subprojects {
     apply plugin: 'java-library'
     apply plugin: 'com.bmuschko.docker-remote-api'
     apply plugin: 'com.bmuschko.docker-spring-boot-application'
+//    apply plugin: 'application'
 
 //    apply plugin: 'com.bmuschko.docker-java-application'
 
@@ -135,6 +136,9 @@ subprojects {
 //        }
         mavenCentral()
     }
+//    applicationDefaultJvmArgs = [
+//            '--add-opens java.base/java.lang=ALL-UNNAMED',
+//            '--add-opens java.base/java.lang.reflect=ALL-UNNAMED']
     tasks.withType(JavaCompile) {
         options.encoding = "UTF-8"
     }
@@ -164,7 +168,16 @@ subprojects {
 
     test {
         useJUnitPlatform()
+//        jvmArgs('--illegal-access=deny')
+        jvmArgs('--add-opens', 'java.base/java.lang=ALL-UNNAMED')
+        jvmArgs('--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED')
     }
+
+    bootRun {
+        jvmArgs('--add-opens', 'java.base/java.lang=ALL-UNNAMED')
+        jvmArgs('--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED')
+    }
+
 
 //    dependencyManagement {
 //        imports {
