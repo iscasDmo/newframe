@@ -1,6 +1,6 @@
 方法注释：
 /**
- * //TODO
+ *
  * @since jdk1.8
  * @date $date$
  * @param $param$
@@ -10,9 +10,8 @@
 
 类注释：
  /**
- * //TODO
+ *
  * @version 1.0
- * @since jdk1.8
  * @author zhuquanwen
  * @date ${DATE} ${TIME}
  */
