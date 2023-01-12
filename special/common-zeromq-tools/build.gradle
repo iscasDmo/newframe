@@ -1,4 +1,4 @@
 
 dependencies {
-    api group: 'org.zeromq', name: 'jeromq', version: "${zeromqVersion}"
+    api group: 'org.zeromq', name: 'jeromq'
 }

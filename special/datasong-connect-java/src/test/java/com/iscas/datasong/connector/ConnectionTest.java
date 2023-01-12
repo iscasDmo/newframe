@@ -1,5 +1,6 @@
 package com.iscas.datasong.connector;
 
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +12,7 @@ import java.sql.*;
  * @date 2021/6/29 21:13
  * @since jdk1.8
  */
+@Slf4j
 public class ConnectionTest {
     Connection connection = null;
 

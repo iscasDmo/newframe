@@ -145,6 +145,7 @@ subprojects {
     tasks.withType(Javadoc) {
         options.encoding = "UTF-8"
     }
+
     dependencies {
 //        compile 'org.projectlombok:lombok'
 
@@ -164,6 +165,76 @@ subprojects {
         testImplementation group: 'org.junit.platform', name: 'junit-platform-runner', version: "${junitPlatformVersion}"
         testImplementation group: 'org.junit.platform', name: 'junit-platform-suite-api', version: "${junitPlatformVersion}"
 
+    }
+
+    dependencyManagement {
+        dependencies {
+            dependency "cn.hutool:hutool-all:${hutoolVersion}"
+            dependency "cn.hutool:hutool-core:${hutoolVersion}"
+            dependency "cglib:cglib:${cglibVersion}"
+            dependency "com.alibaba:fastjson:${fastJsonVersion}"
+            dependency "org.ow2.asm:asm:${asmVersion}"
+            dependency "com.googlecode.aviator:aviator:${aviatorVersion}"
+            dependency "com.fasterxml.jackson.core:jackson-core:${jacksonVersion}"
+            dependency "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+            dependency "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+            dependency "org.slf4j:slf4j-api:${slf4jApiVersion}"
+            dependency "com.github.jsqlparser:jsqlparser:${jsqlparserVersion}"
+            dependency "org.apache.httpcomponents:httpmime:${httpcomponentsVersion}"
+            dependency "javax.servlet:javax.servlet-api:${servletApiVersion}"
+            dependency "org.javatuples:javatuples:${javatuplesVersion}"
+            dependency "org.zeromq:jeromq:${zeromqVersion}"
+            dependency "com.jcraft:jsch:${jschVersion}"
+            dependency "org.rocksdb:rocksdbjni:${rocksdbjniVersion}"
+            dependency "org.luaj:luaj-jse:${luajJseVersion}"
+            dependency "org.ehcache:ehcache:${ehcacheVersion}"
+            dependency "javax.xml.bind:jaxb-api:${jaxbApiVersion}"
+            dependency "javax.xml:jaxb-impl:${jaxbImplVersion}"
+            dependency "net.sf.ucanaccess:ucanaccess:${ucanaccessVersion}"
+            dependency "jakarta.servlet:jakarta.servlet-api:${jakartaServletApiVersion}"
+            dependency "cn.miludeer:jsoncode:${jsoncodeVersion}"
+            dependency "org.json:json:${orgJsonVersion}"
+            dependency "xom:xom:${xomVersion}"
+            dependency "eu.bitwalker:UserAgentUtils:${UserAgentUtilsVersion}"
+            dependency "commons-beanutils:commons-beanutils:${commonsBeanutilsVersion}"
+            dependency "com.github.abel533:ECharts:${echartsVersion}"
+            dependency "com.google.code.gson:gson:${gsonVersion}"
+            dependency "commons-codec:commons-codec:${codecVersion}"
+            dependency "org.ostermiller:utils:${ostermillerVersion}"
+            dependency "org.apache.commons:commons-lang3:${commonLang3Version}"
+            dependency "org.apache.xmlbeans:xmlbeans:${xmlbeansVersion}"
+            dependency "commons-io:commons-io:${commonsIoVersion}"
+            dependency "stax:stax-api:${staxVersion}"
+            dependency "com.itextpdf:itext-asian:${itextAsianVersion}"
+            dependency "com.lowagie:itext:${itextVersion}"
+            dependency "com.google.zxing:core:${zxingCoreVersion}"
+            dependency "org.apache.ant:ant:${apacheAntVersion}"
+            dependency "org.lionsoul:ip2region:${ip2regionVersion}"
+            dependency "com.belerweb:pinyin4j:${pingyin4jVersion}"
+            dependency "com.vdurmont:emoji-java:${emojiJavaVersion}"
+            dependency "org.freemarker:freemarker:${freemarkerVersion}"
+            dependency "com.yahoo.platform.yui:yuicompressor:${yuicompressorVersion}"
+            dependency "com.rnkrsoft.bopomofo4j:bopomofo4j:${bopomofo4jVersion}"
+            dependency "com.github.junrar:junrar:${junrarVersion}"
+            dependency "net.oschina.htmlsucker:HtmlSucker:${htmlsuckerVersion}"
+            dependency "org.jsoup:jsoup:${jsoupVersion}"
+            dependency "com.esotericsoftware:kryo:${kryoVersion}"
+            dependency "org.yaml:snakeyaml:${snakeyamlVersion}"
+            dependency "net.openhft:affinity:${affinityVersion}"
+            dependency "org.apache.commons:commons-exec:${commonsExecVersion}"
+            dependency "com.esotericsoftware:reflectasm:${reflectasmVersion}"
+            dependency "com.esotericsoftware:minlog:${minlogVersion}"
+            dependency "com.lmax:disruptor:${disruptorVersion}"
+            dependency "de.schlichtherle.truelicense:truelicense-core:${truelicenseVersion}"
+            dependency "javax.activation:activation:${activationVersion}"
+            dependency "redis.clients:jedis:${jedisVersion}"
+            dependency "com.redislabs:jrejson:${jrejsonVersion}"
+            dependency "com.redislabs:jredisearch:${jredisearchVersion}"
+            dependency "com.hankcs:hanlp:${hanlpVersion}"
+
+
+            //api group: 'com.hankcs', name: 'hanlp', version: "${hanlpVersion}"
+        }
     }
 
     test {

@@ -1,26 +1,26 @@
 
 dependencies {
 
-    api group: 'jakarta.servlet', name: 'jakarta.servlet-api', version: "${jakartaServletApiVersion}"
+    api group: 'jakarta.servlet', name: 'jakarta.servlet-api'
 
-    api group: 'com.fasterxml.jackson.core', name: 'jackson-core', version:"${jacksonVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-core'
 
-    api group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: "${jacksonVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
-    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
 
-    api group: 'cn.miludeer', name: 'jsoncode', version: "${jsoncodeVersion}"
+    api group: 'cn.miludeer', name: 'jsoncode'
 
     api ("net.sf.json-lib:json-lib:${jsonlibVersion}")
 
-    api group: 'org.json', name: 'json', version: "${orgJsonVersion}"
+    api group: 'org.json', name: 'json'
 
-    api ("xom:xom:${xomVersion}")
+    api ("xom:xom")
 
-    api("org.apache.httpcomponents:httpmime:${httpcomponentsVersion}")
+    api("org.apache.httpcomponents:httpmime")
 
-    api "eu.bitwalker:UserAgentUtils:${UserAgentUtilsVersion}"
-    api group: 'commons-beanutils', name: 'commons-beanutils', version:"${commonsBeanutilsVersion}"
-    api group: 'com.github.abel533', name: 'ECharts', version: "${echartsVersion}"
-    api group: 'com.google.code.gson', name: 'gson', version: "${gsonVersion}"
+    api "eu.bitwalker:UserAgentUtils"
+    api group: 'commons-beanutils', name: 'commons-beanutils'
+    api group: 'com.github.abel533', name: 'ECharts'
+    api group: 'com.google.code.gson', name: 'gson'
 }

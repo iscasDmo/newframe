@@ -19,5 +19,4 @@ public class HeaderHelperTests {
         System.out.println(headerResponseData);
     }
 
-
 }
