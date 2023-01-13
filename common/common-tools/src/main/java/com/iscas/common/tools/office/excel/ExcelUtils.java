@@ -992,6 +992,7 @@ public class ExcelUtils {
                         cellValue = getterMethodHandle.invoke(t);
                         //                        cellValue = getReadMethod(cachedMethodMap, entry.getKey(), t.getClass()).invoke(t);
                     }
+                    cellValue = handleCellValue(cellValue);
                     osw.write(cellStr.replace("@wordIndex@", getColNoByIndex(index++))
                             .replace("@index@", String.valueOf(rowIndex[0])).replace("@data@", cellValue == null ? "" : cellValue.toString()));
                 }
