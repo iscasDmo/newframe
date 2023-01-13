@@ -59,13 +59,10 @@ dependencies {
     api group: 'com.google.code.gson',name:'gson'
 
     //jwt
-    api group: 'com.auth0', name: 'java-jwt', version: "${jwtVersion}"
-
-    //eu.bitwalker
-    api group: 'nl.bitwalker', name: 'UserAgentUtils', version: "${userAgentUtilVersion}"
+    api group: 'com.auth0', name: 'java-jwt'
 
     // jsoup
-    api group: 'org.jsoup', name: 'jsoup', version: "${jsoupVersion}"
+    api group: 'org.jsoup', name: 'jsoup'
 
 
     //实现RSA 对请求和返回值的加解密
@@ -75,7 +72,7 @@ dependencies {
     api "de.codecentric:spring-boot-admin-starter-client:${bootAdminVersion}"
 
     //验证码
-    api "com.github.penggle:kaptcha:${kaptchaVersion}"
+    api "com.github.penggle:kaptcha"
 
     //redis
     api "org.springframework.boot:spring-boot-starter-data-redis"
@@ -88,7 +85,7 @@ dependencies {
 //    api group: 'com.github.oshi', name: 'oshi-core', version: '5.3.7'
     api group: 'com.github.oshi', name: 'oshi-core', version: "${oshiCoreVersion}"
 
-    api group: 'com.github.jsqlparser', name: 'jsqlparser', version: "${jsqlparserVersion}"
+    api group: 'com.github.jsqlparser', name: 'jsqlparser'
 
 
     //==============datasong-client-plus 在私服环境下使用 begin
@@ -114,17 +111,17 @@ dependencies {
 
 
     // mysql连接
-    api group: 'mysql', name: 'mysql-connector-java', version: "${mysqlVersion}"
+    api group: 'mysql', name: 'mysql-connector-java'
 
 //    api group: 'com.alibaba', name: 'druid', version: "${druidVersion}"
 
     //elasticJob记录日志使用druid会一直抛出一个SQL错误，改为dbcp2记录
-    api group: 'org.apache.commons', name: 'commons-dbcp2', version: "${dbcp2Version}"
+    api group: 'org.apache.commons', name: 'commons-dbcp2'
 
     //feign
-    api group: 'io.github.openfeign', name: 'feign-core', version: "${feignVersion}"
-    api group: 'io.github.openfeign', name: 'feign-jackson', version: "${feignVersion}"
-    api group: 'io.github.openfeign.form', name: 'feign-form', version: "${feignFormVersion}"
+    api group: 'io.github.openfeign', name: 'feign-core'
+    api group: 'io.github.openfeign', name: 'feign-jackson'
+    api group: 'io.github.openfeign.form', name: 'feign-form'
 
     //knife4j,替代swagger
 //    api "com.github.xiaoymin:knife4j-spring-boot-starter:${knife4jVersion}"
@@ -135,7 +132,7 @@ dependencies {
    // 参考 https://www.cnblogs.com/jddreams/p/15922674.html
     //    https://blog.csdn.net/renpeng301/article/details/124660893
 //    api group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.6.11'
-    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: "${springDocStarterVersion}"
+    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui'
 
     /**knife4j与springdoc整合后有些参数显示不出来，兼容有些问题，暂时先去掉*/
 //    api group: 'com.github.xiaoymin', name: 'knife4j-springdoc-ui', version: '3.0.3'
@@ -196,7 +193,7 @@ dependencies {
             }
     api group: 'io.github.resilience4j', name: 'resilience4j-spring-boot2', version: "${resilience4jSpringBoot2Version}"
 
-    api group: 'jakarta.transaction', name: 'jakarta.transaction-api', version: "${jakartaTransactionVersion}"
+    api group: 'jakarta.transaction', name: 'jakarta.transaction-api'
 
 
 

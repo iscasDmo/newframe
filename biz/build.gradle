@@ -31,10 +31,10 @@ dependencies {
 //    api ("org.flowable:flowable-rest:${flowableVersion}")
 //    api "org.flowable:flowable-spring-boot-starter-process-rest:${flowableVersion}"
 
-    api group: 'javax.annotation', name: 'javax.annotation-api', version: "${annotationApiVersion}"
+    api group: 'javax.annotation', name: 'javax.annotation-api'
 
-    api group: 'org.eweb4j', name: 'fel', version: "${felVersion}"
-    api group: 'xerces', name: 'xercesImpl', version: "${xercesImplVersion}"
+    api group: 'org.eweb4j', name: 'fel'
+    api group: 'xerces', name: 'xercesImpl'
 
 
     //引入jpa,如果引入了这个模块
@@ -44,7 +44,7 @@ dependencies {
 
 //    annotationProcessor 'org.springframework:spring-context-indexer'
     testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
-    implementation group: 'org.openjdk.jol', name: 'jol-core', version: "${jolCoreVersion}"
+    implementation group: 'org.openjdk.jol', name: 'jol-core'
 
 
     //devTools 默认不使用

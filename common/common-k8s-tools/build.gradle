@@ -5,5 +5,5 @@ dependencies {
 
     api group: 'io.fabric8', name: 'kubernetes-client', version: "${kubernetesClientVersion}"
     api "io.kubernetes:client-java:${k8sJavaClientVersion}"
-    api "org.yaml:snakeyaml:${snakeyamlVersion}"
+    api "org.yaml:snakeyaml"
 }
