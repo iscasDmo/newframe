@@ -1,4 +1,4 @@
-package com.iscas.base.biz.config.jackson;
+package com.iscas.base.biz.autoconfigure.jackson;
 
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
