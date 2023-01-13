@@ -1,109 +1,59 @@
 
 dependencies {
-    //codec
-    api group: 'commons-codec', name: 'commons-codec'
-
-    api group: 'org.ostermiller', name: 'utils'
-
-    //commons-lang3
-    api group: 'org.apache.commons', name: 'commons-lang3'
-
-    api group: 'dom4j', name: 'dom4j', version:"${dom4jVersion}"
-
-    api group: 'org.apache.poi', name: 'poi',version:"${poiVersion}"
-
-    api group: 'org.apache.poi', name: 'poi-ooxml', version: "${poiOoxmlVersion}"
-
-    api group: 'org.apache.xmlbeans', name: 'xmlbeans'
-
-    api group: 'commons-io', name: 'commons-io'
-
-    api group: 'stax', name: 'stax-api'
-
-    api group: 'commons-beanutils', name: 'commons-beanutils'
-
-    api group: 'com.itextpdf', name: 'itext-asian'
-    api group: 'com.lowagie', name: 'itext'
-
-    api group: 'com.google.zxing', name: 'core'
-
+    api 'commons-codec:commons-codec'
+    api 'org.ostermiller:utils'
+    api 'org.apache.commons:commons-lang3'
+    api "dom4j:dom4j:${dom4jVersion}"
+    api "org.apache.poi:poi:${poiVersion}"
+    api "org.apache.poi:poi-ooxml:${poiOoxmlVersion}"
+    api 'org.apache.xmlbeans:xmlbeans'
+    api 'commons-io:commons-io'
+    api 'stax:stax-api'
+    api 'commons-beanutils:commons-beanutils'
+    api 'com.itextpdf:itext-asian'
+    api 'com.lowagie:itext'
+    api 'com.google.zxing:core'
     api fileTree(dir: 'libs', include: '*.jar')
-
-    //jzip压缩
-    api group: 'org.apache.ant', name: 'ant'
-
-    // ip to area
-    api group: 'org.lionsoul', name: 'ip2region'
-
-    //hutool-all
+    api 'org.apache.ant:ant'
+    api 'org.lionsoul:ip2region'
     api "cn.hutool:hutool-all"
-
     api "cglib:cglib"
-
-    api group: 'com.google.guava', name: 'guava', version:"${guavaVersion}"
-
-    //拼音转换工具包
-    api group: 'com.belerweb', name: 'pinyin4j'
-
-    api group: 'com.vdurmont', name: 'emoji-java'
-
-    api group: 'com.squareup.okio', name: 'okio', version: "${okioVersion}"
-
-    api group: 'org.freemarker', name: 'freemarker'
-
-    api group: 'com.yahoo.platform.yui', name: 'yuicompressor'
-
-    //拼音转换工具包
-    api group: 'com.rnkrsoft.bopomofo4j', name: 'bopomofo4j'
-
-    api group: 'com.github.junrar', name: 'junrar'
-
+    api "com.google.guava:guava:${guavaVersion}"
+    api 'com.belerweb:pinyin4j'
+    api 'com.vdurmont:emoji-java'
+    api "com.squareup.okio:okio:${okioVersion}"
+    api 'org.freemarker:freemarker'
+    api 'com.yahoo.platform.yui:yuicompressor'
+    api 'com.rnkrsoft.bopomofo4j:bopomofo4j'
+    api 'com.github.junrar:junrar'
     api ("net.oschina.htmlsucker:HtmlSucker") {
         exclude group:"org.jsoup", module:"jsoup"
     }
-    api group:"org.jsoup", name:"jsoup"
-
-    api group: 'com.alibaba', name: 'easyexcel', version: "${easyexcelVersion}"
-
-    api group: 'com.esotericsoftware', name: 'kryo'
-
+    api "org.jsoup:jsoup"
+    api "com.alibaba:easyexcel:${easyexcelVersion}"
+    api 'com.esotericsoftware:kryo'
     api "org.yaml:snakeyaml"
-
-    // https://mvnrepository.com/artifact/net.sourceforge.javacsv/javacsv
-//    api group: 'net.sourceforge.javacsv', name: 'javacsv', version: "${javacsvVersion}"
-
-//    api group: 'e-iceblue', name: 'spire.doc.free', version: "${spireDocFreeVersion}"
-    // https://mvnrepository.com/artifact/e-iceblue/spire.doc
-//    api group: 'e-iceblue', name: 'spire.doc', version: '3.11.6'
-
-
-    api group: 'org.javatuples', name: 'javatuples'
-
-    //线程亲和性调度
-    api group: 'net.openhft', name: 'affinity'
-
-    //命令行工具
-    api group: 'org.apache.commons', name: 'commons-exec'
-
-    //map struct
-    api group: 'org.mapstruct', name: 'mapstruct', version: "${mapStructVersion}"
-    annotationProcessor group: 'org.mapstruct', name: 'mapstruct-processor', version: "${mapStructVersion}"
-    testAnnotationProcessor group: 'org.mapstruct', name: 'mapstruct-processor', version: "${mapStructVersion}"
-    api group: 'org.mapstruct', name: 'mapstruct-jdk8', version: "${mapStructVersion}"
-
-
-    testImplementation group: 'org.slf4j', name: 'slf4j-api'
-    implementation group: 'ch.qos.logback', name: 'logback-core', version: "${logbackVersion}"
-    implementation group: 'ch.qos.logback', name: 'logback-classic', version: "${logbackVersion}"
-    api group: 'com.esotericsoftware', name: 'reflectasm'
-    api group: 'com.esotericsoftware', name: 'minlog'
-    api group: 'com.deepoove', name: 'poi-tl', version: "${poiTlVersion}"
-    api("com.github.jsqlparser:jsqlparser")
+    api 'org.javatuples:javatuples'
+    api 'net.openhft:affinity'
+    api 'org.apache.commons:commons-exec'
+    api "org.mapstruct:mapstruct:${mapStructVersion}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapStructVersion}"
+    testAnnotationProcessor "org.mapstruct:mapstruct-processor:${mapStructVersion}"
+    api "org.mapstruct:mapstruct-jdk8:${mapStructVersion}"
+    testImplementation 'org.slf4j:slf4j-api'
+    implementation "ch.qos.logback:logback-core:${logbackVersion}"
+    implementation "ch.qos.logback:logback-classic:${logbackVersion}"
+    api 'com.esotericsoftware:reflectasm'
+    api 'com.esotericsoftware:minlog'
+    api "com.deepoove:poi-tl:${poiTlVersion}"
+    api "com.github.jsqlparser:jsqlparser"
     api "com.lmax:disruptor"
-    api group: 'de.schlichtherle.truelicense', name: 'truelicense-core'
-
-    api group: 'javax.activation', name: 'activation', version: "${activationVersion}"
-    api group: 'javax.xml', name: 'jaxb-impl'
-    api group: 'javax.xml.bind', name: 'jaxb-api'
-//    api group: 'com.github.liaochong', name: 'myexcel', version: "${myexcelVersion}"
+    api 'de.schlichtherle.truelicense:truelicense-core'
+    api "javax.activation:activation:${activationVersion}"
+    api 'javax.xml:jaxb-impl'
+    api 'javax.xml.bind:jaxb-api'
+//    api "com.github.liaochong:myexcel:${myexcelVersion}"
+//    api "net.sourceforge.javacsv:javacsv:${javacsvVersion}"
+//    api "e-iceblue:spire.doc.free:${spireDocFreeVersion}"
+//    api 'e-iceblue:spire.doc:3.11.6'
 }

@@ -1,6 +1,6 @@
 
 
 dependencies {
-    api("org.rocksdb:rocksdbjni")
+    api "org.rocksdb:rocksdbjni"
 }
 

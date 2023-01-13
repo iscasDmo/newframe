@@ -13,41 +13,18 @@ configurations {
 
 dependencies {
     api project(":biz-base")
-//    api project(":special:biz-flowable")
 //    api project(":common:common-tools")
-
     api project(":special:ssh-server")
-
-
-    //SSH客户端
 //    api project(":special:common-ssh-tools")
-
-    //引入mybatis,如果引入了这个模块，
     api project(":biz-mp")
-
     api project(":special:datasong-connect-java")
-
-//    api "org.flowable:flowable-spring-boot-starter-basic:${flowableVersion}"
-//    api ("org.flowable:flowable-rest:${flowableVersion}")
-//    api "org.flowable:flowable-spring-boot-starter-process-rest:${flowableVersion}"
-
-    api group: 'javax.annotation', name: 'javax.annotation-api'
-
-    api group: 'org.eweb4j', name: 'fel'
-    api group: 'xerces', name: 'xercesImpl'
-
-
-    //引入jpa,如果引入了这个模块
-//    api project(":biz-jpa")
-
-    api group: 'org.webjars', name: 'jquery', version: "${jqueryVersion}"
-
-//    annotationProcessor 'org.springframework:spring-context-indexer'
-    testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
-    implementation group: 'org.openjdk.jol', name: 'jol-core'
-
-
-    //devTools 默认不使用
+    api "javax.annotation:javax.annotation-api"
+    api "org.eweb4j:fel"
+    api "xerces:xercesImpl"
+    api "org.webjars:jquery:${jqueryVersion}"
+//    annotationProcessor "org.springframework:spring-context-indexer"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    implementation "org.openjdk.jol:jol-core"
 //    developmentOnly("org.springframework.boot:spring-boot-devtools")
 }
 

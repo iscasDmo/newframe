@@ -4,6 +4,6 @@ dependencies {
         exclude module: "netty-handler"
     }
 
-    api ("io.netty:netty-tcnative-boringssl-static:${nettyBoringSslVersion}")
-    api ("io.netty:netty-handler:${nettyHandlerVersion}")
+    api "io.netty:netty-tcnative-boringssl-static:${nettyBoringSslVersion}"
+    api "io.netty:netty-handler:${nettyHandlerVersion}"
 }

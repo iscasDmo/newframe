@@ -1,4 +1,4 @@
 
 dependencies {
-    api group: 'org.luaj', name: 'luaj-jse'
+    api 'org.luaj:luaj-jse'
 }

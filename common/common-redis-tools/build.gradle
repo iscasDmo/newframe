@@ -1,16 +1,16 @@
 
 dependencies {
     //jedis
-    api group: 'redis.clients', name: 'jedis'
+    api 'redis.clients:jedis'
     //fastjson
-    api group: 'com.alibaba', name: 'fastjson'
+    api 'com.alibaba:fastjson'
     //lettuce
-    api group: 'io.lettuce', name: 'lettuce-core', version: "${lettuceCoreVersion}"
+    api "io.lettuce:lettuce-core:${lettuceCoreVersion}"
     //hutool-all
     api "cn.hutool:hutool-all"
     //jrejson
-    api group: 'com.redislabs', name: 'jrejson'
+    api 'com.redislabs:jrejson'
     //jredisearch
-    api group: 'com.redislabs', name: 'jredisearch'
-    api group: 'com.hankcs', name: 'hanlp'
+    api 'com.redislabs:jredisearch'
+    api 'com.hankcs:hanlp'
 }

@@ -1,15 +1,10 @@
 
 dependencies {
-    //导入基础工具工程
     api project (":common:common-tools")
-    //导入web相关的基础工具工程
     api project (":common:common-web-tools")
-    //导入模板
     api project (":templet")
-
     api fileTree(dir:'libs',include:['*.jar'])
-
-    testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     api ('org.springframework.boot:spring-boot-starter-web')
             {
                 exclude group: 'ch.qos.logback', module: 'logback-access'
@@ -17,47 +12,30 @@ dependencies {
                 exclude group: 'ch.qos.logback', module: 'logback-core'
                 exclude group: 'org.slf4j', module: 'slf4j-api'
             }
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-aop'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-cache'
-
-//    api group: 'org.springframework.cloud', name: 'spring-cloud-starter-config', version:"${springCloudConfigVersion}"
-//    api('org.springframework.boot:spring-boot-starter-validation')
-
-    api group: 'com.baomidou', name: 'mybatis-plus-boot-starter'
-
+    api 'org.springframework.boot:spring-boot-starter-aop'
+    api 'org.springframework.boot:spring-boot-starter-cache'
+    api 'com.baomidou:mybatis-plus-boot-starter'
     api "com.baomidou:mybatis-plus-generator"
     api "com.baomidou:mybatis-plus-dts"
-    api group: 'org.apache.velocity', name: 'velocity-engine-core'
-
-    api group: 'org.freemarker', name: 'freemarker'
-
-    // mysql连接
-    api group: 'mysql', name: 'mysql-connector-java'
-    //神州通用连接
-    api group: 'com.csicit.thirdparty', name: 'oscar'
-    //oracle连接
-    api group: 'com.oracle.database.jdbc', name: 'ojdbc6'
-
-    //mybatis分页插件(基本弃用)
-    api group: 'com.github.pagehelper', name: 'pagehelper-spring-boot-starter'
-    //druid连接池配置
-//    api group: 'com.alibaba', name: 'druid-spring-boot-starter', version: "${druidVersion}"
-    api group: 'com.alibaba', name: 'druid'
-
-    api group: 'cn.smallbun.screw', name: 'screw-core'
-
-    api group: 'org.mybatis.generator', name: 'mybatis-generator-core'
-
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-quartz'
-
-    api group: 'org.springframework', name: 'spring-jdbc'
-
-    api group: 'org.apache.shardingsphere', name: 'sharding-jdbc-core', version: "${shardingJdbcCoreVersion}"
-    api group: 'com.alibaba', name: 'fastjson'
-    api group: 'com.github.jsqlparser', name: 'jsqlparser'
-    api group: 'p6spy', name: 'p6spy'
-
+    api 'org.apache.velocity:velocity-engine-core'
+    api 'org.freemarker:freemarker'
+    api 'mysql:mysql-connector-java'
+    api 'com.csicit.thirdparty:oscar'
+    api 'com.oracle.database.jdbc:ojdbc6'
+    api 'com.github.pagehelper:pagehelper-spring-boot-starter'
+    api 'com.alibaba:druid'
+    api 'cn.smallbun.screw:screw-core'
+    api 'org.mybatis.generator:mybatis-generator-core'
+    api 'org.springframework.boot:spring-boot-starter-quartz'
+    api 'org.springframework:spring-jdbc'
+    api "org.apache.shardingsphere:sharding-jdbc-core:${shardingJdbcCoreVersion}"
+    api 'com.alibaba:fastjson'
+    api 'com.github.jsqlparser:jsqlparser'
+    api 'p6spy:p6spy'
 //    annotationProcessor 'org.springframework:spring-context-indexer'
+//    api "org.springframework.cloud:spring-cloud-starter-config:${springCloudConfigVersion}"
+//    api 'org.springframework.boot:spring-boot-starter-validation'
+//    api "com.alibaba:druid-spring-boot-starter:${druidVersion}"
 
 }
 

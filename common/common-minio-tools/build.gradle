@@ -1,7 +1,6 @@
 
 dependencies {
-    //minio客户端
-    api group: 'io.minio', name: 'minio'
-    api group: 'com.squareup.okio', name: 'okio', version: "${okioVersion}"
+    api 'io.minio:minio'
+    api "com.squareup.okio:okio:${okioVersion}"
 }
 

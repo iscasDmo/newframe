@@ -1,12 +1,6 @@
 
 apply plugin: 'war'
 
-//configurations {
-//    compile.exclude module: "spring-boot-starter-tomcat"
-////    compile.exclude group: 'ch.qos.logback'
-////    compile.exclude group: 'org.slf4j', module:'slf4j-api'
-//
-//}
 
 configurations {
 
@@ -18,217 +12,81 @@ configurations {
 
 
 dependencies {
-    //导入基础工具工程
     api project (":common:common-tools")
-    //导入web相关的基础工具工程
     api project (":common:common-web-tools")
     api project (":common:common-redis-tools")
-    //导入模板
     api project (":templet")
-
     api fileTree(dir:'libs',include:['*.jar'])
-
-    testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
-    api ('org.springframework.boot:spring-boot-starter-web')
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    api ("org.springframework.boot:spring-boot-starter-web")
             {
-                exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+                exclude group: "org.springframework.boot", module: "spring-boot-starter-logging"
             }
-//            {
-//                exclude group: 'ch.qos.logback', module: 'logback-access'
-//                exclude group: 'ch.qos.logback', module: 'logback-classic'
-//                exclude group: 'ch.qos.logback', module: 'logback-core'
-//                exclude group: 'org.slf4j', module: 'slf4j-api'
-//            }
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-undertow'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-aop'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-cache'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-websocket'
-//    api group: 'org.springframework.boot', name: 'spring-boot-starter-mail'
-    api group: 'org.springframework.boot', name: 'spring-boot-starter-thymeleaf'
-
-    // https://mvnrepository.com/artifact/org.springframework/spring-tx
-    api group: 'org.springframework', name: 'spring-tx'
-
-    api('org.springframework.boot:spring-boot-starter-validation')
-
-    //okhttp
+    api "org.springframework.boot:spring-boot-starter-undertow"
+    api "org.springframework.boot:spring-boot-starter-aop"
+    api "org.springframework.boot:spring-boot-starter-cache"
+    api "org.springframework.boot:spring-boot-starter-websocket"
+    api 'org.springframework.boot:spring-boot-starter-log4j2'
+//    api "org.springframework.boot:spring-boot-starter-mail"
+    api "org.springframework.boot:spring-boot-starter-thymeleaf"
+    api "org.springframework:spring-tx"
+    api 'org.springframework.boot:spring-boot-starter-validation'
     api "com.squareup.okhttp3:okhttp"
-    //google caffeine
-    api group: 'com.github.ben-manes.caffeine', name: 'caffeine'
-    //gson
-    api group: 'com.google.code.gson',name:'gson'
-
-    //jwt
-    api group: 'com.auth0', name: 'java-jwt'
-
-    // jsoup
-    api group: 'org.jsoup', name: 'jsoup'
-
-
-    //实现RSA 对请求和返回值的加解密
+    api "com.github.ben-manes.caffeine:caffeine"
+    api "com.google.code.gson:gson"
+    api "com.auth0:java-jwt"
+    api "org.jsoup:jsoup"
     api "cn.shuibo:rsa-encrypt-body-spring-boot:${rsaEncryVersion}"
-
-    //springboot-admin客户端
     api "de.codecentric:spring-boot-admin-starter-client:${bootAdminVersion}"
-
-    //验证码
     api "com.github.penggle:kaptcha"
-
-    //redis
     api "org.springframework.boot:spring-boot-starter-data-redis"
-
-    //rabiitmq-做websocket集群推送
     api "org.springframework.boot:spring-boot-starter-amqp"
     api "org.springframework.boot:spring-boot-starter-reactor-netty"
-
-    // https://mvnrepository.com/artifact/com.github.oshi/oshi-core
-//    api group: 'com.github.oshi', name: 'oshi-core', version: '5.3.7'
-    api group: 'com.github.oshi', name: 'oshi-core', version: "${oshiCoreVersion}"
-
-    api group: 'com.github.jsqlparser', name: 'jsqlparser'
-
-
-    //==============datasong-client-plus 在私服环境下使用 begin
-//    api ("com.iscas.datasong:datasong-client-plus:${datasongClientPlusVersion}") {
-//        exclude module: 'templet'
-//    }
-    //==============datasong-client-plus 在私服环境下使用 end
-
-    //====================使用datasong-clientjar包时候使用 begin
-
-    //thrift
-    api("org.apache.thrift:libthrift:0.10.0")
-    //====================使用datasong-clientjar包时候使用 end
-
-
-
+//    api "com.github.oshi:oshi-core:5.3.7"
+    api "com.github.oshi:oshi-core:${oshiCoreVersion}"
+    api "com.github.jsqlparser:jsqlparser"
+    api "org.apache.thrift:libthrift:${libthriftVersion}"
     api "com.corundumstudio.socketio:netty-socketio:${nettySocketioVersion}"
-
-//    api ("com.github.kuhn-he:elastic-job-lite-spring-boot-starter:${elasticJobVersion}")
-    api group: 'org.apache.shardingsphere.elasticjob', name: 'elasticjob-lite-core', version: "${elasticJobVersionV3}"
-
+    api "org.apache.shardingsphere.elasticjob:elasticjob-lite-core:${elasticJobVersionV3}"
     api "com.github.ulisesbocchio:jasypt-spring-boot-starter:${jasyptStarterVersion}"
-
-
-    // mysql连接
-    api group: 'mysql', name: 'mysql-connector-java'
-
-//    api group: 'com.alibaba', name: 'druid', version: "${druidVersion}"
-
-    //elasticJob记录日志使用druid会一直抛出一个SQL错误，改为dbcp2记录
-    api group: 'org.apache.commons', name: 'commons-dbcp2'
-
-    //feign
-    api group: 'io.github.openfeign', name: 'feign-core'
-    api group: 'io.github.openfeign', name: 'feign-jackson'
-    api group: 'io.github.openfeign.form', name: 'feign-form'
-
-    //knife4j,替代swagger
-//    api "com.github.xiaoymin:knife4j-spring-boot-starter:${knife4jVersion}"
-//
-//    api group: 'io.springfox', name: 'springfox-boot-starter', version:"${swaggerVersion}"
-
-
-   // 参考 https://www.cnblogs.com/jddreams/p/15922674.html
-    //    https://blog.csdn.net/renpeng301/article/details/124660893
-//    api group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.6.11'
-    api group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui'
-
-    /**knife4j与springdoc整合后有些参数显示不出来，兼容有些问题，暂时先去掉*/
-//    api group: 'com.github.xiaoymin', name: 'knife4j-springdoc-ui', version: '3.0.3'
-
-
-
-
-//    api group: 'org.webjars', name: 'swagger-ui', version: '4.14.0'
-//    api group: 'io.swagger.core.v3', name: 'swagger-annotations', version: '2.2.2'
-//    api group: 'io.swagger.core.v3', name: 'swagger-core', version: '2.2.2'
-//    api group: 'io.swagger.core.v3', name: 'swagger-models', version: '2.2.2'
-
-
-
-
-    api group: 'org.springframework.retry', name: 'spring-retry'
-
-    //定时任务锁
-    api group: 'net.javacrumbs.shedlock', name: 'shedlock-spring', version: "${shedlockVersion}"
-    //使用数据库锁
-    api group: 'net.javacrumbs.shedlock', name: 'shedlock-provider-jdbc-template', version: "${shedlockVersion}"
-//    //使用mongo锁
-//    api group: 'net.javacrumbs.shedlock', name: 'shedlock-provider-mongo', version: "${shedlockVersion}"
-//    //使用zookeeper锁
-//    api group: 'net.javacrumbs.shedlock', name: 'shedlock-provider-zookeeper-curator', version: "${shedlockVersion}"
-//    //使用redis
-//    api group: 'net.javacrumbs.shedlock', name: 'shedlock-provider-redis-jedis', version: "${shedlockVersion}"
-
-
-    //引入cas-client
-//    api group: 'org.jasig.cas.client', name: 'cas-client-core', version: "${casClientVersion}"
-
-    //retrofit 当前没有能与springboot3.0匹配的版本，先注释掉
-//    api group: 'com.github.lianjiatech', name: 'retrofit-spring-boot-starter', version: "${retrofitVersion}"
-    api 'org.springframework.boot:spring-boot-starter-log4j2'
-//    annotationProcessor 'org.springframework:spring-context-indexer'
-
-//    api group: 'javax.el', name: 'javax.el-api', version: "${elVersion}"
-//    api group: 'org.glassfish', name: 'javax.el', version: "${elVersion}"
-    api group: 'jakarta.el', name: 'jakarta.el-api', version: '5.0.1'
-    api group: 'org.glassfish', name: 'jakarta.el', version: '5.0.0-M1'
-    api group: 'javax.validation', name: 'validation-api', version: '2.0.1.Final'
-
-
-
-    //scribejava-apis
-    api group: 'com.github.scribejava', name: 'scribejava-apis', version: "${scribejavaVersion}"
-
-    //spring-boot-configuration-processor
-    api group: 'org.springframework.boot', name: 'spring-boot-configuration-processor'
-
-    //prometheus监控
-    api group: 'io.micrometer', name: 'micrometer-registry-prometheus'
-
+    api "mysql:mysql-connector-java"
+    api "org.apache.commons:commons-dbcp2"
+    api "io.github.openfeign:feign-core"
+    api "io.github.openfeign:feign-jackson"
+    api "io.github.openfeign.form:feign-form"
+    api "org.springdoc:springdoc-openapi-starter-webmvc-ui"
+    api "org.springframework.retry:spring-retry"
+    api "net.javacrumbs.shedlock:shedlock-spring:${shedlockVersion}"
+    api "net.javacrumbs.shedlock:shedlock-provider-jdbc-template:${shedlockVersion}"
+    api "jakarta.el:jakarta.el-api"
+    api "org.glassfish:jakarta.el"
+    api "javax.validation:validation-api"
+    api "com.github.scribejava:scribejava-apis:${scribejavaVersion}"
+    api "org.springframework.boot:spring-boot-configuration-processor"
+    api "io.micrometer:micrometer-registry-prometheus"
     api ("org.springframework.boot:spring-boot-starter-actuator")
             {
                 exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
             }
-    api group: 'io.github.resilience4j', name: 'resilience4j-spring-boot2', version: "${resilience4jSpringBoot2Version}"
-
-    api group: 'jakarta.transaction', name: 'jakarta.transaction-api'
-
-
-
-//            {
-//                exclude group: 'com.fasterxml.jackson.core', module: 'jackson-core'
-//                exclude group: 'com.fasterxml.jackson.core', module: 'jackson-databind'
-//            }
-//    api group: 'com.iscas.datasong', name: 'datasong-client', version: "0.1.2"
-
-
-
-
-    //    api group: 'com.baomidou', name: 'mybatis-plus-boot-starter', version: "${mybatis_plus_boot_starter_version}"
-    // https://mvnrepository.com/artifact/org.apache.velocity/velocity-engine-core
-//    api group: 'org.apache.velocity', name: 'velocity-engine-core', version: "${velocity_engine_core_version}"
-
-    // https://mvnrepository.com/artifact/freemarker/freemarker
-//    api group: 'org.freemarker', name: 'freemarker'
-
-    //    api group: 'com.iscas.log', name: 'log-expansion', version: "${logExpansionVersion}"
-
-    // mysql连接
-//    api group: 'mysql', name: 'mysql-connector-java', version: "${mysqlVersion}"
-    //mybatis分页插件(基本弃用)
-//    api group: 'com.github.pagehelper', name: 'pagehelper-spring-boot-starter', version: "${pagehelperVersion}"
-    //druid连接池配置
-//    api group: 'com.alibaba', name: 'druid-spring-boot-starter', version: "${druidVersion}"
-
-    //    api group: 'org.springframework.boot', name: 'spring-boot-starter-amqp'
-//    api group: 'org.springframework.cloud', name: 'spring-cloud-starter-config', version:"${springCloudConfigVersion}"
-
-
-
+    api "io.github.resilience4j:resilience4j-spring-boot2:${resilience4jSpringBoot2Version}"
+    api "jakarta.transaction:jakarta.transaction-api"
+//    api "com.github.kuhn-he:elastic-job-lite-spring-boot-starter:${elasticJobVersion}"
+    /**knife4j与springdoc整合后有些参数显示不出来，兼容有些问题，暂时先去掉*/
+//    api "com.github.xiaoymin:knife4j-springdoc-ui:3.0.3"
+//    //使用mongo锁
+//    api "net.javacrumbs.shedlock:shedlock-provider-mongo:${shedlockVersion}"
+//    //使用zookeeper锁
+//    api "net.javacrumbs.shedlock:shedlock-provider-zookeeper-curator:"${shedlockVersion}"
+//    //使用redis
+//    api "net.javacrumbs.shedlock:shedlock-provider-redis-jedis:${shedlockVersion}"
+//    api "org.jasig.cas.client:cas-client-core:${casClientVersion}"
+    //retrofit 当前没有能与springboot3.0匹配的版本，先注释掉
+//    api "com.github.lianjiatech:retrofit-spring-boot-starter:${retrofitVersion}"
+//    annotationProcessor 'org.springframework:spring-context-indexer'
+    //    api "com.iscas.log:log-expansion: ${logExpansionVersion}"
+    //    api "org.springframework.boot:spring-boot-starter-amqp"
+//    api "org.springframework.cloud:spring-cloud-starter-config:${springCloudConfigVersion}"
 }
-
 
 //打入本地maven库配置
 //install {

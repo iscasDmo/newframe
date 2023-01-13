@@ -259,6 +259,10 @@ subprojects {
             dependency "org.eweb4j:fel:${felVersion}"
             dependency "xerces:xercesImpl:${xercesImplVersion}"
             dependency "org.openjdk.jol:jol-core:${jolCoreVersion}"
+            dependency "jakarta.el:jakarta.el-api:${jakartaElAapiVersion}"
+            dependency "org.glassfish:jakarta.el:${jakartaElVersion}"
+            dependency "javax.validation:validation-api:${javaxValidationVersion}"
+
 
         }
     }

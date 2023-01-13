@@ -1,7 +1,7 @@
 
 dependencies {
-    api group: 'com.github.docker-java', name: 'docker-java', version: "${dockerJavaVersion}"
-    implementation group: 'javax.ws.rs', name: 'javax.ws.rs-api'
-    implementation group: 'javax.annotation', name: 'javax.annotation-api'
-    implementation group: 'javax.activation', name: 'activation'
+    api "com.github.docker-java:docker-java:${dockerJavaVersion}"
+    implementation 'javax.ws.rs:javax.ws.rs-api'
+    implementation 'javax.annotation:javax.annotation-api'
+    implementation 'javax.activation:activation'
 }

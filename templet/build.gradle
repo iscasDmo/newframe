@@ -2,7 +2,7 @@ dependencies {
     api ("cglib:cglib:${cglibVersion}") {
         exclude group: 'org.ow2.asm', module: 'asm'
     }
-    api group: 'org.ow2.asm', name: 'asm'
-    api group: 'com.alibaba', name: 'fastjson'
+    api 'org.ow2.asm:asm'
+    api 'com.alibaba:fastjson'
 
 }

@@ -1,5 +1,5 @@
 
 dependencies {
-    api group: 'net.sf.ucanaccess', name: 'ucanaccess'
+    api 'net.sf.ucanaccess:ucanaccess'
 }
 

@@ -1,8 +1,8 @@
 
 dependencies {
     api project(":common:common-tools")
-    api group: 'com.googlecode.aviator', name: 'aviator'
-    api group: 'com.fasterxml.jackson.core', name: 'jackson-core'
-    api group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
-    api group: 'org.slf4j', name: 'slf4j-api', version: "${slf4jApiVersion}"
+    api 'com.googlecode.aviator:aviator'
+    api 'com.fasterxml.jackson.core:jackson-core'
+    api 'com.fasterxml.jackson.core:jackson-databind'
+    api "org.slf4j:slf4j-api:${slf4jApiVersion}"
 }
