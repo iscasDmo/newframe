@@ -1041,14 +1041,12 @@ public class ExcelUtils {
     }
 
     private static Object handleCellValue(Object cellValue) {
-        if (cellValue instanceof LocalDateTime) {
+        if (cellValue instanceof LocalDateTime localDateTime) {
             // 将LocalDateTime类型格式化为字符串
-            LocalDateTime localDateTime = (LocalDateTime) cellValue;
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             return localDateTime.format(formatter);
-        } else if (cellValue instanceof LocalDate) {
+        } else if (cellValue instanceof LocalDate localDate) {
             // 将LocalDate类型格式化为字符串
-            LocalDate localDate = (LocalDate) cellValue;
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             return localDate.format(formatter);
         }
