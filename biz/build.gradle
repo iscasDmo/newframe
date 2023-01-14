@@ -76,6 +76,7 @@ bootWar {
 
 bootRun {
     mainClass = 'com.iscas.biz.BizApp'
+//    jvmArgs('-Dfile.encoding=UTF-8')
 }
 
 

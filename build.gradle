@@ -269,15 +269,21 @@ subprojects {
 
     test {
         useJUnitPlatform()
-//        jvmArgs('--illegal-access=deny')
         jvmArgs('--add-opens', 'java.base/java.lang=ALL-UNNAMED')
         jvmArgs('--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED')
     }
 
-    bootRun {
+    tasks.withType(JavaExec) {
         jvmArgs('--add-opens', 'java.base/java.lang=ALL-UNNAMED')
         jvmArgs('--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED')
+//        jvmArgs('-Dfile.encoding=UTF-8')
     }
+
+
+//    bootRun {
+//        jvmArgs('--add-opens', 'java.base/java.lang=ALL-UNNAMED')
+//        jvmArgs('--add-opens', 'java.base/java.lang.reflect=ALL-UNNAMED')
+//    }
 
 
 //    dependencyManagement {
