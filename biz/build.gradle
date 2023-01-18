@@ -25,7 +25,9 @@ dependencies {
 //    annotationProcessor "org.springframework:spring-context-indexer"
     testImplementation "org.springframework.boot:spring-boot-starter-test"
     implementation "org.openjdk.jol:jol-core"
-//    developmentOnly("org.springframework.boot:spring-boot-devtools")
+
+    // 使用devtools 会导致一些类加载器的问题，暂时不使用
+//    developmentOnly "org.springframework.boot:spring-boot-devtools"
 }
 
 //// 清除lib
