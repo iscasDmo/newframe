@@ -3,10 +3,8 @@ package com.iscas.common.tools.core.date;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.ZoneOffset;
+import java.time.*;
+import java.util.Date;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -205,6 +203,49 @@ class LocalDateTimeUtilsTest {
     void testToEpochMilli() {
         System.out.println(LocalDateTimeUtils.toEpochMilli(LocalDate.now()));
     }
+
+    @Test
+    void dateToLocalDateTime() {
+        System.out.println(LocalDateTimeUtils.dateToLocalDateTime(new Date()));
+    }
+
+    @Test
+    void dateToLocalDateTime2() {
+        System.out.println(LocalDateTimeUtils.dateToLocalDateTime(new Date(), ZoneId.of("GMT")));
+    }
+
+    @Test
+    void dateToLocalDate() {
+        System.out.println(LocalDateTimeUtils.dateToLocalDate(new Date()));
+    }
+
+    @Test
+    void dateToLocalDate2() {
+        System.out.println(LocalDateTimeUtils.dateToLocalDate(new Date(), ZoneId.of("GMT")));
+    }
+
+    @Test
+    void localDateTimeToDate() {
+        System.out.println(LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now()));
+    }
+
+    @Test
+    void localDateTimeToDate2() {
+        System.out.println(LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now(), ZoneId.of("GMT")));
+    }
+
+
+    @Test
+    void localDateToDate() {
+        System.out.println(LocalDateTimeUtils.localDateToDate(LocalDate.now()));
+    }
+
+    @Test
+    void localDateToDate2() {
+        System.out.println(LocalDateTimeUtils.localDateToDate(LocalDate.now(), ZoneId.of("GMT")));
+    }
+
+
 
 
 }

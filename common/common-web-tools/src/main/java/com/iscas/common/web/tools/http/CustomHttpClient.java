@@ -66,6 +66,14 @@ public class CustomHttpClient {
         }
     }
 
+    public static CustomHttpClient newClient(HttpClientProps httpClientProps) {
+        return new CustomHttpClient(httpClientProps);
+    }
+
+    public static CustomHttpClient newClient() {
+        return newClient(new HttpClientProps());
+    }
+
 
     //=================================GET BEGIN========================================//
 

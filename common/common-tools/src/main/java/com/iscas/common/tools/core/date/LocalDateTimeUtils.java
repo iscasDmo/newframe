@@ -1,12 +1,10 @@
 package com.iscas.common.tools.core.date;
 
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.Locale;
 
 /**
@@ -187,9 +185,10 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串
-     * @date 2023/1/13
+     *
      * @param localDateTime 时间
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDateTime localDateTime) {
         return DATE_TIME_FORMATTER.format(localDateTime);
@@ -197,10 +196,11 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串,自定义格式化串
-     * @date 2023/1/13
+     *
      * @param localDateTime 时间
-     * @param pattern 格式化串
+     * @param pattern       格式化串
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDateTime localDateTime, final String pattern) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
@@ -209,11 +209,12 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串,自定义格式化串，带locale
-     * @date 2023/1/13
+     *
      * @param localDateTime 时间
-     * @param pattern 格式化串
-     * @param locale locale
+     * @param pattern       格式化串
+     * @param locale        locale
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDateTime localDateTime, final String pattern, Locale locale) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern, locale);
@@ -222,9 +223,10 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串
-     * @date 2023/1/13
+     *
      * @param localDate 时间
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDate localDate) {
         return DATE_FORMATTER.format(localDate);
@@ -232,10 +234,11 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串,自定义格式化串
-     * @date 2023/1/13
+     *
      * @param localDate 时间
-     * @param pattern 格式化串
+     * @param pattern   格式化串
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDate localDate, final String pattern) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
@@ -244,11 +247,12 @@ public class LocalDateTimeUtils {
 
     /**
      * 时间转为字符串,自定义格式化串，带locale
-     * @date 2023/1/13
+     *
      * @param localDate 时间
-     * @param pattern 格式化串
-     * @param locale locale
+     * @param pattern   格式化串
+     * @param locale    locale
      * @return java.lang.String
+     * @date 2023/1/13
      */
     public static String format(final LocalDate localDate, final String pattern, Locale locale) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern, locale);
@@ -296,13 +300,106 @@ public class LocalDateTimeUtils {
     /**
      * LocalDate 转时间戳
      *
-     * @param localDate  时间
+     * @param localDate 时间
      * @return long
      * @date 2022/6/9
      * @since jdk11
      */
     public static long toEpochMilli(LocalDate localDate) {
         return toEpochMilli(localDate, OffsetDateTime.now().getOffset());
+    }
+
+    /**
+     * date转为LocalDateTime
+     *
+     * @param date   date
+     * @param zoneId 时区
+     * @return java.time.LocalDateTime
+     * @date 2023/1/19
+     */
+    public static LocalDateTime dateToLocalDateTime(Date date, ZoneId zoneId) {
+        return LocalDateTime.ofInstant(date.toInstant(), zoneId);
+    }
+
+    /**
+     * Date转为LocalDateTime
+     *
+     * @param date date
+     * @return java.time.LocalDateTime
+     * @date 2023/1/19
+     */
+    public static LocalDateTime dateToLocalDateTime(Date date) {
+        return LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());
+    }
+
+    /**
+     * date转为LocalDate
+     *
+     * @param date   date
+     * @param zoneId 时区
+     * @return java.time.LocalDate
+     * @date 2023/1/19
+     */
+    public static LocalDate dateToLocalDate(Date date, ZoneId zoneId) {
+        return LocalDate.ofInstant(date.toInstant(), zoneId);
+    }
+
+    /**
+     * Date转为LocalDate
+     *
+     * @param date date
+     * @return java.time.LocalDate
+     * @date 2023/1/19
+     */
+    public static LocalDate dateToLocalDate(Date date) {
+        return LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault());
+    }
+
+    /**
+     * LocalDateTime转为Date
+     *
+     * @param time   LocalDateTime
+     * @param zoneId 时区
+     * @return java.util.Date
+     * @date 2023/1/19
+     */
+    public static Date localDateTimeToDate(LocalDateTime time, ZoneId zoneId) {
+        return Date.from(time.atZone(zoneId).toInstant());
+    }
+
+    /**
+     * LocalDateTime转为Date
+     *
+     * @param time LocalDateTime
+     * @return java.util.Date
+     * @date 2023/1/19
+     */
+    public static Date localDateTimeToDate(LocalDateTime time) {
+        return localDateTimeToDate(time, ZoneId.systemDefault());
+    }
+
+    /**
+     * LocalDate转为Date
+     *
+     * @param date   LocalDate
+     * @param zoneId 时区
+     * @return java.util.Date
+     * @date 2023/1/19
+     */
+    public static Date localDateToDate(LocalDate date, ZoneId zoneId) {
+        LocalTime localTime = LocalTime.of(0, 0);
+        return localDateTimeToDate(LocalDateTime.of(date, localTime), zoneId);
+    }
+
+    /**
+     * LocalDate转为Date
+     *
+     * @param date LocalDate
+     * @return java.util.Date
+     * @date 2023/1/19
+     */
+    public static Date localDateToDate(LocalDate date) {
+        return localDateToDate(date, ZoneId.systemDefault());
     }
 
 }
