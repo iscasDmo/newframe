@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URI;
 import java.nio.file.Files;
@@ -60,4 +61,12 @@ class RawUtilsTest {
             RawUtils.downloadMulti("http://172.16.10.190:8081", "raw-public", List.of(fileInfo1, fileInfo2), 2000, os);
         }
     }
+
+//    @Test
+//    void uploadFile() throws IOException {
+//        try (InputStream is = Files.newInputStream(Path.of(URI.create("file:/d:/tmp/test.zip")))) {
+//            RawUtils.uploadFile("http://172.16.10.190:8081", "raw-hosted", "admin", "admin123", );
+//        }
+//    }
+
 }

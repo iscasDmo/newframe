@@ -4,6 +4,7 @@ import com.iscas.common.nexus.tools.CustomHttpClient;
 import com.iscas.common.nexus.tools.exception.NexusException;
 import com.iscas.common.nexus.tools.raw.model.FileInfo;
 import com.iscas.common.nexus.tools.util.CollectionUtils;
+import com.iscas.common.nexus.tools.util.HttpBasicUtils;
 import com.iscas.common.nexus.tools.util.LocalDateTimeUtils;
 import com.iscas.common.nexus.tools.util.StringUtils;
 import org.jsoup.Jsoup;
@@ -147,6 +148,32 @@ public class RawUtils {
             } catch (IOException ignore) {
             }
         }
+    }
+
+    /**
+     * 上传文件
+     *
+     * @param path    文件路径
+     * @param timeout 超时时间
+     * @param is      输入流
+     * @param fileName      文件名
+     * @date 2023/1/19
+     */
+    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException {
+        String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("raw.directory", path);
+        formData.put("raw.asset1", is);
+        formData.put("raw.asset1,fileName", fileName);
+        String s = getHttpClient().doUpload(uploadUrl, createHttpBasicHeader(username, pwd), formData, timeout, String.class);
+        System.out.println(s);
+    }
+
+    private static Map<String, String> createHttpBasicHeader(String username, String pwd) {
+        String authorizationVal = HttpBasicUtils.createAuthorizationVal(username, pwd);
+        return new HashMap<>(){{
+            put("Authorization", authorizationVal);
+        }};
     }
 
     /**
