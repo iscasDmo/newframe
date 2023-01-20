@@ -1,7 +1,8 @@
 
 dependencies {
-    implementation "org.apache.httpcomponents:httpmime"
+//    implementation "org.apache.httpcomponents:httpmime"
     implementation "org.jsoup:jsoup"
+    api "com.squareup.okhttp3:okhttp:${okHttpVersion}"
 }
 
 test {

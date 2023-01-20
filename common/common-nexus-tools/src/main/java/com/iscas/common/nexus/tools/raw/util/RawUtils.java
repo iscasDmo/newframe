@@ -1,12 +1,15 @@
 package com.iscas.common.nexus.tools.raw.util;
 
 import com.iscas.common.nexus.tools.CustomHttpClient;
+import com.iscas.common.nexus.tools.OkHttpCustomClient;
+import com.iscas.common.nexus.tools.OkHttpProps;
 import com.iscas.common.nexus.tools.exception.NexusException;
 import com.iscas.common.nexus.tools.raw.model.FileInfo;
 import com.iscas.common.nexus.tools.util.CollectionUtils;
 import com.iscas.common.nexus.tools.util.HttpBasicUtils;
 import com.iscas.common.nexus.tools.util.LocalDateTimeUtils;
 import com.iscas.common.nexus.tools.util.StringUtils;
+import okhttp3.Response;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -28,12 +31,22 @@ import java.util.zip.ZipOutputStream;
  */
 public class RawUtils {
 
+
+
     private static class CustomHttpClientHolder {
         private static CustomHttpClient client = CustomHttpClient.newClient();
     }
 
+    private static class OkHttpClientHolder {
+        private static OkHttpCustomClient okHttpCustomClient = new OkHttpCustomClient(new OkHttpProps());
+    }
+
     public static CustomHttpClient getHttpClient() {
         return CustomHttpClientHolder.client;
+    }
+
+    private static OkHttpCustomClient getOkHttpClient() {
+        return OkHttpClientHolder.okHttpCustomClient;
     }
 
     private RawUtils() {
@@ -154,28 +167,61 @@ public class RawUtils {
     /**
      * 上传文件
      *
-     * @param path    文件路径
-     * @param timeout 超时时间
-     * @param is      输入流
-     * @param fileName      文件名
+     * @param path     文件路径
+     * @param timeout  超时时间
+     * @param is       输入流
+     * @param fileName 文件名
      * @date 2023/1/19
      */
     public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
         String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
-        Map<String, Object> formData = new HashMap<>();
-        formData.put("raw.directory", path);
-        formData.put("raw.asset1", is);
-        formData.put("raw.asset1,fileName", fileName);
-        HttpResponse<String> response = getHttpClient().doUploadResponse(uploadUrl, createHttpBasicHeader(username, pwd), formData, timeout, String.class);
-        int code = response.statusCode();
+        OkHttpCustomClient.UploadInfo<InputStream> uploadInfo = new OkHttpCustomClient.UploadInfo<>();
+        uploadInfo.setData(is);
+        uploadInfo.setFileName(fileName);
+        uploadInfo.setFormKey("raw.asset1");
+        Response response = getOkHttpClient().doUploadWithRes(uploadUrl, createHttpBasicHeader(username, pwd),
+                List.of(uploadInfo), new HashMap<>() {{
+                    put("raw.asset1.filename", fileName);
+                    put("raw.directory", path);
+                }});
+        int code = response.code();
         if (code < 200 || code >= 300) {
-            throw new NexusException(response.body());
+            throw new NexusException(response.body().string());
         }
     }
 
+
+
+//    /**
+//     * 上传文件
+//     *
+//     * @param path     文件路径
+//     * @param timeout  超时时间
+//     * @param is       输入流
+//     * @param fileName 文件名
+//     * @date 2023/1/19
+//     */
+//    public static void uploadFile2(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
+//        String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
+//        Map<String, Object> formData = new HashMap<>();
+//        formData.put("raw.directory", path);
+//        CustomHttpClient.FileInfo<InputStream> fileInfo = new CustomHttpClient.FileInfo<>();
+//        fileInfo.setData(is);
+//        fileInfo.setFileName(fileName);
+//        formData.put("raw.asset1", fileInfo);
+//        formData.put("raw.asset1.filename", fileName);
+//        HttpResponse<String> response = getHttpClient().doUploadResponse(uploadUrl, createHttpBasicHeader(username, pwd), formData, timeout, String.class);
+//        int code = response.statusCode();
+//        if (code < 200 || code >= 300) {
+//            throw new NexusException(response.body());
+//        }
+//
+//    }
+
+
     private static Map<String, String> createHttpBasicHeader(String username, String pwd) {
         String authorizationVal = HttpBasicUtils.createAuthorizationVal(username, pwd);
-        return new HashMap<>(){{
+        return new HashMap<>() {{
             put("Authorization", authorizationVal);
         }};
     }

@@ -1,19 +1,12 @@
 package com.iscas.common.nexus.tools;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.entity.ContentType;
-import org.apache.http.entity.mime.HttpMultipartMode;
-import org.apache.http.entity.mime.MultipartEntityBuilder;
-import org.apache.http.entity.mime.content.FileBody;
+import com.iscas.common.nexus.tools.util.RandomStringUtils;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLParameters;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.net.Authenticator;
 import java.net.CookieHandler;
 import java.net.ProxySelector;
@@ -984,14 +977,14 @@ public class CustomHttpClient {
     /**
      * 同步DELETE请求，返回值支持的解析类型有byte[]、String、InputStream
      *
+     * @param url       访问URL
+     * @param headerMap header键值对
+     * @param timeout   超时时间
+     * @param resClass  返回类型，支持byte[].class、String.class、InputStream.class，其他类型会抛出UnsupportedOperationException
      * @return java.net.http.HttpResponse<T>
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     * @param url 访问URL
-     * @param headerMap header键值对
-     * @param timeout 超时时间
-     * @param resClass 返回类型，支持byte[].class、String.class、InputStream.class，其他类型会抛出UnsupportedOperationException
      * @since jdk11
      */
     public <T> HttpResponse<T> doDeleteResponse(String url, Map<String, String> headerMap, long timeout, Class<T> resClass) throws IOException, InterruptedException {
@@ -1002,11 +995,11 @@ public class CustomHttpClient {
     /**
      * 同步DELETE请求，返回byte[]
      *
+     * @param url       访问URL
+     * @param headerMap header键值对
+     * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     * @param url 访问URL
-     * @param headerMap header键值对
-     * @param timeout 超时时间
      * @since jdk11
      */
     public CompletableFuture<HttpResponse<byte[]>> doDeleteByteResponseAsync(String url, Map<String, String> headerMap, long timeout) {
@@ -1017,11 +1010,11 @@ public class CustomHttpClient {
     /**
      * 同步DELETE请求，返回String
      *
+     * @param url       访问URL
+     * @param headerMap header键值对
+     * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     * @param url 访问URL
-     * @param headerMap header键值对
-     * @param timeout 超时时间
      * @since jdk11
      */
     public CompletableFuture<HttpResponse<String>> doDeleteStringResponseAsync(String url, Map<String, String> headerMap, long timeout) {
@@ -1032,11 +1025,11 @@ public class CustomHttpClient {
     /**
      * 同步Delete请求，返回InputStream
      *
+     * @param url       访问URL
+     * @param headerMap header键值对
+     * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     * @param url 访问URL
-     * @param headerMap header键值对
-     * @param timeout 超时时间
      * @since jdk11
      */
     public CompletableFuture<HttpResponse<InputStream>> doDeleteInputStreamResponseAsync(String url, Map<String, String> headerMap, long timeout) {
@@ -1143,58 +1136,191 @@ public class CustomHttpClient {
                 .build();
     }
 
+//    public HttpRequest buildUploadRequest(String url, Map<String, String> headerMap, Map<String, Object> formData, long timeout) throws IOException {
+//        String multipartFormDataBoundary = "Java11HttpClientFormBoundary";
+//        MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+//        builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
+//        builder.setCharset(StandardCharsets.UTF_8);
+//        if (formData != null) {
+//            formData.forEach((k, v) -> {
+//                if (v instanceof FileInfo) {
+//                    handleFileInfo(k, (FileInfo) v, builder, multipartFormDataBoundary);
+//                } else if (v.getClass() == FileInfo[].class) {
+//                    for (FileInfo fileInfo : ((FileInfo[]) v)) {
+//                        handleFileInfo(k, fileInfo, builder, multipartFormDataBoundary);
+//                    }
+//                } else {
+//                    builder.addTextBody(k, v.toString(), ContentType.create("text/plain", StandardCharsets.UTF_8));
+//                }
+//            });
+//        }
+//        HttpEntity httpEntity = builder.build();
+//        //todo 如果调用 .getContent获取InputStream会报文件过大的错误
+//        //todo 这里暂时只能转换一次了,会将文件转为内存，再写出。占用大量内存。。。。。
+//        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+//        httpEntity.writeTo(baos);
+//        return HttpRequest.newBuilder()
+//                .POST(HttpRequest.BodyPublishers.ofByteArray(baos.toByteArray()))
+//                .headers(createHeader(headerMap, "multipart/form-data; boundary=" + multipartFormDataBoundary))
+//                .uri(URI.create(url))
+//                .timeout(Duration.ofMillis(timeout))
+//                .build();
+//    }
+
+
     public HttpRequest buildUploadRequest(String url, Map<String, String> headerMap, Map<String, Object> formData, long timeout) throws IOException {
-        String multipartFormDataBoundary = "Java11HttpClientFormBoundary";
-        MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-        builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
-        builder.setCharset(StandardCharsets.UTF_8);
-        if (formData != null) {
-            formData.forEach((k, v) -> {
-                if (v instanceof FileInfo) {
-                    handleFileInfo(k, (FileInfo) v, builder, multipartFormDataBoundary);
-                } else if (v.getClass() == FileInfo[].class) {
-                    for (FileInfo fileInfo : ((FileInfo[]) v)) {
-                        handleFileInfo(k, fileInfo, builder, multipartFormDataBoundary);
-                    }
-                } else {
-                    builder.addTextBody(k, v.toString(), ContentType.create("text/plain", StandardCharsets.UTF_8));
-                }
-            });
-        }
-        HttpEntity httpEntity = builder.build();
-        //todo 如果调用 .getContent获取InputStream会报文件过大的错误
-        //todo 这里暂时只能转换一次了,会将文件转为内存，再写出。占用大量内存。。。。。
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        httpEntity.writeTo(baos);
+//        String multipartFormDataBoundary = "Java11HttpClientFormBoundary";
+//        MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+//        builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
+//        builder.setCharset(StandardCharsets.UTF_8);
+//        if (formData != null) {
+//            formData.forEach((k, v) -> {
+//                if (v instanceof FileInfo) {
+//                    handleFileInfo(k, (FileInfo) v, builder, multipartFormDataBoundary);
+//                } else if (v.getClass() == FileInfo[].class) {
+//                    for (FileInfo fileInfo : ((FileInfo[]) v)) {
+//                        handleFileInfo(k, fileInfo, builder, multipartFormDataBoundary);
+//                    }
+//                } else {
+//                    builder.addTextBody(k, v.toString(), ContentType.create("text/plain", StandardCharsets.UTF_8));
+//                }
+//            });
+//        }
+//        HttpEntity httpEntity = builder.build();
+//        //todo 如果调用 .getContent获取InputStream会报文件过大的错误
+//        //todo 这里暂时只能转换一次了,会将文件转为内存，再写出。占用大量内存。。。。。
+//        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+//        httpEntity.writeTo(baos);
+        String code = RandomStringUtils.randomStr(16);
+        String formDataBoundary = "Java11HttpClientFormBoundary" + code;
         return HttpRequest.newBuilder()
-                .POST(HttpRequest.BodyPublishers.ofByteArray(baos.toByteArray()))
-                .headers(createHeader(headerMap, "multipart/form-data; boundary=" + multipartFormDataBoundary))
+//                .POST(HttpRequest.BodyPublishers.ofByteArray(baos.toByteArray()))
+                .POST(HttpRequest.BodyPublishers.ofInputStream(() -> new FileUploadInputStream(formData, formDataBoundary)))
+                .headers(createHeader(headerMap, "multipart/form-data; boundary=----" + formDataBoundary))
                 .uri(URI.create(url))
                 .timeout(Duration.ofMillis(timeout))
                 .build();
     }
 
-    private void handleFileInfo(String k, FileInfo fi, MultipartEntityBuilder builder, String multipartFormDataBoundary) {
-        Object data = fi.getData();
-        ContentType contentType = ContentType.create("application/octet-stream", StandardCharsets.UTF_8);
-        if (data instanceof File) {
-            //文件
-            builder.addPart(k, new FileBody((File) data, contentType, fi.getFileName()))
-                    .setBoundary(multipartFormDataBoundary);
-        } else if (data instanceof String) {
-            //文件路径
-            builder.addPart(k, new FileBody(new File((String) data), contentType, fi.getFileName()))
-                    .setBoundary(multipartFormDataBoundary);
-        } else if (data.getClass() == byte[].class) {
-            //文件的字节
-            builder.addBinaryBody(k, (byte[]) data, contentType, fi.getFileName());
-        } else if (InputStream.class.isAssignableFrom(data.getClass())) {
-            //输入流
-            builder.addBinaryBody(k, (InputStream) data, contentType, fi.getFileName());
-        } else {
-            throw new UnsupportedOperationException(MessageFormat.format("不支持的文件格式：[{0}]", data.getClass()));
+    private static class FileUploadInputStream extends InputStream {
+        private byte[] paramsBytes = new byte[0];
+
+        private byte[] lastBytes = new byte[0];
+
+        private int paramsBytesIndex = 0;
+
+        private int lastBytesIndex = 0;
+
+        private byte[] tmpFileHeader = new byte[0];
+
+        private int tmpFileHeaderIndex = 0;
+
+        private InputStream tmpInputStream;
+
+        private LinkedHashMap<String, FileInfo> fileInfoLinkedHashMap = new LinkedHashMap<>();
+
+        private String boundary;
+
+        private boolean needN = false;
+
+        public FileUploadInputStream(Map<String, Object> formData, String formDataBoundary) {
+            this.formData = formData;
+            StringBuilder paramStrBuilder = new StringBuilder();
+            boundary = "------" + formDataBoundary;
+            formData.forEach((k, v) -> {
+                if (v instanceof FileInfo) {
+                    fileInfoLinkedHashMap.put(k, (FileInfo) v);
+                } else if (v instanceof FileInfo[]) {
+                    throw new RuntimeException("暂未处理多文件上传");
+                } else {
+                    if (needN) {
+                        paramStrBuilder.append("\n");
+                    }
+                    paramStrBuilder.append(boundary).append("\n")
+                            .append(String.format("Content-Disposition: form-data; name=\"%s\"", k))
+                            .append("\r\n")
+                            .append(v == null ? "" : v.toString());
+                    needN = true;
+                }
+            });
+            if (paramStrBuilder.length() > 0) {
+                paramsBytes = paramStrBuilder.toString().getBytes(StandardCharsets.UTF_8);
+            }
+            lastBytes = (boundary + "--").getBytes(StandardCharsets.UTF_8);
+        }
+
+        private Map<String, Object> formData;
+
+        @Override
+        public int read() throws IOException {
+            int res = -1;
+            if (paramsBytesIndex < paramsBytes.length) {
+                return paramsBytes[paramsBytesIndex++];
+            } else if (tmpFileHeaderIndex < tmpFileHeader.length) {
+                return tmpFileHeader[tmpFileHeaderIndex];
+            } else if (tmpInputStream != null && (res = tmpInputStream.read()) >= 0 ){
+                return res;
+            } else if (fileInfoLinkedHashMap.size() > 0) {
+                String key = fileInfoLinkedHashMap.keySet().iterator().next();
+                FileInfo fileInfo = fileInfoLinkedHashMap.remove(key);
+                Object data = fileInfo.getData();
+                String fileName = fileInfo.getFileName();
+                StringBuilder header = new StringBuilder();
+                if (needN) {
+                    header.append("\n");
+                }
+                header.append(boundary).append("\n")
+                        .append(String.format("Content-Disposition: form-data; name=\"%s\"; filename=\"%s\"", key, fileName)).append("\n")
+                        .append("Content-Type: application/octet-stream")
+                        .append("\r\n");
+                tmpFileHeader = header.toString().getBytes(StandardCharsets.UTF_8);
+                tmpFileHeaderIndex = 0;
+                if (data instanceof File file) {
+                    //文件
+                    tmpInputStream = new FileInputStream(file);
+                } else if (data instanceof String str) {
+                    //文件路径
+                    tmpInputStream = new FileInputStream(str);
+                } else if (data.getClass() == byte[].class) {
+                    //文件的字节
+                    byte[] bytes = (byte[]) data;
+                    tmpInputStream = new ByteArrayInputStream(bytes);
+                } else if (InputStream.class.isAssignableFrom(data.getClass())) {
+                    //输入流
+                    tmpInputStream = (InputStream) data;
+                } else {
+                    throw new UnsupportedOperationException(MessageFormat.format("不支持的文件格式：[{0}]", data.getClass()));
+                }
+                return tmpFileHeader[tmpFileHeaderIndex++];
+            } else if (lastBytesIndex < lastBytes.length){
+                // 结尾
+                return lastBytes[lastBytesIndex++];
+            }
+            return -1;
         }
     }
+
+//    private void handleFileInfo(String k, FileInfo fi, MultipartEntityBuilder builder, String multipartFormDataBoundary) {
+//        Object data = fi.getData();
+//        ContentType contentType = ContentType.create("application/octet-stream", StandardCharsets.UTF_8);
+//        if (data instanceof File) {
+//            //文件
+//            builder.addPart(k, new FileBody((File) data, contentType, fi.getFileName()))
+//                    .setBoundary(multipartFormDataBoundary);
+//        } else if (data instanceof String) {
+//            //文件路径
+//            builder.addPart(k, new FileBody(new File((String) data), contentType, fi.getFileName()))
+//                    .setBoundary(multipartFormDataBoundary);
+//        } else if (data.getClass() == byte[].class) {
+//            //文件的字节
+//            builder.addBinaryBody(k, (byte[]) data, contentType, fi.getFileName());
+//        } else if (InputStream.class.isAssignableFrom(data.getClass())) {
+//            //输入流
+//            builder.addBinaryBody(k, (InputStream) data, contentType, fi.getFileName());
+//        } else {
+//            throw new UnsupportedOperationException(MessageFormat.format("不支持的文件格式：[{0}]", data.getClass()));
+//        }
+//    }
 
     /**
      * 文件格式的封装，也支持以FileInfo[]的形式以一个key上传多个文件
@@ -1437,4 +1563,5 @@ public class CustomHttpClient {
             this.defaultContentType = defaultContentType;
         }
     }
+
 }

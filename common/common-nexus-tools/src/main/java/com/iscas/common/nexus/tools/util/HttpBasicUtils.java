@@ -1,6 +1,7 @@
 package com.iscas.common.nexus.tools.util;
 
-import org.apache.commons.codec.binary.Base64;
+
+import java.util.Base64;
 
 /**
  * @author zhuquanwen
@@ -12,7 +13,7 @@ public class HttpBasicUtils {
 
     public static String createAuthorizationVal(String username, String pwd) {
         String authStr = username + ":" + pwd;
-        byte[] authEncBytes = Base64.encodeBase64(authStr.getBytes());
+        byte[] authEncBytes = Base64.getEncoder().encode(authStr.getBytes());
         return "Basic " + new String(authEncBytes);
     }
 

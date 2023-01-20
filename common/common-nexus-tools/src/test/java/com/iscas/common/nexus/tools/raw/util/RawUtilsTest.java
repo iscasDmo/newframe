@@ -63,11 +63,13 @@ class RawUtilsTest {
     }
 
     @Test
-    void uploadFile() throws IOException, InterruptedException {
-        try (InputStream is = Files.newInputStream(Path.of(URI.create("file:/d:/tmp/test.zip")))) {
-            RawUtils.uploadFile("http://172.16.10.190:8081", "raw-hosted", "admin", "admin123",
-                    "/root", 120000, is, "test.zip");
+    void uploadFile() throws IOException, InterruptedException, NexusException {
+        try (InputStream is = Files.newInputStream(Path.of(URI.create("file:/d:/测试目录.pdf")))) {
+            RawUtils.uploadFile("http://localhost:8081", "raw-hosted", "admin", "admin123",
+                    "/root", 120000, is, "test2.pdf");
         }
     }
+
+
 
 }
