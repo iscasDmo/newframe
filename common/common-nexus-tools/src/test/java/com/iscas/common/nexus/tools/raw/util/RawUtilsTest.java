@@ -4,7 +4,6 @@ import com.iscas.common.nexus.tools.exception.NexusException;
 import com.iscas.common.nexus.tools.raw.model.FileInfo;
 import org.junit.jupiter.api.Test;
 
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -22,7 +21,7 @@ class RawUtilsTest {
 
     @Test
     void getFileInfo() throws IOException, InterruptedException, NexusException {
-        List<FileInfo> fileInfos = RawUtils.getFileInfo("http://172.16.10.190:8081", "raw-public", "/root");
+        List<FileInfo> fileInfos = RawUtils.getFileInfo("http://localhost:8081", "raw-public", "/");
         fileInfos.forEach(System.out::println);
     }
 
@@ -66,8 +65,13 @@ class RawUtilsTest {
     void uploadFile() throws IOException, InterruptedException, NexusException {
         try (InputStream is = Files.newInputStream(Path.of(URI.create("file:/d:/测试目录.pdf")))) {
             RawUtils.uploadFile("http://localhost:8081", "raw-hosted", "admin", "admin123",
-                    "/root", 120000, is, "test2.pdf");
+                    "/root", is, "test2.pdf");
         }
+    }
+
+    @Test
+    void deleteFile() throws IOException, InterruptedException, NexusException {
+        RawUtils.deleteFile("http://localhost:8081", "admin", "admin123", "cmF3LWhvc3RlZDoxYTY4NzRkMzFiYTg0NjgxMjRiOTA4NWQ1NmVhNmQzZA", 10000);
     }
 
 

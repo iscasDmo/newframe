@@ -1,14 +1,12 @@
 package com.iscas.common.nexus.tools.raw.util;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.iscas.common.nexus.tools.CustomHttpClient;
 import com.iscas.common.nexus.tools.OkHttpCustomClient;
 import com.iscas.common.nexus.tools.OkHttpProps;
 import com.iscas.common.nexus.tools.exception.NexusException;
 import com.iscas.common.nexus.tools.raw.model.FileInfo;
-import com.iscas.common.nexus.tools.util.CollectionUtils;
-import com.iscas.common.nexus.tools.util.HttpBasicUtils;
-import com.iscas.common.nexus.tools.util.LocalDateTimeUtils;
-import com.iscas.common.nexus.tools.util.StringUtils;
+import com.iscas.common.nexus.tools.util.*;
 import okhttp3.Response;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -19,6 +17,7 @@ import java.io.*;
 import java.net.http.HttpResponse;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -30,7 +29,6 @@ import java.util.zip.ZipOutputStream;
  * @date 2023/1/19 9:14
  */
 public class RawUtils {
-
 
 
     private static class CustomHttpClientHolder {
@@ -67,8 +65,28 @@ public class RawUtils {
         if (StringUtils.isBlank(html)) {
             throw new NexusException(String.format("未能从请求:%s获取返回结果", url));
         }
-        return parseHtml(html, path);
+        List<FileInfo> fileInfos = parseHtml(html, path);
+
+        // 获取ID
+        String getUrl = nexusAddress + "/service/rest/v1/search?repository=%s";
+        getUrl = String.format(getUrl, repoName);
+        if (path != null) {
+            getUrl = getUrl + "&group=" + path;
+        }
+        List<Map<String, Object>> infos = new ArrayList<>();
+        getInfo(getUrl, null, infos);
+        Map<String, String> nameIdMap = infos.stream().collect(Collectors.toMap(info ->
+                        ("/" + info.get("name")).replaceAll("//+", "/"),
+                info -> (String) info.get("id")));
+        if (nameIdMap != null && fileInfos != null) {
+            for (FileInfo fileInfo : fileInfos) {
+                String key = fileInfo.getPath().replaceAll("//+", "/");
+                fileInfo.setId(nameIdMap.get(key));
+            }
+        }
+        return fileInfos;
     }
+
 
     /**
      * 下载文件
@@ -167,13 +185,16 @@ public class RawUtils {
     /**
      * 上传文件
      *
-     * @param path     文件路径
-     * @param timeout  超时时间
-     * @param is       输入流
-     * @param fileName 文件名
+     * @param nexusAddress 地址
+     * @param repoName     库名
+     * @param username     用户名
+     * @param pwd          密码
+     * @param path         文件路径
+     * @param is           输入流
+     * @param fileName     文件名
      * @date 2023/1/19
      */
-    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
+    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
         String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
         OkHttpCustomClient.UploadInfo<InputStream> uploadInfo = new OkHttpCustomClient.UploadInfo<>();
         uploadInfo.setData(is);
@@ -190,6 +211,27 @@ public class RawUtils {
         }
     }
 
+    /**
+     * 上传文件
+     *
+     * @param nexusAddress 地址
+     * @param username     用户名
+     * @param pwd          密码
+     * @param fileId       文件ID
+     * @param timeout 超时时间
+     * @date 2023/1/19
+     */
+    public static void deleteFile(String nexusAddress, String username, String pwd, String fileId, long timeout) throws IOException, InterruptedException, NexusException {
+        String url = nexusAddress + "/service/rest/v1/components/" + fileId;
+        String authorizationVal = HttpBasicUtils.createAuthorizationVal(username, pwd);
+        HttpResponse<String> response = getHttpClient().doDeleteResponse(url, new HashMap<>() {{
+            put("Authorization", authorizationVal);
+        }}, timeout, String.class);
+        int code = response.statusCode();
+        if (code < 200 || code >= 300) {
+            throw new NexusException(response.body());
+        }
+    }
 
 
 //    /**
@@ -260,7 +302,8 @@ public class RawUtils {
                         fileInfo.setType("file");
 
                         // 文件最后修改时间
-                        getTextAndSet(tds.get(1), s -> fileInfo.setLastModified(LocalDateTimeUtils.dateToLocalDateTime(new Date(s))));
+                        // todo 日期修改时间 格式可能会出现  “星期五 一月 20 13:12:20 CST 2023”
+//                        getTextAndSet(tds.get(1), s -> fileInfo.setLastModified(LocalDateTimeUtils.dateToLocalDateTime(new Date(s))));
                         // 文件大小
                         getTextAndSet(tds.get(2), s -> fileInfo.setSize(Long.parseLong(s)));
                     } else {
@@ -377,6 +420,25 @@ public class RawUtils {
                         compress(nexusAddress, repoName, entryName, false, subPath, timeout, zos);
                     }
                 }
+            }
+        }
+    }
+
+    private static void getInfo(String getUrl, String continuationToken, List<Map<String, Object>> infos) throws IOException, InterruptedException {
+        if (StringUtils.isNotBlank(continuationToken)) {
+            getUrl += "&continuationToken=" + continuationToken;
+        }
+        String s = getHttpClient().doGet(getUrl);
+        Map<String, Object> map = JsonUtils.fromJson(s, new TypeReference<Map<String, Object>>() {
+        });
+        if (map != null) {
+            List<Map<String, Object>> items = (List<Map<String, Object>>) map.get("items");
+            if (CollectionUtils.isNotEmpty(items)) {
+                infos.addAll(items);
+            }
+            continuationToken = (String) map.get("continuationToken");
+            if (StringUtils.isNotBlank(continuationToken)) {
+                getInfo(getUrl, continuationToken, infos);
             }
         }
     }

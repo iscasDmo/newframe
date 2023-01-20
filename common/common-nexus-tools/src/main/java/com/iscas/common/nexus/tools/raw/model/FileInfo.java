@@ -13,6 +13,11 @@ import java.time.LocalDateTime;
 public class FileInfo {
 
     /**
+     * ID
+     * */
+    private String id;
+
+    /**
      * 文件名称
      * */
     private String name;
