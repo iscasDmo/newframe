@@ -13,6 +13,7 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import java.io.*;
+import java.net.http.HttpResponse;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
@@ -159,14 +160,17 @@ public class RawUtils {
      * @param fileName      文件名
      * @date 2023/1/19
      */
-    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException {
+    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, long timeout, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
         String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
         Map<String, Object> formData = new HashMap<>();
         formData.put("raw.directory", path);
         formData.put("raw.asset1", is);
         formData.put("raw.asset1,fileName", fileName);
-        String s = getHttpClient().doUpload(uploadUrl, createHttpBasicHeader(username, pwd), formData, timeout, String.class);
-        System.out.println(s);
+        HttpResponse<String> response = getHttpClient().doUploadResponse(uploadUrl, createHttpBasicHeader(username, pwd), formData, timeout, String.class);
+        int code = response.statusCode();
+        if (code < 200 || code >= 300) {
+            throw new NexusException(response.body());
+        }
     }
 
     private static Map<String, String> createHttpBasicHeader(String username, String pwd) {
