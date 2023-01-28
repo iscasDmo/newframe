@@ -53,7 +53,7 @@ public class RawUtils {
     /**
      * 获取某个路径下的文件清单
      *
-     * @param nexusAddress 服务地，例如：http://172.16.10.190:8081
+     * @param nexusAddress 服务地，例如：{@link <a href="http://172.16.10.190:8081">...</a>}
      * @param repoName     仓库名字
      * @param path         地址
      * @return java.util.List<com.iscas.common.nexus.tools.raw.model.FileInfo>
@@ -78,11 +78,9 @@ public class RawUtils {
         Map<String, String> nameIdMap = infos.stream().collect(Collectors.toMap(info ->
                         ("/" + info.get("name")).replaceAll("//+", "/"),
                 info -> (String) info.get("id")));
-        if (nameIdMap != null && fileInfos != null) {
-            for (FileInfo fileInfo : fileInfos) {
-                String key = fileInfo.getPath().replaceAll("//+", "/");
-                fileInfo.setId(nameIdMap.get(key));
-            }
+        for (FileInfo fileInfo : fileInfos) {
+            String key = fileInfo.getPath().replaceAll("//+", "/");
+            fileInfo.setId(nameIdMap.get(key));
         }
         return fileInfos;
     }
@@ -97,8 +95,9 @@ public class RawUtils {
      * @date 2023/1/19
      */
     public static void downloadFile(String nexusAddress, String repoName, String path, long timeout, OutputStream os) throws IOException, InterruptedException {
-        InputStream is = getHttpClient().doGet(createDownloadFileUrl(nexusAddress, repoName, path), new HashMap<>(0), timeout, InputStream.class);
-        is.transferTo(os);
+        try (InputStream is = getHttpClient().doGet(createDownloadFileUrl(nexusAddress, repoName, path), new HashMap<>(0), timeout, InputStream.class)) {
+            is.transferTo(os);
+        }
     }
 
     /**
@@ -194,20 +193,21 @@ public class RawUtils {
      * @param fileName     文件名
      * @date 2023/1/19
      */
-    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, InputStream is, String fileName) throws IOException, InterruptedException, NexusException {
+    public static void uploadFile(String nexusAddress, String repoName, String username, String pwd, String path, InputStream is, String fileName) throws IOException, NexusException {
         String uploadUrl = nexusAddress + "/service/rest/v1/components?repository=" + repoName;
         OkHttpCustomClient.UploadInfo<InputStream> uploadInfo = new OkHttpCustomClient.UploadInfo<>();
         uploadInfo.setData(is);
         uploadInfo.setFileName(fileName);
         uploadInfo.setFormKey("raw.asset1");
-        Response response = getOkHttpClient().doUploadWithRes(uploadUrl, createHttpBasicHeader(username, pwd),
+        try (Response response = getOkHttpClient().doUploadWithRes(uploadUrl, createHttpBasicHeader(username, pwd),
                 List.of(uploadInfo), new HashMap<>() {{
                     put("raw.asset1.filename", fileName);
                     put("raw.directory", path);
-                }});
-        int code = response.code();
-        if (code < 200 || code >= 300) {
-            throw new NexusException(response.body().string());
+                }})) {
+            int code = response.code();
+            if (code < 200 || code >= 300) {
+                throw new NexusException(response.body() == null ? "null" : response.body().string());
+            }
         }
     }
 
@@ -218,7 +218,7 @@ public class RawUtils {
      * @param username     用户名
      * @param pwd          密码
      * @param fileId       文件ID
-     * @param timeout 超时时间
+     * @param timeout      超时时间
      * @date 2023/1/19
      */
     public static void deleteFile(String nexusAddress, String username, String pwd, String fileId, long timeout) throws IOException, InterruptedException, NexusException {
@@ -275,6 +275,7 @@ public class RawUtils {
         // 使用jsoup解析
         List<FileInfo> fileInfos = new ArrayList<>();
         Document document = Jsoup.parse(html);
+        //noinspection ConstantValue
         if (document == null) {
             throw new NexusException("解析html出错");
         }
@@ -297,6 +298,7 @@ public class RawUtils {
                 Elements aElements = nameElement.getElementsByTag("a");
                 if (CollectionUtils.isNotEmpty(aElements)) {
                     String href = aElements.get(0).attr("href");
+                    //noinspection ConstantValue
                     if (Objects.nonNull(href) && (href.startsWith("http:") || href.startsWith("https:"))) {
                         // 文件类型
                         fileInfo.setType("file");
@@ -336,9 +338,7 @@ public class RawUtils {
             Elements as = td.getElementsByTag("a");
             if (CollectionUtils.isNotEmpty(as) && as.get(0).hasAttr("href")) {
                 String href = as.get(0).attr("href");
-                if (StringUtils.isNotBlank(href) && href.startsWith("../")) {
-                    return true;
-                }
+                return StringUtils.isNotBlank(href) && href.startsWith("../");
             }
         }
         return false;
@@ -356,6 +356,7 @@ public class RawUtils {
         if (Objects.isNull(file)) {
             file = new File(targetDir);
             if (!file.exists()) {
+                //noinspection ResultOfMethodCallIgnored
                 file.mkdirs();
             }
         }
@@ -371,6 +372,7 @@ public class RawUtils {
                     if (!subFile.exists()) {
                         File parentFile = subFile.getParentFile();
                         if (!parentFile.exists()) {
+                            //noinspection ResultOfMethodCallIgnored
                             parentFile.mkdirs();
                         }
                     }
@@ -380,6 +382,7 @@ public class RawUtils {
                 } else if (Objects.equals("dir", type)) {
                     // 创建文件夹
                     if (!subFile.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
                         subFile.mkdirs();
                     }
                     // 递归下载下一层的文件或文件夹
@@ -391,7 +394,7 @@ public class RawUtils {
 
     private static void compress(String nexusAddress, String repoName, String dir, boolean isFile, String path, long timeout, ZipOutputStream zos) throws IOException, InterruptedException, NexusException {
         if (Objects.isNull(dir) && !Objects.equals("/", path)) {
-            dir = path.substring(path.lastIndexOf("/") + 1);
+            dir = Objects.requireNonNull(path).substring(path.lastIndexOf("/") + 1);
             if (isFile) {
                 zos.putNextEntry(new ZipEntry(dir));
                 // 下载并写入文件
@@ -432,7 +435,7 @@ public class RawUtils {
         Map<String, Object> map = JsonUtils.fromJson(s, new TypeReference<Map<String, Object>>() {
         });
         if (map != null) {
-            List<Map<String, Object>> items = (List<Map<String, Object>>) map.get("items");
+            @SuppressWarnings("unchecked") List<Map<String, Object>> items = (List<Map<String, Object>>) map.get("items");
             if (CollectionUtils.isNotEmpty(items)) {
                 infos.addAll(items);
             }
