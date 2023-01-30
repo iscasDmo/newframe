@@ -38,6 +38,7 @@ import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.statement.select.SelectExpressionItem;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.jdbc.ScriptRunner;
+import org.apache.ibatis.logging.stdout.StdOutImpl;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.ibatis.type.JdbcType;
@@ -377,6 +378,7 @@ public class DruidConfiguration implements EnvironmentAware {
         configuration.setMapUnderscoreToCamelCase(mapUnderscoreToCamelCase);
         configuration.setCacheEnabled(false);
         configuration.setDefaultEnumTypeHandler(defaultEnumTypeHandler);
+//        configuration.setLogImpl(StdOutImpl.class);
         // 添加此配置，防止update xx  set x = null 报错
         configuration.setJdbcTypeForNull(JdbcType.NULL);
         factory.setConfiguration(configuration);
