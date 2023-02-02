@@ -1,6 +1,8 @@
 package com.iscas.base.biz.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.iscas.common.web.tools.json.JsonUtils;
+import lombok.Data;
 import org.junit.Test;
 
 import java.io.IOException;
@@ -42,4 +44,5 @@ public class JacksonTest {
         System.out.println(mapper.writeValueAsString(obj));
         System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(obj));
     }
+
 }

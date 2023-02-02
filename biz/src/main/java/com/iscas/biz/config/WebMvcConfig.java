@@ -1,6 +1,6 @@
 package com.iscas.biz.config;
 
-import com.iscas.biz.annotation.ApiV1RestController;
+import com.iscas.biz.annotation.api.ApiV1RestController;
 import com.iscas.biz.config.log.AccessLogInterceptor;
 import com.iscas.biz.property.ApiPrefix;
 import org.springframework.beans.factory.annotation.Autowired;
