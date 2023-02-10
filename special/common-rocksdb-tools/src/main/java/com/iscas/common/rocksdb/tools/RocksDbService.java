@@ -75,6 +75,7 @@ public class RocksDbService {
         } else {
             columnFamilyHandle = columnFamilyHandleMap.get(cfName);
         }
+
         return columnFamilyHandle;
     }
 

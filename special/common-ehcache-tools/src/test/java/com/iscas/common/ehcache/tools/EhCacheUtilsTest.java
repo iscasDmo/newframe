@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.net.MalformedURLException;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -44,5 +45,29 @@ public class EhCacheUtilsTest {
         EhCacheUtils.remove("myCache3", "key", String.class);
         System.out.println(EhCacheUtils.get("myCache3", "key", String.class));
 
+    }
+
+    @Test
+    public void testCache3() {
+        EhCacheUtils.put("myCache3", "key", "value");
+        System.out.println(EhCacheUtils.get("myCache3", "key", String.class));
+        try {
+            TimeUnit.SECONDS.sleep(5);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        EhCacheUtils.put("myCache3", "key2", "value2");
+        System.out.println(EhCacheUtils.get("myCache3", "key2", String.class));
+
+        while (true) {
+            System.out.println(EhCacheUtils.get("myCache3", "key", String.class));
+
+            System.out.println(EhCacheUtils.get("myCache3", "key2", String.class));
+            try {
+                TimeUnit.SECONDS.sleep(1);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

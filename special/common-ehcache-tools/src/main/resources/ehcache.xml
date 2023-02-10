@@ -39,7 +39,14 @@
     <cache alias="myCache3" uses-template="defaultCache">
         <!--缓存到期配置-->
         <expiry>
-            <tti unit="seconds">10</tti>   <!--使用 TTI(time to idle) 策略-->
+            <tti unit="seconds">10</tti>   <!--使用 TTI(time to idle) 策略， 缓存创建以后，最后一次访问缓存的日期至失效之时的时间间隔10秒；-->
+        </expiry>
+    </cache>
+
+    <cache alias="myCache4" uses-template="defaultCache">
+        <!--缓存到期配置-->
+        <expiry>
+            <ttl unit="seconds">10</ttl>   <!--使用 TTI(time to live) 策略, 缓存自创建日期起至失效时的间隔时间10秒；-->
         </expiry>
     </cache>
 </config>
