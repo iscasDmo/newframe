@@ -77,6 +77,7 @@ public class QuartzSchedulerConfig {
         assert quartzDatasource != null;
         beanFactory.registerSingleton("quartzDatasource", quartzDatasource);
 
+
         // 设置数据源
         schedulerFactoryBean.setDataSource(quartzDatasource);
         // 设置上下文spring bean name
