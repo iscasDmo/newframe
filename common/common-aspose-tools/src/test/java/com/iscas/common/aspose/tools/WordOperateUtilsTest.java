@@ -143,4 +143,15 @@ class WordOperateUtilsTest {
         WordOperateUtils.copyCell(0, 0, "C:\\Users\\Administrator\\Desktop\\三亚测试\\xxx.docx",
                 "C:\\Users\\Administrator\\Desktop\\三亚测试\\yyy.docx", 21, 4 , 3, 5, 4);
     }
+
+    /**
+     * 生成目录
+     * */
+    @Test
+    public void insertCatalogue() throws Exception {
+        LicenseUtils.initWordsLicense();
+        Document doc = new Document("C:\\Users\\Administrator\\Documents\\WeChat Files\\zhuquanwen\\FileStorage\\File\\2023-02\\文件合并测试申报书.docx");
+        WordOperateUtils.insertCatalogue(doc);
+        doc.save("d:/test.docx", SaveFormat.DOCX);
+    }
 }

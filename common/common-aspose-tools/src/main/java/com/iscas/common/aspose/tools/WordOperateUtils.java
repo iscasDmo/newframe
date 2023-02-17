@@ -444,4 +444,45 @@ public class WordOperateUtils {
             }
         }
     }
+
+    /**
+     * 生成目录
+     * */
+    public static void insertCatalogue(Document doc) throws Exception {
+        DocumentBuilder builder = new DocumentBuilder(doc);
+        doc.getFirstSection().getBody().prependChild(new Paragraph(doc));
+        builder.moveToDocumentStart();
+        //设置目录的格式
+        //“目录”两个字居中显示、加粗、搜宋体
+        builder.getCurrentParagraph().getParagraphFormat().setAlignment(ParagraphAlignment.CENTER);
+        builder.setBold(true);
+        builder.getFont().setName("宋体");
+        builder.writeln("目录");
+        //清清除所有样式设置
+        builder.getParagraphFormat().clearFormatting();
+
+        //目录居左
+        builder.getParagraphFormat().setAlignment(ParagraphAlignment.LEFT);
+        //插入目录，这是固定的
+        builder.insertTableOfContents("\\o \"1-3\" \\h \\z \\u");
+        builder.insertBreak(BreakType.PAGE_BREAK);
+        doc.updateFields();// 更新域
+
+        //TOC_1：一级目录 TOC_2：二级目录 。。。
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_1).getFont().setSize(12);
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_1).getFont().setBold(true);
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_1).getFont().setName("微软雅黑");
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_1).getParagraphFormat().setLineSpacing(12);
+
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_2).getFont().setSize(10.5);
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_2).getFont().setName("微软雅黑");
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_2).getParagraphFormat().setLineSpacing(10.5);
+
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_3).getFont().setSize(9);
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_3).getFont().setName("微软雅黑");
+        doc.getStyles().getByStyleIdentifier(StyleIdentifier.TOC_3).getParagraphFormat().setLineSpacing(9);
+
+        // 目录字体样式变更后再次更新域
+        doc.updateFields();
+    }
 }
