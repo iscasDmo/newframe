@@ -154,13 +154,13 @@ public class TableOperateUtils {
                     if (ArrayUtils.isNotEmpty(rule.getMustIn())) {
                         // 值必须在数组中
                         if (Objects.isNull(value) || !ArrayUtils.contains(rule.getMustIn(), value.toString())) {
-                            throw Exceptions.formatValidDataException("[" + tableField.getHeader() + "]值必须在:[{}]中", Arrays.toString(rule.getMustIn()));
+                            throw Exceptions.formatValidDataException("[" + tableField.getHeader() + "]值必须在:{}中", Arrays.toString(rule.getMustIn()));
                         }
                     }
                     if (ArrayUtils.isNotEmpty(rule.getMustNotIn())) {
                         // 值必须不在数组中
                         if (Objects.nonNull(value) && ArrayUtils.contains(rule.getMustNotIn(), value.toString())) {
-                            throw Exceptions.formatValidDataException("[" + tableField.getHeader() + "]值必须不在:[{}]中", Arrays.toString(rule.getMustIn()));
+                            throw Exceptions.formatValidDataException("[" + tableField.getHeader() + "]值必须不在:{}中", Arrays.toString(rule.getMustIn()));
                         }
                     }
                     if (rule.getHighVal() != null && !ObjectUtils.isEmpty(value)) {
