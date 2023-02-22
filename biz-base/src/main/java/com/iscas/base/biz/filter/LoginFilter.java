@@ -10,6 +10,7 @@ import com.iscas.base.biz.service.AbstractAuthService;
 import com.iscas.base.biz.service.IAuthCacheService;
 import com.iscas.base.biz.util.AuthContextHolder;
 import com.iscas.base.biz.util.AuthUtils;
+import com.iscas.base.biz.util.CacheUtils;
 import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.exception.Exceptions;
 import com.iscas.templet.exception.ValidTokenException;
@@ -98,7 +99,8 @@ public class LoginFilter extends OncePerRequestFilter implements Constants {
                 }
                 authContext.setToken(token);
                 IAuthCacheService authCacheService = SpringUtils.getApplicationContext().getBean(IAuthCacheService.class);
-                if (authCacheService.get(token, Constants.AUTH_CACHE) == null) {
+//                if (authCacheService.get(token, Constants.AUTH_CACHE) == null) {
+                if (CacheUtils.getCache(Constants.AUTH_CACHE, token, String.class) == null) {
                     throw Exceptions.authenticationRuntimeException("身份认证信息有误", "token有误或已被注销");
                 }
                 //如果token不为null,校验token

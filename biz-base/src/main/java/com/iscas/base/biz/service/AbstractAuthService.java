@@ -37,7 +37,8 @@ public abstract class AbstractAuthService implements Constants {
 
     public void invalidToken(HttpServletRequest request) {
         String token = AuthUtils.getToken(request);
-        SpringUtils.getBean(IAuthCacheService.class).remove(token, Constants.AUTH_CACHE);
+//        SpringUtils.getBean(IAuthCacheService.class).remove(token, Constants.AUTH_CACHE);
+       CacheUtils.evictCache(Constants.AUTH_CACHE, token);
         request.getSession().invalidate();
     }
 
@@ -55,9 +56,5 @@ public abstract class AbstractAuthService implements Constants {
         } catch (Exception e) {
             throw Exceptions.validTokenException("token 校验失败", e.getMessage(), e);
         }
-
     }
-
-
-
 }

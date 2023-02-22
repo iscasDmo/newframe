@@ -10,9 +10,10 @@ package com.iscas.base.biz.service;
  */
 @SuppressWarnings("AlibabaAbstractMethodOrInterfaceMethodMustUseJavadoc")
 public interface IAuthCacheService {
-    void remove(String key, String cacheKey);
-    void set(String key, Object value, String cacheKey, int ttl);
-    Object get(String key, String cacheKey);
+//    void remove(String key, String cacheKey);
+//    void set(String key, Object value, String cacheKey, int ttl);
+//    void set(String key, Object value, String cacheKey);
+//    Object get(String key, String cacheKey);
 
     void rpush(String key, String value, String cacheKey);
 
@@ -23,6 +24,6 @@ public interface IAuthCacheService {
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     boolean listContains(String key, String value, String cacheKey);
 
-    String createCodeAndPut(String secretKey);
+//    String createCodeAndPut(String secretKey);
 
 }
