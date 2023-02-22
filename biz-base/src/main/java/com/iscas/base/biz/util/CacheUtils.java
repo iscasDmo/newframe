@@ -50,7 +50,6 @@ public class CacheUtils {
      */
     public static void evictCache(String cacheName, Collection cacheKeys) {
         Cache cache = getCacheManager().getCache(cacheName);
-//        Optional.ofNullable(cache).flatMap(a -> Optional.ofNullable(cacheKeys)).ifPresent(keys -> keys.forEach(cache::evict));
         Optional.ofNullable(cache).flatMap(a -> Optional.ofNullable(cacheKeys)).ifPresent(keys -> keys.forEach(cache::evict));
     }
 

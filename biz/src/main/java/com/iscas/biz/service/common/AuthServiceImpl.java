@@ -169,7 +169,7 @@ public class AuthServiceImpl extends AbstractAuthService {
             throw Exceptions.loginException("未获得加密码，拒绝登录");
         }
 //        authCacheService.remove(uuid, Constants.LOGIN_CACHE);
-        CacheUtils.evictCache(Constants.LOGIN_CACHE, uuid);
+        CacheUtils.evictCache(Constants.CAPTCHA_CACHE, uuid);
         try {
             username = Objects.requireNonNull(AesUtils.aesDecrypt(username, secretKey)).trim();
             pwd = Objects.requireNonNull(AesUtils.aesDecrypt(pwd, secretKey)).trim();

@@ -114,7 +114,7 @@ public class LoginFilter extends OncePerRequestFilter implements Constants {
                 } catch (ValidTokenException e) {
                     throw Exceptions.authenticationRuntimeException("校验身份信息出错", "校验token出错");
                 }
-                if (!authCacheService.listContains("user-token:" + username, token, Constants.LOGIN_CACHE)) {
+                if (!authCacheService.listContains("user-token:" + username, token)) {
                     throw Exceptions.authenticationRuntimeException("身份认证信息有误", "token已失效");
                 }
 

@@ -150,7 +150,7 @@ public class JWTUtils {
         IAuthCacheService authCacheService = SpringUtils.getApplicationContext().getBean(IAuthCacheService.class);
 
         //修改为支持用户多会话模式
-        if (!authCacheService.listContains(Constants.KEY_USER_TOKEN + username, token, Constants.LOGIN_CACHE)) {
+        if (!authCacheService.listContains(Constants.KEY_USER_TOKEN + username, token)) {
             throw Exceptions.authenticationRuntimeException("身份认证信息有误", "token有误或已被注销");
         }
 

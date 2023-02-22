@@ -21,8 +21,7 @@ public interface IAuthCacheService {
 
     int llen(String key, String cacheKey);
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    boolean listContains(String key, String value, String cacheKey);
+    boolean listContains(String key, String value);
 
 //    String createCodeAndPut(String secretKey);
 

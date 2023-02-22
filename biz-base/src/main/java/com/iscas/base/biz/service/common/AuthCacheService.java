@@ -134,7 +134,7 @@ public class AuthCacheService implements IAuthCacheService {
     }
 
     @Override
-    public boolean listContains(String key, String value, String cacheKey) {
+    public boolean listContains(String key, String value) {
         if (!isRedisCacheManager()) {
             return Optional.ofNullable(jdkList.get(key)).map(list -> list.contains(value)).orElse(false);
         } else {
