@@ -262,6 +262,7 @@ subprojects {
             dependency "jakarta.el:jakarta.el-api:${jakartaElAapiVersion}"
             dependency "org.glassfish:jakarta.el:${jakartaElVersion}"
             dependency "javax.validation:validation-api:${javaxValidationVersion}"
+            dependency "org.bouncycastle:bcprov-jdk15on:${bcprovVersion}"
 
 
         }

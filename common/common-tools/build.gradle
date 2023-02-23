@@ -52,6 +52,7 @@ dependencies {
     api "javax.activation:activation:${activationVersion}"
     api 'javax.xml:jaxb-impl'
     api 'javax.xml.bind:jaxb-api'
+    api "org.bouncycastle:bcprov-jdk15on"
 //    api "com.github.liaochong:myexcel:${myexcelVersion}"
 //    api "net.sourceforge.javacsv:javacsv:${javacsvVersion}"
 //    api "e-iceblue:spire.doc.free:${spireDocFreeVersion}"
