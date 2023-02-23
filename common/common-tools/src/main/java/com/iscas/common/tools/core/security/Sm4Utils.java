@@ -142,21 +142,12 @@ public class Sm4Utils {
      * @return 加密的密文.
      */
     public static byte[] encodeBytes(byte[] plainBytes, String sm4Key) throws Exception {
-        byte[] sm4KeyBytes = null;
-        byte[] cipherBytes = null;
-
-        try {
-            // 秘钥位数处理转换.
-            sm4Key = sm4KeyPadding(sm4Key);
-            // base64格式秘钥转换：sm4Key to byte[].
-            sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-            // 使用转换后的原文和秘钥进行加密操作.
-            cipherBytes = encodeCbcPadding(plainBytes, sm4KeyBytes);
-            // 对加密结果使用base64进行编码：cipherBytes to Base64格式.
-        } catch (Exception ex) {
-            cipherBytes = new byte[]{1};
-        }
-        return cipherBytes;
+        // 秘钥位数处理转换.
+        sm4Key = sm4KeyPadding(sm4Key);
+        // base64格式秘钥转换：sm4Key to byte[].
+        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
+        // 使用转换后的原文和秘钥进行加密操作.
+        return encodeCbcPadding(plainBytes, sm4KeyBytes);
     }
 
     /**
@@ -167,20 +158,12 @@ public class Sm4Utils {
      * @return 解密的明文.
      */
     public static byte[] decodeBytes(byte[] cipherBytes, String sm4Key) throws Exception {
-        byte[] keyBts = null;
-        byte[] plainBytes = new byte[0];
-
-        try {
-            // 秘钥位数处理转换.
-            sm4Key = sm4KeyPadding(sm4Key);
-            // base64格式秘钥转换：sm4Key to byte[].
-            keyBts = Base64.getDecoder().decode(sm4Key);
-            // 使用转换后的密文和秘钥进行解密操作
-            plainBytes = decryptCbcPadding(cipherBytes, keyBts);
-        } catch (Exception ex) {
-            plainBytes = new byte[]{0};
-        }
-        return plainBytes;
+        // 秘钥位数处理转换.
+        sm4Key = sm4KeyPadding(sm4Key);
+        // base64格式秘钥转换：sm4Key to byte[].
+        byte[] keyBts = Base64.getDecoder().decode(sm4Key);
+        // 使用转换后的密文和秘钥进行解密操作
+        return decryptCbcPadding(cipherBytes, keyBts);
     }
 
     /**
@@ -192,26 +175,16 @@ public class Sm4Utils {
      * @throws Exception 可能异常.
      */
     private static String encodeByCbc(String plainText, String sm4Key) throws Exception {
-        String cipherText = "";
-        byte[] sm4KeyBytes = null;
-        byte[] plainBytes = null;
-        byte[] cipherBytes = null;
-
-        try {
-            // 秘钥位数处理转换.
-            sm4Key = sm4KeyPadding(sm4Key);
-            // base64格式秘钥转换：sm4Key to byte[].
-            sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-            // String格式原文转换：plainText to byte[].
-            plainBytes = plainText.getBytes(CHARSET_UTF8);
-            // 使用转换后的原文和秘钥进行加密操作.
-            cipherBytes = encodeCbcPadding(plainBytes, sm4KeyBytes);
-            // 对加密结果使用base64进行编码：cipherBytes to Base64格式.
-            cipherText = Base64.getEncoder().encodeToString(cipherBytes);
-        } catch (Exception ex) {
-            cipherText = "";
-        }
-        return cipherText;
+        // 秘钥位数处理转换.
+        sm4Key = sm4KeyPadding(sm4Key);
+        // base64格式秘钥转换：sm4Key to byte[].
+        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
+        // String格式原文转换：plainText to byte[].
+        byte[] plainBytes = plainText.getBytes(CHARSET_UTF8);
+        // 使用转换后的原文和秘钥进行加密操作.
+        byte[] cipherBytes = encodeCbcPadding(plainBytes, sm4KeyBytes);
+        // 对加密结果使用base64进行编码：cipherBytes to Base64格式.
+        return Base64.getEncoder().encodeToString(cipherBytes);
     }
 
     /**
@@ -236,40 +209,28 @@ public class Sm4Utils {
      * @throws Exception 可能异常.
      */
     private static String decodeByCbc(String cipherText, String sm4Key) throws Exception {
-        String plainText = "";
-        byte[] keyBts = null;
-        byte[] cipherBts = null;
-        byte[] plainBytes = new byte[0];
-
-        try {
-            // 秘钥位数处理转换.
-            sm4Key = sm4KeyPadding(sm4Key);
-            // base64格式秘钥转换：sm4Key to byte[].
-            keyBts = Base64.getDecoder().decode(sm4Key);
-            // base64格式密文转换：cipherText to byte[].
-            cipherBts = Base64.getDecoder().decode(cipherText);
-            // 使用转换后的密文和秘钥进行解密操作
-            plainBytes = decryptCbcPadding(cipherBts, keyBts);
-            // 将解密结果转换为字符串：srcData to String.
-            plainText = new String(plainBytes, CHARSET_UTF8);
-        } catch (Exception ex) {
-            plainText = "";
-        }
-        return plainText;
+        // 秘钥位数处理转换.
+        sm4Key = sm4KeyPadding(sm4Key);
+        // base64格式秘钥转换：sm4Key to byte[].
+        byte[] keyBts = Base64.getDecoder().decode(sm4Key);
+        // base64格式密文转换：cipherText to byte[].
+        byte[] cipherBts = Base64.getDecoder().decode(cipherText);
+        // 使用转换后的密文和秘钥进行解密操作
+        byte[] plainBytes = decryptCbcPadding(cipherBts, keyBts);
+        // 将解密结果转换为字符串：srcData to String.
+        return new String(plainBytes, CHARSET_UTF8);
     }
 
     /**
      * SM4算法的CBC模式解密.
      *
      * @param cipherBytes 待加密密文.
-     * @param sm4Key     Base64格式秘钥.
+     * @param sm4Key      Base64格式秘钥.
      * @return 解密后byte[]格式密文.
      * @throws Exception 可能异常.
      */
     private static byte[] decryptCbcPadding(byte[] cipherBytes, byte[] sm4Key) throws Exception {
-        Cipher cipher = null;
-
-        cipher = generateSm4EcbCipher(SM4_NAME_ECB, Cipher.DECRYPT_MODE, sm4Key);
+        Cipher cipher = generateSm4EcbCipher(SM4_NAME_ECB, Cipher.DECRYPT_MODE, sm4Key);
         return cipher.doFinal(cipherBytes);
     }
 
@@ -280,33 +241,28 @@ public class Sm4Utils {
      * @return 补齐或除余后的结果.
      */
     private static String sm4KeyPadding(String sm4Key) {
-        String targetSm4Key = null;
-        byte[] sm4KeyBytes = null;
-        byte[] targetSm4KeyBts = null;
-
-        try {
-            if (null == sm4Key) {
-                targetSm4Key = "";
-                return targetSm4Key;
-            }
-            sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-            // 若Key超长，则除去多余的内容.
-            if (sm4KeyBytes.length > SM4_KEY_LENGTH) {
-                targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
-                System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, SM4_KEY_LENGTH);
-
-            }
-            // 若Key较短，则补齐多余的内容.
-            else if (sm4KeyBytes.length < SM4_KEY_LENGTH) {
-                targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
-                System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, sm4KeyBytes.length);
-                Arrays.fill(targetSm4KeyBts, sm4KeyBytes.length, SM4_KEY_LENGTH, (byte) 1);
-            } else {
-                targetSm4KeyBts = sm4KeyBytes;
-            }
-        } catch (Exception ex) {
-            targetSm4KeyBts = new byte[0];
+        String targetSm4Key;
+        byte[] targetSm4KeyBts;
+        if (null == sm4Key) {
+            targetSm4Key = "";
+            return targetSm4Key;
         }
+        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
+        // 若Key超长，则除去多余的内容.
+        if (sm4KeyBytes.length > SM4_KEY_LENGTH) {
+            targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
+            System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, SM4_KEY_LENGTH);
+
+        }
+        // 若Key较短，则补齐多余的内容.
+        else if (sm4KeyBytes.length < SM4_KEY_LENGTH) {
+            targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
+            System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, sm4KeyBytes.length);
+            Arrays.fill(targetSm4KeyBts, sm4KeyBytes.length, SM4_KEY_LENGTH, (byte) 1);
+        } else {
+            targetSm4KeyBts = sm4KeyBytes;
+        }
+
         // 以Base64格式返回Key.
         return Base64.getEncoder().encodeToString(targetSm4KeyBts);
     }
