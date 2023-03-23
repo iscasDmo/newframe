@@ -73,7 +73,4 @@ class RawUtilsTest {
     void deleteFile() throws IOException, InterruptedException, NexusException {
         RawUtils.deleteFile("http://localhost:8081", "admin", "admin123", "cmF3LWhvc3RlZDoxYTY4NzRkMzFiYTg0NjgxMjRiOTA4NWQ1NmVhNmQzZA", 10000);
     }
-
-
-
 }
