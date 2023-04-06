@@ -18,6 +18,16 @@ public interface Constants {
     String TIME_PATTERN2 = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSSX";
 
     /**
+     * 时间格式化串3
+     * */
+    String TIME_PATTERN3 = "yyyy-MM-dd'T'HH:mm:ss.SSSX";
+
+    /**
+     * 时间格式化串4
+     * */
+    String TIME_PATTERN4 = "yyyy-MM-dd'T'HH:mm:ss.SSSz";
+
+    /**
      * success
      */
     String SUCCESS = "success";
@@ -206,5 +216,82 @@ public interface Constants {
      * activeAt
      * */
     String ACTIVE_AT = "activeAt";
+
+    /**
+     * endsAt
+     * */
+    String ENDS_AT = "endsAt";
+
+    /**
+     * startsAt
+     * */
+    String STARTS_AT = "startsAt";
+
+    /**
+     * fingerprint
+     * */
+    String FINGERPRINT = "fingerprint";
+
+    /**
+     * receivers
+     * */
+    String RECEIVERS = "receivers";
+
+    /**
+     * inhibitedBy
+     * */
+    String INHIBITED_BY = "inhibitedBy";
+
+    /**
+     * silencedBy
+     * */
+    String SILENCE_BY = "silencedBy";
+
+    /**
+     * updatedAt
+     * */
+    String UPDATED_AT = "updatedAt";
+
+    /**
+     * generatorURL
+     * */
+    String GENERATOR_URL = "generatorURL";
+
+    /**
+     * forDuration
+     * */
+    String FOR_DURATION = "forDuration";
+
+    /**
+     * FOR
+     * */
+    String FOR = "for";
+
+    /**
+     * alerting
+     * */
+    String ALERTING = "alerting";
+
+    /**
+     * recording
+     * */
+    String RECORDING = "recording";
+
+    /**
+     * alert
+     * */
+    String ALERT = "alert";
+
+    /**
+     * record
+     * */
+    String RECORD = "record";
+
+    /**
+     * expr
+     * */
+    String EXPR = "expr";
+
+
 
 }

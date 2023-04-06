@@ -43,4 +43,20 @@ public interface ApiPaths {
      * 获取告警规则
      * */
     String GET_RULE = "api/v1/rules";
+
+    /**
+     * 获取活动的告警
+     * */
+    String GET_ACTIVE_ALERT = "api/v1/alerts";
+
+    /**
+     * 获取告警信息
+     * */
+    String GET_ALERT_INFO = "api/v2/alerts";
+
+    /**
+     * 修改告警规则
+     * */
+    String UPDATE_RULE = "api/v1/rules";
+
 }

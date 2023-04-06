@@ -1,14 +1,17 @@
 package com.iscas.common.prometheus.tools.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.iscas.common.prometheus.tools.CustomHttpClient;
 import com.iscas.common.prometheus.tools.constant.ApiPaths;
 import com.iscas.common.prometheus.tools.constant.Constants;
 import com.iscas.common.prometheus.tools.exception.PrometheusException;
 import com.iscas.common.prometheus.tools.model.Annotation;
 import com.iscas.common.prometheus.tools.model.ConnectionCfg;
-import com.iscas.common.prometheus.tools.model.alert.Alert;
-import com.iscas.common.prometheus.tools.model.query.*;
 import com.iscas.common.prometheus.tools.model.Label;
+import com.iscas.common.prometheus.tools.model.alert.Alert;
+import com.iscas.common.prometheus.tools.model.alert.AlertInfo;
+import com.iscas.common.prometheus.tools.model.alert.AlertInfoStatus;
+import com.iscas.common.prometheus.tools.model.query.*;
 import com.iscas.common.prometheus.tools.model.rule.Group;
 import com.iscas.common.prometheus.tools.model.rule.Rule;
 import com.iscas.common.prometheus.tools.model.target.Target;
@@ -153,7 +156,6 @@ public class PrometheusService implements ApiPaths, Constants {
     /**
      * 查询标签的key
      *
-     *
      * @return 标签值
      * @date 2023/3/30
      */
@@ -221,7 +223,7 @@ public class PrometheusService implements ApiPaths, Constants {
         }
         String resBody = response.body();
         if (!Objects.equals(response.statusCode(), 200)) {
-            throw new PrometheusException("prometheus查询标签出错:" + resBody);
+            throw new PrometheusException("prometheus查询目标出错:" + resBody);
         }
         // 解析结果
         Map resultMap = JsonUtils.fromJson(resBody, Map.class);
@@ -248,7 +250,7 @@ public class PrometheusService implements ApiPaths, Constants {
         }
         String resBody = response.body();
         if (!Objects.equals(response.statusCode(), 200)) {
-            throw new PrometheusException("prometheus查询标签出错:" + resBody);
+            throw new PrometheusException("prometheus查询目标出错:" + resBody);
         }
         // 解析结果
         Map resultMap = JsonUtils.fromJson(resBody, Map.class);
@@ -275,7 +277,7 @@ public class PrometheusService implements ApiPaths, Constants {
         }
         String resBody = response.body();
         if (!Objects.equals(response.statusCode(), 200)) {
-            throw new PrometheusException("prometheus查询标签出错:" + resBody);
+            throw new PrometheusException("prometheus查询告警规则出错:" + resBody);
         }
         // 解析结果
         Map resultMap = JsonUtils.fromJson(resBody, Map.class);
@@ -287,8 +289,225 @@ public class PrometheusService implements ApiPaths, Constants {
     }
 
     /**
-     * 解析告警规则
+     * 获取活动的告警
+     *
+     * @return java.util.List<com.iscas.common.prometheus.tools.model.alert.Alert>
+     * @date 2023/4/6
+     */
+    public List<Alert> getActiveAlert() throws PrometheusException {
+        String url = connectionCfg.getPrometheusUrl() + GET_ACTIVE_ALERT;
+        HttpResponse<String> response;
+        try {
+            response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
+        } catch (IOException | InterruptedException e) {
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        }
+        String resBody = response.body();
+        if (!Objects.equals(response.statusCode(), 200)) {
+            throw new PrometheusException("prometheus查询活动告警出错:" + resBody);
+        }
+        // 解析结果
+        Map resultMap = JsonUtils.fromJson(resBody, Map.class);
+        if (!Objects.equals(resultMap.get(STATUS), SUCCESS)) {
+            throw new PrometheusException("prometheus查询指标出错:" + resBody);
+        }
+        Map<String, List<Map<String, Object>>> data = (Map<String, List<Map<String, Object>>>) resultMap.get(DATA);
+        if (Objects.nonNull(data)) {
+            List<Map<String, Object>> alertMaps = data.get(ALERTS);
+            return analysisAlert(alertMaps);
+        }
+        return null;
+    }
+
+    /**
+     * 获取告警信息，从alertManager获取
+     *
+     * @return java.util.List<com.iscas.common.prometheus.tools.model.alert.AlertInfo>
+     * @date 2023/4/6
+     */
+    public List<AlertInfo> getAlertInfo() throws PrometheusException {
+        String url = connectionCfg.getAlertmanagerUrl() + GET_ALERT_INFO;
+        HttpResponse<String> response;
+        try {
+            response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
+        } catch (IOException | InterruptedException e) {
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        }
+        String resBody = response.body();
+        if (!Objects.equals(response.statusCode(), 200)) {
+            throw new PrometheusException("prometheus查询告警信息出错:" + resBody);
+        }
+        // 解析结果
+        List<Map<String, Object>> results = JsonUtils.fromJson(resBody, new TypeReference<List<Map<String, Object>>>(){});
+        if (Objects.nonNull(results)) {
+            return analysisAlertInfo(results);
+        }
+        return null;
+    }
+
+//    /**
+//     * 新增告警规则
+//     *
+//     * @date 2023/4/6
+//     */
+//    public void createRule(List<Group> groups) throws PrometheusException {
+//        String url = connectionCfg.getPrometheusUrl() + UPDATE_RULE;
+//        String groupEditorJsonStr = handleGroupsEditorToJsonStr(groups);
+//        HttpResponse<String> response;
+//        try {
+//            response = httpClient.doPostResponse(url, null, groupEditorJsonStr, connectionCfg.getTimeout(), String.class);
+//        } catch (IOException | InterruptedException e) {
+//            throw new PrometheusException("调用prometheus rest api 出错", e);
+//        }
+//        String resBody = response.body();
+//        if (!Objects.equals(response.statusCode(), 200)) {
+//            throw new PrometheusException("prometheus新增告警规则出错:" + resBody);
+//        }
+//    }
+
+//    /**
+//     * 将告警规则实体转为json字符串
+//     * */
+//    private String handleGroupsEditorToJsonStr(List<Group> groups) throws PrometheusException {
+//        Map<String, Object> resultMap = new HashMap<>();
+//        List<Map<String, Object>> groupMaps = new ArrayList<>();
+//
+//        for (Group group : groups) {
+//            Map<String, Object> groupMap = new HashMap<>();
+//            String name = group.getName();
+//            groupMap.put(NAME, name);
+//            List<Map<String, Object>> ruleList = new ArrayList<>();
+//
+//            List<Rule> rules = group.getRules();
+//            if (Objects.nonNull(rules)) {
+//                for (Rule rule : rules) {
+//                    Map<String, Object> ruleMap = new HashMap<>();
+//
+//                    // 根据不同的类型，设置alert或record参数
+//                    String type = rule.getType();
+//                    if (Objects.equals(ALERTING, type)) {
+//                        ruleMap.put(ALERT, rule.getName());
+//                    } else if (Objects.equals(RECORDING, type)) {
+//                        ruleMap.put(RECORD, rule.getName());
+//                    } else {
+//                        throw new PrometheusException("不支持的告警类型:" + type);
+//                    }
+//
+//                    // expr
+//                    ruleMap.put(EXPR, rule.getQuery());
+//
+//                    // for
+//                    Integer duration = rule.getDuration();
+//                    if (Objects.nonNull(duration)) {
+//                        resultMap.put(FOR, duration + "s");
+//                    }
+//
+//                    // labels
+//                    resultMap.put(LABELS, convertLabel(rule.getLabels()));
+//
+//                    // annotations
+//                    resultMap.put(ANNOTATIONS, convertAnnotation(rule.getAnnotations()));
+//
+//                    ruleList.add(ruleMap);
+//                }
+//            }
+//
+//            groupMap.put(RULES, ruleList);
+//        }
+//
+//        resultMap.put(GROUPS, groupMaps);
+//        return JsonUtils.toJson(resultMap);
+//    }
+
+    private Map<String, String> convertLabel(List<Label> labels) {
+        if (Objects.nonNull(labels)) {
+            Map<String, String> result = new HashMap<>();
+            for (Label label : labels) {
+                result.put(label.getKey(), label.getValue());
+            }
+            return result;
+        }
+        return null;
+    }
+
+    private Map<String, String> convertAnnotation(List<Annotation> annotations) {
+        if (Objects.nonNull(annotations)) {
+            Map<String, String> result = new HashMap<>();
+            for (Annotation annotation : annotations) {
+                result.put(annotation.getKey(), annotation.getValue());
+            }
+            return result;
+        }
+        return null;
+    }
+
+    /**
+     * 解析告警信息
      * */
+    private List<AlertInfo> analysisAlertInfo(List<Map<String, Object>> results) {
+        return results.stream().map(map -> {
+            AlertInfo alertInfo = new AlertInfo();
+            // 解析annotations
+            alertInfo.setAnnotations(createAnnotation((Map<String, String>) map.get(ANNOTATIONS)));
+
+            // 解析endsAt
+            String endsAt = (String) map.get(ENDS_AT);
+            if (endsAt != null && !"".equals(endsAt)) {
+                endsAt = formatTimeStr3(endsAt);
+                LocalDateTime time = LocalDateTime.parse(endsAt, DateTimeFormatter.ofPattern(TIME_PATTERN3));
+                alertInfo.setEndsAt(time);
+            }
+
+            // 解析fingerprint
+            alertInfo.setFingerprint((String) map.get(FINGERPRINT));
+
+            // 解析receivers
+            alertInfo.setReceivers((List<Map<String, Object>>) map.get(RECEIVERS));
+
+            // 解析startsAt
+            String startsAt = (String) map.get(STARTS_AT);
+            if (startsAt != null && !"".equals(startsAt)) {
+                startsAt = formatTimeStr3(startsAt);
+                LocalDateTime time = LocalDateTime.parse(startsAt, DateTimeFormatter.ofPattern(TIME_PATTERN3));
+                alertInfo.setStartsAt(time);
+            }
+
+            // 解析status
+            alertInfo.setStatus(analysisAlertInfoStatus((Map<String, Object>) map.get(STATUS)));
+
+            // 解析updatedAt
+            String updatedAt = (String) map.get(UPDATED_AT);
+            if (updatedAt != null && !"".equals(updatedAt)) {
+                updatedAt = formatTimeStr4(updatedAt);
+                LocalDateTime time = LocalDateTime.parse(updatedAt, DateTimeFormatter.ofPattern(TIME_PATTERN4));
+                alertInfo.setUpdatedAt(time);
+            }
+
+            // 解析generatorURL
+            alertInfo.setGeneratorURL((String) map.get(GENERATOR_URL));
+
+            // 解析labels
+            alertInfo.setLabels(createLabel((Map<String, String>) map.get(LABELS)));
+            return alertInfo;
+        }).toList();
+    }
+
+    private AlertInfoStatus analysisAlertInfoStatus(Map<String, Object> statusMap) {
+        AlertInfoStatus status = new AlertInfoStatus();
+        // 解析inhibitedBy
+        status.setInhibitedBy((List<String>) statusMap.get(INHIBITED_BY));
+
+        // 解析silencedBy
+        status.setSilencedBy((List<String>) statusMap.get(SILENCE_BY));
+
+        // 解析state
+        status.setState((String) statusMap.get(STATE));
+        return status;
+    }
+
+    /**
+     * 解析告警规则
+     */
     private List<Group> analysisRules(Map<String, List<Map>> data) {
         List<Map> groupsMaps = data.get(GROUPS);
         return groupsMaps.stream().map(groupMap -> {
@@ -315,8 +534,8 @@ public class PrometheusService implements ApiPaths, Constants {
                 LocalDateTime time = LocalDateTime.parse(lastEvaluation, DateTimeFormatter.ofPattern(TIME_PATTERN));
                 group.setLastEvaluation(time);
             }
-            // 解析rule
-            group.setRules(doAnalysisRule((List<Map<String, Object>>)groupMap.get(RULES)));
+            // 解析alerts
+            group.setRules(doAnalysisRule((List<Map<String, Object>>) groupMap.get(RULES)));
 
             return group;
         }).toList();
@@ -362,7 +581,7 @@ public class PrometheusService implements ApiPaths, Constants {
                 rule.setType((String) r.get(TYPE));
 
                 // 解析alerts
-                rule.setAlerts(analysisAlert((List<Map<String, Object>>)r.get(ALERTS)));
+                rule.setAlerts(analysisAlert((List<Map<String, Object>>) r.get(ALERTS)));
 
                 return rule;
             }).toList();
@@ -429,65 +648,92 @@ public class PrometheusService implements ApiPaths, Constants {
         return lastEvaluation;
     }
 
+    private static String formatTimeStr3(String timeStr) {
+        String s = "";
+        if (timeStr.contains(".") && timeStr.contains("Z")) {
+            s = timeStr.substring(timeStr.indexOf("."), timeStr.indexOf("Z"));
+        }
+        String replaced = s;
+        for (int i = 0; i < 4 - s.length(); i++) {
+            replaced += "0";
+        }
+        timeStr = timeStr.replace(s, replaced);
+        return timeStr;
+    }
+
+    private static String formatTimeStr4(String str) {
+        String s = "";
+        if (str.contains(".") && str.contains("+")) {
+            s = str.substring(str.indexOf("."), str.indexOf("+"));
+        } else if (str.contains(".") && str.contains("-")) {
+            s = str.substring(str.indexOf("."), str.indexOf("-"));
+        }
+        String replaced = s;
+        for (int i = 0; i < 4 - s.length(); i++) {
+            replaced += "0";
+        }
+        str = str.replace(s, replaced);
+        return str;
+    }
+
     /**
      * 解析target
      * 示例结构：
      * {
-     *     "status": "success",
-     *     "data": {
-     *         "activeTargets": [
-     *             {
-     *                 "discoveredLabels": {
-     *                     "__address__": "localhost:9090",
-     *                     "__metrics_path__": "/metrics",
-     *                     "__scheme__": "http",
-     *                     "__scrape_interval__": "15s",
-     *                     "__scrape_timeout__": "10s",
-     *                     "job": "prometheus"
-     *                 },
-     *                 "labels": {
-     *                     "instance": "localhost:9090",
-     *                     "job": "prometheus"
-     *                 },
-     *                 "scrapePool": "prometheus",
-     *                 "scrapeUrl": "http://localhost:9090/metrics",
-     *                 "globalUrl": "http://WIN-20230109NPV:9090/metrics",
-     *                 "lastError": "",
-     *                 "lastScrape": "2023-03-31T10:44:00.8477987+08:00",
-     *                 "lastScrapeDuration": 0.0018373,
-     *                 "health": "up",
-     *                 "scrapeInterval": "15s",
-     *                 "scrapeTimeout": "10s"
-     *             },
-     *             {
-     *                 "discoveredLabels": {
-     *                     "__address__": "localhost:9091",
-     *                     "__metrics_path__": "/metrics",
-     *                     "__scheme__": "http",
-     *                     "__scrape_interval__": "15s",
-     *                     "__scrape_timeout__": "10s",
-     *                     "instance": "pushgateway",
-     *                     "job": "pushgateway"
-     *                 },
-     *                 "labels": {
-     *                     "instance": "pushgateway",
-     *                     "job": "pushgateway"
-     *                 },
-     *                 "scrapePool": "pushgateway",
-     *                 "scrapeUrl": "http://localhost:9091/metrics",
-     *                 "globalUrl": "http://WIN-20230109NPV:9091/metrics",
-     *                 "lastError": "",
-     *                 "lastScrape": "2023-03-31T10:43:54.6823292+08:00",
-     *                 "lastScrapeDuration": 0.0019047,
-     *                 "health": "up",
-     *                 "scrapeInterval": "15s",
-     *                 "scrapeTimeout": "10s"
-     *             }
-     *         ],
-     *         "droppedTargets": []
-     *     }
+     * "status": "success",
+     * "data": {
+     * "activeTargets": [
+     * {
+     * "discoveredLabels": {
+     * "__address__": "localhost:9090",
+     * "__metrics_path__": "/metrics",
+     * "__scheme__": "http",
+     * "__scrape_interval__": "15s",
+     * "__scrape_timeout__": "10s",
+     * "job": "prometheus"
+     * },
+     * "labels": {
+     * "instance": "localhost:9090",
+     * "job": "prometheus"
+     * },
+     * "scrapePool": "prometheus",
+     * "scrapeUrl": "http://localhost:9090/metrics",
+     * "globalUrl": "http://WIN-20230109NPV:9090/metrics",
+     * "lastError": "",
+     * "lastScrape": "2023-03-31T10:44:00.8477987+08:00",
+     * "lastScrapeDuration": 0.0018373,
+     * "health": "up",
+     * "scrapeInterval": "15s",
+     * "scrapeTimeout": "10s"
+     * },
+     * {
+     * "discoveredLabels": {
+     * "__address__": "localhost:9091",
+     * "__metrics_path__": "/metrics",
+     * "__scheme__": "http",
+     * "__scrape_interval__": "15s",
+     * "__scrape_timeout__": "10s",
+     * "instance": "pushgateway",
+     * "job": "pushgateway"
+     * },
+     * "labels": {
+     * "instance": "pushgateway",
+     * "job": "pushgateway"
+     * },
+     * "scrapePool": "pushgateway",
+     * "scrapeUrl": "http://localhost:9091/metrics",
+     * "globalUrl": "http://WIN-20230109NPV:9091/metrics",
+     * "lastError": "",
+     * "lastScrape": "2023-03-31T10:43:54.6823292+08:00",
+     * "lastScrapeDuration": 0.0019047,
+     * "health": "up",
+     * "scrapeInterval": "15s",
+     * "scrapeTimeout": "10s"
      * }
-     *
+     * ],
+     * "droppedTargets": []
+     * }
+     * }
      */
     private TargetResponse analysisTargetResult(Map<String, List<Map>> data) {
         TargetResponse targetResponse = new TargetResponse();
@@ -551,10 +797,6 @@ public class PrometheusService implements ApiPaths, Constants {
         }
         return null;
     }
-
-//    public static void main(String[] args) {
-//        System.out.println(LocalDateTime.parse("2023-03-30T08:00:30.373940977Z", DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSSX")));
-//    }
 
     /**
      * 解析query结果
