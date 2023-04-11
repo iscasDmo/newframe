@@ -2,8 +2,6 @@ package com.iscas.common.prometheus.tools.model.query;
 
 import lombok.Data;
 
-import java.util.List;
-
 /**
  * vector结果
  *

@@ -1275,10 +1275,12 @@ public class CustomHttpClient {
                         .append("\r\n");
                 tmpFileHeader = header.toString().getBytes(StandardCharsets.UTF_8);
                 tmpFileHeaderIndex = 0;
-                if (data instanceof File file) {
+                if (data instanceof File) {
+                    File file = (File) data;
                     //文件
                     tmpInputStream = new FileInputStream(file);
-                } else if (data instanceof String str) {
+                } else if (data instanceof String) {
+                    String str = (String) data;
                     //文件路径
                     tmpInputStream = new FileInputStream(str);
                 } else if (data.getClass() == byte[].class) {

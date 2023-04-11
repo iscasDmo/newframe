@@ -14,8 +14,8 @@ import com.iscas.common.prometheus.tools.model.alert.AlertInfoStatus;
 import com.iscas.common.prometheus.tools.model.query.*;
 import com.iscas.common.prometheus.tools.model.rule.Group;
 import com.iscas.common.prometheus.tools.model.rule.Rule;
-import com.iscas.common.prometheus.tools.model.target.Target;
-import com.iscas.common.prometheus.tools.model.target.TargetResponse;
+import com.iscas.common.prometheus.tools.model.targets.Target;
+import com.iscas.common.prometheus.tools.model.targets.TargetResponse;
 import com.iscas.common.prometheus.tools.util.JsonUtils;
 import lombok.RequiredArgsConstructor;
 
@@ -345,102 +345,6 @@ public class PrometheusService implements ApiPaths, Constants {
         return null;
     }
 
-//    /**
-//     * 新增告警规则
-//     *
-//     * @date 2023/4/6
-//     */
-//    public void createRule(List<Group> groups) throws PrometheusException {
-//        String url = connectionCfg.getPrometheusUrl() + UPDATE_RULE;
-//        String groupEditorJsonStr = handleGroupsEditorToJsonStr(groups);
-//        HttpResponse<String> response;
-//        try {
-//            response = httpClient.doPostResponse(url, null, groupEditorJsonStr, connectionCfg.getTimeout(), String.class);
-//        } catch (IOException | InterruptedException e) {
-//            throw new PrometheusException("调用prometheus rest api 出错", e);
-//        }
-//        String resBody = response.body();
-//        if (!Objects.equals(response.statusCode(), 200)) {
-//            throw new PrometheusException("prometheus新增告警规则出错:" + resBody);
-//        }
-//    }
-
-//    /**
-//     * 将告警规则实体转为json字符串
-//     * */
-//    private String handleGroupsEditorToJsonStr(List<Group> groups) throws PrometheusException {
-//        Map<String, Object> resultMap = new HashMap<>();
-//        List<Map<String, Object>> groupMaps = new ArrayList<>();
-//
-//        for (Group group : groups) {
-//            Map<String, Object> groupMap = new HashMap<>();
-//            String name = group.getName();
-//            groupMap.put(NAME, name);
-//            List<Map<String, Object>> ruleList = new ArrayList<>();
-//
-//            List<Rule> rules = group.getRules();
-//            if (Objects.nonNull(rules)) {
-//                for (Rule rule : rules) {
-//                    Map<String, Object> ruleMap = new HashMap<>();
-//
-//                    // 根据不同的类型，设置alert或record参数
-//                    String type = rule.getType();
-//                    if (Objects.equals(ALERTING, type)) {
-//                        ruleMap.put(ALERT, rule.getName());
-//                    } else if (Objects.equals(RECORDING, type)) {
-//                        ruleMap.put(RECORD, rule.getName());
-//                    } else {
-//                        throw new PrometheusException("不支持的告警类型:" + type);
-//                    }
-//
-//                    // expr
-//                    ruleMap.put(EXPR, rule.getQuery());
-//
-//                    // for
-//                    Integer duration = rule.getDuration();
-//                    if (Objects.nonNull(duration)) {
-//                        resultMap.put(FOR, duration + "s");
-//                    }
-//
-//                    // labels
-//                    resultMap.put(LABELS, convertLabel(rule.getLabels()));
-//
-//                    // annotations
-//                    resultMap.put(ANNOTATIONS, convertAnnotation(rule.getAnnotations()));
-//
-//                    ruleList.add(ruleMap);
-//                }
-//            }
-//
-//            groupMap.put(RULES, ruleList);
-//        }
-//
-//        resultMap.put(GROUPS, groupMaps);
-//        return JsonUtils.toJson(resultMap);
-//    }
-
-    private Map<String, String> convertLabel(List<Label> labels) {
-        if (Objects.nonNull(labels)) {
-            Map<String, String> result = new HashMap<>();
-            for (Label label : labels) {
-                result.put(label.getKey(), label.getValue());
-            }
-            return result;
-        }
-        return null;
-    }
-
-    private Map<String, String> convertAnnotation(List<Annotation> annotations) {
-        if (Objects.nonNull(annotations)) {
-            Map<String, String> result = new HashMap<>();
-            for (Annotation annotation : annotations) {
-                result.put(annotation.getKey(), annotation.getValue());
-            }
-            return result;
-        }
-        return null;
-    }
-
     /**
      * 解析告警信息
      * */
@@ -489,7 +393,7 @@ public class PrometheusService implements ApiPaths, Constants {
             // 解析labels
             alertInfo.setLabels(createLabel((Map<String, String>) map.get(LABELS)));
             return alertInfo;
-        }).toList();
+        }).collect(Collectors.toList());
     }
 
     private AlertInfoStatus analysisAlertInfoStatus(Map<String, Object> statusMap) {
@@ -538,7 +442,7 @@ public class PrometheusService implements ApiPaths, Constants {
             group.setRules(doAnalysisRule((List<Map<String, Object>>) groupMap.get(RULES)));
 
             return group;
-        }).toList();
+        }).collect(Collectors.toList());
     }
 
     private List<Rule> doAnalysisRule(List<Map<String, Object>> ruleList) {
@@ -584,7 +488,7 @@ public class PrometheusService implements ApiPaths, Constants {
                 rule.setAlerts(analysisAlert((List<Map<String, Object>>) r.get(ALERTS)));
 
                 return rule;
-            }).toList();
+            }).collect(Collectors.toList());
         }
         return null;
     }
@@ -614,7 +518,7 @@ public class PrometheusService implements ApiPaths, Constants {
                 alert.setValue((String) a.get(VALUE));
 
                 return alert;
-            }).toList();
+            }).collect(Collectors.toList());
         }
         return null;
     }
@@ -793,7 +697,7 @@ public class PrometheusService implements ApiPaths, Constants {
                 // 获取并解析scrapeTimeout属性
                 target.setScrapeTimeout((String) targetMap.get(SCRAP_TIMEOUT));
                 return target;
-            }).toList();
+            }).collect(Collectors.toList());
         }
         return null;
     }
@@ -895,7 +799,7 @@ public class PrometheusService implements ApiPaths, Constants {
                 Value value = new Value((Double) valueList.get(0), (String) valueList.get(1));
                 result.setValue(value);
                 return result;
-            }).toList();
+            }).collect(Collectors.toList());
             queryResponse.setResult(vectorResults);
             return queryResponse;
         } else if (Objects.equals(MATRIX, resultTypeStr)) {
@@ -915,10 +819,10 @@ public class PrometheusService implements ApiPaths, Constants {
                 // 获取values
                 List<List> valueList = (List<List>) rm.get(VALUES);
                 // 生成value对象数组
-                List<Value> values = valueList.stream().map(list -> new Value((Double) list.get(0), (String) list.get(1))).toList();
+                List<Value> values = valueList.stream().map(list -> new Value((Double) list.get(0), (String) list.get(1))).collect(Collectors.toList());
                 result.setValues(values);
                 return result;
-            }).toList();
+            }).collect(Collectors.toList());
             queryResponse.setResult(matrixResults);
             return queryResponse;
 

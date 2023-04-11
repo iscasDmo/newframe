@@ -26,14 +26,17 @@ public final class RandomStringUtils {
         for (int i = 0; i < length; i++) {
             //选择从数字，大写,小写中随机
             int r = random.nextInt(3);
-            int charInfo =
+            int charInfo = -1;
             switch (r) {
                 // 从数字中拿一个
-                case 0 -> 48 + random.nextInt(10);
+                case 0 :
+                    charInfo = 48 + random.nextInt(10);
                 // 从大写字母中拿一个
-                case 1 -> 65 + random.nextInt(26);
+                case 1 :
+                    charInfo = 65 + random.nextInt(26);
                 // 从小写字母中拿一个
-                default -> 97 + random.nextInt(26);
+                default :
+                    charInfo = 97 + random.nextInt(26);
             };
             sb.append((char) charInfo);
         }
