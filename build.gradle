@@ -263,6 +263,8 @@ subprojects {
             dependency "org.glassfish:jakarta.el:${jakartaElVersion}"
             dependency "javax.validation:validation-api:${javaxValidationVersion}"
             dependency "org.bouncycastle:bcprov-jdk15on:${bcprovVersion}"
+            dependency "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${mqttv3Version}"
+            dependency "org.apache.commons:commons-pool2:${commonsPool2Version}"
 
 
         }
