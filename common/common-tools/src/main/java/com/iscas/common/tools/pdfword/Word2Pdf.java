@@ -37,7 +37,7 @@ public class Word2Pdf {
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            assert doc != null;
+//            assert doc != null;
             Dispatch.call(doc,"Close",false);
             app.invoke("Quit", new Variant[] {});
         }
