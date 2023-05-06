@@ -10,6 +10,57 @@
 版本更新日志
 ===================================================
 
+- 3.0.1-20230506-1
+
+  - 1、重新实现CaffCacheUtils
+  - 2、修改高版本jsoup Whitelist 类不存在的问题
+  - 3、优化JsonUtils工具类代码，添加对LocalDate和LocalDatetime类型的支持
+  - 4、修改undertow上传文件时文件名中文乱码和URL路径中中文乱码的问题
+  - 5、文件下载工具类中添加跨域处理
+  - 6、修复bootWar打出的包不可用对应的多个BUG
+  - 7、将框架内switch case、instanceof、Collection.toList改为java17
+  - 8、添加tar.gz解压缩工具类
+  - 9、添加rocksdb模块
+  - 10、添加自定义URL统一前缀功能
+  - 11、去除myExcel依赖
+  - 12、优化HeaderHelper工具
+  - 13、添加基于Mybatis-Plus的表格通用操作工具类TableOperateUtils
+  - 14、添加数据脱敏功能
+  - 15、添加ehcache模块
+  - 16、添加cad转PDF功能
+  - 17、将LocalDateTime序列化反序列化统一配置到Jackson2ObjectMapperCustomizerConfig中
+  - 18、处理Mybatis-Plus使用懒加载导致Jackson序列化出错的问题，JacksonUtils也做了对应处理
+  - 19、ExcelUtils中天啊及对LocalDate和LocalDateTime的处理
+  - 20、重写LocalDateTimeUtils工具类
+  - 21、添加nexus操作工具模块
+  - 22、修复Websocket @SubscribeMapping在广播消息时不生效的BUG
+  - 23、添加自动封装ResponseEntity功能
+  - 24、优化JWTUtils中异常处理逻辑
+  - 25、添加动态调整日志级别工具类：LogLevelUtils
+  - 26、为Log4j2添加打印traceId功能，并支持在子线程中应用
+  - 27、SpringUtils中添加动态注册Bean的方法；添加通过连接点获取AOP注解的方法
+  - 28、JdkNoneRedisCommonClient中缓存失效策略由tti改为ttl,修复Redis工具类中超时时间单位错误的BUG
+  - 29、TableResponseData中rows默认值设置为0，添加ComboboxResponse模版
+  - 30、表格新增mustIn MustNotIn校验规则
+  - 31、SpringDoc添加Authorization请求头配置
+  - 32、添加多数据源下切换注解@DS对类支持的功能
+  - 33、重新实现Caffeine和Redis基于spring-boot-starter-cache的配置方式，添加自定义缓存失效时间，自定义实现使用通配符删除缓存等功能，删除AuthCacheUtils工具类，原调用此工具类处修改为使用CacheUtils工具类，扩展CacheUtils，工程中所有使用缓存处调整处理。
+  - 34、添加非对称加密工具Sm3Utils，添加对称加密工具DesUtils、Sm4Utils，优化Md5Utils并添加hmac，优化Sha256Utils并添加hmac
+  - 35、DynamicMapper中添加自定义内置函数InsertBatchSomeColumn，实现批量插入
+  - 36、MySQL数据库连接串中添加参数allowPublicKeyRetrieval=true防止MySQL8.x的错误
+  - 37、表格中输入框添加password类型
+  - 38、添加prometheus工具模块
+  - 39、修改datasong的jdbc驱动中的bug
+  - 40、添加mqtt工具模块
+  - 41、添加markdown工具模块
+  - 42、ClearLogTaskFilter关联@EnableLog
+  - 43、添加csvjdbc模块
+  - 44、springboot版本升级至2.7.11
+  - 45、部分依赖改为由dependencyManagement管理
+  - 46、添加JavaExec Task配置
+  - 47、添加其他若干功能，修复已知的若干BUG
+-----------------------------------------------
+
 - 3.0.0-20221130-1
 
   - 1、继承2.1.3-20221116-1版本的大部分功能
