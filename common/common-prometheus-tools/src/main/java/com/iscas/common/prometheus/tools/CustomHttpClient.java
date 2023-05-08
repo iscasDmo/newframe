@@ -2,10 +2,7 @@ package com.iscas.common.prometheus.tools;
 
 import com.iscas.common.prometheus.tools.util.RandomStringUtils;
 
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLParameters;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
+import javax.net.ssl.*;
 import java.io.*;
 import java.net.Authenticator;
 import java.net.CookieHandler;
@@ -45,9 +42,16 @@ public class CustomHttpClient {
             synchronized (CustomHttpClient.class) {
                 if (client == null) {
                     this.httpClientProps = httpClientProps;
+                    SSLContext sslContext;
+                    try {
+                        sslContext = getSslContext();
+                    } catch (NoSuchAlgorithmException | KeyManagementException e) {
+                        throw new RuntimeException(e);
+                    }
                     HttpClient.Builder builder = HttpClient.newBuilder()
                             .version(httpClientProps.getVersion())
                             .connectTimeout(Duration.ofMillis(httpClientProps.getConnectTimeout()))
+                            .sslContext(sslContext)
                             .followRedirects(httpClientProps.getRedirect());
                     Optional.ofNullable(httpClientProps.getAuthenticator()).ifPresent(builder::authenticator);
                     Optional.ofNullable(httpClientProps.getCookieHandler()).ifPresent(builder::cookieHandler);
@@ -56,6 +60,34 @@ public class CustomHttpClient {
                     client = builder.build();
                 }
             }
+        }
+    }
+
+    private SSLContext getSslContext() throws NoSuchAlgorithmException, KeyManagementException {
+        SSLContext sc = SSLContext.getInstance("TLS");
+        sc.init(null, new TrustManager[]{new TrustAllCerts()}, new SecureRandom());
+        return sc;
+    }
+
+    private static class TrustAllCerts implements X509TrustManager {
+        @Override
+        public void checkClientTrusted(X509Certificate[] chain, String authType) {
+        }
+
+        @Override
+        public void checkServerTrusted(X509Certificate[] chain, String authType) {
+        }
+
+        @Override
+        public X509Certificate[] getAcceptedIssuers() {
+            return new X509Certificate[0];
+        }
+    }
+
+    private static class TrustAllHostnameVerifier implements HostnameVerifier {
+        @Override
+        public boolean verify(String hostname, SSLSession session) {
+            return true;
         }
     }
 
