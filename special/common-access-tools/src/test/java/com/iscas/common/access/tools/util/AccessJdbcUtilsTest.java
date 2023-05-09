@@ -1,5 +1,6 @@
 package com.iscas.common.access.tools.util;
 
+import com.healthmarketscience.jackcess.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -9,10 +10,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 /**
  * @author zhuquanwen
@@ -62,4 +60,26 @@ class AccessJdbcUtilsTest {
             }
         }
     }
+
+    /**
+     * 测试创建表
+     * */
+    @Test
+    public void testCreateTable() throws SQLException, IOException, ClassNotFoundException {
+        //这里同样支持mdb和accdb
+        Database db = DatabaseBuilder.create(Database.FileFormat.V2000, new File("d:/tmp/new.mdb"));
+        Table newTable;
+
+        //刚才是创建文件，这里是在文件里创建表，字段名，字段类型
+        newTable = new TableBuilder("Archives").addColumn(new ColumnBuilder("档案号").setSQLType(Types.VARCHAR))
+                .addColumn(new ColumnBuilder("编制单位").setSQLType(Types.VARCHAR))
+                .addColumn(new ColumnBuilder("案卷正题名").setSQLType(Types.VARCHAR))
+                .addColumn(new ColumnBuilder("案卷题目长度").setSQLType(Types.INTEGER))
+                .addColumn(new ColumnBuilder("档案盒规格").setSQLType(Types.VARCHAR))
+                .addColumn(new ColumnBuilder("编制单位长度").setSQLType(Types.INTEGER))
+                .toTable(db);
+        //插入一条数据测试
+        newTable.addRow("12", "foo", "212", 44, "323", 56);
+    }
+
 }
