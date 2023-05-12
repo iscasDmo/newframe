@@ -82,4 +82,18 @@ class AccessJdbcUtilsTest {
         newTable.addRow("12", "foo", "212", 44, "323", 56);
     }
 
+    /**
+     * 测试向表中插入值
+     * */
+    @Test
+    public void testInsert() {
+        try {
+            Database dbin = DatabaseBuilder.open(new File("d:/tmp/new.mdb"));
+            Table table = dbin.getTable("test");
+            table.addRow("1", 1, "2", "3");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
