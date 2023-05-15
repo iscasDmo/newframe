@@ -1,7 +1,9 @@
 package com.iscas.common.redis.tools;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * redis配置信息
@@ -23,6 +25,13 @@ public class ConfigInfo {
     private int clusterSoTimeout = 5000;
     private int clusterMaxAttempts = 50;
     private String clusterPassword = null;
+
+    /**哨兵模式使用的参数*/
+    private Set<String> sentinelNodes = new HashSet<>();
+    private String masterName = "mymaster";
+    private String pwd;
+    private String sentinelPwd;
+
 
     public int getMaxTotal() {
         return maxTotal;
@@ -86,5 +95,37 @@ public class ConfigInfo {
 
     public void setClusterPassword(String clusterPassword) {
         this.clusterPassword = clusterPassword;
+    }
+
+    public Set<String> getSentinelNodes() {
+        return sentinelNodes;
+    }
+
+    public void setSentinelNodes(Set<String> sentinelNodes) {
+        this.sentinelNodes = sentinelNodes;
+    }
+
+    public String getMasterName() {
+        return masterName;
+    }
+
+    public void setMasterName(String masterName) {
+        this.masterName = masterName;
+    }
+
+    public String getPwd() {
+        return pwd;
+    }
+
+    public void setPwd(String pwd) {
+        this.pwd = pwd;
+    }
+
+    public String getSentinelPwd() {
+        return sentinelPwd;
+    }
+
+    public void setSentinelPwd(String sentinelPwd) {
+        this.sentinelPwd = sentinelPwd;
     }
 }
