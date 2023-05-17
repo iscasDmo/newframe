@@ -188,7 +188,7 @@ public class JedisCommonClient  {
             conn = getResource(Object.class);
             String script = "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
             Object result = jedisCommandsBytesLuaEvalSha(conn, script, Collections.singletonList(lockKey), Collections.singletonList(identifier));
-            if (Objects.equals(1, result)) {
+            if (Objects.equals(1L, result)) {
                 retFlag = true;
             }
 
