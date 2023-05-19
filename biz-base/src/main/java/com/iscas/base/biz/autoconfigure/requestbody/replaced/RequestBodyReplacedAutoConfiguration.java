@@ -2,6 +2,8 @@ package com.iscas.base.biz.autoconfigure.requestbody.replaced;
 
 import com.iscas.base.biz.filter.ReplaceRequestBodyFilter;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -17,11 +19,12 @@ import org.springframework.core.Ordered;
  */
 @SuppressWarnings({"rawtypes", "unused", "unchecked"})
 @Slf4j
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration
 @ConditionalOnProperty(value = "requestbody.replaced.enabled", havingValue = "true")
 public class RequestBodyReplacedAutoConfiguration {
 
     @Bean
+    @ConditionalOnMissingBean(ReplaceRequestBodyFilter.class)
     public ReplaceRequestBodyFilter replaceRequestBodyFilter() {
         return new ReplaceRequestBodyFilter();
     }
