@@ -17,7 +17,7 @@ import org.springframework.core.Ordered;
 @ConditionalOnClass(LogTraceIdFilter.class)
 @Slf4j
 public class LogTraceIdAutoConfiguration {
-    @Bean
+//    @Bean
     public LogTraceIdFilter logTraceIdFilter() {
         return new LogTraceIdFilter();
     }
