@@ -24,6 +24,7 @@ public class JedisClient extends JedisCommonClient implements IJedisClient {
         this.jedisConnection = jedisConnection;
         jedisConnection.initConfig(configInfo);
         jedisPool = jedisConnection.getPool();
+        version = jedisConnection.getConfigInfo().getVersion();
     }
 
     /*=============================通用 begin=========================================*/

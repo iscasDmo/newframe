@@ -82,4 +82,9 @@ public class JedisClusterConnection implements JedisConnection {
     public void close() {
 
     }
+
+    @Override
+    public ConfigInfo getConfigInfo() {
+        return configInfo;
+    }
 }

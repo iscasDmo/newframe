@@ -57,4 +57,9 @@ public class JedisSentinelConnection implements JedisConnection {
             jedisPool.close();
         }
     }
+
+    @Override
+    public ConfigInfo getConfigInfo() {
+        return configInfo;
+    }
 }

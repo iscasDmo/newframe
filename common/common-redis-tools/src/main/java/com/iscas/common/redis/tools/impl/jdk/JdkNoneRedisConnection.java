@@ -49,4 +49,11 @@ public class JdkNoneRedisConnection implements JedisConnection {
     public void close() {
 
     }
+
+    @Override
+    public ConfigInfo getConfigInfo() {
+        return null;
+    }
+
+
 }

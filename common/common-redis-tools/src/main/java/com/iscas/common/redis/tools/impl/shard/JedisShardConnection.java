@@ -63,4 +63,9 @@ public class JedisShardConnection implements JedisConnection {
         }
     }
 
+    @Override
+    public ConfigInfo getConfigInfo() {
+        return configInfo;
+    }
+
 }

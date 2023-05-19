@@ -1,5 +1,6 @@
 package com.iscas.common.redis.tools.impl;
 
+import com.iscas.common.redis.tools.ConfigInfo;
 import com.iscas.common.redis.tools.JedisConnection;
 import com.iscas.common.redis.tools.helper.MyObjectHelper;
 import com.iscas.common.redis.tools.helper.MyStringHelper;
@@ -25,6 +26,7 @@ import java.util.function.Consumer;
 public class JedisCommonClient  {
     protected Object jedisPool;
     protected JedisConnection jedisConnection;
+    protected ConfigInfo.VersionEnum version;
     protected static String RESULT_OK = "OK";
     protected static int RESULT_1 = 1;
     protected static String DELAY_QUEUE_DEFUALT_KEY = "delay_queue_default_key_20190806";
@@ -152,12 +154,30 @@ public class JedisCommonClient  {
             if (jc instanceof Jedis) {
                 Jedis jedis = (Jedis) jc;
                 result = jedis.set(lockKey, identifier, setParams);
+                if (!RESULT_OK.equals(result)) {
+                    if (version == ConfigInfo.VersionEnum.VERSION_6) {
+                        // redis 6线程模型修改，需要用exists判断一下是否set成功，result可能为空
+                        result = jedis.exists(lockKey) ? RESULT_OK : null;
+                    }
+                }
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis jedis = (ShardedJedis) jc;
                 result = jedis.set(lockKey, identifier, setParams);
+                if (!RESULT_OK.equals(result)) {
+                    if (version == ConfigInfo.VersionEnum.VERSION_6) {
+                        // redis 6线程模型修改，需要用exists判断一下是否set成功，result可能为空
+                        result = jedis.exists(lockKey) ? RESULT_OK : null;
+                    }
+                }
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedis = (JedisCluster) jc;
                 result = jedis.set(lockKey, identifier, setParams);
+                if (!RESULT_OK.equals(result)) {
+                    if (version == ConfigInfo.VersionEnum.VERSION_6) {
+                        // redis 6线程模型修改，需要用exists判断一下是否set成功，result可能为空
+                        result = jedis.exists(lockKey) ? RESULT_OK : null;
+                    }
+                }
             }
             if (RESULT_OK.equals(result)) {
                 retIdentifier = identifier;
@@ -190,6 +210,21 @@ public class JedisCommonClient  {
             Object result = jedisCommandsBytesLuaEvalSha(conn, script, Collections.singletonList(lockKey), Collections.singletonList(identifier));
             if (Objects.equals(1L, result)) {
                 retFlag = true;
+            } else {
+                if (version == ConfigInfo.VersionEnum.VERSION_6) {
+                    // 对于redis6做特殊处理
+                    Object jc = getResource(Object.class);
+                    if (jc instanceof Jedis) {
+                        Jedis jedis = (Jedis) jc;
+                        return !jedis.exists(lockName);
+                    } else if (jc instanceof ShardedJedis) {
+                        ShardedJedis jedis = (ShardedJedis) jc;
+                        return !jedis.exists(lockName);
+                    } else if (jc instanceof JedisCluster) {
+                        JedisCluster jedis = (JedisCluster) jc;
+                        return !jedis.exists(lockName);
+                    }
+                }
             }
 
         }  finally {

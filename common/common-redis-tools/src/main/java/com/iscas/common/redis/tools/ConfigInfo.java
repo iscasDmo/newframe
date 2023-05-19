@@ -20,6 +20,8 @@ public class ConfigInfo {
     private long maxWait = 20000;
     private List<RedisInfo> redisInfos = new ArrayList<>();
 
+    private VersionEnum version;
+
     /**集群用的*/
     private int clusterTimeout = 5000;
     private int clusterSoTimeout = 5000;
@@ -127,5 +129,22 @@ public class ConfigInfo {
 
     public void setSentinelPwd(String sentinelPwd) {
         this.sentinelPwd = sentinelPwd;
+    }
+
+
+    public VersionEnum getVersion() {
+        return version;
+    }
+
+    public void setVersion(VersionEnum version) {
+        this.version = version;
+    }
+
+    public enum VersionEnum {
+        VERSION_2,
+        VERSION_3,
+        VERSION_4,
+        VERSION_5,
+        VERSION_6;
     }
 }

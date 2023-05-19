@@ -13,4 +13,6 @@ public interface JedisConnection {
     Object getPool();
     void initConfig(ConfigInfo configInfo);
     void close();
+    ConfigInfo getConfigInfo();
+
 }

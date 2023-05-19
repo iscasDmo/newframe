@@ -61,4 +61,9 @@ public class JedisStandAloneConnection implements JedisConnection {
             jedisPool.close();
         }
     }
+
+    @Override
+    public ConfigInfo getConfigInfo() {
+        return configInfo;
+    }
 }

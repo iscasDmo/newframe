@@ -35,6 +35,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
         this.jedisConnection = jedisConnection;
         jedisConnection.initConfig(configInfo);
         jedisPool = jedisConnection.getPool();
+        version = jedisConnection.getConfigInfo().getVersion();
     }
 
 
