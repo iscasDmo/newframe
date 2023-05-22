@@ -7,6 +7,7 @@ import org.springframework.data.redis.cache.RedisCacheWriter;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.Cursor;
+import org.springframework.data.redis.core.RedisConnectionUtils;
 import org.springframework.data.redis.core.ScanOptions;
 
 /**
@@ -46,9 +47,11 @@ public class CustomizedRedisCache extends RedisCache {
                     connection.del(cursor.next());
                 }
             } finally {
-                if (connection != null) {
-                    connection.close();
-                }
+                // 释放连接
+                RedisConnectionUtils.releaseConnection(connection, connectionFactory);
+//                if (connection != null) {
+//                    connection.close();
+//                }
             }
         } else {
             super.evict(key);
