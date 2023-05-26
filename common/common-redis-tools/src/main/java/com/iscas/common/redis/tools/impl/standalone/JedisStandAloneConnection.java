@@ -35,7 +35,7 @@ public class JedisStandAloneConnection implements JedisConnection {
                 if(jedisPool == null){
                     jedisPoolConfig.setMaxTotal(configInfo.getMaxTotal());
                     jedisPoolConfig.setMaxIdle(configInfo.getMaxIdle());
-                    jedisPoolConfig.setMinIdle(configInfo.getMaxIdle());
+                    jedisPoolConfig.setMinIdle(configInfo.getMinIdle());
                     jedisPoolConfig.setMaxWait(Duration.ofMillis(configInfo.getMaxWait()));
                     //在获取Jedis连接时，自动检验连接是否可用
                     jedisPoolConfig.setTestOnBorrow(true);
