@@ -8,6 +8,7 @@ import redis.clients.jedis.JedisShardInfo;
 import redis.clients.jedis.ShardedJedis;
 import redis.clients.jedis.ShardedJedisPool;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,7 +33,14 @@ public class JedisShardConnection implements JedisConnection {
                 if(jedisPool == null){
                     jedisPoolConfig.setMaxTotal(configInfo.getMaxTotal());
                     jedisPoolConfig.setMaxIdle(configInfo.getMaxIdle());
-                    jedisPoolConfig.setMaxWaitMillis(configInfo.getMaxWait());
+                    jedisPoolConfig.setMinIdle(configInfo.getMaxIdle());
+                    jedisPoolConfig.setMaxWait(Duration.ofMillis(configInfo.getMaxWait()));
+                    //在获取Jedis连接时，自动检验连接是否可用
+                    jedisPoolConfig.setTestOnBorrow(true);
+                    //在将连接放回池中前，自动检验连接是否有效
+                    jedisPoolConfig.setTestOnReturn(true);
+                    //自动测试池中的空闲连接是否都是可用连接
+                    jedisPoolConfig.setTestWhileIdle(true);
                     List<RedisInfo> redisInfos = configInfo.getRedisInfos();
                     if (redisInfos == null || redisInfos.size() == 0) {
                         throw new RuntimeException("redisInfos不能为空");

@@ -30,38 +30,37 @@ public class JedisClientTests {
     private JedisClient jedisClient;
     private int goodsCount = 50;
 
-    /**哨兵*/
-    @Before
-    public void before() {
-        JedisConnection jedisConnection = new JedisSentinelConnection();
-        ConfigInfo configInfo = new ConfigInfo();
-        configInfo.setMaxIdle(10);
-        configInfo.setMaxTotal(50);
-        configInfo.setMaxWait(20000);
-        configInfo.setMasterName("mymaster");
-        configInfo.setSentinelNodes(new HashSet<>(){{
-            add("172.16.10.169:26379");
-        }});
-        jedisClient = new JedisClient(jedisConnection, configInfo);
-
-    }
-    // 单机
+//    /**哨兵*/
 //    @Before
 //    public void before() {
-//        JedisConnection jedisConnection = new JedisStandAloneConnection();
+//        JedisConnection jedisConnection = new JedisSentinelConnection();
 //        ConfigInfo configInfo = new ConfigInfo();
 //        configInfo.setMaxIdle(10);
 //        configInfo.setMaxTotal(50);
 //        configInfo.setMaxWait(20000);
-//        RedisInfo redisInfo = new RedisInfo();
-//        redisInfo.setHost("localhost");
-//        redisInfo.setPort(6379);
-////        redisInfo.setPwd("iscas");
-//        redisInfo.setTimeout(10000);
-//        configInfo.setRedisInfos(Arrays.asList(redisInfo));
+//        configInfo.setMasterName("mymaster");
+//        configInfo.setSentinelNodes(new HashSet<>(){{
+//            add("172.16.10.169:26379");
+//        }});
 //        jedisClient = new JedisClient(jedisConnection, configInfo);
 //
 //    }
+     //单机
+    @Before
+    public void before() {
+        JedisConnection jedisConnection = new JedisStandAloneConnection();
+        ConfigInfo configInfo = new ConfigInfo();
+        configInfo.setMaxIdle(2);
+        configInfo.setMaxTotal(2);
+        configInfo.setMaxWait(20000);
+        RedisInfo redisInfo = new RedisInfo();
+        redisInfo.setHost("localhost");
+        redisInfo.setPort(6379);
+//        redisInfo.setPwd("iscas");
+        redisInfo.setTimeout(10000);
+        configInfo.setRedisInfos(Arrays.asList(redisInfo));
+        jedisClient = new JedisClient(jedisConnection, configInfo);
+    }
 
     //集群
 //    @Before

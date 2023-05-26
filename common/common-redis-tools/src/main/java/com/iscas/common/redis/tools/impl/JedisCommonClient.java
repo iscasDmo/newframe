@@ -83,20 +83,29 @@ public class JedisCommonClient  {
      * @param jedis jedis
      */
     @SuppressWarnings("DuplicatedCode")
+//    public void returnResource(Object jedis) {
+//        if (jedis != null ) {
+//            if (jedis instanceof  Jedis) {
+//                Jedis jedis1 = (Jedis) jedis;
+//                if (jedis1.isConnected()) {
+//                    jedis1.close();
+//                }
+//            } else if (jedis instanceof ShardedJedis) {
+//                ShardedJedis shardedJedis = (ShardedJedis) jedis;
+//                shardedJedis.close();
+//            } else if (jedis instanceof JedisCluster) {
+//                JedisCluster jedisCluster = (JedisCluster) jedis;
+//                //集群不需要手动释放连接
+//            }
+//        }
+//    }
     public void returnResource(Object jedis) {
-        if (jedis != null ) {
-            if (jedis instanceof  Jedis) {
-                Jedis jedis1 = (Jedis) jedis;
-                if (jedis1.isConnected()) {
-                    jedis1.close();
-                }
-            } else if (jedis instanceof ShardedJedis) {
-                ShardedJedis shardedJedis = (ShardedJedis) jedis;
-                shardedJedis.close();
-            } else if (jedis instanceof JedisCluster) {
-                JedisCluster jedisCluster = (JedisCluster) jedis;
-                //集群不需要手动释放连接
-            }
+        if (jedisPool instanceof Pool) {
+            ((Pool) jedisPool).returnResource(jedis);
+        } else if (jedisPool instanceof JedisCluster) {
+            //集群不需要手动释放连接
+        } else if (jedisPool instanceof ShardedJedisPool) {
+            ((ShardedJedisPool) jedisPool).returnResource((ShardedJedis) jedis);
         }
     }
 
@@ -213,15 +222,14 @@ public class JedisCommonClient  {
             } else {
                 if (version == ConfigInfo.VersionEnum.VERSION_6) {
                     // 对于redis6做特殊处理
-                    Object jc = getResource(Object.class);
-                    if (jc instanceof Jedis) {
-                        Jedis jedis = (Jedis) jc;
+                    if (conn instanceof Jedis) {
+                        Jedis jedis = (Jedis) conn;
                         return !jedis.exists(lockName);
-                    } else if (jc instanceof ShardedJedis) {
-                        ShardedJedis jedis = (ShardedJedis) jc;
+                    } else if (conn instanceof ShardedJedis) {
+                        ShardedJedis jedis = (ShardedJedis) conn;
                         return !jedis.exists(lockName);
-                    } else if (jc instanceof JedisCluster) {
-                        JedisCluster jedis = (JedisCluster) jc;
+                    } else if (conn instanceof JedisCluster) {
+                        JedisCluster jedis = (JedisCluster) conn;
                         return !jedis.exists(lockName);
                     }
                 }

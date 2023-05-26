@@ -17,6 +17,7 @@ import java.util.Set;
 public class ConfigInfo {
     private int maxTotal = 50;
     private int maxIdle = 5;
+    private int minIdle = 5;
     private long maxWait = 20000;
     private List<RedisInfo> redisInfos = new ArrayList<>();
 
@@ -138,6 +139,14 @@ public class ConfigInfo {
 
     public void setVersion(VersionEnum version) {
         this.version = version;
+    }
+
+    public int getMinIdle() {
+        return minIdle;
+    }
+
+    public void setMinIdle(int minIdle) {
+        this.minIdle = minIdle;
     }
 
     public enum VersionEnum {
