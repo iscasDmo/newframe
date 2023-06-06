@@ -1,0 +1,19 @@
+1、下载graalvm
+下载地址
+https://github.com/graalvm/graalvm-ce-builds/releases
+
+2、解压
+进入bin目录
+gu list 查看是否安装native-image
+如果没有安装执行命令：
+gu install native-image
+
+3、设置项目的jdk为graalvm
+
+设置java环境变量为graalvm
+
+gradle nativeCompile
+
+
+参考：
+https://blog.csdn.net/haiyan_qi/article/details/128057967

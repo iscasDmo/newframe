@@ -338,7 +338,8 @@ public class PrometheusService implements ApiPaths, Constants {
             throw new PrometheusException("prometheus查询告警信息出错:" + resBody);
         }
         // 解析结果
-        List<Map<String, Object>> results = JsonUtils.fromJson(resBody, new TypeReference<List<Map<String, Object>>>(){});
+        List<Map<String, Object>> results = JsonUtils.fromJson(resBody, new TypeReference<List<Map<String, Object>>>() {
+        });
         if (Objects.nonNull(results)) {
             return analysisAlertInfo(results);
         }
@@ -347,7 +348,7 @@ public class PrometheusService implements ApiPaths, Constants {
 
     /**
      * 解析告警信息
-     * */
+     */
     private List<AlertInfo> analysisAlertInfo(List<Map<String, Object>> results) {
         return results.stream().map(map -> {
             AlertInfo alertInfo = new AlertInfo();
@@ -819,7 +820,9 @@ public class PrometheusService implements ApiPaths, Constants {
                 // 获取values
                 List<List> valueList = (List<List>) rm.get(VALUES);
                 // 生成value对象数组
-                List<Value> values = valueList.stream().map(list -> new Value((Double) list.get(0), (String) list.get(1))).collect(Collectors.toList());
+                List<Value> values = valueList.stream()
+                        .map(list -> new Value(list.get(0) instanceof Integer ? ((Integer) list.get(0)).doubleValue() : (Double) list.get(0),
+                                (String) list.get(1))).collect(Collectors.toList());
                 result.setValues(values);
                 return result;
             }).collect(Collectors.toList());
