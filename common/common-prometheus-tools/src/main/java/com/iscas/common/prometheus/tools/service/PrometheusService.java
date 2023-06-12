@@ -797,7 +797,13 @@ public class PrometheusService implements ApiPaths, Constants {
                 // 获取value
                 List valueList = (List) rm.get(VALUE);
                 // 生成value对象数组
-                Value value = new Value((Double) valueList.get(0), (String) valueList.get(1));
+                Double val;
+                if (valueList.get(0) instanceof Integer) {
+                    val = ((Integer) valueList.get(0)).doubleValue();
+                } else {
+                    val = (Double) valueList.get(0);
+                }
+                Value value = new Value(val, (String) valueList.get(1));
                 result.setValue(value);
                 return result;
             }).collect(Collectors.toList());
