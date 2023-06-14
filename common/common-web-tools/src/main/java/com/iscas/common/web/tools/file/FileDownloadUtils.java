@@ -75,6 +75,9 @@ public class FileDownloadUtils {
             origin = "*";
         }
         response.setHeader("Access-Control-Allow-Origin", origin);
+        response.setHeader("Access-Control-Allow-Credentials", "true");
+        response.setHeader("Access-Control-Allow-Methods", "*");
+        response.setHeader("Access-Control-Allow-Headers", "*");
     }
 
 
