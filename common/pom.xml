@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>common-tools</module>
+        <module>common-web-tools</module>
+        <module>common-rocketmq-tools</module>
+        <module>common-redis-tools</module>
+        <module>common-prometheus-tools</module>
+        <module>common-ocr-tools</module>
+        <module>common-nexus-tools</module>
+        <module>common-minio-tools</module>
+        <module>common-k8s-tools</module>
+        <module>common-jgit-tools</module>
+        <module>common-influxdb-tools</module>
+        <module>common-etcd-tools</module>
+        <module>common-docker-tools</module>
+        <module>common-aspose-tools</module>
+    </modules>
+
+    <parent>
+        <groupId>com.iscas</groupId>
+        <artifactId>newframe</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <artifactId>common</artifactId>
+    <packaging>pom</packaging>
+
+
+</project>
