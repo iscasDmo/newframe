@@ -5,6 +5,10 @@
     <modules>
         <module>templet</module>
         <module>common</module>
+        <module>special</module>
+        <module>biz-mp</module>
+        <module>biz-base</module>
+        <module>biz</module>
 
     </modules>
 

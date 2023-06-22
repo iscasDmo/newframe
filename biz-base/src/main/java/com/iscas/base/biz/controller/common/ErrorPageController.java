@@ -6,7 +6,7 @@ import com.iscas.templet.common.ResponseEntity;
 import com.iscas.templet.exception.AuthenticationRuntimeException;
 import com.iscas.templet.exception.Exceptions;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import io.undertow.server.handlers.form.MultiPartParserDefinition;
+//import io.undertow.server.handlers.form.MultiPartParserDefinition;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;

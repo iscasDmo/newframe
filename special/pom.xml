@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>admin-server</module>
+        <module>common-access-tools</module>
+        <module>common-csvjdbc-tools</module>
+        <module>common-ehcache2-tools</module>
+        <module>common-ehcache-tools</module>
+        <module>common-harbor-tools</module>
+        <module>common-lua-tools</module>
+        <module>common-markdown-tools</module>
+        <module>common-mqtt-tools</module>
+        <module>common-rocksdb-tools</module>
+        <module>common-ssh-tools</module>
+        <module>common-zeromq-tools</module>
+        <module>datasong-connect-java</module>
+        <module>rule-engine</module>
+        <module>ssh-server</module>
+    </modules>
+
+    <parent>
+        <groupId>com.iscas</groupId>
+        <artifactId>newframe</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <artifactId>special</artifactId>
+    <packaging>pom</packaging>
+
+
+</project>
