@@ -1,6 +1,7 @@
 package com.iscas.common.tools.office.excel;
 
 import cn.hutool.core.io.IoUtil;
+import com.iscas.common.tools.core.date.DateSafeUtils;
 import com.iscas.common.tools.core.io.file.FileUtils;
 import com.iscas.common.tools.core.reflect.ReflectUtils;
 import lombok.AllArgsConstructor;
@@ -1049,6 +1050,10 @@ public class ExcelUtils {
             // 将LocalDate类型格式化为字符串
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             return localDate.format(formatter);
+        } else if (cellValue instanceof Date) {
+            // 将Date类型格式转化为字符串
+            Date date = (Date) cellValue;
+            return DateSafeUtils.format(date);
         }
         return cellValue;
     }

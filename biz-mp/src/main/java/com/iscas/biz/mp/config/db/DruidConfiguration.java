@@ -311,6 +311,18 @@ public class DruidConfiguration implements EnvironmentAware {
         if (StringUtils.isNotBlank(value)) {
             datasource.setMinEvictableIdleTimeMillis(Long.parseLong(value));
         }
+        value = environment.getProperty(path + "max-evictable-idle-time-millis");
+        if (StringUtils.isNotBlank(value)) {
+            datasource.setMaxEvictableIdleTimeMillis(Long.parseLong(value));
+        }
+        value = environment.getProperty(path + "keep-alive");
+        if (StringUtils.isNotBlank(value)) {
+            datasource.setKeepAlive(Boolean.parseBoolean(value));
+        }
+        value = environment.getProperty(path + "keep-alive-between-time-millis");
+        if (StringUtils.isNotBlank(value)) {
+            datasource.setKeepAliveBetweenTimeMillis(Long.parseLong(value));
+        }
         value = environment.getProperty(path + "type");
         if (StringUtils.isNotBlank(value)) {
             try {
