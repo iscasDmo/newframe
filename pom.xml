@@ -205,6 +205,7 @@
         <ucanaccess.version>5.0.1</ucanaccess.version>
         <jetbrains-annotations.version>20.0.0</jetbrains-annotations.version>
         <jgit.version>5.13.0.202109080827-r</jgit.version>
+        <flyway.version>7.1.1</flyway.version>
 
 
     </properties>
@@ -735,6 +736,11 @@
                 <groupId>org.jetbrains</groupId>
                 <artifactId>annotations</artifactId>
                 <version>${jetbrains-annotations.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-core</artifactId>
+                <version>${flyway.version}</version>
             </dependency>
 
 

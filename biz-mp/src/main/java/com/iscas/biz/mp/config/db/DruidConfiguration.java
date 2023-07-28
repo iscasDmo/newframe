@@ -43,6 +43,8 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandler;
+import org.flywaydb.core.Flyway;
+import org.flywaydb.core.api.configuration.FluentConfiguration;
 import org.jetbrains.annotations.NotNull;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.mybatis.spring.transaction.SpringManagedTransactionFactory;
@@ -151,6 +153,8 @@ public class DruidConfiguration implements EnvironmentAware {
                             runSchema(dataSource, value, dbName);
                         }
                     }
+                    // 设置flyway
+                    setFlyway(dataSource, path);
                 }
             }
         }
@@ -174,6 +178,30 @@ public class DruidConfiguration implements EnvironmentAware {
         }
         dynamicDataSource.afterPropertiesSet();
         return dynamicDataSource;
+    }
+
+    private void setFlyway(DruidDataSource dataSource, String path) {
+        boolean enableFlyway = environment.getProperty(path + "flyway.enabled", Boolean.class, false);
+        if (enableFlyway) {
+            FluentConfiguration configure = Flyway.configure();
+            configure.dataSource(dataSource);
+            String location = environment.getProperty(path + "flyway.location", String.class, "classpath:/db/migration");
+            configure.locations(location);
+            String baseLineOnMigrate = environment.getProperty(path + "flyway.baseline-on-migrate");
+            if (StringUtils.isNotBlank(baseLineOnMigrate)) {
+                configure.baselineOnMigrate(Boolean.parseBoolean(baseLineOnMigrate));
+            }
+            String encoding = environment.getProperty(path + "flyway.encoding");
+            if (StringUtils.isNotBlank(encoding)) {
+                configure.encoding(encoding);
+            }
+            String baselineVersion = environment.getProperty(path + "flyway.baseline-version");
+            if (StringUtils.isNotBlank(baselineVersion)) {
+                configure.baselineVersion(baselineVersion);
+            }
+            configure.load().migrate();
+
+        }
     }
 
 
