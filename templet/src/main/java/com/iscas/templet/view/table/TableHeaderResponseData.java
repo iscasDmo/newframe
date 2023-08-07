@@ -1,6 +1,7 @@
 package com.iscas.templet.view.table;
 
 import com.iscas.templet.exception.Exceptions;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,14 +19,11 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TableHeaderResponseData implements Serializable {
-    /**
-     * 表头列信息
-     */
+
+    @Schema(title = "表头列信息")
     protected List<TableField> cols;
 
-    /**
-     * 表的一些设置信息
-     */
+    @Schema(title = "表的一些设置信息")
     protected TableSetting setting;
 
     public List<TableField> getCols() {

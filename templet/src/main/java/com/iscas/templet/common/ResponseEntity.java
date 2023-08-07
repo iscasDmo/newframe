@@ -1,5 +1,6 @@
 package com.iscas.templet.common;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.ToString;
@@ -22,20 +23,24 @@ public class ResponseEntity<T> implements Serializable {
     /**
      * http状态码
      */
+    @Schema(title = "状态码", description = "200：正常；401：未登陆；403：没有权限；400：请求参数校验失败；500：服务器内部错误")
     protected Integer status = 200;
     /**
      * 给予用户提示的信息
      */
+    @Schema(title = "用户提示信息", description = "如果为非200的返回，可以将此message提示给用户")
     protected String message;
 
     /**
      * 出现错误的详细描述(调试)
      */
+    @Schema(title = "描述", description = "错误详细描述")
     protected String desc;
 
     /**
      * 异常堆栈信息
      * */
+    @Schema(title = "异常栈信息", description = "后端的异常栈信息，如果过长，只截取前面一部分")
     protected String stackTrace;
 
     /**
@@ -46,18 +51,14 @@ public class ResponseEntity<T> implements Serializable {
     /**
      * 访问URL
      */
+    @Schema(title = "请求URI")
     protected String requestURL;
 
     /**
      * 当前接口访问耗时
      * */
+    @Schema(title = "耗时(毫秒)")
     protected long tookInMillis;
-
-    /**
-     * 过时的参数，未来会删除
-     * */
-    @Deprecated
-    protected int total;
 
     public ResponseEntity(Integer status, String message) {
         super();
@@ -84,5 +85,6 @@ public class ResponseEntity<T> implements Serializable {
         res.setDesc(e.getMessage());
         return res;
     }
+
 
 }

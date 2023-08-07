@@ -206,6 +206,7 @@
         <jetbrains-annotations.version>20.0.0</jetbrains-annotations.version>
         <jgit.version>5.13.0.202109080827-r</jgit.version>
         <flyway.version>7.1.1</flyway.version>
+        <swagger-annotations-jakarta.version>2.2.2</swagger-annotations-jakarta.version>
 
 
     </properties>
@@ -742,6 +743,12 @@
                 <artifactId>flyway-core</artifactId>
                 <version>${flyway.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>${swagger-annotations-jakarta.version}</version>
+            </dependency>
+
 
 
         </dependencies>

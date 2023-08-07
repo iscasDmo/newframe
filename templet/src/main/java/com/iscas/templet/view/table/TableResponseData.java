@@ -1,5 +1,6 @@
 package com.iscas.templet.view.table;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,13 +20,11 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TableResponseData<T> implements Serializable {
-    /**
-     * 返回总条目
-     */
+
+    @Schema(title = "总条数")
     protected Long rows = 0L;
-    /**
-     * 返回的具体数据，是个集合
-     */
+
+    @Schema(title = "表格数据")
     private List<T> data;
 
 }

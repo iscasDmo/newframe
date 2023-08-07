@@ -1,5 +1,6 @@
 package com.iscas.templet.view.table;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,9 +21,8 @@ import java.util.List;
 @AllArgsConstructor
 public class TableSetting implements Serializable {
 
-    /**
-     * 否显示复选框
-     */
+
+    @Schema(title = "是否生成复选框")
     protected Boolean checkbox = false;
 
     /**
@@ -34,28 +34,24 @@ public class TableSetting implements Serializable {
 
     /**
      * 表后说明
-     * 用不到，不i在未来本本删除
+     * 用不到，在未来版本删除
      */
     @Deprecated
     protected String backInfo;
 
-    /**
-     * 表的标题
-     */
+    @Schema(title = "标题")
     protected String title;
 
-    /**
-     * 表的显示形式
-     */
+    @Schema(title = "显示方式", description = "多选，单选")
     protected TableViewType viewType = TableViewType.multi;
 
-    /**
-     * 单元格内可不可编辑
-     */
+    @Schema(title = "单元格内可不可编辑", description = "默认false")
     protected boolean cellEditable = false;
 
     /**
      * 数据列自生成列说明
+     * 废弃，未来版本删除
      */
+    @Deprecated
     protected List<ButtonSetting> buttonSetting;
 }

@@ -1,6 +1,7 @@
 package com.iscas.templet.view.tree;
 
 import com.iscas.templet.exception.Exceptions;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,54 +23,41 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TreeResponseData<T> implements Serializable, Cloneable {
-    /**
-     * 显示名称
-     */
+
+    @Schema(title = "显示名称")
     protected String label;
-    /**
-     * 对应ID
-     */
+
+    @Schema(title = "对应ID", description = "目前ID与value一致")
     protected Object id;
 
-    /**
-     * value与ID一致
-     */
+    @Schema(title = "值", description = "目前ID与value一致")
     protected Object value;
 
-    /**
-     * 是否展开
-     */
+    @Schema(title = "是否展开", description = "默认不展开")
     protected Boolean expanded = false;
-    /**
-     * 是否可选
-     */
+
+    @Schema(title = "是否可选", description = "默认可选")
     protected Boolean selectable = true;
-    /**
-     * 是否选中
-     */
+
+    @Schema(title = "是否选中", description = "默认不选中")
     protected Boolean selected = false;
-    /**
-     * 子节点
-     */
+
+    @Schema(title = "子节点")
     protected List<TreeResponseData<T>> children = new ArrayList<>();
     /**
      * 前台Path
      */
     protected String path;
 
-    /**
-     * 是否为叶子节点
-     */
-    protected boolean isLeaf = false;
+    @Schema(title = "是否为叶子节点", description = "默认不是")
+    protected boolean isLeaf;
 
     /**
      * 当前节点对应的值(实体对象值)
      */
     protected T data;
 
-    /**
-     * 树的层级
-     **/
+    @Schema(title = "树的层级")
     protected Integer level;
 
     public static <T> TreeResponseData<T> newInstance(Class<T> tClass) {

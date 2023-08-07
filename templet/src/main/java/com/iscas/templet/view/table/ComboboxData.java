@@ -2,6 +2,7 @@ package com.iscas.templet.view.table;
 
 
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import lombok.experimental.Accessors;
 
@@ -21,9 +22,10 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ComboboxData<T> implements Serializable {
-    /**label*/
+    @Schema(title = "label", description = "下拉列表展示的字段")
     protected String label;
-    /**value*/
+
+    @Schema(title = "value", description = "下拉列表的值")
     protected Object value;
 
     /** data*/
