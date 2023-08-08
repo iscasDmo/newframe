@@ -10,6 +10,29 @@
 版本更新日志
 ===================================================
 
+- 3.0.2-20230808-1
+
+  - 1、 [新增]CustomHttpClient中添加对HTTPS的支持
+  - 2、 [新增]ReflectUtils中添加若干函数
+  - 3、 [新增]common-redis-tools模块添加对redis哨兵模式的支持
+  - 4、 [新增]spring boot版本升级至3.1.1
+  - 5、 [新增]添加下拉列表统一返回结构ComboboxResponse
+  - 6、 [新增]试验引入maven构建方式，当前支持gradle与maven两种构建方式
+  - 7、 [新增]添加数据源连接池若干参数
+  - 8、 [新增]添加flayway功能
+  - 9、 [优化]templet模块的实体中添加springdoc的@Schema配置，使springdoc文档更友好
+  - 10、[优化]优化AutoConfiguration的多处配置
+  - 11、[优化]access模块中添加单元测试
+  - 12、[优化]优化ExcelUtils中对Date类型数据的处理
+  - 13、[修复]修复ZipUtils中的BUG
+  - 14、[修复]修复Redis工具类中的分布式锁BUG并添加对Redis6.0的支持
+  - 15、[修复]修复PrometheusService中的BUG
+  - 16、[修复]修复DateSafeUtils中带时区的getSdf方法的BUG
+  - 17、[修复]修复文件下载工具类的跨域问题
+  - 18、[修复]处理Redis缓存无法序列化java.time下的时间问题
+
+-----------------------------------------------
+
 - 3.0.1-20230506-1
 
   - 1、重新实现CaffCacheUtils
