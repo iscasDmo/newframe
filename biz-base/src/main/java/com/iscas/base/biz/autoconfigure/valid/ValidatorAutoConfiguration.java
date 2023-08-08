@@ -2,6 +2,7 @@ package com.iscas.base.biz.autoconfigure.valid;
 
 import org.hibernate.validator.HibernateValidator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +19,7 @@ import java.util.Properties;
  * @since jdk1.8
  */
 @SuppressWarnings("unused")
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration
 public class ValidatorAutoConfiguration {
     @Autowired
     private MessageSource messageSource;

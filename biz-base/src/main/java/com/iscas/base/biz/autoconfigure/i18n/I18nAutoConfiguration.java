@@ -5,6 +5,7 @@ import com.iscas.common.tools.constant.HeaderKey;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.lang.NonNull;
@@ -20,7 +21,7 @@ import java.util.Locale;
  * @since jdk1.8
  */
 @SuppressWarnings("unused")
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration
 public class I18nAutoConfiguration {
 
     @Bean

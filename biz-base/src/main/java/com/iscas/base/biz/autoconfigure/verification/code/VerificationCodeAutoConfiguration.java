@@ -2,6 +2,8 @@ package com.iscas.base.biz.autoconfigure.verification.code;
 
 import com.google.code.kaptcha.impl.DefaultKaptcha;
 import com.google.code.kaptcha.util.Config;
+import org.checkerframework.checker.units.qual.A;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +18,7 @@ import java.util.Properties;
  * @since jdk1.8
  */
 @SuppressWarnings("unused")
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration
 @ConditionalOnProperty(havingValue = "true", value = "kaptcha.enabled")
 public class VerificationCodeAutoConfiguration {
     @Bean

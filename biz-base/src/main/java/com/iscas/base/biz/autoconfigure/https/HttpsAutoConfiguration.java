@@ -4,6 +4,7 @@ package com.iscas.base.biz.autoconfigure.https;
 
 import io.undertow.UndertowOptions;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.embedded.undertow.UndertowServletWebServerFactory;
@@ -26,7 +27,7 @@ import io.undertow.servlet.api.WebResourceCollection;
  * @since jdk1.8
  */
 @SuppressWarnings("unused")
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration
 @ConditionalOnProperty(name = "server.ssl.enabled", havingValue = "true")
 @ConditionalOnClass(Undertow.class)
 public class HttpsAutoConfiguration {
