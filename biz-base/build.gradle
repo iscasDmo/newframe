@@ -38,18 +38,23 @@ dependencies {
     api "org.jsoup:jsoup"
     api "cn.shuibo:rsa-encrypt-body-spring-boot:${rsaEncryVersion}"
     api "de.codecentric:spring-boot-admin-starter-client:${bootAdminVersion}"
-    api "com.github.penggle:kaptcha"
+    api "pro.fessional:kaptcha"
     api "org.springframework.boot:spring-boot-starter-data-redis"
     api "org.springframework.boot:spring-boot-starter-amqp"
     api "org.springframework.boot:spring-boot-starter-reactor-netty"
 //    api "com.github.oshi:oshi-core:5.3.7"
     api "com.github.oshi:oshi-core:${oshiCoreVersion}"
     api "com.github.jsqlparser:jsqlparser"
-    api "org.apache.thrift:libthrift:${libthriftVersion}"
+    api ("org.apache.thrift:libthrift:${libthriftVersion}") {
+        exclude group: 'org.apache.httpcomponents', module:'httpclient'
+    }
+    api "org.apache.httpcomponents:httpclient:${httpcomponentsVersion}"
     api "com.corundumstudio.socketio:netty-socketio:${nettySocketioVersion}"
-    api "org.apache.shardingsphere.elasticjob:elasticjob-lite-core:${elasticJobVersionV3}"
+    api ("org.apache.shardingsphere.elasticjob:elasticjob-lite-core:${elasticJobVersionV3}") {
+        exclude group: 'log4j', module: 'log4j'
+    }
     api "com.github.ulisesbocchio:jasypt-spring-boot-starter:${jasyptStarterVersion}"
-    api "mysql:mysql-connector-java"
+    api "com.mysql:mysql-connector-j"
     api "org.apache.commons:commons-dbcp2"
     api "io.github.openfeign:feign-core"
     api "io.github.openfeign:feign-jackson"

@@ -19,7 +19,7 @@ dependencies {
     api "com.baomidou:mybatis-plus-dts"
     api 'org.apache.velocity:velocity-engine-core'
     api 'org.freemarker:freemarker'
-    api 'mysql:mysql-connector-java'
+    api 'com.mysql:mysql-connector-j'
     api 'com.csicit.thirdparty:oscar'
     api 'com.oracle.database.jdbc:ojdbc6'
     api 'com.github.pagehelper:pagehelper-spring-boot-starter'
@@ -28,7 +28,13 @@ dependencies {
     api 'org.mybatis.generator:mybatis-generator-core'
     api 'org.springframework.boot:spring-boot-starter-quartz'
     api 'org.springframework:spring-jdbc'
-    api "org.apache.shardingsphere:sharding-jdbc-core:${shardingJdbcCoreVersion}"
+    api ("org.apache.shardingsphere:sharding-jdbc-core:${shardingJdbcCoreVersion}") {
+        exclude group: 'com.h2database', module: 'h2'
+        exclude group: 'mysql', module: 'mysql-connector-java'
+        exclude group: 'org.postgresql', module: 'postgresql'
+        exclude group: 'org.codehaus.groovy', module: 'groovy'
+    }
+    api "org.codehaus.groovy:groovy:${codehausGroovyVersion}"
     api 'com.alibaba:fastjson'
     api 'com.github.jsqlparser:jsqlparser'
     api 'p6spy:p6spy'

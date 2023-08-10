@@ -5,7 +5,10 @@ dependencies {
     api 'com.fasterxml.jackson.core:jackson-databind'
     api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
     api 'cn.miludeer:jsoncode'
-    api "net.sf.json-lib:json-lib:${jsonlibVersion}"
+    api ("net.sf.json-lib:json-lib:${jsonlibVersion}") {
+        exclude group:'commons-collections', module:'commons-collections'
+    }
+    implementation "commons-collections:commons-collections:${commonsCollectionsVersion}"
     api 'org.json:json'
     api "xom:xom"
     api "org.apache.httpcomponents:httpmime"

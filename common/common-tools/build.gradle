@@ -3,9 +3,12 @@ dependencies {
     api 'commons-codec:commons-codec'
     api 'org.ostermiller:utils'
     api 'org.apache.commons:commons-lang3'
-    api "dom4j:dom4j:${dom4jVersion}"
+    api "org.dom4j:dom4j:${dom4jVersion}"
     api "org.apache.poi:poi:${poiVersion}"
-    api "org.apache.poi:poi-ooxml:${poiOoxmlVersion}"
+    api ("org.apache.poi:poi-ooxml:${poiOoxmlVersion}") {
+        exclude group: 'org.apache.commons', module:'commons-compress'
+    }
+    api "org.apache.commons:commons-compress:${commonsCompressVersion}"
     api 'org.apache.xmlbeans:xmlbeans'
     api 'commons-io:commons-io'
     api 'stax:stax-api'
@@ -45,7 +48,10 @@ dependencies {
     implementation "ch.qos.logback:logback-classic:${logbackVersion}"
     api 'com.esotericsoftware:reflectasm'
     api 'com.esotericsoftware:minlog'
-    api "com.deepoove:poi-tl:${poiTlVersion}"
+    api ("com.deepoove:poi-tl:${poiTlVersion}") {
+        exclude group: 'org.apache.xmlgraphics', module: 'batik-bridge'
+    }
+    api "org.apache.xmlgraphics:batik-bridge:${batikBridgeVersion}"
     api "com.github.jsqlparser:jsqlparser"
     api "com.lmax:disruptor"
     api 'de.schlichtherle.truelicense:truelicense-core'

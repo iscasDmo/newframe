@@ -6,21 +6,22 @@
     <parent>
         <groupId>com.iscas</groupId>
         <artifactId>special</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>ssh-server</artifactId>
 
     <dependencies>
+        <!--suppress VulnerableLibrariesLocal -->
         <dependency>
             <groupId>com.iscas</groupId>
             <artifactId>common-ssh-tools</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>com.iscas</groupId>
             <artifactId>biz-base</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba</groupId>

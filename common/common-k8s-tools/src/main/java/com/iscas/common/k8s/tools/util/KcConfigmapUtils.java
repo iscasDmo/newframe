@@ -53,7 +53,7 @@ public class KcConfigmapUtils {
     public static String yaml(ApiClient apiClient, String namespace, String name) throws ApiException, K8sClientException {
         CoreV1Api coreApi = new CoreV1Api(apiClient);
         V1ConfigMapList configMapList = coreApi.listNamespacedConfigMap(namespace, "true", false, null, null, null, 100,
-                null, 20, null);
+                null, null, 20, false);
         if (configMapList != null) {
             List<V1ConfigMap> items = configMapList.getItems();
             if (CollectionUtils.isNotEmpty(items)) {

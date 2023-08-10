@@ -44,7 +44,7 @@ public class KcStorageClassUtils {
 
         StorageV1Api storageV1Api = new StorageV1Api(apiClient);
         V1StorageClassList storageClassList = storageV1Api.listStorageClass("true", false, null, null, null, 100,
-                null, 20, null);
+                null, null, 20, false);
         if (storageClassList != null) {
             List<V1StorageClass> items = storageClassList.getItems();
             if (CollectionUtils.isNotEmpty(items)) {

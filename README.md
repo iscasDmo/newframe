@@ -19,7 +19,7 @@
   - 5、 [新增]添加下拉列表统一返回结构ComboboxResponse
   - 6、 [新增]试验引入maven构建方式，当前支持gradle与maven两种构建方式
   - 7、 [新增]添加数据源连接池若干参数
-  - 8、 [新增]添加flayway功能
+  - 8、 [新增]添加flyway功能
   - 9、 [优化]templet模块的实体中添加springdoc的@Schema配置，使springdoc文档更友好
   - 10、[优化]优化AutoConfiguration的多处配置
   - 11、[优化]access模块中添加单元测试

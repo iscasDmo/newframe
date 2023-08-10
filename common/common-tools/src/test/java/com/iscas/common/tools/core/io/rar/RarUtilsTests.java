@@ -1,7 +1,7 @@
 package com.iscas.common.tools.core.io.rar;
 
 import com.github.junrar.UnrarCallback;
-import com.github.junrar.Volume;
+import com.github.junrar.volume.Volume;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

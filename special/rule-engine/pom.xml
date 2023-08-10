@@ -6,16 +6,17 @@
     <parent>
         <groupId>com.iscas</groupId>
         <artifactId>special</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>rule-engine</artifactId>
 
     <dependencies>
+        <!--suppress VulnerableLibrariesLocal -->
         <dependency>
             <groupId>com.iscas</groupId>
             <artifactId>common-tools</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>com.googlecode.aviator</groupId>

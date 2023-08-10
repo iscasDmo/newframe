@@ -16,6 +16,14 @@ import org.apache.ibatis.mapping.SqlSource;
  */
 @SuppressWarnings("unused")
 public class TruncateMethod extends AbstractMethod {
+    protected TruncateMethod(String methodName) {
+        super(methodName);
+    }
+
+    public TruncateMethod() {
+        super("truncate");
+    }
+
     @Override
     public MappedStatement injectMappedStatement(Class<?> mapperClass, Class<?> modelClass, TableInfo tableInfo) {
         CustomSqlMethod sqlMethod = CustomSqlMethod.TRUNCATE;

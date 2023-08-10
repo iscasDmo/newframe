@@ -20,28 +20,28 @@
     </parent>
     <groupId>com.iscas</groupId>
     <artifactId>newframe</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>${revision}</version>
     <name>newframe</name>
     <description>newframe</description>
     <packaging>pom</packaging>
 
     <properties>
         <springboot.version>3.1.1</springboot.version>
-        <newframe.version>3.0.2-20230808-1</newframe.version>
+        <revision>3.0.2-20230808-1</revision>
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.test.skip>true</maven.test.skip>
 
-        <junit.version>4.12</junit.version>
+        <junit.version>4.13.2</junit.version>
         <lombok.version>1.18.24</lombok.version>
         <slf4j.api.version>2.0.6</slf4j.api.version>
         <javaassist.version>3.25.0-GA</javaassist.version>
         <servlet-api.version>4.0.1</servlet-api.version>
         <jedis.version>3.8.0</jedis.version>
         <junit-jupiter.version>5.8.2</junit-jupiter.version>
-        <mysql.version>8.0.29</mysql.version>
+        <mysql.version>8.0.33</mysql.version>
         <okhttp3.version>3.14.9</okhttp3.version>
         <freemarker.version>2.3.31</freemarker.version>
         <caffeine.version>3.1.2</caffeine.version>
@@ -60,33 +60,33 @@
         <jsoncode.version>1.2.7</jsoncode.version>
         <yuicompressor.version>2.4.8</yuicompressor.version>
         <jsonlib.version>2.4</jsonlib.version>
-        <orgJson.version>20220320</orgJson.version>
-        <xom.version>1.3.7</xom.version>
+        <orgJson.version>20230618</orgJson.version>
+        <xom.version>1.3.9</xom.version>
         <UserAgentUtils.version>1.21</UserAgentUtils.version>
         <echarts.version>3.0.0.6</echarts.version>
-        <httpcomponents.version>4.5.13</httpcomponents.version>
+        <httpcomponents.version>4.5.14</httpcomponents.version>
         <oscar.version>1.0.1</oscar.version>
         <ojdbc6.version>11.2.0.4</ojdbc6.version>
         <htmlsucker.version>0.0.2</htmlsucker.version>
         <ostermiller.version>1.07.00</ostermiller.version>
-        <dom4j.version>1.6.1</dom4j.version>
+        <dom4j.version>2.1.4</dom4j.version>
         <poi.version>4.1.2</poi.version>
         <poiOoxml.version>4.1.2</poiOoxml.version>
-        <poiTl.version>1.10.0</poiTl.version>
+        <poiTl.version>1.12.1</poiTl.version>
         <xmlbeans.version>3.1.0</xmlbeans.version>
         <emojiJava.version>5.1.1</emojiJava.version>
         <okio.version>3.1.0</okio.version>
         <bopomofo4j.version>1.0.0</bopomofo4j.version>
-        <junrar.version>4.0.0</junrar.version>
+        <junrar.version>7.5.5</junrar.version>
         <easyexcel.version>2.2.11</easyexcel.version>
-        <snakeyaml.version>1.30</snakeyaml.version>
+        <snakeyaml.version>2.1</snakeyaml.version>
         <kryo.version>5.3.0</kryo.version>
         <junitPlatform.version>1.8.2</junitPlatform.version>
         <javacsv.version>2.0</javacsv.version>
         <javatuples.version>1.2</javatuples.version>
         <affinity.version>3.21ea83</affinity.version>
         <mapStruct.version>1.5.2.Final</mapStruct.version>
-        <dockerJava.version>3.2.13</dockerJava.version>
+        <dockerJava.version>3.3.2</dockerJava.version>
         <truelicense.version>1.33</truelicense.version>
         <commonsExec.version>1.3</commonsExec.version>
         <activation.version>1.1.1</activation.version>
@@ -95,7 +95,7 @@
         <jaxbApi.version>2.3.1</jaxbApi.version>
         <myexcel.version>4.2.0</myexcel.version>
         <bcprov.version>1.70</bcprov.version>
-        <jetcd.version>0.5.10</jetcd.version>
+        <jetcd.version>0.7.6</jetcd.version>
         <nettyBoringSsl.version>2.0.40.Final</nettyBoringSsl.version>
         <nettyHandler.version>4.1.42.Final</nettyHandler.version>
         <sofa.version>5.7.6</sofa.version>
@@ -112,10 +112,10 @@
         <zxingCore.version>3.5.0</zxingCore.version>
         <apacheAnt.version>1.10.12</apacheAnt.version>
         <ip2region.version>2.6.1</ip2region.version>
-        <hutool.version>5.8.5</hutool.version>
+        <hutool.version>5.8.21</hutool.version>
         <cglib.version>3.3.0</cglib.version>
         <asm.version>9.3</asm.version>
-        <guava.version>20.0</guava.version>
+        <guava.version>32.1.1-jre</guava.version>
         <pingyin4j.version>2.5.1</pingyin4j.version>
         <itextpdf.version>5.2.0</itextpdf.version>
         <lowagie.version>2.1.7</lowagie.version>
@@ -123,24 +123,24 @@
         <ant.version>1.7.1</ant.version>
         <fel.version>0.8</fel.version>
         <annotationApi.version>1.3.2</annotationApi.version>
-        <pagehelper.version>1.4.1</pagehelper.version>
+        <pagehelper.version>1.4.7</pagehelper.version>
         <druid.version>1.2.18</druid.version>
         <jwt.version>3.3.0</jwt.version>
         <swagger.version>3.0.0</swagger.version>
-        <netty.version>4.1.26.Final</netty.version>
+        <netty.version>4.1.94.Final</netty.version>
         <asciidoctor.version>1.5.3</asciidoctor.version>
         <asciidoctorPDF.version>1.5.0-alpha.10.1</asciidoctorPDF.version>
         <swagger2markupDoc.version>1.3.3</swagger2markupDoc.version>
         <userAgentUtil.version>1.2.4</userAgentUtil.version>
-        <mybatis_plus_boot_starter.version>3.5.2</mybatis_plus_boot_starter.version>
+        <mybatis_plus_boot_starter.version>3.5.3.1</mybatis_plus_boot_starter.version>
         <mybatis_plus_generator.version>3.4.1</mybatis_plus_generator.version>
         <mybatis_plus_dts.version>3.3.1</mybatis_plus_dts.version>
-        <velocity_engine_core.version>2.0</velocity_engine_core.version>
+        <velocity_engine_core.version>2.3</velocity_engine_core.version>
         <jsoup.version>1.15.3</jsoup.version>
         <logExpansion.version>0.0.2.RELEASE</logExpansion.version>
         <rsaEncry.version>1.0.1.RELEASE</rsaEncry.version>
         <knife4j.version>3.0.2</knife4j.version>
-        <kaptcha.version>2.3.2</kaptcha.version>
+        <kaptcha.version>2.3.3</kaptcha.version>
         <screwCore.version>1.0.5</screwCore.version>
         <mybatisGenerator.version>1.4.0</mybatisGenerator.version>
         <nettySocketio.version>1.7.18</nettySocketio.version>
@@ -170,15 +170,15 @@
         <jakartaEl.version>5.0.0-M1</jakartaEl.version>
         <javaxValidation.version>2.0.1.Final</javaxValidation.version>
         <shadow.version>5.0.0</shadow.version>
-        <kubernetesClient.version>5.0.0</kubernetesClient.version>
-        <k8sJavaClient.version>7.0.0</k8sJavaClient.version>
-        <minio.version>8.2.1</minio.version>
-        <bootAdmin.version>3.0.0-M4</bootAdmin.version>
+        <kubernetesClient.version>5.4.2</kubernetesClient.version>
+        <k8sJavaClient.version>18.0.0</k8sJavaClient.version>
+        <minio.version>8.5.4</minio.version>
+        <bootAdmin.version>3.1.4</bootAdmin.version>
         <aviator.version>5.3.1</aviator.version>
         <jsch.version>0.1.55</jsch.version>
         <commonsFileUpload.version>1.3.3</commonsFileUpload.version>
         <luajJse.version>3.0.1</luajJse.version>
-        <rocketmqClient.version>4.8.0</rocketmqClient.version>
+        <rocketmqClient.version>4.9.7</rocketmqClient.version>
         <jafu.version>0.4.3</jafu.version>
         <zeromq.version>0.5.2</zeromq.version>
         <graphqlStarter.version>5.3.1</graphqlStarter.version>
@@ -187,18 +187,18 @@
         <unitils.version>3.4.6</unitils.version>
         <dbcp.version>1.4</dbcp.version>
         <jooq.version>3.14.9</jooq.version>
-        <jquery.version>3.4.1</jquery.version>
+        <jquery.version>3.7.0</jquery.version>
         <flowable.version>6.5.0</flowable.version>
         <xercesImpl.version>2.12.2</xercesImpl.version>
         <gjit.version>5.13.0.202109080827-r</gjit.version>
-        <influxdb.version>2.10</influxdb.version>
+        <influxdb.version>2.23</influxdb.version>
         <liquibase.version>4.16.1</liquibase.version>
         <jolCore.version>0.16</jolCore.version>
         <jakartaTransaction.version>2.0.1</jakartaTransaction.version>
         <rocksdbjni.version>5.17.2</rocksdbjni.version>
         <ehcache.version>3.10.8</ehcache.version>
         <ehcache2.version>2.10.9.2</ehcache2.version>
-        <tess4j.version>4.5.3</tess4j.version>
+        <tess4j.version>5.8.0</tess4j.version>
         <mqttv3.version>1.2.5</mqttv3.version>
         <commonsPool2.version>2.11.1</commonsPool2.version>
         <commonMark.version>0.21.0</commonMark.version>
@@ -207,6 +207,10 @@
         <jgit.version>5.13.0.202109080827-r</jgit.version>
         <flyway.version>7.1.1</flyway.version>
         <swagger-annotations-jakarta.version>2.2.2</swagger-annotations-jakarta.version>
+        <commonsCollections.version>3.2.2</commonsCollections.version>
+        <commons-compress.version>1.23.0</commons-compress.version>
+        <batik-bridge.version>1.16</batik-bridge.version>
+        <codehaus.groovy.version>2.5.22</codehaus.groovy.version>
 
 
     </properties>
@@ -456,7 +460,7 @@
             <dependency>
                 <groupId>org.apache.ant</groupId>
                 <artifactId>ant</artifactId>
-                <version>${ant.version}</version>
+                <version>${apacheAnt.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.lionsoul</groupId>
@@ -654,7 +658,7 @@
                 <version>${jwt.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.github.penggle</groupId>
+                <groupId>pro.fessional</groupId>
                 <artifactId>kaptcha</artifactId>
                 <version>${kaptcha.version}</version>
             </dependency>
@@ -748,8 +752,16 @@
                 <artifactId>swagger-annotations-jakarta</artifactId>
                 <version>${swagger-annotations-jakarta.version}</version>
             </dependency>
-
-
+            <dependency>
+                <groupId>commons-collections</groupId>
+                <artifactId>commons-collections</artifactId>
+                <version>${commonsCollections.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
 
         </dependencies>
     </dependencyManagement>

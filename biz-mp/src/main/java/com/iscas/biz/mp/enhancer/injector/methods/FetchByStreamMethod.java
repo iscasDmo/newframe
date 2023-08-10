@@ -14,6 +14,14 @@ import org.apache.ibatis.mapping.*;
  */
 @SuppressWarnings("unused")
 public class FetchByStreamMethod extends AbstractMethod {
+    protected FetchByStreamMethod(String methodName) {
+        super(methodName);
+    }
+
+    public FetchByStreamMethod() {
+        super("fetchByStream");
+    }
+
     @Override
     public MappedStatement injectMappedStatement(Class<?> mapperClass, Class<?> modelClass, TableInfo tableInfo) {
         CustomSqlMethod sqlMethod = CustomSqlMethod.FETCH_BY_STREAM;
