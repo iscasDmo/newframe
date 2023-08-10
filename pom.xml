@@ -117,7 +117,7 @@
         <asm.version>9.3</asm.version>
         <guava.version>32.1.1-jre</guava.version>
         <pingyin4j.version>2.5.1</pingyin4j.version>
-        <itextpdf.version>5.2.0</itextpdf.version>
+        <itextpdf.version>5.5.13.3</itextpdf.version>
         <lowagie.version>2.1.7</lowagie.version>
         <zxing.version>3.2.1</zxing.version>
         <ant.version>1.7.1</ant.version>
@@ -446,11 +446,6 @@
                 <groupId>com.itextpdf</groupId>
                 <artifactId>itext-asian</artifactId>
                 <version>${itextAsian.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.lowagie</groupId>
-                <artifactId>itext</artifactId>
-                <version>${itext.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.zxing</groupId>

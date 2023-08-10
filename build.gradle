@@ -206,7 +206,6 @@ subprojects {
             dependency "commons-io:commons-io:${commonsIoVersion}"
             dependency "stax:stax-api:${staxVersion}"
             dependency "com.itextpdf:itext-asian:${itextAsianVersion}"
-            dependency "com.lowagie:itext:${itextVersion}"
             dependency "com.google.zxing:core:${zxingCoreVersion}"
             dependency "org.apache.ant:ant:${apacheAntVersion}"
             dependency "org.lionsoul:ip2region:${ip2regionVersion}"

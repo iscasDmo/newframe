@@ -1,10 +1,12 @@
 //package com.iscas.common.tools.pdfword;
 //
-//import com.lowagie.text.DocumentException;
-//import com.lowagie.text.Image;
-//import com.lowagie.text.pdf.PdfContentByte;
-//import com.lowagie.text.pdf.PdfReader;
-//import com.lowagie.text.pdf.PdfStamper;
+//
+//import com.itextpdf.text.BaseColor;
+//import com.itextpdf.text.DocumentException;
+//import com.itextpdf.text.Image;
+//import com.itextpdf.text.pdf.PdfContentByte;
+//import com.itextpdf.text.pdf.PdfReader;
+//import com.itextpdf.text.pdf.PdfStamper;
 //
 //import java.awt.*;
 //import java.io.BufferedOutputStream;
@@ -24,7 +26,7 @@
 //     * imagePath   水印图片的地址+全名
 //     */
 //
-//    public static void setWatermark(String outFile, String inputFile, String imagePath) throws DocumentException, IOException {
+//    public static void setWatermark(String outFile, String inputFile, String imagePath) throws IOException, DocumentException {
 //        //获取需要加水印的输入文件
 //        PdfReader reader = new PdfReader(inputFile);
 //        BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(outFile));
@@ -53,7 +55,7 @@
 //            /*添加文字水印*/
 //            contentOver.beginText();
 //            //水印颜色
-//            contentOver.setColorFill(Color.RED);
+//            contentOver.setColorFill(BaseColor.RED);
 //            contentOver.endText();
 //        }
 //        stamper.close();
