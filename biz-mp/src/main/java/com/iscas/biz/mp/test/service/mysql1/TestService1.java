@@ -55,11 +55,17 @@ public class TestService1 {
 
     public void testMulti() {
         DbContextHolder.setDbType("mysql1");
-        dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
-        DbContextHolder.clearDbType();
+        try {
+            dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
+        } finally {
+            DbContextHolder.clearDbType();
+        }
         DbContextHolder.setDbType("mysql2");
-        dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
-        DbContextHolder.clearDbType();
+        try {
+            dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
+        } finally {
+            DbContextHolder.clearDbType();
+        }
     }
 
 

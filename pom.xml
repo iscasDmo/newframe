@@ -139,7 +139,7 @@
         <jsoup.version>1.15.3</jsoup.version>
         <logExpansion.version>0.0.2.RELEASE</logExpansion.version>
         <rsaEncry.version>1.0.1.RELEASE</rsaEncry.version>
-        <knife4j.version>3.0.2</knife4j.version>
+        <knife4j.version>3.0.3</knife4j.version>
         <kaptcha.version>2.3.3</kaptcha.version>
         <screwCore.version>1.0.5</screwCore.version>
         <mybatisGenerator.version>1.4.0</mybatisGenerator.version>
@@ -211,7 +211,7 @@
         <commons-compress.version>1.23.0</commons-compress.version>
         <batik-bridge.version>1.16</batik-bridge.version>
         <codehaus.groovy.version>2.5.22</codehaus.groovy.version>
-
+        <transmittable-thread-local.version>2.14.2</transmittable-thread-local.version>
 
     </properties>
 
@@ -756,6 +756,11 @@
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-compress</artifactId>
                 <version>${commons-compress.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-springdoc-ui</artifactId>
+                <version>${knife4j.version}</version>
             </dependency>
 
         </dependencies>
