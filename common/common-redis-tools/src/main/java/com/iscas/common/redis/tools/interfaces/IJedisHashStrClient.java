@@ -48,7 +48,7 @@ public interface IJedisHashStrClient {
     long hdel(String key, String... fields);
 
     /**
-     * 从hash中删除元素
+     * 判断某个元素是否存在
      *
      * @param key   key
      * @param field hash的key
@@ -117,7 +117,7 @@ public interface IJedisHashStrClient {
     long hincrby(String key, String field, long value);
 
     /**
-     * hash中的字段值加上指定浮点增量值,存入的值要能转为整数
+     * hash中的字段值加上指定浮点增量值
      *
      * @param key   哈希表的键
      * @param field field

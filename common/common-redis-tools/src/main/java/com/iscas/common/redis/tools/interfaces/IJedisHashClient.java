@@ -56,7 +56,7 @@ public interface IJedisHashClient {
     long hdel(String key, Object... fields) throws IOException;
 
     /**
-     * 从hash中删除元素
+     * 判断某个元素是否存在
      *
      * @param key   key
      * @param field hash的key
@@ -134,7 +134,7 @@ public interface IJedisHashClient {
     long hincrby(String key, String field, long value) throws IOException;
 
     /**
-     * hash中的字段值加上指定浮点增量值,存入的值要能转为整数
+     * hash中的字段值加上指定浮点增量值
      *
      * @param key   哈希表的键
      * @param field field
