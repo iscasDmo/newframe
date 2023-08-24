@@ -1,11 +1,11 @@
- package com.iscas.common.rocketmq.tools;
+package com.iscas.common.rocketmq.tools;
 
+import com.iscas.common.rocketmq.tools.consumer.RocketMqLitePullConsumerService;
+import com.iscas.common.rocketmq.tools.consumer.RocketMqPushConsumerService;
+import com.iscas.common.rocketmq.tools.producer.RocketMqProducerService;
 import org.apache.rocketmq.client.producer.SendResult;
-import org.apache.rocketmq.common.message.MessageExt;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -18,31 +18,28 @@ import java.util.stream.Stream;
  * @since jdk1.8
  */
 public class RocketMqServiceTest {
-    private RocketMqService rocketMqService;
-    @BeforeEach
-    public void init() {
-//        rocketMqService = new RocketMqService("172.16.10.169:9876;172.16.10.168:9876",
-//                "test-topic-3", "test-tag", 5000);
-        rocketMqService = new RocketMqService("192.168.100.23:9876",
-                "test-topic-3", "test-tag", 5000);
-    }
 
     /**
      * 普通批量发送
      * */
     @Test
     public void test() throws Exception {
+        // 模拟电力系统主干电网
+        RocketMqProducerService rocketMqProducerService = new RocketMqProducerService("pg_dl_zgdw",
+                "172.16.10.169:9876", 5000);
         List<String> msgs = Stream.of(1, 2, 3, 4, 5)
                 .map(i -> "msg" + i)
-                .toList();
-        List<SendResult> sendResults = rocketMqService.send("test-group", msgs);
-        rocketMqService.pull("test-consumer", new RocketMqService.HeaderInterface() {
-            @Override
-            public void execute(MessageExt message) throws IOException {
-                System.out.println(Thread.currentThread().getName() + "--" + new String(message.getBody()));
-            }
-        });
-        TimeUnit.SECONDS.sleep(10);
+                .collect(Collectors.toList());
+        // 模拟tag 电压
+        List<SendResult> results = rocketMqProducerService.send("topic_dl_zgdw", "tag_dy", msgs);
+        System.out.println(results);
+
+        RocketMqPushConsumerService rocketMqPushConsumerService = new RocketMqPushConsumerService("cg_dl_topic_dl_zgdw_tag_dy",
+                "172.16.10.169:9876", "topic_dl_zgdw", "tag_dy", false);
+        rocketMqPushConsumerService.push(message ->
+                System.out.println(Thread.currentThread().getName() + "--" + new String(message.getBody())));
+        TimeUnit.SECONDS.sleep(5);
+
     }
 
     /**
@@ -50,23 +47,47 @@ public class RocketMqServiceTest {
      * */
     @Test
     public void test2() throws Exception {
+        // 模拟电力系统汽车电站
+        RocketMqProducerService rocketMqProducerService = new RocketMqProducerService("pg_dl_qcdz",
+                "172.16.10.169:9876", 5000);
         List<String> msgs = Stream.of(1, 2, 3, 4, 5)
                 .map(i -> "msg" + i)
-                .toList();
+                .collect(Collectors.toList());
+        List<String> msgs2 = Stream.of(6, 7, 8, 9, 10)
+                .map(i -> "msg" + i)
+                .collect(Collectors.toList());
+        // 模拟tag 电压
+        List<SendResult> results = rocketMqProducerService.send("topic_dl_gcdz", "tag_dy", msgs, 1000, 0);
+        System.out.println(results);
+        List<SendResult> results2 = rocketMqProducerService.send("topic_dl_gcdz", "tag_dy", msgs2, 1000, 0);
+        System.out.println(results2);
 
-        List<SendResult> sendResults = rocketMqService.send("test-group", msgs,
-                true,  1000, 0);
-
-        List<SendResult> sendResults2 = rocketMqService.send("test-group", msgs,
-                true,  1000, 0);
-
-        rocketMqService.pull("test-consumer", new RocketMqService.HeaderInterface() {
-            @Override
-            public void execute(MessageExt message) throws IOException {
-                System.out.println(Thread.currentThread().getName() + "--" + new String(message.getBody()));
-            }
-        }, false, true);
+        RocketMqPushConsumerService rocketMqPushConsumerService = new RocketMqPushConsumerService("cg_dl_topic_dl_qcdz_tag_dy",
+                "172.16.10.169:9876", "topic_dl_gcdz", "tag_dy", false);
+        rocketMqPushConsumerService.push(message ->
+                System.out.println(Thread.currentThread().getName() + "--" + new String(message.getBody())), true);
         TimeUnit.SECONDS.sleep(5);
+    }
+
+    /**
+     * pull模式消费
+     * */
+    @Test
+    public void test3() throws Exception {
+        // 模拟电力系统发电机组
+        RocketMqProducerService rocketMqProducerService = new RocketMqProducerService("pg_dl_fdjz",
+                "172.16.10.169:9876", 5000);
+        List<String> msgs = Stream.of(1, 2, 3, 4, 5)
+                .map(i -> "msg" + i)
+                .collect(Collectors.toList());
+        // 模拟tag 电流
+        List<SendResult> results = rocketMqProducerService.send("topic_dl_fdjz", "tag_dl", msgs, 1000, 0);
+        System.out.println(results);
+
+        RocketMqLitePullConsumerService rocketMqLitePullConsumerService =  new RocketMqLitePullConsumerService("cg_dl_topic_dl_fdjz_tag_dl",
+                "172.16.10.169:9876",  "topic_dl_fdjz","tag_dl", false);
+        rocketMqLitePullConsumerService.pull(System.out::println);
+
     }
 
 }
