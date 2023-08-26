@@ -9,6 +9,8 @@ import com.iscas.common.tools.core.io.file.ScannerUtils;
 import com.iscas.common.tools.exception.lambda.Lambdas;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
@@ -20,21 +22,23 @@ import java.util.stream.Collectors;
  * @since jdk1.8
  */
 public class CustomSqlInjector extends DefaultSqlInjector {
-    private volatile List<AbstractMethod> methodCache;
+    private volatile Map<Class, List<AbstractMethod>> methodCache = new ConcurrentHashMap<>();
 
     @Override
     public List<AbstractMethod> getMethodList(Class<?> mapperClass, TableInfo tableInfo) {
-        if (methodCache == null) {
+        Class<?> entityType = tableInfo.getEntityType();
+        if (!methodCache.containsKey(entityType)) {
             synchronized (CustomSqlInjector.class) {
-                if (methodCache == null) {
+                if (!methodCache.containsKey(entityType)) {
                     List<AbstractMethod> methodList = super.getMethodList(mapperClass, tableInfo);
                     methodList.addAll(getCustomMethods());
                     methodList.add(new InsertBatchSomeColumn(i -> i.getFieldFill() != FieldFill.UPDATE));
-                    methodCache = methodList;
+                    methodCache.put(entityType, methodList);
+                    return methodList;
                 }
             }
         }
-        return methodCache;
+        return methodCache.get(entityType);
     }
 
     /**
