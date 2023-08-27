@@ -4,8 +4,7 @@ import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.ReflectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.metadata.OrderItem;
+import com.baomidou.mybatisplus.core.metadata.*;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.iscas.templet.exception.Exceptions;
@@ -249,12 +248,20 @@ public class TableOperateUtils {
      * @since jdk1.8
      */
     public static <T> IPage<T> searchData(IService<T> service, TableSearchRequest request, Class<T> clazz) throws HeaderException, ValidDataException {
+        TableInfo tableInfo = TableInfoHelper.getTableInfo(clazz);
+        List<TableFieldInfo> fieldList = tableInfo.getFieldList();
+        Map<String, TableFieldInfo> fieldInfoMap = fieldList.stream().collect(Collectors.toMap(TableFieldInfo::getProperty, t -> t));
+
         // 构建查询条件
-        QueryWrapper<T> queryWrapper = checkAndBuildQueryWrapper(request, clazz);
+        QueryWrapper<T> queryWrapper = checkAndBuildQueryWrapper(request, clazz, fieldInfoMap);
         // 构建分页、排序条件，并执行查询
         Integer pageNumber = request.getPageNumber();
         Integer pageSize = request.getPageSize();
         String sortField = request.getSortField();
+        TableFieldInfo tableFieldInfo = fieldInfoMap.get(sortField);
+        if (Objects.nonNull(tableFieldInfo)) {
+            sortField = tableFieldInfo.getColumn();
+        }
         TableSortType sortOrder = request.getSortOrder();
         Page page = Page.of(pageNumber, pageSize);
         if (sortField != null) {
@@ -281,7 +288,8 @@ public class TableOperateUtils {
                 .collect(Collectors.toMap(TableField::getField, TableField::getHeader, (s, s2) -> null, LinkedHashMap::new));
     }
 
-    private static <T> QueryWrapper<T> checkAndBuildQueryWrapper(TableSearchRequest request, Class<T> clazz) throws HeaderException, ValidDataException {
+    private static <T> QueryWrapper<T> checkAndBuildQueryWrapper(TableSearchRequest request, Class<T> clazz,
+                                                                 Map<String, TableFieldInfo> fieldInfoMap) throws HeaderException, ValidDataException {
         TableHeaderResponse header = getHeader(clazz);
         TableHeaderResponseData headerValue = header.getValue();
         List<TableField> cols = headerValue.getCols();
@@ -306,6 +314,10 @@ public class TableOperateUtils {
                 TableSearchType searchType = tableField.getSearchType();
                 if (searchType == null) {
                     throw new ValidDataException(String.format("字段:[%s]为定义searchType", field));
+                }
+                TableFieldInfo tableFieldInfo = fieldInfoMap.get(field);
+                if (Objects.nonNull(tableFieldInfo)) {
+                    field = tableFieldInfo.getColumn();
                 }
                 switch (searchType) {
                     case exact:
