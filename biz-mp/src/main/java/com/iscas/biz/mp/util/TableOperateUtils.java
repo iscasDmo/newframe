@@ -58,7 +58,7 @@ public class TableOperateUtils {
      */
     public static <T> void add(IService<T> service, T t, RuleCallback ruleCallback) throws ValidDataException, HeaderException {
         TableHeaderResponse header = getHeader(t.getClass());
-        validateProps(t, header.getValue(), ruleCallback, service, true);
+        validateProps(t, header.getValue(), ruleCallback, service, true, true);
         service.save(t);
     }
 
@@ -74,7 +74,7 @@ public class TableOperateUtils {
      */
     public static <T> void edit(IService<T> service, T t, RuleCallback ruleCallback) throws ValidDataException, HeaderException {
         TableHeaderResponse header = getHeader(t.getClass());
-        validateProps(t, header.getValue(), ruleCallback, service, false);
+        validateProps(t, header.getValue(), ruleCallback, service, false, false);
         service.updateById(t);
     }
 
@@ -105,11 +105,12 @@ public class TableOperateUtils {
      * @param ruleCallback  校验规则回掉函数，可以在这里自定义校验，比如校验重复等
      * @param service       mybatis-plus的service
      * @param validDistinct 是否校验distinct为true的字段
+     * @param validRequired 是否校验required=true
      * @throws ValidDataException 校验异常
      * @since jdk1.8
      */
     public static <T> void validateProps(T saveData, TableHeaderResponseData headerData,
-                                         RuleCallback ruleCallback, IService<T> service, boolean validDistinct) throws ValidDataException {
+                                         RuleCallback ruleCallback, IService<T> service, boolean validDistinct, boolean validRequired) throws ValidDataException {
         if (saveData == null) {
             throw Exceptions.runtimeException("保存的数据不能为空");
         }
@@ -130,7 +131,7 @@ public class TableOperateUtils {
                         value = ReflectUtil.getFieldValue(saveData, tableField.getField());
                     }
 
-                    if (rule.isRequired() && ObjectUtils.isEmpty(value)) {
+                    if (validRequired && rule.isRequired() && ObjectUtils.isEmpty(value)) {
                         //必须有值
                         throw Exceptions.validDataException(tableField.getHeader() + "不能为空");
                     }
@@ -193,6 +194,7 @@ public class TableOperateUtils {
             }
         }
     }
+
 
     /**
      * 批量删除
