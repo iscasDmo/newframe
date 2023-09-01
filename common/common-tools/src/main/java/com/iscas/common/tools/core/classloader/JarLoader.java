@@ -5,6 +5,9 @@ import org.apache.commons.collections4.MapUtils;
 import java.io.*;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.security.CodeSource;
+import java.security.ProtectionDomain;
+import java.security.cert.Certificate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +45,8 @@ public class JarLoader extends URLClassLoader {
     /**缓存对象*/
     private static final Map<String, Map<String, byte[]>> CLASS_BYTES = new ConcurrentHashMap<>();
 
+    /**ProtectionDomain 缓存*/
+    private static final Map<String, ProtectionDomain> PROTECTION_DOMAIN_MAP = new ConcurrentHashMap<>();
 
     public JarLoader(String[] paths, boolean useCache, String type) {
         this(paths, JarLoader.class.getClassLoader(), useCache);
@@ -200,7 +205,7 @@ public class JarLoader extends URLClassLoader {
                 if (MapUtils.isNotEmpty(cacheMap)) {
                     byte[] bytes = cacheMap.get(name);
                     if (bytes != null) {
-                       Class<?> aClassx = this.defineClass(name, bytes, 0, bytes.length);
+                        Class<?> aClassx = this.defineClass(name, bytes, 0, bytes.length, PROTECTION_DOMAIN_MAP.get(name));
                        if (aClassx != null) {
                            System.out.println("读取到缓存.....");
                            return aClassx;
@@ -232,7 +237,9 @@ public class JarLoader extends URLClassLoader {
                                 baos.write(buff, 0, c);
                             }
                             data = baos.toByteArray();
-                            aClass = this.defineClass(name, data, 0, data.length);
+                            CodeSource codeSource = new CodeSource(url, (Certificate[]) null); // 获取类的代码来源
+                            ProtectionDomain protectionDomain = new ProtectionDomain(codeSource, null, this, null);
+                            aClass = this.defineClass(name, data, 0, data.length, protectionDomain);
 
                             synchronized (name.intern()) {
                                 if (useCache && aClass != null) {
@@ -243,6 +250,7 @@ public class JarLoader extends URLClassLoader {
                                         CLASS_BYTES.put(pathStr, classByteMap);
                                     }
                                     CLASS_BYTES.get(pathStr).put(name, data);
+                                    PROTECTION_DOMAIN_MAP.put(name, protectionDomain);
                                 }
                             }
 
