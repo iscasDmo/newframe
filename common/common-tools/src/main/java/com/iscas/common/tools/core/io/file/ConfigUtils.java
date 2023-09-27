@@ -25,8 +25,7 @@ public class ConfigUtils {
     }
 
     public static String readProp(String fileName, String key) throws RuntimeException {
-        try {
-            @Cleanup InputStream is = ConfigUtils.class.getClassLoader().getResourceAsStream(fileName);
+        try (InputStream is = ConfigUtils.class.getClassLoader().getResourceAsStream(fileName)) {
             Properties properties = new Properties();
             properties.load(is);
             return properties.getProperty(key);

@@ -41,11 +41,8 @@ public class PropsUtils {
     public String readSingleProps(String attr){
         String retValue;
         Properties props = new Properties();
-        try {
-            InputStream fi = getPropsIS();
+        try ( InputStream fi = getPropsIS()) {
             props.load(fi);
-            fi.close();
-
             retValue = props.getProperty(attr);
         } catch (Exception e) {
             return "";
@@ -64,11 +61,8 @@ public class PropsUtils {
         HashMap h = new HashMap(16);
         Properties props = new Properties();
 
-        try {
-
-            InputStream fi = getPropsIS();
+        try (InputStream fi = getPropsIS()) {
             props.load(fi);
-            fi.close();
             Enumeration er = props.propertyNames();
             while (er.hasMoreElements()) {
                 String paramName = (String) er.nextElement();

@@ -37,18 +37,20 @@ public class JdbcUtils {
     }
 
     public static ResultSet query(Connection conn, String sql) throws SQLException {
-        Statement statement = createStatement(conn);
-        return statement.executeQuery(sql);
+        try(Statement statement = createStatement(conn)) {
+            return statement.executeQuery(sql);
+        }
     }
 
     public static ResultSet query(Connection conn, String sql, List<Object> params) throws SQLException {
-        PreparedStatement statement = createPrepareStatement(conn, sql);
-        if (params != null) {
-            for (int i = 0; i < params.size(); i++) {
-                statement.setObject(i + 1, params.get(i));
-            }
-        }
-        return statement.executeQuery();
+       try (PreparedStatement statement = createPrepareStatement(conn, sql)) {
+           if (params != null) {
+               for (int i = 0; i < params.size(); i++) {
+                   statement.setObject(i + 1, params.get(i));
+               }
+           }
+           return statement.executeQuery();
+       }
     }
 
     public static void closeConn(Connection conn) throws SQLException {

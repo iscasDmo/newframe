@@ -48,15 +48,8 @@ public class RarUtils {
                     //noinspection ResultOfMethodCallIgnored
                     saveFile.createNewFile();
                 }
-                FileOutputStream fos = new FileOutputStream(saveFile);
-                try {
+                try (FileOutputStream fos = new FileOutputStream(saveFile)) {
                     archive.extractFile(fh, fos);
-                } finally {
-                    try {
-                        fos.flush();
-                        fos.close();
-                    } catch (Exception ignored) {
-                    }
                 }
             }
         }
