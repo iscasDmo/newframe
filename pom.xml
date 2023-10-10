@@ -26,7 +26,7 @@
     <packaging>pom</packaging>
 
     <properties>
-        <springboot.version>3.1.1</springboot.version>
+        <springboot.version>3.1.4</springboot.version>
         <revision>3.0.2-20230808-1</revision>
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
@@ -173,7 +173,7 @@
         <kubernetesClient.version>5.4.2</kubernetesClient.version>
         <k8sJavaClient.version>18.0.0</k8sJavaClient.version>
         <minio.version>8.5.4</minio.version>
-        <bootAdmin.version>3.1.4</bootAdmin.version>
+        <bootAdmin.version>3.1.7</bootAdmin.version>
         <aviator.version>5.3.1</aviator.version>
         <jsch.version>0.1.55</jsch.version>
         <commonsFileUpload.version>1.3.3</commonsFileUpload.version>
