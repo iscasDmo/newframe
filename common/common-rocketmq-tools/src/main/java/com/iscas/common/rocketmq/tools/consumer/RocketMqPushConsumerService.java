@@ -1,6 +1,8 @@
 package com.iscas.common.rocketmq.tools.consumer;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.acl.common.AclClientRPCHook;
+import org.apache.rocketmq.acl.common.SessionCredentials;
 import org.apache.rocketmq.client.consumer.DefaultMQPushConsumer;
 import org.apache.rocketmq.client.consumer.listener.*;
 import org.apache.rocketmq.client.exception.MQClientException;
@@ -40,13 +42,29 @@ public class RocketMqPushConsumerService {
      */
     public RocketMqPushConsumerService(String consumerGroup, String namesrvAddr, String topic, String tag,
                                        boolean isBroadcasting) throws MQClientException {
+        this(consumerGroup, namesrvAddr, topic, tag, isBroadcasting, null, null);
+    }
+
+    /**
+     * 构造函数
+     *
+     * @param consumerGroup  消费者组
+     * @param namesrvAddr    rocketmq服务地址，多个用;号隔开
+     * @param topic          主题
+     * @param tag            标签
+     * @param isBroadcasting 是否为广播消息
+     * @param username 用户名
+     * @param password 密码
+     */
+    public RocketMqPushConsumerService(String consumerGroup, String namesrvAddr, String topic, String tag,
+                                       boolean isBroadcasting, String username, String password) throws MQClientException {
         this.consumerGroup = consumerGroup;
         this.namesrvAddr = namesrvAddr;
         this.topic = topic;
         this.tag = tag;
         this.isBroadcasting = isBroadcasting;
         // 构建pushConsumer
-        consumer = createMqPushConsumer();
+        consumer = createMqPushConsumer(username, password);
     }
 
     /**
@@ -68,9 +86,14 @@ public class RocketMqPushConsumerService {
     /**
      * 创建消费对象
      */
-    private DefaultMQPushConsumer createMqPushConsumer() throws MQClientException {
-        //消费者的组名
-        DefaultMQPushConsumer consumer = new DefaultMQPushConsumer(consumerGroup);
+    private DefaultMQPushConsumer createMqPushConsumer(String username, String password) throws MQClientException {
+        DefaultMQPushConsumer consumer;
+        if (username != null) {
+            AclClientRPCHook aclClientRPCHook = new AclClientRPCHook(new SessionCredentials(username, password));
+            consumer = new DefaultMQPushConsumer(null, consumerGroup, aclClientRPCHook);
+        } else {
+            consumer = new DefaultMQPushConsumer(consumerGroup);
+        }
         //指定NameServer地址，多个地址以 ; 隔开
         consumer.setNamesrvAddr(namesrvAddr);
         // 订阅

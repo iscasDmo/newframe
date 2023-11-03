@@ -94,6 +94,15 @@ public class SqlParserUtils {
         return whereExpression.toString();
     }
 
+//    public static void main(String[] args) throws JSQLParserException {
+//        String sql = "SELECT * FROM test where c1 > 1 and c2 > TO_DATE('2023-12-14', 'yyyy-MM-dd')";
+//        CCJSqlParserManager parserManager = new CCJSqlParserManager();
+//        Select select = (Select) parserManager.parse(new StringReader(sql));
+//        PlainSelect plain = (PlainSelect) select.getSelectBody();
+//        Expression whereExpression = plain.getWhere();
+//        System.out.println(whereExpression);
+//    }
+
     /**
      * 解析where
      */

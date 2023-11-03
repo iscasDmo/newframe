@@ -1,6 +1,8 @@
 package com.iscas.common.rocketmq.tools.producer;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.acl.common.AclClientRPCHook;
+import org.apache.rocketmq.acl.common.SessionCredentials;
 import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.producer.DefaultMQProducer;
 import org.apache.rocketmq.client.producer.MessageQueueSelector;
@@ -36,13 +38,26 @@ public class RocketMqProducerService {
      * @param producerGroup 生产者组
      * @param namesrvAddr rocketmq服务地址，多个用;号隔开
      * @param timeout     发送超时时长
+     * @param username     用户名
+     * @param password     密码
      */
-    public RocketMqProducerService(String producerGroup, String namesrvAddr, int timeout) throws MQClientException {
+    public RocketMqProducerService(String producerGroup, String namesrvAddr, int timeout, String username, String password) throws MQClientException {
         this.producerGroup = producerGroup;
         this.namesrvAddr = namesrvAddr;
         this.timeout = timeout;
         // 创建生产者z
-        this.producer = createProducer();
+        this.producer = createProducer(username, password);
+    }
+
+    /**
+     * 构造函数
+     *
+     * @param producerGroup 生产者组
+     * @param namesrvAddr rocketmq服务地址，多个用;号隔开
+     * @param timeout     发送超时时长
+     */
+    public RocketMqProducerService(String producerGroup, String namesrvAddr, int timeout) throws MQClientException {
+        this(producerGroup, namesrvAddr, timeout, null, null);
     }
 
     /**
@@ -66,9 +81,14 @@ public class RocketMqProducerService {
      *
      * @return DefaultMQProducer
      */
-    private DefaultMQProducer createProducer() throws MQClientException {
+    private DefaultMQProducer createProducer(String username, String password) throws MQClientException {
         //生产者的组名
-        DefaultMQProducer producer = new DefaultMQProducer(producerGroup);
+        if (username != null) {
+            AclClientRPCHook aclClientRPCHook = new AclClientRPCHook(new SessionCredentials(username, password));
+            producer = new DefaultMQProducer(producerGroup, aclClientRPCHook);
+        } else {
+            producer = new DefaultMQProducer(producerGroup);
+        }
         //指定NameServer地址，多个地址以 ; 隔开
         producer.setNamesrvAddr(namesrvAddr);
         //发送消息超时时长设置

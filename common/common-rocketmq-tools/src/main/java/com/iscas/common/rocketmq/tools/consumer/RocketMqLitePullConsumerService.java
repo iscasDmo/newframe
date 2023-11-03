@@ -1,6 +1,8 @@
 package com.iscas.common.rocketmq.tools.consumer;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.acl.common.AclClientRPCHook;
+import org.apache.rocketmq.acl.common.SessionCredentials;
 import org.apache.rocketmq.client.consumer.DefaultLitePullConsumer;
 import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.common.consumer.ConsumeFromWhere;
@@ -30,7 +32,7 @@ public class RocketMqLitePullConsumerService {
 
 
     /**
-     * 初始化工具类
+     * 构造函数
      *
      * @param consumerGroup 消费组名称
      * @param namesrvAddr   rocketmq服务地址，多个用;号隔开
@@ -39,13 +41,28 @@ public class RocketMqLitePullConsumerService {
      */
     public RocketMqLitePullConsumerService(String consumerGroup, String namesrvAddr, String topic, String tag,
                                            boolean isBroadcasting) throws MQClientException {
+        this(consumerGroup, namesrvAddr, topic, tag, isBroadcasting, null, null);
+    }
+
+    /**
+     * 构造函数
+     *
+     * @param consumerGroup 消费组名称
+     * @param namesrvAddr   rocketmq服务地址，多个用;号隔开
+     * @param topic         主题
+     * @param tag           标识,多个用||号隔开
+     * @param username      用户名
+     * @param password      密码
+     */
+    public RocketMqLitePullConsumerService(String consumerGroup, String namesrvAddr, String topic, String tag,
+                                           boolean isBroadcasting, String username, String password) throws MQClientException {
         this.consumerGroup = consumerGroup;
         this.namesrvAddr = namesrvAddr;
         this.topic = topic;
         this.tag = tag;
         this.isBroadcasting = isBroadcasting;
         // 构建pushConsumer
-        consumer = createMqPullConsumer(isBroadcasting);
+        consumer = createMqPullConsumer(isBroadcasting, username, password);
         consumer.start();
         addShutdownHook(consumer);
     }
@@ -57,9 +74,14 @@ public class RocketMqLitePullConsumerService {
      * @return DefaultLitePullConsumer
      * @throws MQClientException 异常
      */
-    private DefaultLitePullConsumer createMqPullConsumer(boolean isBroadcasting) throws MQClientException {
-        //消费者的组名
-        DefaultLitePullConsumer consumer = new DefaultLitePullConsumer(consumerGroup);
+    private DefaultLitePullConsumer createMqPullConsumer(boolean isBroadcasting, String username, String password) throws MQClientException {
+        DefaultLitePullConsumer consumer;
+        if (username != null) {
+            AclClientRPCHook aclClientRPCHook = new AclClientRPCHook(new SessionCredentials(username, password));
+            consumer = new DefaultLitePullConsumer(consumerGroup, aclClientRPCHook);
+        } else {
+            consumer = new DefaultLitePullConsumer(consumerGroup);
+        }
         //指定NameServer地址，多个地址以 ; 隔开
         consumer.setNamesrvAddr(namesrvAddr);
         //订阅PushTopic下Tag为push的消息
