@@ -3,6 +3,7 @@ package com.iscas.common.rocketmq.tools;
 import com.iscas.common.rocketmq.tools.consumer.RocketMqLitePullConsumerService;
 import com.iscas.common.rocketmq.tools.consumer.RocketMqPushConsumerService;
 import com.iscas.common.rocketmq.tools.producer.RocketMqProducerService;
+import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.producer.SendResult;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +27,7 @@ public class RocketMqServiceTest {
     public void test() throws Exception {
         // 模拟电力系统主干电网
         RocketMqProducerService rocketMqProducerService = new RocketMqProducerService("pg_dl_zgdw",
-                "172.16.10.169:9876", 5000);
+                "localhost:9876", 5000);
         List<String> msgs = Stream.of(1, 2, 3, 4, 5)
                 .map(i -> "msg" + i)
                 .collect(Collectors.toList());
@@ -35,7 +36,7 @@ public class RocketMqServiceTest {
         System.out.println(results);
 
         RocketMqPushConsumerService rocketMqPushConsumerService = new RocketMqPushConsumerService("cg_dl_topic_dl_zgdw_tag_dy",
-                "172.16.10.169:9876", "topic_dl_zgdw", "tag_dy", false);
+                "localhost:9876", "topic_dl_zgdw", "tag_dy", false);
         rocketMqPushConsumerService.push(message ->
                 System.out.println(Thread.currentThread().getName() + "--" + new String(message.getBody())));
         TimeUnit.SECONDS.sleep(5);

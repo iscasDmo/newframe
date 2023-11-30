@@ -19,6 +19,7 @@
         <module>datasong-connect-java</module>
         <module>rule-engine</module>
         <module>ssh-server</module>
+        <module>common-hazelcast-tools</module>
     </modules>
 
     <parent>

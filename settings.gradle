@@ -69,4 +69,6 @@ include 'special:common-markdown-tools'
 findProject(':special:common-markdown-tools')?.name = 'common-markdown-tools'
 include 'special:common-csvjdbc-tools'
 findProject(':special:common-csvjdbc-tools')?.name = 'common-csvjdbc-tools'
+include 'special:common-hazelcast-tools'
+findProject(':special:common-hazelcast-tools')?.name = 'common-hazelcast-tools'
 
