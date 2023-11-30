@@ -1,6 +1,5 @@
 package com.iscas.biz.test.controller;
 
-import com.iscas.base.biz.util.WebSocketUtils;
 import com.iscas.biz.model.common.WsData;
 import com.iscas.biz.mp.aop.enable.ConditionalOnMybatis;
 import com.iscas.biz.service.common.WsService;
@@ -18,8 +17,6 @@ import org.springframework.messaging.simp.user.SimpUser;
 import org.springframework.messaging.simp.user.SimpUserRegistry;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.socket.TextMessage;
-import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
 import java.security.Principal;
@@ -158,11 +155,11 @@ public class WebSocketDemoController {
      * */
 //    @Scheduled(cron = "0/5 * * * * ?")
     public void send() throws NoSuchFieldException, IllegalAccessException, IOException {
-        WebSocketSession session = WebSocketUtils.getSession("abcde");
-        if (session != null) {
-            TextMessage message = new TextMessage("测试直接发送session消息");
-            session.sendMessage(message);
-        }
+//        WebSocketSession session = WebSocketUtils.getSession("abcde");
+//        if (session != null) {
+//            TextMessage message = new TextMessage("测试直接发送session消息");
+//            session.sendMessage(message);
+//        }
     }
 
 //    public static void main(String[] args) {

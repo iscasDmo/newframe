@@ -20,7 +20,6 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- *
  * @author zhuquanwen
  * @version 1.0
  * @date 2021/6/3 18:09
@@ -30,6 +29,7 @@ import java.util.Objects;
 public class AutoConfigurationExclusionFilter implements AutoConfigurationImportFilter, BeanFactoryAware, EnvironmentAware {
     private BeanFactory beanFactory;
     private Environment environment;
+
     @Override
     public boolean[] match(String[] autoConfigurationClasses, AutoConfigurationMetadata autoConfigurationMetadata) {
         boolean[] matches = new boolean[autoConfigurationClasses.length];
@@ -65,6 +65,8 @@ public class AutoConfigurationExclusionFilter implements AutoConfigurationImport
             } else if (Objects.equals("org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration", autoConfigurationClasses[i])) {
                 matches[i] = false;
             } else if (Objects.equals("com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration", autoConfigurationClasses[i])) {
+                matches[i] = false;
+            } else if (Objects.equals("org.springdoc.core.configuration.SpringDocHints", autoConfigurationClasses[i])) {
                 matches[i] = false;
             } else {
                 matches[i] = true;

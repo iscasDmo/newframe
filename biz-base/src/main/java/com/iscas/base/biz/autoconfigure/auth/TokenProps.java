@@ -3,13 +3,9 @@ package com.iscas.base.biz.autoconfigure.auth;
 import com.iscas.base.biz.util.JWTUtils;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.ConstructorBinding;
-import org.springframework.boot.context.properties.bind.DefaultValue;
-import org.springframework.boot.convert.DurationUnit;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 
 /**
  * token配置表

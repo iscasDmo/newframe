@@ -38,16 +38,13 @@ import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.statement.select.SelectExpressionItem;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.jdbc.ScriptRunner;
-import org.apache.ibatis.logging.stdout.StdOutImpl;
 import org.apache.ibatis.session.SqlSessionFactory;
-import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandler;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.configuration.FluentConfiguration;
 import org.jetbrains.annotations.NotNull;
 import org.mybatis.spring.SqlSessionTemplate;
-import org.mybatis.spring.transaction.SpringManagedTransactionFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -64,7 +61,6 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.lang.NonNull;
 
 import javax.sql.DataSource;
-import javax.sql.XADataSource;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -74,7 +70,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.text.MessageFormat;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * 多数据源配置例子
@@ -469,19 +464,19 @@ public class DruidConfiguration implements EnvironmentAware {
     @NotNull
     private PaginationInnerInterceptor getPaginationInnerInterceptor() throws NoSuchFieldException, IllegalAccessException {
         PaginationInnerInterceptor paginationInnerInterceptor = new PaginationInnerInterceptor();
-        Function function = new Function();
-        function.setName("COUNT");
-        List<Expression> expressions = new ArrayList<>();
-        LongValue longValue = new LongValue(1);
-        ExpressionList expressionList = new ExpressionList();
-        expressions.add(longValue);
-        expressionList.setExpressions(expressions);
-        function.setParameters(expressionList);
-        SelectExpressionItem selectExpressionItem = new SelectExpressionItem(function).withAlias(new Alias("total"));
-        // 反射修改值
-        Field field = ReflectUtils.getField(paginationInnerInterceptor.getClass(), "COUNT_SELECT_ITEM");
-        ReflectUtils.makeFinalModifiers(field);
-        ReflectUtils.setValue(field, null, Collections.singletonList(selectExpressionItem));
+//        Function function = new Function();
+//        function.setName("COUNT");
+//        List<Expression> expressions = new ArrayList<>();
+//        LongValue longValue = new LongValue(1);
+//        ExpressionList expressionList = new ExpressionList();
+//        expressions.add(longValue);
+//        expressionList.setExpressions(expressions);
+//        function.setParameters(expressionList);
+//        SelectExpressionItem selectExpressionItem = new SelectExpressionItem(function).withAlias(new Alias("total"));
+//        // 反射修改值
+//        Field field = ReflectUtils.getField(paginationInnerInterceptor.getClass(), "COUNT_SELECT_ITEM");
+//        ReflectUtils.makeFinalModifiers(field);
+//        ReflectUtils.setValue(field, null, Collections.singletonList(selectExpressionItem));
 
         return paginationInnerInterceptor;
     }
