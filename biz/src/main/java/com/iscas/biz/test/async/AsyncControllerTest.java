@@ -1,5 +1,6 @@
 package com.iscas.biz.test.async;
 
+import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
@@ -26,20 +27,22 @@ public class AsyncControllerTest {
 
     @Async("asyncExecutor")
     public Future<String> testAsync1() {
+        System.out.println(Thread.currentThread().getName());
         // do something ...
         return new AsyncResult<>("lalalala");
     }
 
     @Async("asyncExecutor")
     public Future<String> testAsync2() {
+        System.out.println(Thread.currentThread().getName());
         // do something ...
         return new AsyncResult<>("yayayaya");
     }
 
     @GetMapping
     public ResponseEntity test() throws ExecutionException, InterruptedException {
-        Future<String> stringFuture1 = testAsync1();
-        Future<String> stringFuture2 = testAsync2();
+        Future<String> stringFuture1 = SpringUtils.getBean(AsyncControllerTest.class).testAsync1();
+        Future<String> stringFuture2 = SpringUtils.getBean(AsyncControllerTest.class).testAsync2();
         System.out.println(stringFuture1.get());
         System.out.println(stringFuture2.get());
         return new com.iscas.templet.common.ResponseEntity<>();

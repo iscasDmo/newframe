@@ -40,6 +40,7 @@ public class LogControllerTest {
      * */
     @GetMapping("/t3")
     public ResponseEntity t3() {
+        log.info("测试父线程打印traceId");
         ThreadPoolTaskExecutor threadPoolTaskExecutor = SpringUtils.getBean("asyncExecutor");
         threadPoolTaskExecutor.execute(() -> {
             log.info("测试子线程打印traceId");

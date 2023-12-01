@@ -398,6 +398,34 @@
             <AppenderRef ref="consoleAppender"/>
         </AsyncLogger>
 
+        <AsyncLogger name="org.apache.coyote.http11" level="info" includeLocation="true" additivity="false">
+            <AppenderRef ref="infoFileAppender"/>
+            <AppenderRef ref="warnFileAppender"/>
+            <AppenderRef ref="errorFileAppender"/>
+            <AppenderRef ref="consoleAppender"/>
+        </AsyncLogger>
+
+        <AsyncLogger name="jdk.event" level="info" includeLocation="true" additivity="false">
+            <AppenderRef ref="infoFileAppender"/>
+            <AppenderRef ref="warnFileAppender"/>
+            <AppenderRef ref="errorFileAppender"/>
+            <AppenderRef ref="consoleAppender"/>
+        </AsyncLogger>
+
+        <AsyncLogger name="org.apache.tomcat" level="info" includeLocation="true" additivity="false">
+            <AppenderRef ref="infoFileAppender"/>
+            <AppenderRef ref="warnFileAppender"/>
+            <AppenderRef ref="errorFileAppender"/>
+            <AppenderRef ref="consoleAppender"/>
+        </AsyncLogger>
+
+        <AsyncLogger name="org.apache.catalina" level="info" includeLocation="true" additivity="false">
+            <AppenderRef ref="infoFileAppender"/>
+            <AppenderRef ref="warnFileAppender"/>
+            <AppenderRef ref="errorFileAppender"/>
+            <AppenderRef ref="consoleAppender"/>
+        </AsyncLogger>
+
         <AsyncLogger name="com.iscas.biz.config.log.AccessLogInterceptor" level="debug" includeLocation="true" additivity="false">
             <AppenderRef ref="accessAppender"/>
             <AppenderRef ref="consoleAppender"/>

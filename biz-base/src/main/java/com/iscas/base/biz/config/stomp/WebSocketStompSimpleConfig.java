@@ -23,6 +23,8 @@ public class WebSocketStompSimpleConfig implements WebSocketMessageBrokerConfigu
     private CorsProps corsProps;
     @Value("${ws.sockjs.enabled:true}")
     private boolean wsSockJsEnabled;
+    @Autowired
+    private ThreadPoolTaskScheduler taskScheduler;
 
     /**
      * 注册stomp的端点
@@ -56,11 +58,8 @@ public class WebSocketStompSimpleConfig implements WebSocketMessageBrokerConfigu
         //setHeartbeatValue设置后台向前台发送的心跳，
         //注意：setHeartbeatValue这个不能单独设置，不然不起作用，要配合后面setTaskScheduler才可以生效。
         //对应的解决方法的网址：https://stackoverflow.com/questions/39220647/spring-stomp-over-websockets-not-scheduling-heartbeats
-        ThreadPoolTaskScheduler te = new ThreadPoolTaskScheduler();
-        te.setPoolSize(1);
-        te.setThreadNamePrefix("wss-heartbeat-thread-");
-        te.initialize();
-        registry.enableSimpleBroker("/queue", "/topic").setHeartbeatValue(new long[]{0L, 20000L}).setTaskScheduler(te);
+
+        registry.enableSimpleBroker("/queue", "/topic").setHeartbeatValue(new long[]{0L, 20000L}).setTaskScheduler(taskScheduler);
         // 全局前端给后台发消息的前缀，为了是的@SubscribeMapping注解生效，将/user, /queue, /topic也添加进来
         registry.setApplicationDestinationPrefixes("/app", "/user", "/queue", "/topic");
         // 点对点使用的订阅前缀（客户端订阅路径上会体现出来），不设置的话，默认也是/user/
