@@ -44,7 +44,7 @@ public class ClearWsDataFilter extends AbstractStartedFilter {
         }
         SchedulingRunnable task = new SchedulingRunnable("ClearWsDataTask", "clear");
         //每天执行一次任务
-        cronTaskRegister.addCronTask("clear_wsData_task", task, "0 0 0 * * ?");
+        cronTaskRegister.addCronTask("clear_wsData_task", task, "0 0/1 * * * ?");
     }
 
     @Override
