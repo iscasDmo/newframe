@@ -66,8 +66,6 @@ public class AutoConfigurationExclusionFilter implements AutoConfigurationImport
                 matches[i] = false;
             } else if (Objects.equals("com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration", autoConfigurationClasses[i])) {
                 matches[i] = false;
-            } else if (Objects.equals("org.springdoc.core.configuration.SpringDocHints", autoConfigurationClasses[i])) {
-                matches[i] = false;
             } else {
                 matches[i] = true;
             }

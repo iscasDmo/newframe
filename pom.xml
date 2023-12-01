@@ -207,7 +207,7 @@
         <jetbrains-annotations.version>20.0.0</jetbrains-annotations.version>
         <jgit.version>5.13.0.202109080827-r</jgit.version>
         <flyway.version>7.1.1</flyway.version>
-        <swagger-annotations-jakarta.version>2.2.2</swagger-annotations-jakarta.version>
+        <swagger-annotations-jakarta.version>2.2.19</swagger-annotations-jakarta.version>
         <commonsCollections.version>3.2.2</commonsCollections.version>
         <commons-compress.version>1.23.0</commons-compress.version>
         <batik-bridge.version>1.16</batik-bridge.version>
