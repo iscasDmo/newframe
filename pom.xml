@@ -610,8 +610,8 @@
                 <version>${velocity_engine_core.version}</version>
             </dependency>
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
             <dependency>
@@ -830,11 +830,11 @@
     </dependencies>
 
     <repositories>
-      <!--  <repository>
+        <repository>
             <id>nexus</id>
             <name>nexus Repository</name>
-            <url>http://172.16.10.190:8081/repository/maven-public/</url>
-        </repository>-->
+            <url>https://172.16.10.190:18081/repository/maven-public/</url>
+        </repository>
         <repository>
             <id>aliyun</id>
             <name>aliyun Repository</name>
@@ -848,11 +848,11 @@
     </repositories>
 
     <pluginRepositories>
-        <!--<pluginRepository>
+        <pluginRepository>
             <id>nexus</id>
             <name>nexus Repository</name>
-            <url>http://172.16.10.190:8081/repository/maven-public/</url>
-        </pluginRepository>-->
+            <url>https://172.16.10.190:18081/repository/maven-public/</url>
+        </pluginRepository>
         <pluginRepository>
             <id>aliyun</id>
             <name>aliyun Repository</name>
