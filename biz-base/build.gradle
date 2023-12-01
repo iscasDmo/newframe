@@ -22,7 +22,7 @@ dependencies {
             {
                 exclude group: "org.springframework.boot", module: "spring-boot-starter-logging"
             }
-    api "org.springframework.boot:spring-boot-starter-undertow"
+//    api "org.springframework.boot:spring-boot-starter-undertow"
     api "org.springframework.boot:spring-boot-starter-aop"
     api "org.springframework.boot:spring-boot-starter-cache"
     api "org.springframework.boot:spring-boot-starter-websocket"

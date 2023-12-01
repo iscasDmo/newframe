@@ -14,7 +14,10 @@ dependencies {
             }
     api 'org.springframework.boot:spring-boot-starter-aop'
     api 'org.springframework.boot:spring-boot-starter-cache'
-    api 'com.baomidou:mybatis-plus-boot-starter'
+    api ('com.baomidou:mybatis-plus-boot-starter') {
+        exclude group: 'org.mybatis', module: 'mybatis-spring'
+    }
+    api "org.mybatis:mybatis-spring:${mybatisSpringVersion}"
     api "com.baomidou:mybatis-plus-generator"
     api "com.baomidou:mybatis-plus-dts"
     api 'org.apache.velocity:velocity-engine-core'
