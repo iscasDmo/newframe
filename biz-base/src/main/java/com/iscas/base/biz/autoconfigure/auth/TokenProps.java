@@ -26,7 +26,7 @@ public class TokenProps {
 
     /** token保存在cookie的时间(毫秒)*/
     @SuppressWarnings("UnusedAssignment")
-    private int cookieExpire = -1;
+    private Integer cookieExpire = -1;
 
     /**是否将token存入cookie*/
     private boolean cookieStore;

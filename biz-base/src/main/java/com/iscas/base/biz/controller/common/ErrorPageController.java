@@ -3,10 +3,7 @@ package com.iscas.base.biz.controller.common;
 import com.iscas.base.biz.util.AuthContextHolder;
 import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
-import com.iscas.templet.exception.AuthenticationRuntimeException;
-import com.iscas.templet.exception.Exceptions;
 import io.swagger.v3.oas.annotations.tags.Tag;
-//import io.undertow.server.handlers.form.MultiPartParserDefinition;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -66,17 +63,17 @@ public class ErrorPageController {
         AuthContextHolder.removeContext();
         HttpServletRequest request = SpringUtils.getRequest();
         Object attribute = request.getAttribute("jakarta.servlet.error.exception");
-        //如果是文件太大了异常 抛处错误给前台
-        if (attribute instanceof IllegalStateException) {
-            IllegalStateException exception = (IllegalStateException) attribute;
-            Throwable cause = exception.getCause();
-            //TODO 这里耦合的Undertow的包，如果以后替为tomcat这段要删除或作其他处理
-            if (cause != null && cause.getClass().getName().equals("io.undertow.server.handlers.form.MultiPartParserDefinition$FileTooLargeException")) {
-                throw Exceptions.baseException("文件大小超过限制，最大限制" + maxFileSize, ((Exception) attribute).getMessage());
-            }
-        } else if (attribute instanceof AuthenticationRuntimeException) {
-            throw (AuthenticationRuntimeException) attribute;
-        }
+//        //如果是文件太大了异常 抛处错误给前台
+//        if (attribute instanceof IllegalStateException) {
+//            IllegalStateException exception = (IllegalStateException) attribute;
+//            Throwable cause = exception.getCause();
+//            //TODO 这里耦合的Undertow的包，如果以后替为tomcat这段要删除或作其他处理
+//            if (cause != null && cause.getClass().getName().equals("io.undertow.server.handlers.form.MultiPartParserDefinition$FileTooLargeException")) {
+//                throw Exceptions.baseException("文件大小超过限制，最大限制" + maxFileSize, ((Exception) attribute).getMessage());
+//            }
+//        } else if (attribute instanceof AuthenticationRuntimeException) {
+//            throw (AuthenticationRuntimeException) attribute;
+//        }
         throw (Throwable) attribute;
     }
 
