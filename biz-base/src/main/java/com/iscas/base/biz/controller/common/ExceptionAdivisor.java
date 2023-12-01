@@ -31,6 +31,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
@@ -117,6 +119,13 @@ public class ExceptionAdivisor implements Constants, com.iscas.common.tools.cons
     public ResponseEntity to403Exception(AuthorizationRuntimeException e) {
         AccessLogUtils.log(SpringUtils.getRequest(), _403);
         return res(HttpStatus.FORBIDDEN.value(), e.getMessage(), e);
+    }
+
+    @ExceptionHandler(value = NoHandlerFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity to404Exception(NoHandlerFoundException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), _404);
+        return res(HttpStatus.NOT_FOUND.value(), "找不到资源", e);
     }
 
     @ExceptionHandler(value = RequestTimeoutRuntimeException.class)
