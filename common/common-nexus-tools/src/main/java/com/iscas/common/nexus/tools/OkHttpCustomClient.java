@@ -31,6 +31,7 @@ public class OkHttpCustomClient {
         return client;
     }
 
+    @SuppressWarnings("all")
     public OkHttpCustomClient(OkHttpProps okHttpConfig) {
         this.okHttpConfig = okHttpConfig;
         if (client == null) {

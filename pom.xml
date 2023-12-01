@@ -135,6 +135,7 @@
         <mybatis_plus_boot_starter.version>3.5.3.1</mybatis_plus_boot_starter.version>
         <mybatis_plus_generator.version>3.4.1</mybatis_plus_generator.version>
         <mybatis_plus_dts.version>3.3.1</mybatis_plus_dts.version>
+        <mybatis_spring.version>3.0.3</mybatis_spring.version>
         <velocity_engine_core.version>2.3</velocity_engine_core.version>
         <jsoup.version>1.15.3</jsoup.version>
         <logExpansion.version>0.0.2.RELEASE</logExpansion.version>

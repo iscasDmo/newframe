@@ -33,28 +33,21 @@ public class OkHttpCustomClient {
         return client;
     }
 
+    @SuppressWarnings("all")
     public OkHttpCustomClient(OkHttpProps okHttpConfig) {
         this.okHttpConfig = okHttpConfig;
         if (client == null) {
             synchronized (OkHttpCustomClient.class) {
                 if (client == null) {
-//                    new OkHttpClient().newBuilder()
-//                            .readTimeout(okHttpConfig.getReadTimeout(), TimeUnit.MILLISECONDS)
-//                            .writeTimeout(okHttpConfig.getWriteTimeout(), TimeUnit.MILLISECONDS)
-//                            .connectTimeout(okHttpConfig.getConnectTimeout(), TimeUnit.MILLISECONDS)
-//                            .con
-
                     OkHttpClient.Builder builder = new OkHttpClient().newBuilder()
                             .readTimeout(okHttpConfig.getReadTimeout(), TimeUnit.MILLISECONDS)
                             .writeTimeout(okHttpConfig.getWriteTimeout(), TimeUnit.MILLISECONDS)
                             .connectTimeout(okHttpConfig.getConnectTimeout(), TimeUnit.MILLISECONDS)
-                            .sslSocketFactory(createSSLSocketFactory(), new TrustAllCerts());
-
-//                    builder.connectionPool(new ConnectionPool(okHttpConfig.getMaxIdleConnection(), okHttpConfig.getKeepAliveDuration(), TimeUnit.MINUTES))
-//                            .retryOnConnectionFailure(true)
-//                            //.cache(cache)
-//                            .hostnameVerifier(new TrustAllHostnameVerifier());
-//
+                            .sslSocketFactory(createSSLSocketFactory(), new TrustAllCerts())
+                            .connectionPool(new ConnectionPool(okHttpConfig.getMaxIdleConnection(), okHttpConfig.getKeepAliveDuration(), TimeUnit.MINUTES))
+                            .retryOnConnectionFailure(true)
+                            //.cache(cache)
+                            .hostnameVerifier(new TrustAllHostnameVerifier());
 
                     //注册拦截器,暂时只支持默认构造函数构造
                     if (okHttpConfig.getInterceptorClasses() != null) {

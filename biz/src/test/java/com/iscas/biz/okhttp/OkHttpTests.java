@@ -79,4 +79,10 @@ public class OkHttpTests {
         InputStream is = okHttpCustomClient.doDownload("http://localhost:7901/demo/test/okhttp/download");
         System.out.println(is);
     }
+
+    @Test
+    public void tetGet() throws IOException {
+        String s = okHttpCustomClient.doGet("http://www.baidu.com");
+        System.out.println(s);
+    }
 }
