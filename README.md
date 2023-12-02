@@ -10,6 +10,28 @@
 版本更新日志
 ===================================================
 
+- 3.1.0-20231202-1
+
+  - 1、 [新增]springboot升级至3.2.0
+  - 2、 [新增]JDK版本升级至21
+  - 3、 [新增]gradle版本升级至8.5
+  - 4、 [新增]使用虚拟线程
+  - 5、 [新增]添加knife4j-springdoc-ui，提供更友好的swagger界面
+  - 6、 [新增]添加hazelcast工具类
+  - 7、 [优化]为稳定性考虑，undertow替换为tomcat
+  - 8、 [优化]重新实现rocketmq-tools
+  - 9、 [优化]为了避免安全漏洞，全面升级各个依赖的版本
+  - 10、[优化]修改JarLoader自定义加载器，添加ProtectionDomain,并设置CodeSource
+  - 11、[优化]优化部分代码质量问题
+  - 12、[优化]将一些需要修改的配置从application.properties移至application-dev.properties
+  - 13、[修复]修改redis工具类中几处注释错误
+  - 14、[修复]修复CustomSqlInjector使用了全局缓存的BUG
+  - 15、[修复]修复TableOperateUtils中的BUG
+  - 16、[修复]修改阿里云仓库名拼写错误BUG
+  - 17、[移除]删除itext依赖
+
+-----------------------------------------------
+
 - 3.0.2-20230808-1
 
   - 1、 [新增]CustomHttpClient中添加对HTTPS的支持
