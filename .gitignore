@@ -18,6 +18,7 @@
 *.ipr
 **/out/
 **/build/
+**/target/
 
 ### NetBeans ###
 /nbproject/private/
