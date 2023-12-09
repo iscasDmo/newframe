@@ -2,42 +2,11 @@
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 http://maven.apache.org/xsd/settings-1.2.0.xsd">
     <mirrors>
-        <!-- <mirror>
-             <id>my-repository-http-unblocker</id>
-             <mirrorOf>nexus</mirrorOf>
-             <name>nexus Repository</name>
-             <url>http://172.16.10.190:8181/repository/maven-public/</url>
-         </mirror>-->
-        <!-- <mirror>
-             <id>aliyun</id>
-             <mirrorOf>aliyun</mirrorOf>
-             <name>aliyun Repository</name>
-             <url>https://maven.aliyun.com/repository/public/</url>
-         </mirror>
-         <mirror>
-             <id>central-repos</id>
-             <mirrorOf>central-repos</mirrorOf>
-             <name>Central Repository</name>
-             <url>https://repo.maven.apache.org/maven2/</url>
-         </mirror>-->
-        <!-- 为仓库 添加 配置镜像仓库列表 -->
         <mirror>
-            <id>maven-default-http-blocker</id>
-            <mirrorOf>external:http:*</mirrorOf>
-            <name>Pseudo repository to mirror external repositories initially using HTTP.</name>
-            <url>http://0.0.0.0/</url>
-            <blocked>true</blocked>
+            <id>nexus</id>
+            <name>nexus without ssl</name>
+            <url>http://172.16.10.190:8181/repository/maven-public/</url>
+            <mirrorOf>nexus</mirrorOf>
         </mirror>
     </mirrors>
-
-    <servers>
-        <server>
-            <id>nexus</id>
-            <configuration>
-                <connectTimeout>120000</connectTimeout>
-                <requestTimeout>120000</requestTimeout>
-            </configuration>
-        </server>
-    </servers>
-
 </settings>
