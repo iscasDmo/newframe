@@ -497,7 +497,7 @@ public class TableDefinitionService {
                     dataSql = String.format(dataSql + " ORDER BY %s %s ", request.getSortField(), request.getSortOrder().name().toUpperCase());
                 }
                 dataSql = switch (TableDefinitionSqlCreatorConfig.mode) {
-                    case "mysql", "oscar" ->
+                    case "mysql", "oscar", "dm" ->
                             String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
                                     request.getPageSize());
                     case "oracle" -> {
@@ -784,7 +784,7 @@ public class TableDefinitionService {
                     dataSql = String.format(dataSql + " ORDER BY %s %s ", request.getSortField(), request.getSortOrder().name().toUpperCase());
                 }
                 dataSql = switch (TableDefinitionSqlCreatorConfig.mode) {
-                    case "mysql", "oscar" ->
+                    case "mysql", "oscar", "dm" ->
                             String.format(dataSql + " LIMIT %d,%d;", (request.getPageSize() * (request.getPageNumber() - 1)),
                                     request.getPageSize());
                     case "oracle" -> {

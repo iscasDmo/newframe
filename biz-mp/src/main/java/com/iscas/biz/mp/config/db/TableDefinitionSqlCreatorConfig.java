@@ -1,6 +1,7 @@
 package com.iscas.biz.mp.config.db;
 
 import com.iscas.biz.mp.aop.enable.ConditionalOnMybatis;
+import com.iscas.biz.mp.table.service.DmTableDefinitionSqlCreatorServiceImpl;
 import com.iscas.biz.mp.table.service.MysqlTableDefinitionSqlCreatorServiceImpl;
 import com.iscas.biz.mp.table.service.OracleTableDefinitionSqlCreatorServiceImpl;
 import com.iscas.biz.mp.table.service.OscarTableDefinitionSqlCreatorServiceImpl;
@@ -32,6 +33,7 @@ public class TableDefinitionSqlCreatorConfig implements EnvironmentAware {
     private static final String MYSQL = ".mysql.";
     private static final String OSCAR = ".oscar.";
     private static final String ORACLE = ".OracleDriver";
+    private static final String DM = ".DmDriver";
 
     @Override
     public void setEnvironment(@NonNull Environment environment) {
@@ -58,6 +60,9 @@ public class TableDefinitionSqlCreatorConfig implements EnvironmentAware {
         } else if (driverClassName.contains(ORACLE)) {
             mode = "oracle";
             return new OracleTableDefinitionSqlCreatorServiceImpl();
+        } else if (driverClassName.contains(DM)) {
+            mode = "dm";
+            return new DmTableDefinitionSqlCreatorServiceImpl();
         } else {
             //暂时默认都以为跟mysql语句一样吧
             return new MysqlTableDefinitionSqlCreatorServiceImpl();
