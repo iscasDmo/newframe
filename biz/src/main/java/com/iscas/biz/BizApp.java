@@ -5,8 +5,10 @@ import com.iscas.base.biz.aop.enable.*;
 import com.iscas.base.biz.config.norepeat.submit.NoRepeatSubmitLockType;
 import com.iscas.base.biz.config.stomp.WsPushType;
 import com.iscas.base.biz.util.SpringUtils;
+import com.iscas.biz.mp.aop.enable.EnableMapWrapperFactory;
 import com.iscas.biz.mp.aop.enable.EnableMybatis;
 import com.iscas.biz.mp.aop.enable.EnableQuartz;
+import com.iscas.biz.mp.config.mapwrapper.MapWrapperType;
 import com.iscas.common.tools.core.runtime.RuntimeUtils;
 import com.iscas.templet.exception.Exceptions;
 import lombok.extern.slf4j.Slf4j;
@@ -84,6 +86,7 @@ import java.io.OutputStream;
 //@RetrofitScan("com.iscas.biz.test.retrofit") //扫描retrofit的包
 @EnableQuartz // 允许quartz
 //@EnableFlowable // 允许flowable工作流引擎
+@EnableMapWrapperFactory(type= MapWrapperType.DEFAULT)
 @Slf4j
 public class BizApp extends SpringBootServletInitializer {
     @Value("${server.port}")

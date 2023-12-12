@@ -20,7 +20,7 @@ public interface MapResultMapper {
      *
      * @return List<Map>
      */
-    @Select("SELECT * FROM user ")
+    @Select("SELECT * FROM user_info ")
     List<Map> select();
 
     /**
