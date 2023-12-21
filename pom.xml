@@ -830,11 +830,11 @@
     </dependencies>
 
     <repositories>
-        <repository>
+      <!--  <repository>
             <id>nexus</id>
             <name>nexus Repository</name>
             <url>http://172.16.10.190:8181/repository/maven-public/</url>
-        </repository>
+        </repository>-->
         <repository>
             <id>aliyun</id>
             <name>aliyun Repository</name>
@@ -848,11 +848,11 @@
     </repositories>
 
     <pluginRepositories>
-        <pluginRepository>
+       <!-- <pluginRepository>
             <id>nexus</id>
             <name>nexus Repository</name>
             <url>http://172.16.10.190:8181/repository/maven-public/</url>
-        </pluginRepository>
+        </pluginRepository>-->
         <pluginRepository>
             <id>aliyun</id>
             <name>aliyun Repository</name>

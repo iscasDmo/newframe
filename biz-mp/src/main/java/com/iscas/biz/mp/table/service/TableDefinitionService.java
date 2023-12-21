@@ -471,8 +471,8 @@ public class TableDefinitionService {
                                 .append("'").append(entry.getValue()).append("'");
                     }
                 }
-                countSql = "SELECT COUNT(1) FROM (" + sql + ") t WHERE " + where;
-                dataSql = "SELECT * FROM (" + sql + ") t WHERE " + where;
+                countSql = "SELECT COUNT(1) FROM (" + sql + " WHERE " + where + ") t";
+                dataSql = "SELECT * FROM (" + sql + " WHERE " + where + ") t";
             } else {
                 if (MapUtils.isNotEmpty(dynamicParam)) {
                     where.append(" WHERE 1=1 ");
@@ -481,7 +481,7 @@ public class TableDefinitionService {
                                 .append("'").append(entry.getValue()).append("'");
                     }
                 }
-                countSql = "SELECT COUNT(1) FROM (" + sql + ") t " + where;
+                countSql = "SELECT COUNT(1) FROM (" + sql + " " + where + ") t";
                 dataSql = sql + where;
             }
 
@@ -758,8 +758,8 @@ public class TableDefinitionService {
                                 .append("'").append(entry.getValue()).append("'");
                     }
                 }
-                countSql = "SELECT COUNT(1) FROM (" + sql + ") t WHERE " + where;
-                dataSql = "SELECT * FROM (" + sql + ") t WHERE " + where;
+                countSql = "SELECT COUNT(1) FROM (" + sql + " WHERE " + where + ") t";
+                dataSql = "SELECT * FROM (" + sql + " WHERE " + where + ") t";
             } else {
                 if (MapUtils.isNotEmpty(dynamicParam)) {
                     where.append(" WHERE 1=1 ");
@@ -768,7 +768,7 @@ public class TableDefinitionService {
                                 .append("'").append(entry.getValue()).append("'");
                     }
                 }
-                countSql = "SELECT COUNT(1) FROM (" + sql + ") t " + where;
+                countSql = "SELECT COUNT(1) FROM (" + sql  + where + ") t ";
                 dataSql = sql + where;
             }
 
