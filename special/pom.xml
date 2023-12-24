@@ -20,6 +20,7 @@
         <module>rule-engine</module>
         <module>ssh-server</module>
         <module>common-hazelcast-tools</module>
+        <module>common-sms-tools</module>
     </modules>
 
     <parent>

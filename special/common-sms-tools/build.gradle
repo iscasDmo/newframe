@@ -1,0 +1,6 @@
+
+
+dependencies {
+    api "com.aliyun:dysmsapi20170525:${aliyunSmsVersion}"
+}
+

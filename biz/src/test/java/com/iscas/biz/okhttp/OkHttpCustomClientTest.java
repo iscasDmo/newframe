@@ -30,7 +30,7 @@ public class OkHttpCustomClientTest {
 
     @Test
     public void doGet() throws IOException {
-        String res = okHttpCustomClient.doGet("https://www.12306.cn/index/");
+        String res = okHttpCustomClient.doGet("https://123.56.27.6/lifebook/apis/v1/sms-code?phone=18500971310");
         System.out.println(res);
     }
 
