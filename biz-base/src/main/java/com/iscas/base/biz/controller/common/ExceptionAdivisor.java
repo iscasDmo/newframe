@@ -32,6 +32,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.io.IOException;
 import java.util.List;
@@ -124,6 +125,13 @@ public class ExceptionAdivisor implements Constants, com.iscas.common.tools.cons
     @ExceptionHandler(value = NoHandlerFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ResponseEntity to404Exception(NoHandlerFoundException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), _404);
+        return res(HttpStatus.NOT_FOUND.value(), "找不到资源", e);
+    }
+
+    @ExceptionHandler(value = NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity to404Exception(NoResourceFoundException e) {
         AccessLogUtils.log(SpringUtils.getRequest(), _404);
         return res(HttpStatus.NOT_FOUND.value(), "找不到资源", e);
     }

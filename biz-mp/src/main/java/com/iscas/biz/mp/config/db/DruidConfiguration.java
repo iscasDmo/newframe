@@ -98,8 +98,8 @@ public class DruidConfiguration implements EnvironmentAware {
     @Value("${mybatis-plus.gloabl-config.banner}")
     private boolean banner;
 
-    @Value("${mybatis-plus.type-enums-package}")
-    private String enumPackages;
+//    @Value("${mybatis-plus.type-enums-package}")
+//    private String enumPackages;
 
     private final String basePath = "spring.datasource.druid.";
     private Environment environment;
@@ -428,9 +428,9 @@ public class DruidConfiguration implements EnvironmentAware {
         interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());
         interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);
         factory.setPlugins(interceptor);
-        if (StringUtils.isNotBlank(enumPackages)) {
-            factory.setTypeEnumsPackage(enumPackages);
-        }
+//        if (StringUtils.isNotBlank(enumPackages)) {
+//            factory.setTypeEnumsPackage(enumPackages);
+//        }
         factory.setGlobalConfig(globalConfiguration());
         factory.setTransactionFactory(new MultiDataSourceTransactionFactory());
 //        factory.setTransactionFactory(new JdbcTransactionFactory());

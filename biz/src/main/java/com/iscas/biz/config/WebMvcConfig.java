@@ -56,6 +56,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 //                .excludePathPatterns("/image/**");
     }
 
+
     @Override
     public void configureAsyncSupport(AsyncSupportConfigurer configurer) {
         configurer.setTaskExecutor(asyncExecutor);
