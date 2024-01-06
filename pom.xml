@@ -216,6 +216,7 @@
         <hazelcast.version>5.3.5</hazelcast.version>
         <aliyun-sms.version>2.0.4</aliyun-sms.version>
         <jodconverter.version>4.4.7</jodconverter.version>
+        <pdfbox.version>2.0.29</pdfbox.version>
 
     </properties>
 

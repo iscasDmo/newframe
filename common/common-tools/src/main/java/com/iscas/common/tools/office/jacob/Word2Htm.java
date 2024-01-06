@@ -1,4 +1,4 @@
-package com.iscas.common.tools.pdfword;
+package com.iscas.common.tools.office.jacob;
 
 import com.jacob.activeX.ActiveXComponent;
 import com.jacob.com.Dispatch;

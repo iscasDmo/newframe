@@ -61,6 +61,8 @@ dependencies {
     api "org.jodconverter:jodconverter-core:${jodconverterVersion}"
     api "org.jodconverter:jodconverter-remote:${jodconverterVersion}"
     api "org.jodconverter:jodconverter-local:${jodconverterVersion}"
+    api "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
+    api "org.apache.pdfbox:pdfbox-tools:${pdfboxVersion}"
 //    api "com.github.liaochong:myexcel:${myexcelVersion}"
 //    api "net.sourceforge.javacsv:javacsv:${javacsvVersion}"
 //    api "e-iceblue:spire.doc.free:${spireDocFreeVersion}"

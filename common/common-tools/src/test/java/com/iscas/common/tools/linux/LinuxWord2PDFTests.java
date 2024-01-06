@@ -1,7 +1,7 @@
 package com.iscas.common.tools.linux;
 
 
-import com.iscas.common.tools.pdfword.Word2Pdf;
+import com.iscas.common.tools.office.jacob.Word2Pdf;
 import com.iscas.common.tools.pdfword.linux.LinuxWord2Pdf;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
