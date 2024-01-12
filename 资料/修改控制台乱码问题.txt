@@ -1,0 +1,12 @@
+1、在build.gradle中添加（已添加）
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+2、idea中 help->edit custom vm options 添加
+-Dfile.encoding=UTF-8
+
+3、在idea安装目录的bin中，找到idea64.exe.vmoptions文件，添加
+-Dfile.encoding=UTF-8
+
+4、重启IDEA
