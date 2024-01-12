@@ -10,6 +10,21 @@
 版本更新日志
 ===================================================
 
+- 3.1.1-20240107-1
+
+  - 1、 [新增]springboot升级至3.2.1
+  - 2、 [新增]TableDefinitionService工具类中适配达梦数据库
+  - 3、 [新增]添加MapWrapperFactory选择器，对于mybatis查询返回Map时key可配置为默认、大写、小写、驼峰
+  - 4、 [新增]添加common-sms-tools工具类模块
+  - 5、 [新增]添加Libreoffice工具类
+  - 6、 [新增]添加PdfboxUtils工具类
+  - 7、 [新增]添加OnlyOfficeUtils工具类
+  - 8、 [优化]添加maven wrapper配置，暂时删除maven私服配置(非https私服高版本maven无法拉取依赖)
+  - 9、[修复]修复无法抛出404错误的问题
+  - 10、[移除]删除废弃的Mybatis-Plus配置：mybatis-plus.type-enums-package
+
+-----------------------------------------------
+
 - 3.1.0-20231202-1
 
   - 1、 [新增]springboot升级至3.2.0
