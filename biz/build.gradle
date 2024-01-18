@@ -17,7 +17,7 @@ dependencies {
     api project(":special:ssh-server")
 //    api project(":special:common-ssh-tools")
     api project(":biz-mp")
-    api project(":special:datasong-connect-java")
+//    api project(":special:datasong-connect-java")
     api "javax.annotation:javax.annotation-api"
     api "org.eweb4j:fel"
     api "xerces:xercesImpl"
@@ -85,18 +85,17 @@ bootRun {
 dockerCreateDockerfile {
     instruction 'RUN ln -snf /usr/share/zoneinfo/$TimeZone /etc/localtime && echo $TimeZone > /etc/timezone'
     environmentVariable 'TimeZone', 'Asia/Shanghai'
-    environmentVariable 'myenv', 'this is my test'
 }
 
 docker {
     url = "${dockerRemoteAddr}"
     springBootApplication {
-        baseImage = "${dockerRegistryUrl}/library/oneclick/openjdk:11-jdk-oracle"
+        baseImage = "${dockerRegistryUrl}/library/java-alpine:21"
         maintainer = 'newframe'
         ports = [7901]
         images = ["${dockerRegistryUrl}/library/${rootProject.name}/${project.name}:${version}"]
-        jvmArgs = ['-Djava.security.egd=file:/dev/./urandom']
-        mainClassName = "com.iscas.business.product.ProductApp"
+        jvmArgs = ["-Djava.security.egd=file:/dev/./urandom", "-XX:+UseZGC", "-Xmx2g", "--add-opens=java.base/java.lang=ALL-UNNAMED", "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED"]
+        mainClassName = "com.iscas.biz.BizApp"
     }
     registryCredentials {
         url = "http://${dockerRegistryUrl}"

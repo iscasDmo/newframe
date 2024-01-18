@@ -4,5 +4,5 @@ ADD biz-0.0.1-SNAPSHOT.jar app.jar
 RUN ln -snf /usr/share/zoneinfo/$TimeZone /etc/localtime && echo $TimeZone > /etc/timezone
 ENV TimeZone=Asia/Shanghai
 EXPOSE 7901
-ENTRYPOINT ["java", "-jar", "--add-opens=java.base/java.lang=ALL-UNNAMED", "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED", "--add-opens=java.sql/java.sql=ALL-UNNAMED",  "app.jar"]
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "-XX:+UseZGC", "--add-opens=java.base/java.lang=ALL-UNNAMED", "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED", "--add-opens=java.sql/java.sql=ALL-UNNAMED",  "app.jar"]
 
