@@ -1,0 +1,5 @@
+使用--配置需配置在jar包名后
+使用-Dxx配置配置在-jar前
+
+指定配置文件目录
+--spring.config.name=xxx.properties

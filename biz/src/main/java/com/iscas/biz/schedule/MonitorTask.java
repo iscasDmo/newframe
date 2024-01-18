@@ -342,16 +342,16 @@ public class MonitorTask {
     /**
      * 测试时记录日志
      */
-    private void recordToFile(String key, Object obj) {
-        PlatformEnum platform = SystemInfo.getCurrentPlatformEnum();
-        String filePath = linuxPath;
-        switch (platform) {
-            case LINUX -> {
-            }
-            case WINDOWS -> filePath = winPath;
-        }
-        FileUtil.appendUtf8String(key + ": " + JSONUtil.toJsonStr(obj), filePath);
-    }
+//    private void recordToFile(String key, Object obj) {
+//        PlatformEnum platform = SystemInfo.getCurrentPlatformEnum();
+//        String filePath = linuxPath;
+//        switch (platform) {
+//            case LINUX -> {
+//            }
+//            case WINDOWS -> filePath = winPath;
+//        }
+//        FileUtil.appendUtf8String(key + ": " + JSONUtil.toJsonStr(obj), filePath);
+//    }
 
     public String convertFileSizeKB(long size, String unit) {
         long kb = 1024;

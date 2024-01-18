@@ -24,7 +24,7 @@ public class NetworkInterface {
     /**
      * MTU
      */
-    private int mtu;
+    private long mtu;
     /**
      * MAC
      */

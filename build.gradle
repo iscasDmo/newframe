@@ -297,6 +297,7 @@ subprojects {
     //这里一定得要。在多模块下，不然编译失败，因为不会把依赖模块给打包。
     jar {
         enabled = true
+        archiveClassifier = '' //jar包名禁止生成plain
     }
     task sourcesJar(type: Jar) {
         from sourceSets.main.allJava
