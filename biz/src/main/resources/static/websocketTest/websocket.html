@@ -16,11 +16,11 @@ Welcome<br/><input id="text" type="text"/>
 <script type="text/javascript">
     var websocket = null;
     var $1 = function(id) {
-       return document.getElementById(id);
+        return document.getElementById(id);
     };
     //判断当前浏览器是否支持WebSocket
     if ('WebSocket' in window) {
-        websocket = new WebSocket("ws://localhost:80/demo/websocket");
+        websocket = new WebSocket("ws://localhost:7901/demo/websocket/123");
         console.log(websocket);
     }
     else {
