@@ -1,4 +1,4 @@
-package com.iscas.biz.config.ws;
+package com.iscas.biz.ws;
 
 import jakarta.annotation.Resource;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

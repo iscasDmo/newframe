@@ -1,6 +1,6 @@
 package com.iscas.biz.test.controller;
 
-import com.iscas.biz.config.ws.RedisWsPublisher;
+import com.iscas.biz.ws.RedisWsPublisher;
 import com.iscas.templet.common.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
