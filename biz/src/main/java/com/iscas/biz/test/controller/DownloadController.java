@@ -2,6 +2,7 @@ package com.iscas.biz.test.controller;
 
 import com.iscas.base.biz.util.SpringFileDownloadUtils;
 import com.iscas.base.biz.util.SpringUtils;
+import com.iscas.biz.annotation.response.NoneResponseEntity;
 import com.iscas.common.web.tools.file.FileDownloadUtils;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.InputStreamResource;
@@ -22,6 +23,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/down/file")
+@NoneResponseEntity
 public class DownloadController {
     @GetMapping("/t1")
     public void down1() throws Exception {

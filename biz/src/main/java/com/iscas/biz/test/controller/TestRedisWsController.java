@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/test-redis-ws")
 public class TestRedisWsController {
-    @Autowired
+    @Autowired(required = false)
     private RedisWsPublisher redisPublisher;
     @GetMapping("/test")
     public ResponseEntity test() {
