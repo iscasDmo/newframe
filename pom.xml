@@ -132,7 +132,7 @@
         <asciidoctorPDF.version>1.5.0-alpha.10.1</asciidoctorPDF.version>
         <swagger2markupDoc.version>1.3.3</swagger2markupDoc.version>
         <userAgentUtil.version>1.2.4</userAgentUtil.version>
-        <mybatis_plus_boot_starter.version>3.5.3.1</mybatis_plus_boot_starter.version>
+        <mybatis_plus_boot_starter.version>3.5.5</mybatis_plus_boot_starter.version>
         <mybatis_plus_generator.version>3.4.1</mybatis_plus_generator.version>
         <mybatis_plus_dts.version>3.3.1</mybatis_plus_dts.version>
         <mybatis_spring.version>3.0.3</mybatis_spring.version>
