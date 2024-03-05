@@ -3,7 +3,6 @@ apply plugin: 'war'
 
 
 configurations {
-
     api.exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
 //    api.exclude group: 'ch.qos.logback', module: 'logback-access'
     api.exclude group: 'ch.qos.logback', module: 'logback-classic'
