@@ -235,7 +235,7 @@ subprojects {
             dependency "org.eclipse.jgit:org.eclipse.jgit:${gjitVersion}"
             dependency "javax.ws.rs:javax.ws.rs-api:${javaxWsRsApiVersion}"
             dependency "javax.annotation:javax.annotation-api:${annotationApiVersion}"
-            dependency "com.baomidou:mybatis-plus-boot-starter:${mybatis_plus_boot_starter_version}"
+            dependency "com.baomidou:mybatis-plus-spring-boot3-starter:${mybatis_plus_boot_starter_version}"
             dependency "com.baomidou:mybatis-plus-generator:${mybatis_plus_generator_version}"
             dependency "com.baomidou:mybatis-plus-dts:${mybatis_plus_dts_version}"
             dependency "org.apache.velocity:velocity-engine-core:${velocity_engine_core_version}"
