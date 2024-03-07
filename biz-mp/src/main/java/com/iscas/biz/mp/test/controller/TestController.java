@@ -156,6 +156,30 @@ public class TestController extends BaseController {
         return getResponse().setValue(tests);
     }
 
+    /**测试@TableField中的condition属性*/
+    @GetMapping("/query/condition")
+    public ResponseEntity<List<Test>> queryCondition() {
+        Test test = new Test();
+        test.setName("张");
+        QueryWrapper<Test> wrapper = new QueryWrapper<>(test);
+        List<Test> tests = testMapper.selectList(wrapper);
+        return getResponse().setValue(tests);
+    }
+
+    /**测试@TableField中的update属性*/
+    @GetMapping("/update")
+    public ResponseEntity<Test> update() {
+        Test test = testMapper.selectById(3);
+        testMapper.updateById(test);
+        return getResponse().setValue(test);
+    }
+
+    /**测试@OrderBy属性*/
+    @GetMapping("/orderBy")
+    public ResponseEntity<List<Test>> orderBy() {
+        List<Test> tests = testMapper.selectList(null);
+        return getResponse().setValue(tests);
+    }
 
     //====================测试service里的方法=============================
 

@@ -18,7 +18,7 @@ import java.util.Objects;
 @SuppressWarnings("rawtypes")
 public class BaseTableService {
     @SuppressWarnings({"ConstantConditions", "AlibabaMethodTooLong"})
-    protected String getAfterWhereSql(TableSearchRequest<Map<String, List>> request, String extendSqlCondition) {
+    protected String getAfterWhereSql(TableSearchRequest request, String extendSqlCondition) {
         Integer pageNumber = request.getPageNumber();
         Integer pageSize = request.getPageSize();
         Map<String, List> filter = request.getFilter();

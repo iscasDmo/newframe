@@ -25,5 +25,33 @@ public class ButtonMapping {
      * */
     protected String label;
 
+    public static ButtonMappingBuilder builder() {
+        return new ButtonMappingBuilder();
+    }
+
+    public static class ButtonMappingBuilder {
+        private ButtonMapping buttonMapping = new ButtonMapping();
+
+        public ButtonMappingBuilder setUrl(String url) {
+            buttonMapping.url = url;
+            return this;
+        }
+
+        public ButtonMappingBuilder setMethod(HttpMethod method) {
+            buttonMapping.method = method;
+            return this;
+        }
+
+        public ButtonMappingBuilder setLabel(String label) {
+            buttonMapping.label = label;
+            return this;
+        }
+
+        public ButtonMapping build() {
+            return buttonMapping;
+        }
+
+    }
+
 
 }

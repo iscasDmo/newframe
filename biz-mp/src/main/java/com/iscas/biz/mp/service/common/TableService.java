@@ -50,7 +50,7 @@ public class TableService extends BaseTableService {
      * @date 2018/8/27
      * @since jdk1.8
      */
-    public String dynamicSql(TableSearchRequest<Map<String, List>> request, String tableName, String extendSqlCondition) {
+    public String dynamicSql(TableSearchRequest request, String tableName, String extendSqlCondition) {
 
         //构建SQL
         StringBuilder sb = new StringBuilder();
@@ -65,7 +65,7 @@ public class TableService extends BaseTableService {
         return sql;
     }
 
-    public String dynamicCountSql(TableSearchRequest<Map<String, List>> request, String tableName, String extendSqlCondition) {
+    public String dynamicCountSql(TableSearchRequest request, String tableName, String extendSqlCondition) {
         //构建SQL
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT COUNT(*) AS COUNT FROM ").append(tableName);
@@ -80,16 +80,16 @@ public class TableService extends BaseTableService {
     }
 
 
-    public <T> String dynamicSql(TableSearchRequest<Map<String, List>> request, Class<T> tClass, String extendSqlCondition) {
+    public <T> String dynamicSql(TableSearchRequest request, Class<T> tClass, String extendSqlCondition) {
         return dynamicSql(request, tClass.getSimpleName(), extendSqlCondition);
     }
 
-    public List<Map> dynamicDataResult(TableSearchRequest<Map<String, List>> request, String tableName, String extendSqlCondition) {
+    public List<Map> dynamicDataResult(TableSearchRequest request, String tableName, String extendSqlCondition) {
         String sql = dynamicSql(request, tableName, extendSqlCondition);
         return tableMapMapper.dynamicSelect(new DynamicSql(sql));
     }
 
-    public long dynamicDataCount(TableSearchRequest<Map<String, List>> request, String tableName, String extendSqlCondition) {
+    public long dynamicDataCount(TableSearchRequest request, String tableName, String extendSqlCondition) {
         String sql = dynamicCountSql(request, tableName, extendSqlCondition);
         List<Map> countMaps = tableMapMapper.dynamicSelect(new DynamicSql(sql));
         long count = 0;
@@ -99,7 +99,7 @@ public class TableService extends BaseTableService {
         return count;
     }
 
-    public TableResponse dynamicResponse(TableSearchRequest<Map<String, List>> request, String tableName, String extendSqlCondition) {
+    public TableResponse dynamicResponse(TableSearchRequest request, String tableName, String extendSqlCondition) {
         TableResponse tableResponse = new TableResponse();
         TableResponseData<Map> tableResponseData = new TableResponseData<>();
         long count = dynamicDataCount(request, tableName, extendSqlCondition);

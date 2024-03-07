@@ -27,4 +27,30 @@ public class TableResponseData<T> implements Serializable {
     @Schema(title = "表格数据")
     private List<T> data;
 
+    public static <T> TableResponseData<T> wrapper(Long rows, List<T> data) {
+        return new TableResponseData<T>().setData(data).setRows(rows);
+    }
+
+    public static <T> TableResponseDataBuilder<T> builder() {
+        return new TableResponseDataBuilder<>();
+    }
+
+    public static class TableResponseDataBuilder<T> {
+        private TableResponseData<T> trd = new TableResponseData<>();
+
+        public TableResponseDataBuilder<T> setRows(Long rows) {
+            trd.rows = rows;
+            return this;
+        }
+
+        public TableResponseDataBuilder<T> setData(List<T> data) {
+            trd.data = data;
+            return this;
+        }
+
+        public TableResponseData<T> build() {
+            return trd;
+        }
+    }
+
 }

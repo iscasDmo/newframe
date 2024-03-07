@@ -18,4 +18,15 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class ComboboxResponse<T> extends ResponseEntity<List<ComboboxData<T>>> implements Serializable {
+
+    @Override
+    public ComboboxResponse<T> setValue(List<ComboboxData<T>> value) {
+        this.value = value;
+        return this;
+    }
+
+    public static ComboboxResponse ok(List<ComboboxData> comboboxDatas) {
+        return new ComboboxResponse().setValue(comboboxDatas);
+    }
+
 }

@@ -19,7 +19,7 @@ import java.util.Map;
 @ToString(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class TableSearchRequest<T> implements Serializable {
+public class TableSearchRequest implements Serializable {
 
     @Schema(title = "页码", description = "默认为1")
     protected Integer pageNumber = 1;
@@ -35,7 +35,7 @@ public class TableSearchRequest<T> implements Serializable {
     /**
      * 查询条件(扩展用)
      */
-    protected T filter;
+    protected Map<String, List> filter;
     /**
      * 查询方式，为了与原有方式兼容，扩展一个查询方式
      * 废弃，未来版本会删除
@@ -49,6 +49,44 @@ public class TableSearchRequest<T> implements Serializable {
      */
     @Deprecated
     protected Map<String, List> optionsFilter;
+
+    public static TableSearchRequestBuilder builder() {
+        return new TableSearchRequestBuilder();
+    }
+
+    public static class TableSearchRequestBuilder {
+        private TableSearchRequest request = new TableSearchRequest();
+
+        public TableSearchRequestBuilder setPageNumber(Integer pageNumber) {
+            request.pageNumber = pageNumber;
+            return this;
+        }
+
+        public TableSearchRequestBuilder setPageSize(Integer pageSize) {
+            request.pageSize = pageSize;
+            return this;
+        }
+
+        public TableSearchRequestBuilder setSortField(String sortField) {
+            request.sortField = sortField;
+            return this;
+        }
+
+        public TableSearchRequestBuilder setSortOrder(TableSortType sortType) {
+            request.sortOrder = sortType;
+            return this;
+        }
+
+        public TableSearchRequestBuilder setFilter(Map<String, List> filter) {
+            request.filter = filter;
+            return this;
+        }
+
+        public TableSearchRequest build() {
+            return request;
+        }
+
+    }
 
 
     /**

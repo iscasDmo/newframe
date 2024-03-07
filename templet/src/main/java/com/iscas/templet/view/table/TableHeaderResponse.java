@@ -4,8 +4,10 @@ import com.iscas.templet.common.ResponseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * @author zhuquanwen
@@ -16,6 +18,21 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
+@Accessors(chain = true)
 public class TableHeaderResponse extends ResponseEntity<TableHeaderResponseData> implements Serializable {
+
+    @Override
+    public TableHeaderResponse setValue(TableHeaderResponseData value) {
+        this.value = value;
+        return this;
+    }
+
+    public static TableHeaderResponse ok(TableHeaderResponseData data) {
+        return new TableHeaderResponse().setValue(data);
+    }
+
+    public static TableHeaderResponse ok(List<TableField> cols, TableSetting setting) {
+        return new TableHeaderResponse().setValue(TableHeaderResponseData.wrapper(cols, setting));
+    }
 
 }

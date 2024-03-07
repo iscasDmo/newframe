@@ -30,6 +30,37 @@ public class TableHeaderResponseData implements Serializable {
         return cols;
     }
 
+    public static TableHeaderResponseData wrapper(List<TableField> cols, TableSetting setting) {
+        TableHeaderResponseData tableHeaderResponseData = new TableHeaderResponseData();
+        tableHeaderResponseData.setSetting(setting);
+        tableHeaderResponseData.setCols(cols);
+        return tableHeaderResponseData;
+    }
+
+    public static TableHeaderResponseDataBuilder builder() {
+        return new TableHeaderResponseDataBuilder();
+    }
+
+    public static class TableHeaderResponseDataBuilder {
+        private TableHeaderResponseData thrd = new TableHeaderResponseData();
+
+        public TableHeaderResponseDataBuilder setCols(List<TableField> cols) {
+            thrd.cols = cols;
+            return this;
+        }
+
+        public TableHeaderResponseDataBuilder setSetting(TableSetting setting) {
+            thrd.setting = setting;
+            return this;
+        }
+
+        public TableHeaderResponseData build() {
+            return thrd;
+        }
+
+    }
+
+
     @SuppressWarnings("MethodDoesntCallSuperMethod")
     @Override
     public TableHeaderResponseData clone() {

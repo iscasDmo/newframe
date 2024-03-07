@@ -49,4 +49,72 @@ public class Rule implements Serializable {
 
     @Schema(title = "错误提示信息")
     protected String desc = null;
+
+    public static RuleBuilder builder() {
+        return new RuleBuilder();
+    }
+
+    public static class RuleBuilder {
+        private Rule rule = new Rule();
+
+        public RuleBuilder setRequired(boolean required) {
+            rule.required = required;
+            return this;
+        }
+
+        public RuleBuilder setReg(String reg) {
+            rule.reg = reg;
+            return this;
+        }
+
+        public RuleBuilder setLength(Map<String, Integer> length) {
+            rule.length = length;
+            return this;
+        }
+
+        public RuleBuilder setDistinct(boolean distinct) {
+            rule.distinct = distinct;
+            return this;
+        }
+
+        public RuleBuilder setContainsHigh(boolean containsHigh) {
+            rule.containsHigh = containsHigh;
+            return this;
+        }
+
+        public RuleBuilder setContainsLow(boolean containsLow) {
+            rule.containsLow = containsLow;
+            return this;
+        }
+
+        public RuleBuilder setHighVal(Object highVal) {
+            rule.highVal = highVal;
+            return this;
+        }
+
+        public RuleBuilder setLowVal(Object lowVal) {
+            rule.lowVal = lowVal;
+            return this;
+        }
+
+        public RuleBuilder setMustIn(String[] mustIn) {
+            rule.mustIn = mustIn;
+            return this;
+        }
+
+        public RuleBuilder setMustNotIn(String[] mustNotIn) {
+            rule.mustNotIn = mustNotIn;
+            return this;
+        }
+
+        public RuleBuilder setDesc(String desc) {
+            rule.desc = desc;
+            return this;
+        }
+
+        public Rule build() {
+            return rule;
+        }
+    }
+
 }

@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * @author zhuquanwen
@@ -20,4 +21,20 @@ public class TableResponse<T> extends ResponseEntity<TableResponseData<T>> imple
     public TableResponse(Integer status, String message) {
         super(status, message);
     }
+
+    public static TableResponse emptyResponse() {
+        TableResponseData responseData = new TableResponseData();
+        responseData.setRows(0L);
+        TableResponse response = new TableResponse();
+        response.setValue(responseData);
+        return response;
+    }
+
+    public static <T> TableResponse<T> ok(long total, List<T> datas) {
+        TableResponse<T> response = new TableResponse<>();
+        TableResponseData<T> responseData = TableResponseData.wrapper(total, datas);
+        response.setValue(responseData);
+        return response;
+    }
+
 }

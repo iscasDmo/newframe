@@ -2,6 +2,7 @@ package com.iscas.biz.mp.test.model;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
+import org.codehaus.groovy.util.FastArray;
 
 import java.time.LocalDateTime;
 
@@ -18,9 +19,12 @@ public class Test {
     @TableId(type = IdType.AUTO)
     private Integer id;
 
+    @TableField(condition = SqlCondition.LIKE, whereStrategy = FieldStrategy.NOT_EMPTY)
     private String name;
 
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(update = "%s+1")
+    @OrderBy
+//    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Integer age;
 
     @TableLogic

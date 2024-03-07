@@ -26,4 +26,8 @@ public class TreeResponse extends ResponseEntity<TreeResponseData> implements Se
         return this;
     }
 
+    public static TreeResponse ok(TreeResponseData treeResponseData) {
+        return new TreeResponse().setValue(treeResponseData);
+    }
+
 }

@@ -42,14 +42,13 @@ public class TreeResponseData<T> implements Serializable, Cloneable {
     @Schema(title = "是否选中", description = "默认不选中")
     protected Boolean selected = false;
 
-    @Schema(title = "子节点")
+    @Schema(title = "子节点", description = "子节点")
     protected List<TreeResponseData<T>> children = new ArrayList<>();
-    /**
-     * 前台Path
-     */
+
+    @Schema(title = "前台path", description = "前台path")
     protected String path;
 
-    @Schema(title = "是否为叶子节点", description = "默认不是")
+    @Schema(title = "是否为叶子节点", description = "是否为叶子节点")
     protected boolean isLeaf;
 
     /**
@@ -59,6 +58,75 @@ public class TreeResponseData<T> implements Serializable, Cloneable {
 
     @Schema(title = "树的层级")
     protected Integer level;
+
+
+    public static <T> TreeResponseDataBuilder<T> builder() {
+        return new TreeResponseDataBuilder<>();
+    }
+
+    public static class TreeResponseDataBuilder<T> {
+        private  TreeResponseData<T> treeResponseData = new TreeResponseData<>();
+
+        public TreeResponseDataBuilder<T> setLabel(String label) {
+            treeResponseData.label = label;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setId(Object id) {
+            treeResponseData.id = id;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setValue(Object value) {
+            treeResponseData.value = value;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setExpanded(Boolean expanded) {
+            treeResponseData.expanded = expanded;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setSelectable(Boolean selectable) {
+            treeResponseData.selectable = selectable;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setSelected(Boolean selected) {
+            treeResponseData.selected = selected;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setChildren(List<TreeResponseData<T>> children) {
+            treeResponseData.children = children;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setPath(String path) {
+            treeResponseData.path = path;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setPath(boolean isLeaf) {
+            treeResponseData.isLeaf = isLeaf;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setData(T data) {
+            treeResponseData.data = data;
+            return this;
+        }
+
+        public TreeResponseDataBuilder<T> setLevel(Integer level) {
+            treeResponseData.level = level;
+            return this;
+        }
+
+        public TreeResponseData<T> build() {
+            return treeResponseData;
+        }
+
+    }
 
     public static <T> TreeResponseData<T> newInstance(Class<T> tClass) {
         return newInstance(true, tClass);

@@ -79,4 +79,78 @@ public class TableField implements Serializable {
 
     @Schema(title = "获取下拉列表的URL", description = "如果是下拉列表,下拉列表的URL")
     protected String selectUrl;
+
+    public static TableFieldBuilder builder() {
+        return new TableFieldBuilder();
+    }
+
+    public static class TableFieldBuilder {
+        private TableField tf = new TableField();
+
+        public TableFieldBuilder setField(String field) {
+            tf.field = field;
+            return this;
+        }
+
+        public TableFieldBuilder setHeader(String header) {
+            tf.header = header;
+            return this;
+        }
+
+        public TableFieldBuilder setEditable(boolean editable) {
+            tf.editable = editable;
+            return this;
+        }
+
+        public TableFieldBuilder setSortable(boolean sortable) {
+            tf.sortable = sortable;
+            return this;
+        }
+
+        public TableFieldBuilder setType(TableFieldType type) {
+            tf.type = type;
+            return this;
+        }
+
+        public TableFieldBuilder setOption(List<ComboboxData> option) {
+            tf.option = option;
+            return this;
+        }
+
+        public TableFieldBuilder setSearch(boolean search) {
+            tf.search = search;
+            return this;
+        }
+
+        public TableFieldBuilder setSearchType(TableSearchType searchType) {
+            tf.searchType = searchType;
+            return this;
+        }
+
+        public TableFieldBuilder setAddable(boolean addable) {
+            tf.addable = addable;
+            return this;
+        }
+
+        public TableFieldBuilder setHidden(boolean hidden) {
+            tf.hidden = hidden;
+            return this;
+        }
+
+        public TableFieldBuilder setRule(Rule rule) {
+            tf.rule = rule;
+            return this;
+        }
+
+        public TableFieldBuilder setSelectUrl(String selectUrl) {
+            tf.selectUrl = selectUrl;
+            return this;
+        }
+
+        public TableField build() {
+            return tf;
+        }
+
+    }
+
 }

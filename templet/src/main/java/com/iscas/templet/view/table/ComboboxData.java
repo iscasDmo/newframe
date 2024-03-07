@@ -33,6 +33,40 @@ public class ComboboxData<T> implements Serializable {
 
     protected List<ComboboxData<T>> children;
 
+    public static ComboboxDataBuilder builder() {
+        return new ComboboxDataBuilder();
+    }
+
+    public static class ComboboxDataBuilder<T> {
+        private ComboboxData<T> cd = new ComboboxData<>();
+
+        public ComboboxDataBuilder<T> setLabel(String label) {
+            cd.label = label;
+            return this;
+        }
+
+        public ComboboxDataBuilder<T> setValue(Object value) {
+            cd.value = value;
+            return this;
+        }
+
+        public ComboboxDataBuilder<T> setData(T data) {
+            cd.data = data;
+            return this;
+        }
+
+        public ComboboxDataBuilder<T> setChildren(List<ComboboxData<T>> children) {
+            cd.children = children;
+            return this;
+        }
+
+        public ComboboxData<T> build() {
+            return cd;
+        }
+
+    }
+
+
     /**
      * 通过字符串数组生成通用得下拉列表
      * */
@@ -45,6 +79,44 @@ public class ComboboxData<T> implements Serializable {
             comboboxDatas.add(comboboxData);
         }
         return comboboxDatas;
+    }
+
+    /**
+     * 生成ComboboxData
+     * @date 2024/3/6
+     * @param label 显示的值
+     * @param value 唯一标识
+     * @param data 附带的数据
+     * @param children 子节点值，适用于树形下拉列表
+     * @return com.iscas.templet.view.table.ComboboxData<T>
+     */
+    public static <T> ComboboxData<T> wrapper(String label, Object value, T data,
+            List<ComboboxData<T>> children) {
+        return new ComboboxData<T>().setData(data).setLabel(label)
+                .setValue(value).setChildren(children);
+    }
+
+    /**
+     * 生成ComboboxData
+     * @date 2024/3/6
+     * @param label 显示的值
+     * @param value 唯一标识
+     * @param data 附带的数据
+     * @return com.iscas.templet.view.table.ComboboxData<T>
+     */
+    public static <T> ComboboxData<T> wrapper(String label, Object value, T data) {
+        return wrapper(label, value, data, null);
+    }
+
+    /**
+     * 生成ComboboxData
+     * @date 2024/3/6
+     * @param label 显示的值
+     * @param value 唯一标识
+     * @return com.iscas.templet.view.table.ComboboxData<T>
+     */
+    public static <T> ComboboxData<T> wrapper(String label, Object value) {
+        return wrapper(label, value, null);
     }
 
 }

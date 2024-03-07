@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 public class PingUtilsTest {
     @Test
     public void testHostConnectable() {
-        boolean hostConnectable = PingUtils.isHostConnectable("192.168.100.88", 7901, 200);
+        boolean hostConnectable = PingUtils.isHostConnectable("172.16.10.155", 8280, 200);
         System.out.println(hostConnectable);
     }
 

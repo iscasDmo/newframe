@@ -54,4 +54,38 @@ public class TableSetting implements Serializable {
      */
     @Deprecated
     protected List<ButtonSetting> buttonSetting;
+
+
+    public static TableSettingBuilder builder() {
+        return new TableSettingBuilder();
+    }
+
+    public static class TableSettingBuilder {
+        private TableSetting setting = new TableSetting();
+
+        public TableSettingBuilder setCheckbox(Boolean checkbox) {
+            setting.checkbox = checkbox;
+            return this;
+        }
+
+        public TableSettingBuilder setTitle(String title) {
+            setting.title = title;
+            return this;
+        }
+
+        public TableSettingBuilder setViewType(TableViewType viewType) {
+            setting.viewType = viewType;
+            return this;
+        }
+
+        public TableSettingBuilder setCellEditable(boolean cellEditable) {
+            setting.cellEditable = cellEditable;
+            return this;
+        }
+
+        public TableSetting build() {
+            return setting;
+        }
+    }
+
 }

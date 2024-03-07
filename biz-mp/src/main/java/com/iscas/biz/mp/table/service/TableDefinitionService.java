@@ -287,7 +287,10 @@ public class TableDefinitionService {
             if (request == null) {
                 request = new TableSearchRequest();
             }
-            Map<String, Object> paramMap = (Map<String, Object>) request.getFilter();
+            Map<String, List> paramMap2 = request.getFilter();
+
+            Map<String, Object> paramMap = new HashMap<>();
+            paramMap.putAll(paramMap2);
             StringBuilder where = new StringBuilder();
             if (paramMap == null) {
                 paramMap = new HashMap<>(4);
@@ -560,7 +563,9 @@ public class TableDefinitionService {
             if (request == null) {
                 request = new TableSearchRequest();
             }
-            Map<String, Object> paramMap = (Map<String, Object>) request.getFilter();
+            Map<String, List> paramMap1 = request.getFilter();
+            Map<String, Object> paramMap = new HashMap<>();
+            paramMap.putAll(paramMap1);
             StringBuilder where = new StringBuilder();
             if (paramMap == null) {
                 paramMap = new HashMap<>(4);

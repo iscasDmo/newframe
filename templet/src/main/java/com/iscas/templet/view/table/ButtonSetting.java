@@ -28,4 +28,29 @@ public class ButtonSetting {
      * 列对应的一串映射
      * */
     protected Map<Object, List<ButtonMapping>> mapping = new LinkedHashMap<>();
+
+
+    public static ButtonSettingBuilder builder() {
+        return new ButtonSettingBuilder();
+    }
+
+    public static class ButtonSettingBuilder {
+        private ButtonSetting bs = new ButtonSetting();
+
+        public ButtonSettingBuilder setField(String field) {
+            bs.setField(field);
+            return this;
+        }
+
+        public ButtonSettingBuilder setMapping(Map<Object, List<ButtonMapping>> mapping) {
+            bs.setMapping(mapping);
+            return this;
+        }
+
+        public ButtonSetting build() {
+            return bs;
+        }
+
+    }
+
 }
