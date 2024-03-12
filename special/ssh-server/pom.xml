@@ -20,7 +20,7 @@
         </dependency>
         <dependency>
             <groupId>com.iscas</groupId>
-            <artifactId>biz-base</artifactId>
+            <artifactId>common-web</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>

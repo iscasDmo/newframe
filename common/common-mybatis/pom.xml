@@ -5,10 +5,10 @@
 
     <parent>
         <groupId>com.iscas</groupId>
-        <artifactId>newframe</artifactId>
+        <artifactId>common</artifactId>
         <version>${revision}</version>
     </parent>
-    <artifactId>biz-mp</artifactId>
+    <artifactId>common-mybatis</artifactId>
 
 
     <dependencies>
@@ -25,7 +25,7 @@
         </dependency>
         <dependency>
             <groupId>com.iscas</groupId>
-            <artifactId>templet</artifactId>
+            <artifactId>common-templet</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
@@ -66,7 +66,7 @@
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
           <!--  <exclusions>
                 <exclusion>
                     <groupId>org.mybatis</groupId>
