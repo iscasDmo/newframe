@@ -16,6 +16,9 @@ import java.util.function.Predicate;
  */
 @SuppressWarnings({"unused", "rawtypes"})
 public class CollectionRaiseUtils {
+
+    private static final List EMPTY_LIST = new ArrayList<>(0);
+
     private CollectionRaiseUtils() {}
 
     /**
@@ -80,5 +83,7 @@ public class CollectionRaiseUtils {
         return result;
     }
 
-
+    public static <T> List<T> emptyList() {
+        return EMPTY_LIST;
+    }
 }

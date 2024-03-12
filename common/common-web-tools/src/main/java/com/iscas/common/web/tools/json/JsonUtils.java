@@ -150,6 +150,10 @@ public class JsonUtils {
                     SimpleDateFormat myDateFormat = new SimpleDateFormat(timePattern);
                     mapper.setDateFormat(myDateFormat);
 
+                    // 处理枚举类型，暂不启用
+//                    mapper.configure(SerializationFeature.WRITE_ENUMS_USING_TO_STRING, true);
+
+
                     if (timeZone != null) {
                         mapper.setTimeZone(timeZone);
                     }

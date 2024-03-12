@@ -37,6 +37,10 @@ public class ComboboxData<T> implements Serializable {
         return new ComboboxDataBuilder();
     }
 
+    public static <T> ComboboxDataBuilder<T> builder(Class<T> clazz) {
+        return new ComboboxDataBuilder<>();
+    }
+
     public static class ComboboxDataBuilder<T> {
         private ComboboxData<T> cd = new ComboboxData<>();
 
@@ -70,10 +74,10 @@ public class ComboboxData<T> implements Serializable {
     /**
      * 通过字符串数组生成通用得下拉列表
      * */
-    public static List<ComboboxData> commonCombobox(String[] args) {
-        List<ComboboxData> comboboxDatas = new ArrayList<>();
+    public static List<ComboboxData<Void>> commonCombobox(String[] args) {
+        List<ComboboxData<Void>> comboboxDatas = new ArrayList<>();
         for (String protocol : args) {
-            ComboboxData comboboxData = new ComboboxData();
+            ComboboxData<Void> comboboxData = new ComboboxData<>();
             comboboxData.setLabel(protocol);
             comboboxData.setValue(protocol);
             comboboxDatas.add(comboboxData);

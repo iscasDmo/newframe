@@ -4,7 +4,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.toolkit.SimpleQuery;
 import com.iscas.biz.mp.aop.enable.ConditionalOnMybatis;
 import com.iscas.biz.mp.config.db.DynamicTableNameHolder;
 import com.iscas.biz.mp.enhancer.mapper.DynamicMapper;
@@ -14,12 +16,14 @@ import com.iscas.biz.mp.test.service.impl.TestService;
 import com.iscas.templet.common.BaseController;
 import com.iscas.templet.common.ResponseEntity;
 import lombok.RequiredArgsConstructor;
+import org.checkerframework.checker.units.qual.A;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author zhuquanwen
@@ -235,6 +239,41 @@ public class TestController extends BaseController {
         list.forEach(test -> test.setUpdateTime(null));
         testService.updateBatchById(list);
         return getResponse();
+    }
+
+    //====================测试SimpleQuery===============================
+
+    /**
+     * 测试simpleQuery1
+     * */
+    @GetMapping("/simpleQuery1")
+    public ResponseEntity testSimpleQuery1() {
+        LambdaQueryWrapper<Test> wrapper = Wrappers.lambdaQuery();
+        wrapper.gt(Test::getAge, 25);
+        List<Test> tests = SimpleQuery.list(wrapper, test -> test, System.out::println);
+        return ResponseEntity.ok(tests);
+    }
+
+    /**
+     * 测试simpleQuery2
+     * */
+    @GetMapping("/simpleQuery2")
+    public ResponseEntity testSimpleQuery2() {
+        LambdaQueryWrapper<Test> wrapper = Wrappers.lambdaQuery();
+        wrapper.gt(Test::getAge, 25);
+        Map<Object, Test> objectTestMap = SimpleQuery.keyMap(wrapper, test -> test, System.out::println);
+        return ResponseEntity.ok(objectTestMap);
+    }
+
+    /**
+     * 测试simpleQuery3
+     * */
+    @GetMapping("/simpleQuery3")
+    public ResponseEntity testSimpleQuery3() {
+        LambdaQueryWrapper<Test> wrapper = Wrappers.lambdaQuery();
+        wrapper.gt(Test::getAge, 25);
+        Map<Object, Test> objectTestMap = SimpleQuery.map(wrapper, Test::getId, test -> test, System.out::println);
+        return ResponseEntity.ok(objectTestMap);
     }
 
 }

@@ -25,8 +25,8 @@ public class ComboboxResponse<T> extends ResponseEntity<List<ComboboxData<T>>> i
         return this;
     }
 
-    public static ComboboxResponse ok(List<ComboboxData> comboboxDatas) {
-        return new ComboboxResponse().setValue(comboboxDatas);
+    public static <T> ComboboxResponse<T> ok(List<ComboboxData<T>> comboboxDatas) {
+        return new ComboboxResponse<T>().setValue(comboboxDatas);
     }
 
 }

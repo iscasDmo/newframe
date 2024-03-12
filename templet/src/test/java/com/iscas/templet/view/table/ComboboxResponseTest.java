@@ -13,7 +13,7 @@ import java.util.List;
 class ComboboxResponseTest {
     @Test
     void test() {
-        List<ComboboxData> comboboxDatas = ComboboxData.commonCombobox(new String[]{"1", "2", "3"});
+        List<ComboboxData<Void>> comboboxDatas = ComboboxData.commonCombobox(new String[]{"1", "2", "3"});
         ComboboxResponse comboboxResponse = ComboboxResponse.ok(comboboxDatas);
         System.out.println(comboboxResponse);
         Assertions.assertNotNull(comboboxResponse);
