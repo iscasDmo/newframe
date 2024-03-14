@@ -12,11 +12,11 @@ configurations {
 }
 
 dependencies {
-    api project(":biz-base")
+    api project(":common:common-web")
 //    api project(":common:common-tools")
     api project(":special:ssh-server")
 //    api project(":special:common-ssh-tools")
-    api project(":biz-mp")
+    api project(":common:common-mybatis")
 //    api project(":special:datasong-connect-java")
     api "javax.annotation:javax.annotation-api"
     api "org.eweb4j:fel"

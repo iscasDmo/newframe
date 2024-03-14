@@ -14,7 +14,7 @@ dependencies {
     api project (":common:common-tools")
     api project (":common:common-web-tools")
     api project (":common:common-redis-tools")
-    api project (":templet")
+    api project (":common:common-templet")
     api project(":special:datasong-connect-java")
     api fileTree(dir:'libs',include:['*.jar'])
     testImplementation "org.springframework.boot:spring-boot-starter-test"

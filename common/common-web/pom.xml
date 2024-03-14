@@ -5,10 +5,10 @@
 
     <parent>
         <groupId>com.iscas</groupId>
-        <artifactId>newframe</artifactId>
+        <artifactId>common</artifactId>
         <version>${revision}</version>
     </parent>
-    <artifactId>biz-base</artifactId>
+    <artifactId>common-web</artifactId>
 
 
     <dependencies>
@@ -30,16 +30,21 @@
         </dependency>
         <dependency>
             <groupId>com.iscas</groupId>
-            <artifactId>templet</artifactId>
+            <artifactId>common-templet</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
+            <groupId>com.iscas</groupId>
+            <artifactId>datasong-connect-java</artifactId>
+            <version>${revision}</version>
+        </dependency>
+       <!-- <dependency>
             <groupId>com.iscas</groupId>
             <artifactId>datasong</artifactId>
             <version>0.2.4</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/datasong-client-0.2.4.jar</systemPath>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>com.iscas</groupId>
             <artifactId>datasong-plus</artifactId>

@@ -20,7 +20,7 @@
         </dependency>
         <dependency>
             <groupId>com.iscas</groupId>
-            <artifactId>templet</artifactId>
+            <artifactId>common-templet</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>

@@ -5,10 +5,10 @@
 
     <parent>
         <groupId>com.iscas</groupId>
-        <artifactId>newframe</artifactId>
+        <artifactId>common</artifactId>
         <version>${revision}</version>
     </parent>
-    <artifactId>templet</artifactId>
+    <artifactId>common-templet</artifactId>
 
 
     <dependencies>
