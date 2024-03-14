@@ -115,7 +115,7 @@ public class HeaderHelper {
     private static void tableSettingHandle(Class clazz, TableHeaderResponseData headerData) throws HeaderException {
         TbSetting tbs = (TbSetting) clazz.getAnnotation(TbSetting.class);
         if (tbs == null) {
-            throw Exceptions.formatHeaderException("生成表头失败,类：[{}]缺少@TbField注解", clazz.getSimpleName());
+            throw Exceptions.formatHeaderException("生成表头失败,类：[{}]缺少@TbSetting注解", clazz.getSimpleName());
         }
         TableSetting tableSetting = new TableSetting();
         tableSetting.setTitle(Objects.equals("", tbs.title()) ? null : tbs.title())
