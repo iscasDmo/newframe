@@ -50,7 +50,7 @@ public class HeaderHelper {
                 TableField tableField = new TableField();
                 List<ComboboxData> comboboxDatas = null;
                 if (tbField.option() != null && !"".equals(tbField.option().strip())) {
-                    comboboxDatas = JSON.parseArray(tbField.option(),ComboboxData.class);
+                    comboboxDatas = JSON.parseArray(tbField.option(), ComboboxData.class);
                 }
                 tableField.setField(tbField.field())
                         .setHeader(tbField.header())
@@ -68,35 +68,35 @@ public class HeaderHelper {
                 //构建校验规则
                 TbFieldRule tableFieldRule = tbField.rule();
                 if (tableFieldRule != null) {
-                    String desc = tableFieldRule.desc();
-                    if (!Objects.equals("", desc)) {
-                        Rule rule = new Rule();
-                        rule.setRequired(tableFieldRule.required())
-                                .setDesc(tableFieldRule.desc())
-                                .setReg("".equals(tableFieldRule.reg()) ? null : tableFieldRule.reg())
-                                .setDistinct(tableFieldRule.distinct())
-                                .setContainsHigh(tableFieldRule.containsHigh())
-                                .setContainsLow(tableFieldRule.containsLow())
-                                .setHighVal("".equals(tableFieldRule.highValue()) ? null : tableFieldRule.highValue())
-                                .setLowVal("".equals(tableFieldRule.lowValue()) ? null : tableFieldRule.lowValue())
-                                .setMustIn(tableFieldRule.mustIn())
-                                .setMustNotIn(tableFieldRule.mustNotIn());
-                        Map<String, Integer> length = null;
-                        int max = tableFieldRule.maxLength();
-                        int min = tableFieldRule.minLength();
-                        if (max != -1) {
-                            length = new HashMap<>(2);
-                            length.put("max", max);
-                        }
-                        if (min != -1) {
-                            if (length == null) {
-                                length = new HashMap<>(2);
-                            }
-                            length.put("min", min);
-                        }
-                        rule.setLength(length);
-                        tableField.setRule(rule);
+//                    String desc = tableFieldRule.desc();
+//                    if (!Objects.equals("", desc)) {
+                    Rule rule = new Rule();
+                    rule.setRequired(tableFieldRule.required())
+                            .setDesc(tableFieldRule.desc())
+                            .setReg("".equals(tableFieldRule.reg()) ? null : tableFieldRule.reg())
+                            .setDistinct(tableFieldRule.distinct())
+                            .setContainsHigh(tableFieldRule.containsHigh())
+                            .setContainsLow(tableFieldRule.containsLow())
+                            .setHighVal("".equals(tableFieldRule.highValue()) ? null : tableFieldRule.highValue())
+                            .setLowVal("".equals(tableFieldRule.lowValue()) ? null : tableFieldRule.lowValue())
+                            .setMustIn(tableFieldRule.mustIn())
+                            .setMustNotIn(tableFieldRule.mustNotIn());
+                    Map<String, Integer> length = null;
+                    int max = tableFieldRule.maxLength();
+                    int min = tableFieldRule.minLength();
+                    if (max != -1) {
+                        length = new HashMap<>(2);
+                        length.put("max", max);
                     }
+                    if (min != -1) {
+                        if (length == null) {
+                            length = new HashMap<>(2);
+                        }
+                        length.put("min", min);
+                    }
+                    rule.setLength(length);
+                    tableField.setRule(rule);
+//                    }
                 }
 
                 //下拉列表

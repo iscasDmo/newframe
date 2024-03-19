@@ -48,6 +48,7 @@ public class Rule implements Serializable {
     protected String[] mustNotIn;
 
     @Schema(title = "错误提示信息")
+    @Deprecated
     protected String desc = null;
 
     public static RuleBuilder builder() {

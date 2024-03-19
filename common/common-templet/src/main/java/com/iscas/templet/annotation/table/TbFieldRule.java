@@ -13,7 +13,8 @@ import java.lang.annotation.*;
 @Target(ElementType.FIELD)
 @Documented
 public @interface TbFieldRule {
-    String desc(); //提示描述
+    @Deprecated
+    String desc() default ""; //提示描述
 
     boolean required() default false; //是否必须填写值
 
