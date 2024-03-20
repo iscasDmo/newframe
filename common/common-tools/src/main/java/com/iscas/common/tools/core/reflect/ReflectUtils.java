@@ -143,17 +143,6 @@ public class ReflectUtils {
         }
     }
 
-    public static class TestM {
-        private Integer id;
-        private String name;
-        public final String aaa = new String("xxx");
-        public final Integer bbb = 1;
-
-        public void test() {
-            System.out.println(2222);
-        }
-    }
-
     /**
      * 更改constructor的权限，可为编辑状态
      *

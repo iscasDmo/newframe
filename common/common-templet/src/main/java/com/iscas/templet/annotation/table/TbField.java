@@ -18,9 +18,9 @@ import java.lang.annotation.*;
 public @interface TbField {
 
     /**表字段名称,如果不指定使用当前的字段名称*/
-    String field();
+    String field() default "";
     /**表字段显示名称,如果不指定使用field的*/
-    String header() ;
+    String header() default "";
     /**是否可编辑，默认不可编辑*/
     boolean editable() default true;
     /**此列是否支持排序，默认不支持*/

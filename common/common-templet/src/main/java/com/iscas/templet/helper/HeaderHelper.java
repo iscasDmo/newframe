@@ -8,6 +8,7 @@ import com.iscas.templet.exception.Exceptions;
 import com.iscas.templet.exception.HeaderException;
 import com.iscas.templet.view.table.*;
 import com.iscas.templet.view.validator.Rule;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
@@ -45,66 +46,86 @@ public class HeaderHelper {
 //        Field[] declaredFields = clazz.getDeclaredFields();
         Field[] declaredFields = ReflectHelper.getFieldsDirectly(clazz);
         for (Field declaredField : declaredFields) {
-            TbField tbField = declaredField.getAnnotation(TbField.class);
-            if (tbField != null) {
-                TableField tableField = new TableField();
-                List<ComboboxData> comboboxDatas = null;
-                if (tbField.option() != null && !"".equals(tbField.option().strip())) {
-                    comboboxDatas = JSON.parseArray(tbField.option(), ComboboxData.class);
-                }
-                tableField.setField(tbField.field())
-                        .setHeader(tbField.header())
-                        .setEditable(tbField.editable())
-                        .setSortable(tbField.sortable())
-                        .setAddable(tbField.addable())
-                        .setType(tbField.type())
-                        .setSearch(tbField.search())
-                        .setSearchType(tbField.searchType())
-                        .setHidden(tbField.hidden())
-                        .setOption(comboboxDatas)
-                        .setSearchWay(Objects.equals("", tbField.searchWay()) ? null : tbField.searchWay())
-                        .setSelectUrl(Objects.equals("", tbField.selectUrl()) ? null : tbField.selectUrl());
+            if (declaredField.isAnnotationPresent(TbField.class)) {
+                TbField tbField = declaredField.getAnnotation(TbField.class);
+                if (tbField != null) {
+                    // 获取fieldName
+                    String fieldName = !"".equals(tbField.field()) ? tbField.field() : declaredField.getName();
 
-                //构建校验规则
-                TbFieldRule tableFieldRule = tbField.rule();
-                if (tableFieldRule != null) {
+                    String header = tbField.header();
+                    if ("".equals(header)) {
+                        // 尝试从@Schema中获取title
+                        String title = "";
+                        if (declaredField.isAnnotationPresent(Schema.class)) {
+                            title = declaredField.getAnnotation(Schema.class).title();
+                        }
+                        if ("".equals(title)) {
+                            // 如果没有@Schema或其title为空，设置header 为fieldName
+                            header = fieldName;
+                        } else {
+                            header = title;
+                        }
+                    }
+
+                    TableField tableField = new TableField();
+                    List<ComboboxData> comboboxDatas = null;
+                    if (tbField.option() != null && !"".equals(tbField.option().strip())) {
+                        comboboxDatas = JSON.parseArray(tbField.option(), ComboboxData.class);
+                    }
+                    tableField.setField(fieldName)
+                            .setHeader(header)
+                            .setEditable(tbField.editable())
+                            .setSortable(tbField.sortable())
+                            .setAddable(tbField.addable())
+                            .setType(tbField.type())
+                            .setSearch(tbField.search())
+                            .setSearchType(tbField.searchType())
+                            .setHidden(tbField.hidden())
+                            .setOption(comboboxDatas)
+                            .setSearchWay(Objects.equals("", tbField.searchWay()) ? null : tbField.searchWay())
+                            .setSelectUrl(Objects.equals("", tbField.selectUrl()) ? null : tbField.selectUrl());
+
+                    //构建校验规则
+                    TbFieldRule tableFieldRule = tbField.rule();
+                    if (tableFieldRule != null) {
 //                    String desc = tableFieldRule.desc();
 //                    if (!Objects.equals("", desc)) {
-                    Rule rule = new Rule();
-                    rule.setRequired(tableFieldRule.required())
-                            .setDesc(tableFieldRule.desc())
-                            .setReg("".equals(tableFieldRule.reg()) ? null : tableFieldRule.reg())
-                            .setDistinct(tableFieldRule.distinct())
-                            .setContainsHigh(tableFieldRule.containsHigh())
-                            .setContainsLow(tableFieldRule.containsLow())
-                            .setHighVal("".equals(tableFieldRule.highValue()) ? null : tableFieldRule.highValue())
-                            .setLowVal("".equals(tableFieldRule.lowValue()) ? null : tableFieldRule.lowValue())
-                            .setMustIn(tableFieldRule.mustIn())
-                            .setMustNotIn(tableFieldRule.mustNotIn());
-                    Map<String, Integer> length = null;
-                    int max = tableFieldRule.maxLength();
-                    int min = tableFieldRule.minLength();
-                    if (max != -1) {
-                        length = new HashMap<>(2);
-                        length.put("max", max);
-                    }
-                    if (min != -1) {
-                        if (length == null) {
+                        Rule rule = new Rule();
+                        rule.setRequired(tableFieldRule.required())
+                                .setDesc(tableFieldRule.desc())
+                                .setReg("".equals(tableFieldRule.reg()) ? null : tableFieldRule.reg())
+                                .setDistinct(tableFieldRule.distinct())
+                                .setContainsHigh(tableFieldRule.containsHigh())
+                                .setContainsLow(tableFieldRule.containsLow())
+                                .setHighVal("".equals(tableFieldRule.highValue()) ? null : tableFieldRule.highValue())
+                                .setLowVal("".equals(tableFieldRule.lowValue()) ? null : tableFieldRule.lowValue())
+                                .setMustIn(tableFieldRule.mustIn())
+                                .setMustNotIn(tableFieldRule.mustNotIn());
+                        Map<String, Integer> length = null;
+                        int max = tableFieldRule.maxLength();
+                        int min = tableFieldRule.minLength();
+                        if (max != -1) {
                             length = new HashMap<>(2);
+                            length.put("max", max);
                         }
-                        length.put("min", min);
-                    }
-                    rule.setLength(length);
-                    tableField.setRule(rule);
+                        if (min != -1) {
+                            if (length == null) {
+                                length = new HashMap<>(2);
+                            }
+                            length.put("min", min);
+                        }
+                        rule.setLength(length);
+                        tableField.setRule(rule);
 //                    }
-                }
+                    }
 
-                //下拉列表
-                //todo 暂不处理
+                    //下拉列表
+                    //todo 暂不处理
 //                    /**如果是下拉列表,返回的下拉列表信息,当前类的静态属性的名称*/
 //                    String option();
 
-                cols.add(tableField);
+                    cols.add(tableField);
+                }
             }
         }
 
