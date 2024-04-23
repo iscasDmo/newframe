@@ -52,7 +52,9 @@ dependencies {
     api "com.corundumstudio.socketio:netty-socketio:${nettySocketioVersion}"
     api ("org.apache.shardingsphere.elasticjob:elasticjob-lite-core:${elasticJobVersionV3}") {
         exclude group: 'log4j', module: 'log4j'
+        exclude group: 'org.apache.zookeeper', module: 'zookeeper'
     }
+    api "org.apache.zookeeper:zookeeper:${zookeeperVersion}"
     api "com.github.ulisesbocchio:jasypt-spring-boot-starter:${jasyptStarterVersion}"
     api "com.mysql:mysql-connector-j"
     api "org.apache.commons:commons-dbcp2"

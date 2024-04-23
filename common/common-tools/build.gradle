@@ -7,7 +7,9 @@ dependencies {
     api "org.apache.poi:poi:${poiVersion}"
     api ("org.apache.poi:poi-ooxml:${poiOoxmlVersion}") {
         exclude group: 'org.apache.commons', module:'commons-compress'
+//        exclude group: 'org.apache.poi', module:'poi-ooxml-lite'
     }
+//    api "org.apache.poi:poi-ooxml-full:${poiOoxmlVersion}"
     api "org.apache.commons:commons-compress:${commonsCompressVersion}"
     api 'org.apache.xmlbeans:xmlbeans'
     api 'commons-io:commons-io'

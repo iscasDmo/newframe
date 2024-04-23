@@ -12,7 +12,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.3</version>
+        <version>3.2.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.iscas</groupId>
@@ -38,16 +38,16 @@
         <servlet-api.version>4.0.1</servlet-api.version>
         <jedis.version>3.8.0</jedis.version>
         <junit-jupiter.version>5.8.2</junit-jupiter.version>
-        <mysql.version>8.0.33</mysql.version>
+        <mysql.version>8.3.0</mysql.version>
         <okhttp3.version>4.12.0</okhttp3.version>
         <freemarker.version>2.3.31</freemarker.version>
         <caffeine.version>3.1.2</caffeine.version>
         <gson.version>2.9.0</gson.version>
-        <logback.version>1.2.11</logback.version>
+        <logback.version>1.5.6</logback.version>
         <jackson.version>2.14.1</jackson.version>
         <commons-lang3.version>3.12.0</commons-lang3.version>
         <commons-dbcp2.version>2.9.0</commons-dbcp2.version>
-        <rabbit-amqp-client.version>5.16.0</rabbit-amqp-client.version>
+        <!--<rabbit-amqp-client.version>5.16.0</rabbit-amqp-client.version>-->
         <fastjson.version>1.2.83</fastjson.version>
         <lettuce.core.version>6.0.1.RELEASE</lettuce.core.version>
         <jrejson.version>1.5.0</jrejson.version>
@@ -67,10 +67,10 @@
         <htmlsucker.version>0.0.2</htmlsucker.version>
         <ostermiller.version>1.07.00</ostermiller.version>
         <dom4j.version>2.1.4</dom4j.version>
-        <poi.version>4.1.2</poi.version>
-        <poiOoxml.version>4.1.2</poiOoxml.version>
-        <poiTl.version>1.12.1</poiTl.version>
-        <xmlbeans.version>3.1.0</xmlbeans.version>
+        <poi.version>5.2.5</poi.version>
+        <poiOoxml.version>5.2.5</poiOoxml.version>
+        <poiTl.version>1.12.2</poiTl.version>
+        <xmlbeans.version>5.2.0</xmlbeans.version>
         <emojiJava.version>5.1.1</emojiJava.version>
         <okio.version>3.6.0</okio.version>
         <bopomofo4j.version>1.0.0</bopomofo4j.version>
@@ -100,7 +100,7 @@
         <protoc.version>3.2.0</protoc.version>
         <protocGenGrpcJava.version>1.4.0</protocGenGrpcJava.version>
         <libthrift.version>0.13.0</libthrift.version>
-        <commonsIo.version>2.11.0</commonsIo.version>
+        <commonsIo.version>2.16.1</commonsIo.version>
         <codec.version>1.15</codec.version>
         <stax.version>1.0.1</stax.version>
         <commonsBeanutils.version>1.9.4</commonsBeanutils.version>
@@ -109,7 +109,7 @@
         <zxingCore.version>3.5.0</zxingCore.version>
         <apacheAnt.version>1.10.12</apacheAnt.version>
         <ip2region.version>2.6.1</ip2region.version>
-        <hutool.version>5.8.21</hutool.version>
+        <hutool.version>5.8.27</hutool.version>
         <cglib.version>3.3.0</cglib.version>
         <asm.version>9.3</asm.version>
         <guava.version>32.1.1-jre</guava.version>
@@ -144,7 +144,7 @@
         <nettySocketio.version>1.7.18</nettySocketio.version>
         <dbcp2.version>2.9.0</dbcp2.version>
         <elasticJob.version>2.1.5</elasticJob.version>
-        <elasticJob.versionV3>3.0.0</elasticJob.versionV3>
+        <elasticJob.versionV3>3.0.4</elasticJob.versionV3>
         <datasongClientPlus.version>0.2.4</datasongClientPlus.version>
         <feign.version>11.1</feign.version>
         <feignForm.version>3.8.0</feignForm.version>
@@ -179,6 +179,7 @@
         <rocketmqClient.version>4.9.7</rocketmqClient.version>
         <jafu.version>0.4.3</jafu.version>
         <zeromq.version>0.5.2</zeromq.version>
+        <zookeeper.version>3.8.4</zookeeper.version>
         <graphqlStarter.version>5.3.1</graphqlStarter.version>
         <graphiqlStarter.version>5.3.1</graphiqlStarter.version>
         <graphqlJavaTools.version>5.4.1</graphqlJavaTools.version>
@@ -206,8 +207,8 @@
         <flyway.version>7.1.1</flyway.version>
         <swagger-annotations-jakarta.version>2.2.19</swagger-annotations-jakarta.version>
         <commonsCollections.version>3.2.2</commonsCollections.version>
-        <commons-compress.version>1.23.0</commons-compress.version>
-        <batik-bridge.version>1.16</batik-bridge.version>
+        <commons-compress.version>1.26.1</commons-compress.version>
+        <batik-bridge.version>1.17</batik-bridge.version>
         <codehaus.groovy.version>2.5.22</codehaus.groovy.version>
         <transmittable-thread-local.version>2.14.2</transmittable-thread-local.version>
         <hazelcast.version>5.3.5</hazelcast.version>

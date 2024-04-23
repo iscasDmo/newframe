@@ -3,10 +3,7 @@ package com.iscas.common.tools.office.excel;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
+import java.io.*;
 import java.util.*;
 
 /**
@@ -84,7 +81,7 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xls");
         file.deleteOnExit();
         String path = file.getAbsolutePath();
-        ExcelUtils.exportXLSExcel(Arrays.asList(excelResult), 69, path);
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, path, ExcelUtils.Type.XLS);
         file.delete();
     }
 
@@ -96,7 +93,7 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xls");
         file.deleteOnExit();
         OutputStream os = new FileOutputStream(file);
-        ExcelUtils.exportXLSExcel(Arrays.asList(excelResult), 69, os);
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, os, ExcelUtils.Type.XLS);
         os.close();
         file.delete();
     }
@@ -109,7 +106,7 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
         String path = file.getAbsolutePath();
-        ExcelUtils.exportXLSXExcel(Arrays.asList(excelResult), 79, path);
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, path, ExcelUtils.Type.XLSX);
         file.delete();
     }
 
@@ -121,7 +118,7 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
         OutputStream os = new FileOutputStream(file);
-        ExcelUtils.exportXLSXExcel(Arrays.asList(excelResult), 79, os);
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, os, ExcelUtils.Type.XLSX);
         os.close();
         file.delete();
     }
@@ -130,8 +127,8 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xls");
         file.deleteOnExit();
         String path = file.getAbsolutePath();
-        ExcelUtils.exportXLSExcel(Arrays.asList(excelResult), 69, path);
-        file.delete();
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, path, ExcelUtils.Type.XLS);
+//        file.delete();
         return file;
     }
 
@@ -139,7 +136,7 @@ public class ExcelUtilsTests {
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
         OutputStream os = new FileOutputStream(file);
-        ExcelUtils.exportXLSXExcel(Arrays.asList(excelResult), 79, os);
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, os, ExcelUtils.Type.XLSX);
         os.close();
         return file;
     }
@@ -150,18 +147,19 @@ public class ExcelUtilsTests {
     @Test
     public void test5() throws Exception {
         Map<String, List> result = new HashMap<>();
-        File file = createExcel();
-        String path = file.getAbsolutePath();
-        ExcelUtils.readExcelToListMap(path, result);
+//        File file = createExcel();
+//        String path = file.getAbsolutePath();
+        String path = "d:/tmp/test.xls";
+        ExcelUtils.readExcelToListMap(new File(path), result, ExcelUtils.Type.XLS);
         System.out.println(result);
         Assertions.assertNotNull(result);
-        file.delete();
+//        file.delete();
     }
 
     @Test
     public void test6() throws Exception {
         File file = createXlsxExcel();
-        LinkedHashMap<String, List<String>> result = ExcelUtils.readExcelHeader(file);
+        LinkedHashMap<String, List<String>> result = ExcelUtils.readExcelHeader(file, ExcelUtils.Type.XLSX);
         System.out.println(result);
         file.delete();
     }
@@ -176,7 +174,7 @@ public class ExcelUtilsTests {
         excelResult.setContent(models);
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
-        ExcelUtils.exportXLSXExcel(Arrays.asList(excelResult), 79, file.getAbsolutePath());
+        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, file.getAbsolutePath(), ExcelUtils.Type.XLSX);
         file.delete();
     }
 
@@ -208,6 +206,47 @@ public class ExcelUtilsTests {
 
         });
         file.delete();
+    }
+
+    @Test
+    void testReadXlsx() throws IOException, ExcelUtils.ExcelHandlerException {
+        Map<String, List> result = new HashMap<>();
+        try (InputStream is = new FileInputStream("D:/tmp/test.xlsx")) {
+            ExcelUtils.readExcelToListMap(is, result, ExcelUtils.Type.XLSX);
+        }
+        System.out.println(result);
+    }
+
+    @Test
+    void testReadXlsxHeader() throws IOException, ExcelUtils.ExcelHandlerException {
+        try (InputStream is = new FileInputStream("D:/tmp/test.xlsx")) {
+            LinkedHashMap<String, List<String>> map = ExcelUtils.readExcelHeader(is, ExcelUtils.Type.XLSX);
+            System.out.println(map);
+        }
+    }
+
+    @Test
+    void testReadXlsHeader() throws IOException, ExcelUtils.ExcelHandlerException {
+        try (InputStream is = new FileInputStream("D:/tmp/test.xls")) {
+            LinkedHashMap<String, List<String>> map = ExcelUtils.readExcelHeader(is, ExcelUtils.Type.XLS);
+            System.out.println(map);
+        }
+    }
+
+    @Test
+    void readXls() throws IOException, ExcelUtils.ExcelHandlerException {
+        try (InputStream is = new FileInputStream("D:/tmp/test.xls")) {
+            List<ExcelUtils.ExcelResult<Map<String, Object>>> excelResults = ExcelUtils.readExcel(is, ExcelUtils.Type.XLS);
+            System.out.println(excelResults);
+        }
+    }
+
+    @Test
+    void readXlsx() throws IOException, ExcelUtils.ExcelHandlerException {
+        try (InputStream is = new FileInputStream("D:/tmp/test.xlsx")) {
+            List<ExcelUtils.ExcelResult<Map<String, Object>>> excelResults = ExcelUtils.readExcel(is, ExcelUtils.Type.XLSX);
+            System.out.println(excelResults);
+        }
     }
 
 }

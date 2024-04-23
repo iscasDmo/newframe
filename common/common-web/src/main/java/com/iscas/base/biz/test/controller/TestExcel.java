@@ -35,6 +35,6 @@ public class TestExcel {
         testE.setC(234);
         result.setContent(Arrays.asList(testE));
         FileDownloadUtils.setResponseHeader(SpringUtils.getRequest(), SpringUtils.getResponse(),"测试测试测试.xlsx");
-        ExcelUtils.exportXLSXExcel(Arrays.asList(result), 17, SpringUtils.getResponse().getOutputStream());
+        ExcelUtils.exportExcel(Arrays.asList(result), 17, SpringUtils.getResponse().getOutputStream(), ExcelUtils.Type.XLSX);
     }
 }
