@@ -54,10 +54,11 @@ public class RedisCacheAutoConfiguration {
      */
     @Bean("redisTemplate")
     @Primary
-    public RedisTemplate<String, Serializable> redisTemplate (LettuceConnectionFactory redisConnectionFactory) {
+    public RedisTemplate<String, Serializable> redisTemplate (LettuceConnectionFactory redisConnectionFactory,
+                                                              Jackson2JsonRedisSerializer<Object> redisSerializer) {
         RedisTemplate<String, Serializable> template = new RedisTemplate<>();
         template.setKeySerializer(new StringRedisSerializer());
-        template.setValueSerializer(new GenericJackson2JsonRedisSerializer());
+        template.setValueSerializer(redisSerializer);
         template.setConnectionFactory(redisConnectionFactory);
         return template;
     }
@@ -65,37 +66,41 @@ public class RedisCacheAutoConfiguration {
 
     @Bean("cacheManager")
     @Primary
-    public CacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
+    public CacheManager cacheManager(RedisConnectionFactory redisConnectionFactory, Jackson2JsonRedisSerializer<Object> redisSerializer) {
         return new CustomizedRedisCacheManager(RedisCacheWriter.nonLockingRedisCacheWriter(redisConnectionFactory),
                 // 默认策略，未配置的 key 会使用这个
-                this.getRedisCacheConfigurationWithTtl(timeToLive),
+                this.getRedisCacheConfigurationWithTtl(timeToLive, redisSerializer),
                 // 指定 key 策略
-                this.getRedisCacheConfigurationMap(),
+                this.getRedisCacheConfigurationMap(redisSerializer),
                 // redis连接工厂
                 redisConnectionFactory
         );
     }
 
-    private Map<String, RedisCacheConfiguration> getRedisCacheConfigurationMap() {
+    private Map<String, RedisCacheConfiguration> getRedisCacheConfigurationMap(Jackson2JsonRedisSerializer<Object> redisSerializer) {
         Map<String, RedisCacheConfiguration> redisCacheConfigurationMap = new HashMap<>(8);
         cacheSpec.getSpecs().forEach((name, spec) ->
-                redisCacheConfigurationMap.put(name, this.getRedisCacheConfigurationWithTtl(spec.getExpireTime())));
+                redisCacheConfigurationMap.put(name, this.getRedisCacheConfigurationWithTtl(spec.getExpireTime(), redisSerializer)));
         return redisCacheConfigurationMap;
     }
 
-    private RedisCacheConfiguration getRedisCacheConfigurationWithTtl(Duration duration) {
+    private RedisCacheConfiguration getRedisCacheConfigurationWithTtl(Duration duration, Jackson2JsonRedisSerializer<Object> redisSerializer) {
+
+        RedisCacheConfiguration redisCacheConfiguration = RedisCacheConfiguration.defaultCacheConfig();
+        RedisSerializationContext.SerializationPair<Object> objectSerializationPair = RedisSerializationContext.SerializationPair.fromSerializer(redisSerializer);
+        redisCacheConfiguration = redisCacheConfiguration.serializeValuesWith(objectSerializationPair).entryTtl(duration);
+        return redisCacheConfiguration;
+    }
+
+    @Bean
+    public Jackson2JsonRedisSerializer<Object> redisSerializer() {
         ObjectMapper om = new ObjectMapper();
         om.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
         om.activateDefaultTyping(LaissezFaireSubTypeValidator.instance, ObjectMapper.DefaultTyping.NON_FINAL, JsonTypeInfo.As.PROPERTY);
         // 处理java.time下无法序列化的问题
         om.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         om.registerModule(new JavaTimeModule());
-
-        Jackson2JsonRedisSerializer<Object> jackson2JsonRedisSerializerValue = new Jackson2JsonRedisSerializer<>(om, Object.class);
-        RedisCacheConfiguration redisCacheConfiguration = RedisCacheConfiguration.defaultCacheConfig();
-        RedisSerializationContext.SerializationPair<Object> objectSerializationPair = RedisSerializationContext.SerializationPair.fromSerializer(jackson2JsonRedisSerializerValue);
-        redisCacheConfiguration = redisCacheConfiguration.serializeValuesWith(objectSerializationPair).entryTtl(duration);
-        return redisCacheConfiguration;
+        return new Jackson2JsonRedisSerializer<>(om, Object.class);
     }
 
 }
