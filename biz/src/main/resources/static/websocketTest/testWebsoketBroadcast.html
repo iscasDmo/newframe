@@ -8,7 +8,7 @@
     <!--<script src="https://cdn.bootcss.com/sockjs-client/1.1.4/sockjs.min.js"></script>-->
     <script src="sockjs.js"></script>
     <script>
-        var socket = new SockJS("http://localhost:7901/demo/webSocketServer");
+        var socket = new SockJS("https://192.168.50.49:8659/demo/webSocketServer");
         var stompClient = Stomp.over(socket);
         window.onload = function () {
             connect();

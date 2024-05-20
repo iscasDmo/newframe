@@ -10,7 +10,6 @@ import java.lang.annotation.*;
  * @date 2021/05/20 9:42
  * @since jdk1.8
  */
-@Deprecated
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented

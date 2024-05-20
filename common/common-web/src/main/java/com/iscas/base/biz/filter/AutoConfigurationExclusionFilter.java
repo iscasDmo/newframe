@@ -46,9 +46,9 @@ public class AutoConfigurationExclusionFilter implements AutoConfigurationImport
                     matches[i] = true;
                 }
 
-            } else if (Objects.equals(JtaAutoConfiguration.class.getName(),
-                    autoConfigurationClasses[i])) {
-                //如果是JtaAutoConfiguration的自动配置类，查看是否允许使用
+            } else if (Objects.equals(JtaAutoConfiguration.class.getName(), autoConfigurationClasses[i]) ||
+                    Objects.equals("com.atomikos.spring.AtomikosAutoConfiguration", autoConfigurationClasses[i])) {
+                //如果是JtaAutoConfiguration或AtomikosAutoConfiguration自动配置类，查看是否允许使用
                 try {
                     DefaultListableBeanFactory defaultListableBeanFactory = (DefaultListableBeanFactory) beanFactory;
                     Class<? extends Annotation> aClass = (Class<? extends Annotation>) Class.forName("com.iscas.biz.mp.aop.enable.EnableAtomikos");
