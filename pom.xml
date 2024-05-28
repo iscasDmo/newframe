@@ -75,7 +75,7 @@
         <okio.version>3.6.0</okio.version>
         <bopomofo4j.version>1.0.0</bopomofo4j.version>
         <junrar.version>7.5.5</junrar.version>
-        <easyexcel.version>2.2.11</easyexcel.version>
+        <easyexcel.version>3.3.4</easyexcel.version>
         <snakeyaml.version>2.1</snakeyaml.version>
         <kryo.version>5.3.0</kryo.version>
         <junitPlatform.version>1.8.2</junitPlatform.version>

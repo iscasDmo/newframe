@@ -34,7 +34,9 @@ dependencies {
         exclude group:"org.jsoup", module:"jsoup"
     }
     api "org.jsoup:jsoup"
-    api "com.alibaba:easyexcel:${easyexcelVersion}"
+    api ("com.alibaba:easyexcel:${easyexcelVersion}") {
+        exclude group:"org.apache.poi", module: "poi-ooxml-schemas"
+    }
     api 'com.esotericsoftware:kryo'
     api "org.yaml:snakeyaml"
     api 'org.javatuples:javatuples'

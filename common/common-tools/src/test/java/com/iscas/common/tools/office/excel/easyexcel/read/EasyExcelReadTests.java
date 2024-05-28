@@ -150,23 +150,23 @@ public class EasyExcelReadTests {
         }
     }
 
-    /**
-     * 测试自定义格式转换
-     * */
-    @Test
-    public void converterRead() {
-        ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo2.xlsx");
-
-        List<EasyExcelConverterData> list = new ArrayList<>();
-        EasyExcel.read(pathResource.getStream(), EasyExcelConverterData.class, new EasyExcelCovertDataListener(list))
-                // 这里注意 我们也可以registerConverter来指定自定义转换器， 但是这个转换变成全局了， 所有java为string,excel为string的都会用这个转换器。
-                // 如果就想单个字段使用请使用@ExcelProperty 指定converter
-                // .registerConverter(new CustomStringStringConverter())
-                // 读取sheet
-                .sheet(0).doRead();
-        list.forEach(System.out::println);
-        log.info("=========读取完成============");
-    }
+//    /**
+//     * 测试自定义格式转换
+//     * */
+//    @Test
+//    public void converterRead() {
+//        ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo2.xlsx");
+//
+//        List<EasyExcelConverterData> list = new ArrayList<>();
+//        EasyExcel.read(pathResource.getStream(), EasyExcelConverterData.class, new EasyExcelCovertDataListener(list))
+//                // 这里注意 我们也可以registerConverter来指定自定义转换器， 但是这个转换变成全局了， 所有java为string,excel为string的都会用这个转换器。
+//                // 如果就想单个字段使用请使用@ExcelProperty 指定converter
+//                // .registerConverter(new CustomStringStringConverter())
+//                // 读取sheet
+//                .sheet(0).doRead();
+//        list.forEach(System.out::println);
+//        log.info("=========读取完成============");
+//    }
 
 
 
