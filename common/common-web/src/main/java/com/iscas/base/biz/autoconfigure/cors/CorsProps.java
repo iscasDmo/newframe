@@ -19,6 +19,7 @@ public class CorsProps {
     private String credentials = "true";
     private String methods = "POST, GET, PUT, DELETE, OPTIONS";
     private String headers = "Content-Type, Data-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Accept, DataType, responseType";
+    private String exposeHeaders = "content-disposition";
     private List<String> ignoreUrls = new ArrayList<>();
     private String maxage = "3600";
 }

@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -169,6 +170,28 @@ public class EasyExcelReadTests {
 //    }
 
 
+
+    @Test
+    void testwg() {
+
+            String str = """
+                DROP TABLE IF EXISTS "DMO"."dmo_quality_check_result_datasource";
+                DROP TABLE IF EXISTS `dmo_quality_check_result_table`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_category`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_datasource`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_table`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_strength`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_frequency_measure`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_template`;
+                DROP TABLE IF EXISTS `dmo_quality_rule_type`;
+                DROP TABLE IF EXISTS `dmo_quality_rules`;
+                DROP TABLE IF EXISTS `dmo_quality_test`;
+                DROP TABLE IF EXISTS `dmo_quality_test2`;
+                """;
+
+            System.out.println(str.toUpperCase(Locale.ROOT));
+
+    }
 
 
 

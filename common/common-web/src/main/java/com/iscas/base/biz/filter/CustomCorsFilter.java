@@ -65,6 +65,7 @@ public class CustomCorsFilter extends OncePerRequestFilter {
 
             response.setHeader(Constants.ACCESS_CONTROL_ALLOW_METHODS, corsProps.getMethods());
             response.setHeader(Constants.ACCESS_CONTROL_ALLOW_HEADERS, corsProps.getHeaders());
+            response.setHeader(Constants.ACCESS_CONTROL_EXPOSE_HEADERS, corsProps.getExposeHeaders());
             if (CorsUtils.isPreFlightRequest(request)) {
                 return;
             }

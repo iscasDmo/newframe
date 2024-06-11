@@ -52,7 +52,7 @@ public class CorsAutoConfiguration {
         // 该字段可选。CORS请求时，XMLHttpRequest对象的getResponseHeader()方法只能拿到6个基本字段：
         // Cache-Control、Content-Language、Content-Type、Expires、Last-Modified、Pragma。
         // 如果想拿到其他字段，就必须在Access-Control-Expose-Headers里面指定。
-        // corsConfiguration.addExposedHeader("zidingyi");
+        corsConfiguration.addExposedHeader(corsProps.getExposeHeaders());
         // 预检请求的有效期，单位为秒。
         // Access-Control-Max-Age
         // 该字段可选，用来指定本次预检请求的有效期，单位为秒。在有效期间，不用发出另一条预检请求。

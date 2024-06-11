@@ -234,6 +234,9 @@ public class ExceptionAdivisor implements Constants, com.iscas.common.tools.cons
         if (response.getHeader(ACCESS_CONTROL_ALLOW_HEADERS) == null) {
             response.setHeader(ACCESS_CONTROL_ALLOW_HEADERS, corsProps.getHeaders());
         }
+        if (response.getHeader(ACCESS_CONTROL_EXPOSE_HEADERS) == null) {
+            response.setHeader(ACCESS_CONTROL_EXPOSE_HEADERS, corsProps.getExposeHeaders());
+        }
     }
 
 
