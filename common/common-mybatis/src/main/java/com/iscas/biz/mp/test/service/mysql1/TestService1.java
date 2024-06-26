@@ -1,5 +1,6 @@
 package com.iscas.biz.mp.test.service.mysql1;
 
+import cn.hutool.db.Db;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.iscas.biz.mp.aop.db.DS;
@@ -47,7 +48,7 @@ public class TestService1 {
         return testEntityIPage.getRecords();
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void insert() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
         throw new RuntimeException("测试回滚，抛出异常");
@@ -69,7 +70,7 @@ public class TestService1 {
     }
 
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void testMultiWithTransctional() {
         DbContextHolder.setDbType("mysql1");
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
@@ -79,7 +80,7 @@ public class TestService1 {
         DbContextHolder.clearDbType();
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void testMultiWithTransctional2() {
         DbContextHolder.setDbType("mysql1");
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
@@ -90,14 +91,14 @@ public class TestService1 {
         throw new RuntimeException("测试回滚");
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql1")
     public void testMultiWithTransctional3() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
 
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql1")
     public void testMultiWithTransctional4() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
@@ -105,7 +106,7 @@ public class TestService1 {
 
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql1")
     public void testMultiWithTransctional5() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
@@ -113,7 +114,7 @@ public class TestService1 {
 
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql1")
     public void testMultiWithTransctional6() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
@@ -122,4 +123,26 @@ public class TestService1 {
 
     }
 
+    @Transactional(rollbackFor = Exception.class)
+    public void testMultiWithTransctional8() {
+        try {
+            DbContextHolder.setDbType("mysql1");
+            dynamicMapper.insertBySql("insert into test (name, age) values('张三', 21)");
+        } finally {
+            DbContextHolder.clearDbType();
+        }
+        try {
+            DbContextHolder.setDbType("mysql2");
+            dynamicMapper.insertBySql("insert into test2 (name) values('张三')");
+        } finally {
+            DbContextHolder.clearDbType();
+        }
+        try {
+            DbContextHolder.setDbType("mysql3");
+            dynamicMapper.insertBySql("insert into test (name) values('张三')");
+        } finally {
+            DbContextHolder.clearDbType();
+        }
+        throw new RuntimeException("测试回滚");
+    }
 }

@@ -107,4 +107,14 @@ public class TestMultiDbController {
         return "success";
     }
 
+    @GetMapping("/testMulti8")
+    public String testMulti8() {
+        try {
+            testService1.testMultiWithTransctional8();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "success";
+    }
+
 }

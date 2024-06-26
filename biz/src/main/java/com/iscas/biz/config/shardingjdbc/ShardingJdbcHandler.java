@@ -58,8 +58,8 @@ public class ShardingJdbcHandler implements IShardingJdbcHandler, EnvironmentAwa
         Map<String, DataSource> dataSourceMap = new HashMap<>(16);
 
 
-        DruidDataSource dataSource0 = DruidConfiguration.doInitOneDatasource("spring.datasource.druid.sharding.ds0.", "ds0", new DruidDataSource(), environment);
-        DruidDataSource dataSource1 = DruidConfiguration.doInitOneDatasource("spring.datasource.druid.sharding.ds1.", "ds1", new DruidDataSource(), environment);
+        DruidDataSource dataSource0 = DruidConfiguration.doInitOneDatasource("spring.datasource.druid.sharding.ds0.", "ds0", environment);
+        DruidDataSource dataSource1 = DruidConfiguration.doInitOneDatasource("spring.datasource.druid.sharding.ds1.", "ds1", environment);
         dataSourceMap.put("ds0", dataSource0);
         dataSourceMap.put("ds1", dataSource1);
 

@@ -107,8 +107,16 @@ public class DruidConfiguration implements EnvironmentAware {
 
     private final String basePath = "spring.datasource.druid.";
     private Environment environment;
-    @Autowired
+
     private ApplicationContext context;
+
+    private static ApplicationContext staticContext;
+
+    @Autowired
+    public void setContext(ApplicationContext context) {
+        this.context = context;
+        staticContext = context;
+    }
 
     /**
      * 解决druid 日志报错：discard long time none received connection:xxx
@@ -132,10 +140,10 @@ public class DruidConfiguration implements EnvironmentAware {
                     //初始化数据源
                     //update by zqw 20210520 添加Atomikos支持
                     DruidDataSource dataSource = initOneDatasource(dbName);
-                    if (MapUtil.isNotEmpty(enableAtomikosMap)) {
+                    if (dataSource instanceof DruidXADataSource druidXADataSource) {
                         //如果开启了Atomikos
                         AtomikosDataSourceBean atomikosDataSourceBean = new AtomikosDataSourceBean();
-                        atomikosDataSourceBean.setXaDataSource((XADataSource) dataSource);
+                        atomikosDataSourceBean.setXaDataSource(druidXADataSource);
                         atomikosDataSourceBean.setMaxPoolSize(dataSource.getMaxActive());
                         atomikosDataSourceBean.setBorrowConnectionTimeout(dataSource.getConnectTimeout());
                         //必须设置uniqueResourceName
@@ -237,22 +245,16 @@ public class DruidConfiguration implements EnvironmentAware {
     private DruidDataSource initOneDatasource(String dbName) throws SQLException {
         // update by zqw 20210520 将DruidDataSource修改为DruidXADataSource，为了Atomikos
         DruidDataSource datasource;
-        Map<String, Object> enableAtomikosMap = context.getBeansWithAnnotation(EnableAtomikos.class);
-        if (MapUtil.isNotEmpty(enableAtomikosMap)) {
-            datasource = new DruidXADataSource();
-        } else {
-            datasource = new DruidDataSource();
-        }
         String value;
         String path = basePath + dbName + ".";
 
         //将构建datasource的一部分把代码抽成静态方法，sharding-jdbc 调用一下 update by zqw 20210527
-        datasource = doInitOneDatasource(path, dbName, datasource, environment);
+        datasource = doInitOneDatasource(path, dbName, environment);
         //Filters
         value = environment.getProperty(path + "filters");
         if (StringUtils.isNotBlank(value)) {
             List<Filter> filterList = handlerFilters(path + "filter.", value);
-            if (filterList.size() > 0) {
+            if (!filterList.isEmpty()) {
                 assert datasource != null;
                 datasource.setProxyFilters(filterList);
             }
@@ -266,12 +268,27 @@ public class DruidConfiguration implements EnvironmentAware {
      * 将构建datasource的一部分把代码抽成静态方法，sharding-jdbc
      * 调用一下 update by zqw 20210527
      */
-    public static DruidDataSource doInitOneDatasource(String path, String dbName, DruidDataSource datasource,
-                                                      Environment environment) {
-        String value;
+    public static DruidDataSource doInitOneDatasource(String path, String dbName, Environment environment) {
 
-        datasource.setName(dbName);
+
+        String value;
+        DruidDataSource datasource;
+
         //必选参数
+        value = environment.getProperty(path + "use-atomikos");
+        String useAtomikos = "true";
+        if (StringUtils.isNotBlank(value)) {
+            useAtomikos = value;
+        }
+
+        Map<String, Object> enableAtomikosMap = staticContext.getBeansWithAnnotation(EnableAtomikos.class);
+        if (MapUtil.isNotEmpty(enableAtomikosMap) && Objects.equals("true", useAtomikos)) {
+            datasource = new DruidXADataSource();
+        } else {
+            datasource = new DruidDataSource();
+        }
+        datasource.setName(dbName);
+
         value = environment.getProperty(path + "username");
         if (StringUtils.isBlank(value)) {
             log.error("数据源username不能为空");

@@ -29,13 +29,13 @@ public class TestService2 {
         return dynamicMapper.selectBySql("select * from alg");
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql2")
     public void testMultiWithTransctional() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @DS("mysql2")
     public void testMultiWithTransctional2() {
         dynamicMapper.insertBySql("insert into test (name, age) values('张三', 20)");

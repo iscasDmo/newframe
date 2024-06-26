@@ -78,7 +78,7 @@ import java.io.OutputStream;
 //@EnableElasticJob(withDatasource = false) //更新为elastic-job3.0后暂不支持日志记录到数据库
 @EnableMybatis //mybatis开关,不启用Mybatis时最好把@EnableAuth也注释，不然认证授权会报错
 @EnableRetry(proxyTargetClass = true) //是否允许方法重试功能
-//@EnableAtomikos //开启Atomikos分布式事务（有些数据库需要给权限）
+@EnableAtomikos //开启Atomikos分布式事务（有些数据库需要给权限）
 @EnableShedLock //shedlock开关，spring定时任务锁（暂时只能应用到spring的@Scheduled定时任务上）
 //@EnableShardingJdbc //是否开启分库分表
 @EnableSpringBootAdminClient //是否开启springboot-admin客户端，如果不使用可以关闭，防止一直连接admin服务
