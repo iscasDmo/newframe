@@ -24,7 +24,7 @@
 
     <properties>
         <!--<springboot.version>3.1.5</springboot.version>-->
-        <revision>3.1.1-20240107-1</revision>
+        <revision>3.1.2-20240626-2</revision>
         <java.version>21</java.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>

@@ -10,6 +10,31 @@
 版本更新日志
 ===================================================
 
+- 3.1.2-20240626-2
+
+  - 1、 [新增]springboot升级至3.3.0
+  - 1、 [新增]为某个数据源单独添加atomikos开关
+  - 2、 [新增]原生websocket添加基于Redis的集群推送功能
+  - 3、 [新增]添加swagger开关
+  - 4、 [新增]重新适配兼容springboot3的atomikos
+  - 5、 [新增]跨域配置中添加expose-headers
+  - 6、 [新增]添加sql-formatter依赖
+  - 7、 [优化]修改gradle-wrapper.properties中gradle地址为腾讯云镜像地址
+  - 8、 [优化]修改打包配置,archiveClassifier设置为空
+  - 9、 [优化]mybatis-plus-boot-starter替换为mybatis-plus-spring-boot3-starter，升级mybatis-plus-generator的版本
+  - 10、[优化]templet模块中实体添加builder
+  - 11、[优化]springdoc添加对@RequestPart的支持
+  - 12、[优化]修改项目结构，将biz-base、biz-mp、templet转移至common下
+  - 13、[优化]升级部分依赖包的版本
+  - 14、[修复]修复CookieUtils中url编码的BUG
+  - 15、[修复]修复HeaderHelper中的BUG
+  - 16、[修复]避免安全问题，修改了配置文件中actuator相关配置
+  - 17、[修复]统一RedisCacheAutoConfiguration中value序列化配置
+  - 18、[修复]修复ExcelUtils中 opi5.x依赖包与easyexcel冲突的BUG
+  - 19、[移除]废弃TbFieldRule中desc属性(标记废弃，未删除)
+
+-----------------------------------------------
+
 - 3.1.2-20240626-1
 
   - 1、 [新增]为某个数据源单独添加atomikos开关
