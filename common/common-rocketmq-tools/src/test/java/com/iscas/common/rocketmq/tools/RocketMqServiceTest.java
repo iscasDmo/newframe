@@ -3,7 +3,6 @@ package com.iscas.common.rocketmq.tools;
 import com.iscas.common.rocketmq.tools.consumer.RocketMqLitePullConsumerService;
 import com.iscas.common.rocketmq.tools.consumer.RocketMqPushConsumerService;
 import com.iscas.common.rocketmq.tools.producer.RocketMqProducerService;
-import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.producer.SendResult;
 import org.junit.jupiter.api.Test;
 
@@ -89,6 +88,23 @@ public class RocketMqServiceTest {
                 "172.16.10.169:9876",  "topic_dl_fdjz","tag_dl", false);
         rocketMqLitePullConsumerService.pull(System.out::println);
 
+    }
+
+    /**
+     * 测试发送
+     * */
+    @Test
+    public void test4() throws Exception {
+        // 模拟电力系统主干电网
+        RocketMqProducerService rocketMqProducerService = new RocketMqProducerService("sgweg",
+                "172.16.10.163:9876", 5000);
+//        List<String> msgs = Stream.of(1, 2, 3, 4, 5)
+//                .map(i -> "msg" + i)
+//                .collect(Collectors.toList());
+        String str = "{\"c1\":\"cc\", \"c2\":\"bb\", \"age\":18}";
+        // 模拟tag 电压
+        List<SendResult> results = rocketMqProducerService.send("yyy_2", "weg", List.of(str));
+        System.out.println(results);
     }
 
 }
