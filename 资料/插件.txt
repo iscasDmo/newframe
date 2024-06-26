@@ -36,3 +36,5 @@
 15、spring boot assistant
 
 16、mybatisx
+
+17、mybatis log free
