@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,6 +36,14 @@ public class TableResponse<T> extends ResponseEntity<TableResponseData<T>> imple
         TableResponseData<T> responseData = TableResponseData.wrapper(total, datas);
         response.setValue(responseData);
         return response;
+    }
+
+    public List<T> getRecords() {
+        if (this.getValue() != null) {
+            TableResponseData<T> tableResponseData = (TableResponseData<T>) this.getValue();
+            return tableResponseData.getData() != null ? tableResponseData.getData() : new ArrayList<>(0);
+        }
+        return new ArrayList<>(0);
     }
 
 }
