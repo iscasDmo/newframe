@@ -5,9 +5,9 @@ import com.iscas.common.redis.tools.JedisConnection;
 import com.iscas.common.redis.tools.RedisInfo;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.RedisClusterClient;
-import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import redis.clients.jedis.HostAndPort;
 import redis.clients.jedis.JedisCluster;
+import redis.clients.jedis.JedisPoolConfig;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -35,13 +35,24 @@ public class JedisClusterConnection implements JedisConnection {
             synchronized (JedisClusterConnection.class){
                 if(jedisCluster == null){
                     List<RedisInfo> redisInfos = configInfo.getRedisInfos();
-                    if (redisInfos == null || redisInfos.size() == 0) {
+                    if (redisInfos == null || redisInfos.isEmpty()) {
                         throw new RuntimeException("redisInfos不能为空");
                     }
+                    JedisPoolConfig jedisPoolConfig =new JedisPoolConfig();
+                    jedisPoolConfig.setMaxTotal(configInfo.getMaxTotal());
+                    jedisPoolConfig.setMaxIdle(configInfo.getMaxIdle());
+                    jedisPoolConfig.setMinIdle(configInfo.getMinIdle());
+                    jedisPoolConfig.setMaxWait(Duration.ofMillis(configInfo.getMaxWait()));
+                    //在获取Jedis连接时，自动检验连接是否可用
+                    jedisPoolConfig.setTestOnBorrow(true);
+                    //在将连接放回池中前，自动检验连接是否有效
+                    jedisPoolConfig.setTestOnReturn(true);
+                    //自动测试池中的空闲连接是否都是可用连接
+                    jedisPoolConfig.setTestWhileIdle(true);
                     Set<HostAndPort> hostAndPortSet = redisInfos.stream()
                             .map(redisInfo -> new HostAndPort(redisInfo.getHost(), redisInfo.getPort())).collect(Collectors.toSet());
                     jedisCluster = new JedisCluster(hostAndPortSet, configInfo.getClusterTimeout(), configInfo.getClusterSoTimeout(),
-                            configInfo.getClusterMaxAttempts(), configInfo.getClusterPassword(), new GenericObjectPoolConfig());
+                            configInfo.getClusterMaxAttempts(), configInfo.getClusterPassword(), jedisPoolConfig);
                 }
             }
         }

@@ -3,11 +3,15 @@ package com.iscas.common.redis.tools;
 import com.iscas.common.redis.tools.helper.MyObjectHelper;
 import com.iscas.common.redis.tools.impl.JedisClient;
 import com.iscas.common.redis.tools.impl.JedisStrClient;
+import com.iscas.common.redis.tools.impl.cluster.JedisClusterConnection;
 import com.iscas.common.redis.tools.impl.sentinel.JedisSentinelConnection;
 import com.iscas.common.redis.tools.impl.standalone.JedisStandAloneConnection;
+import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import redis.clients.jedis.HostAndPort;
+import redis.clients.jedis.JedisCluster;
 import redis.clients.jedis.ListPosition;
 import redis.clients.jedis.Tuple;
 
@@ -30,6 +34,7 @@ public class JedisClientTests {
     private JedisClient jedisClient;
     private int goodsCount = 50;
 
+
 //    /**哨兵*/
 //    @Before
 //    public void before() {
@@ -45,38 +50,42 @@ public class JedisClientTests {
 //        jedisClient = new JedisClient(jedisConnection, configInfo);
 //
 //    }
-     //单机
-    @Before
-    public void before() {
-        JedisConnection jedisConnection = new JedisStandAloneConnection();
-        ConfigInfo configInfo = new ConfigInfo();
-        configInfo.setMaxIdle(2);
-        configInfo.setMaxTotal(2);
-        configInfo.setMaxWait(20000);
-        RedisInfo redisInfo = new RedisInfo();
-        redisInfo.setHost("localhost");
-        redisInfo.setPort(6379);
-//        redisInfo.setPwd("iscas");
-        redisInfo.setTimeout(10000);
-        configInfo.setRedisInfos(Arrays.asList(redisInfo));
-        jedisClient = new JedisClient(jedisConnection, configInfo);
-    }
+    //单机
+//    @Before
+//    public void before() {
+//        JedisConnection jedisConnection = new JedisStandAloneConnection();
+//        ConfigInfo configInfo = new ConfigInfo();
+//        configInfo.setMaxIdle(2);
+//        configInfo.setMaxTotal(2);
+//        configInfo.setMaxWait(20000);
+//        RedisInfo redisInfo = new RedisInfo();
+//        redisInfo.setHost("localhost");
+//        redisInfo.setPort(6379);
+////        redisInfo.setPwd("iscas");
+//        redisInfo.setTimeout(10000);
+//        configInfo.setRedisInfos(Arrays.asList(redisInfo));
+//        jedisClient = new JedisClient(jedisConnection, configInfo);
+//    }
 
     //集群
-//    @Before
-//    @Ignore
-//    public void before() {
-//        JedisClusterConnection jedisConnection = new JedisClusterConnection();
-//        ConfigInfo configInfo = new ConfigInfo();
-//
-//        configInfo.setClusterMaxAttempts(10);
-//        configInfo.setClusterPassword("iscas");
-//        configInfo.setClusterTimeout(2000);
-//        configInfo.setClusterSoTimeout(2000);
-//        RedisInfo redisInfo = new RedisInfo("localhost", 6379, 10000, "iscas");
-//        configInfo.setRedisInfos(Arrays.asList(redisInfo));
-//        jedisClient = new JedisStrClient(jedisConnection, configInfo);
-//    }
+    @Before
+    public void before() {
+        JedisClusterConnection jedisConnection = new JedisClusterConnection();
+        ConfigInfo configInfo = new ConfigInfo();
+
+        configInfo.setClusterMaxAttempts(10);
+//        configInfo.setClusterPassword("123456");
+        configInfo.setClusterTimeout(2000);
+        configInfo.setClusterSoTimeout(2000);
+        RedisInfo redisInfo1 = new RedisInfo("172.16.10.169", 6380, 10000, null);
+        RedisInfo redisInfo2 = new RedisInfo("172.16.10.169", 6381, 10000, null);
+        RedisInfo redisInfo3 = new RedisInfo("172.16.10.169", 6382, 10000, null);
+        RedisInfo redisInfo4 = new RedisInfo("172.16.10.169", 6383, 10000, null);
+        RedisInfo redisInfo5 = new RedisInfo("172.16.10.169", 6384, 10000, null);
+        RedisInfo redisInfo6 = new RedisInfo("172.16.10.169", 6385, 10000, null);
+        configInfo.setRedisInfos(Arrays.asList(redisInfo1, redisInfo2, redisInfo3, redisInfo4, redisInfo5, redisInfo6));
+        jedisClient = new JedisClient(jedisConnection, configInfo);
+    }
 
     //shared
 //    @Before
@@ -94,9 +103,10 @@ public class JedisClientTests {
 
 
     /*======================================通用 begin==============================================================*/
+
     /**
      * 测试分布式锁
-     * */
+     */
     @Test
     public void test32() throws InterruptedException {
         //JVM 锁
@@ -136,12 +146,12 @@ public class JedisClientTests {
             }
         };
         ExecutorService executorService = Executors.newFixedThreadPool(10);
-        for (int i = 0; i < 10 ; i++) {
+        for (int i = 0; i < 10; i++) {
             executorService.submit(runnable);
             countDownLatch.countDown();
         }
 //        // 假设一个足够长的时间去验证最后的goodCount
-        for (int i = 0; i < 10 ; i++) {
+        for (int i = 0; i < 10; i++) {
             System.out.println(goodsCount);
             TimeUnit.SECONDS.sleep(1);
         }
@@ -181,7 +191,7 @@ public class JedisClientTests {
 
     /**
      * 测试pipeline
-     * */
+     */
     @Test
     public void testPipelineBatch() throws IOException, ClassNotFoundException {
         try {
@@ -462,9 +472,10 @@ public class JedisClientTests {
 
 
     /*=============================sort set begin======================================*/
+
     /**
      * 测试将一个元素插入zset
-     * */
+     */
     @Test
     public void testZadd() throws IOException {
         try {
@@ -478,7 +489,7 @@ public class JedisClientTests {
 
     /**
      * 测试将多个元素插入zset
-     * */
+     */
     @Test
     public void testZadd2() throws IOException {
         try {
@@ -495,7 +506,7 @@ public class JedisClientTests {
 
     /**
      * 测试将多个元素插入zset, 带超时时间
-     * */
+     */
     @Test
     public void testZadd3() throws IOException {
         try {
@@ -503,7 +514,7 @@ public class JedisClientTests {
             Map<Integer, Double> map = new HashMap<>();
             map.put(1, 6.7);
             map.put(2, 12.9);
-            long result = jedisClient.zadd("testKey", map,  2);
+            long result = jedisClient.zadd("testKey", map, 2);
             Assert.assertEquals(2, result);
         } finally {
             jedisClient.del("testKey");
@@ -512,7 +523,7 @@ public class JedisClientTests {
 
     /**
      * 测试zset中元素的个数
-     * */
+     */
     @Test
     public void testZcard() throws IOException {
         try {
@@ -520,16 +531,17 @@ public class JedisClientTests {
             Map<Integer, Double> map = new HashMap<>();
             map.put(1, 6.7);
             map.put(2, 12.9);
-            jedisClient.zadd("testKey", map,  20);
+            jedisClient.zadd("testKey", map, 20);
             long result = jedisClient.zcard("testKey");
             Assert.assertEquals(2, result);
         } finally {
             jedisClient.del("testKey");
         }
     }
+
     /**
      * 测试获取zset中制定权重区间内的元素的个数
-     * */
+     */
     @Test
     public void testZcount() throws IOException {
         try {
@@ -547,7 +559,7 @@ public class JedisClientTests {
 
     /**
      * 测试为zset中某个元素增加权重
-     * */
+     */
     @Test
     public void testZincrby() throws IOException {
         try {
@@ -569,7 +581,7 @@ public class JedisClientTests {
 
     /**
      * 测试获取zset制定范围的元素
-     * */
+     */
     @Test
     public void testZrange() throws IOException, ClassNotFoundException {
         try {
@@ -590,7 +602,7 @@ public class JedisClientTests {
 
     /**
      * 测试获取zset制定范围的元素,并附带权重
-     * */
+     */
     @Test
     public void testZrangeWithScores() throws IOException {
         try {
@@ -618,7 +630,7 @@ public class JedisClientTests {
 
     /**
      * 测试获取zset制定范围的元素,并附带权重,返回Map
-     * */
+     */
     @Test
     public void testZrangeWithScoresToMap() throws IOException, ClassNotFoundException {
         try {
@@ -640,7 +652,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素
-     * */
+     */
     @Test
     public void testZrangeByScore() throws IOException, ClassNotFoundException {
         try {
@@ -659,7 +671,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素, 带偏移量
-     * */
+     */
     @Test
     public void testZrangeByScore2() throws IOException, ClassNotFoundException {
         try {
@@ -681,7 +693,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素,返回值附带权重
-     * */
+     */
     @Test
     public void testZrangeByScoreWithScores() throws IOException, ClassNotFoundException {
         try {
@@ -712,7 +724,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素,返回值附带权重,返回Map
-     * */
+     */
     @Test
     public void testZrangeByScoreWithScoresToMap() throws IOException, ClassNotFoundException {
         try {
@@ -734,7 +746,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素,返回值附带权重, 带偏移量
-     * */
+     */
     @Test
     public void testZrangeByScoreWithScores2() throws IOException, ClassNotFoundException {
         try {
@@ -765,7 +777,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素,返回值附带权重,返回Map, 带偏移量
-     * */
+     */
     @Test
     public void testZrangeByScoreWithScoresToMap2() throws IOException, ClassNotFoundException {
         try {
@@ -787,7 +799,7 @@ public class JedisClientTests {
 
     /**
      * 测试按照权重查找zset中元素,返回值附带权重, 返回Map，带偏移量
-     * */
+     */
     @Test
     public void testZrank() throws IOException {
         try {
@@ -808,7 +820,7 @@ public class JedisClientTests {
 
     /**
      * 测试从高到低权重排列，某个元素的位置
-     * */
+     */
     @Test
     public void testZrevrank() throws IOException {
         try {
@@ -829,7 +841,7 @@ public class JedisClientTests {
 
     /**
      * 测试从zset中删除元素
-     * */
+     */
     @Test
     public void testZrem() throws IOException {
         try {
@@ -850,7 +862,7 @@ public class JedisClientTests {
 
     /**
      * 测试从zset中删除指定位置的元素
-     * */
+     */
     @Test
     public void testZremrangeByRank() throws IOException {
         try {
@@ -871,7 +883,7 @@ public class JedisClientTests {
 
     /**
      * 测试从zset中删除指定群众的元素
-     * */
+     */
     @Test
     public void testZremrangeByScore() throws IOException {
         try {
@@ -892,7 +904,7 @@ public class JedisClientTests {
 
     /**
      * 测试指定元素在zset中的权重
-     * */
+     */
     @Test
     public void testZscore() throws IOException {
         try {
@@ -942,7 +954,7 @@ public class JedisClientTests {
 
     /**
      * 测试zset取交集并存入新集合
-     * */
+     */
     @Test
     public void testZinterstore() throws IOException, ClassNotFoundException {
         try {
@@ -978,7 +990,7 @@ public class JedisClientTests {
 
     /**
      * 测试zset取交集并存入新集合
-     * */
+     */
     @Test
     public void testZunionstore() throws IOException, ClassNotFoundException {
         try {
@@ -1016,9 +1028,10 @@ public class JedisClientTests {
 
 
     /*=============================hash start========================================*/
+
     /**
      * 测试存入hash
-     * */
+     */
     @Test
     public void testHmset() throws IOException {
         try {
@@ -1036,7 +1049,7 @@ public class JedisClientTests {
 
     /**
      * 测试获取hash中所有的元素
-     * */
+     */
     @Test
     public void testHgetAll() throws IOException, ClassNotFoundException {
         try {
@@ -1056,7 +1069,7 @@ public class JedisClientTests {
 
     /**
      * 测试从hash中删除元素
-     * */
+     */
     @Test
     public void testHdel() throws IOException {
         try {
@@ -1075,7 +1088,7 @@ public class JedisClientTests {
 
     /**
      * 测试hash中是否存在某个key
-     * */
+     */
     @Test
     public void testHexists() throws IOException {
         try {
@@ -1093,7 +1106,7 @@ public class JedisClientTests {
 
     /**
      * 测试hash中指定key的值
-     * */
+     */
     @Test
     public void testHget() throws IOException, ClassNotFoundException {
         try {
@@ -1111,7 +1124,7 @@ public class JedisClientTests {
 
     /**
      * 测试向hash中添加一个键值对
-     * */
+     */
     @Test
     public void testHset() throws IOException, ClassNotFoundException {
         try {
@@ -1129,7 +1142,7 @@ public class JedisClientTests {
 
     /**
      * 测试向hash中添加一个键值对,当这个field不存在时才添加
-     * */
+     */
     @Test
     public void testHsetnx() throws IOException, ClassNotFoundException {
         try {
@@ -1151,7 +1164,7 @@ public class JedisClientTests {
 
     /**
      * 测试获取hash的val
-     * */
+     */
     @Test
     public void testHvals() throws IOException, ClassNotFoundException {
         try {
@@ -1169,7 +1182,7 @@ public class JedisClientTests {
 
     /**
      * 测试hkeys
-     * */
+     */
     @Test
     public void testHkeys() throws IOException, ClassNotFoundException {
         try {
@@ -1187,7 +1200,7 @@ public class JedisClientTests {
 
     /**
      * 测试hlen
-     * */
+     */
     @Test
     public void testHlen() throws IOException {
         try {
@@ -1205,7 +1218,7 @@ public class JedisClientTests {
 
     /**
      * 测试hmege
-     * */
+     */
     @Test
     public void testHmget() throws IOException, ClassNotFoundException {
         try {
@@ -1224,18 +1237,19 @@ public class JedisClientTests {
     /*=============================hash end  ========================================*/
 
     /*=============================string begin========================================*/
+
     /**
      * 测试插入一个对象，有超时时间，并测试获取这个对象
      */
     @Test
     public void testSetAndGet() throws IOException, ClassNotFoundException {
         try {
-            boolean result = jedisClient.set("testKey", "value", 20);
+            boolean result = jedisClient.set("testKey", "value", 0);
             String testValue = jedisClient.get(String.class, "testKey");
             Assert.assertTrue(result);
             Assert.assertEquals(testValue, "value");
             Map map = new HashMap();
-            map.put("x", Arrays.asList(1,2,3));
+            map.put("x", Arrays.asList(1, 2, 3));
             jedisClient.set("testKey", map, 20);
             Map testMap = jedisClient.get(Map.class, "testKey");
             System.out.println(testMap);
@@ -1264,7 +1278,7 @@ public class JedisClientTests {
 
     /**
      * 测试setrange
-     * */
+     */
     @Test
     public void testSetrange() throws IOException, ClassNotFoundException {
         try {
@@ -1282,7 +1296,7 @@ public class JedisClientTests {
 
     /**
      * 测试decrBy
-     * */
+     */
     @Test
     public void testDecrBy() throws IOException {
         try {
@@ -1297,7 +1311,7 @@ public class JedisClientTests {
 
     /**
      * 测试getSet
-     * */
+     */
     @Test
     public void testGetSet() throws IOException, ClassNotFoundException {
         try {
@@ -1313,7 +1327,7 @@ public class JedisClientTests {
 
     /**
      * 测试mget
-     * */
+     */
     @Test
     public void testMget() throws IOException, ClassNotFoundException {
         try {
@@ -1332,7 +1346,7 @@ public class JedisClientTests {
 
     /**
      * 测试mset
-     * */
+     */
     @Test
     public void testMset() throws IOException, ClassNotFoundException {
         try {
@@ -1350,7 +1364,7 @@ public class JedisClientTests {
 
     /**
      * 测试strlen
-     * */
+     */
     @Test
     public void testStrlen() throws IOException {
         try {
@@ -1367,9 +1381,10 @@ public class JedisClientTests {
 
 
     /*=============================list begin==========================================*/
+
     /**
      * 测试rpush
-     * */
+     */
     @Test
     public void testRpush() throws IOException {
         try {
@@ -1384,7 +1399,7 @@ public class JedisClientTests {
 
     /**
      * 测试rpush
-     * */
+     */
     @Test
     public void testLpush() throws IOException {
         try {
@@ -1399,7 +1414,7 @@ public class JedisClientTests {
 
     /**
      * 测试llen
-     * */
+     */
     @Test
     public void testLlen() throws IOException {
         try {
@@ -1414,7 +1429,7 @@ public class JedisClientTests {
 
     /**
      * 测试lset
-     * */
+     */
     @Test
     public void testLset() throws IOException {
         try {
@@ -1432,7 +1447,7 @@ public class JedisClientTests {
 
     /**
      * 测试linsert
-     * */
+     */
     @Test
     public void testLinsert() throws IOException {
         try {
@@ -1446,9 +1461,10 @@ public class JedisClientTests {
             jedisClient.del("testKey");
         }
     }
+
     /**
      * 测试lindex
-     * */
+     */
     @Test
     public void testLindex() throws IOException, ClassNotFoundException {
         try {
@@ -1463,7 +1479,7 @@ public class JedisClientTests {
 
     /**
      * 测试lpop
-     * */
+     */
     @Test
     public void testLpop() throws IOException, ClassNotFoundException {
         try {
@@ -1478,7 +1494,7 @@ public class JedisClientTests {
 
     /**
      * 测试lpop
-     * */
+     */
     @Test
     public void testRpop() throws IOException, ClassNotFoundException {
         try {
@@ -1493,7 +1509,7 @@ public class JedisClientTests {
 
     /**
      * 测试lrange
-     * */
+     */
     @Test
     public void testLrange() throws IOException, ClassNotFoundException {
         try {
@@ -1508,7 +1524,7 @@ public class JedisClientTests {
 
     /**
      * 测试lrem
-     * */
+     */
     @Test
     public void testLrem() throws IOException {
         try {
@@ -1525,7 +1541,7 @@ public class JedisClientTests {
 
     /**
      * 测试ltrim
-     * */
+     */
     @Test
     public void testLtrim() throws IOException, ClassNotFoundException {
         try {

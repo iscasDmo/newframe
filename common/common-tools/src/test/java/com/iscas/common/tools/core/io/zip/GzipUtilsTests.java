@@ -4,8 +4,13 @@ import cn.hutool.core.map.MapUtil;
 import cn.hutool.json.JSONUtil;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Base64;
 import java.util.Map;
 
 /**
@@ -54,6 +59,20 @@ public class GzipUtilsTests {
         byte[] compress = GzipUtils.compress(str);
         System.out.println(bytes.length);
         System.out.println(compress.length);
+        System.out.println("--------Gzip压缩 end---------");
+
+    }
+
+    @Test
+    public void test4() throws IOException {
+        System.out.println("--------Gzip压缩 begin---------");
+        String str = Files.readString(Path.of(new File("d:/tmp/新建文件夹2/aaa.json").toURI()), StandardCharsets.UTF_8);
+        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
+        byte[] compress = GzipUtils.compress(str);
+        System.out.println(bytes.length);
+        System.out.println(compress.length);
+        System.out.println(str.length());
+        System.out.println(Base64.getEncoder().encodeToString(compress).length());
         System.out.println("--------Gzip压缩 end---------");
 
     }

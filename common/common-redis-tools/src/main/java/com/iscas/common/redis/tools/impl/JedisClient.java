@@ -79,7 +79,7 @@ public class JedisClient extends JedisCommonClient implements IJedisClient {
             return shardedJedis.exists(bytesKey);
         } else if (jedisCommands instanceof JedisCluster) {
             JedisCluster jedisCluster = (JedisCluster) jedisCommands;
-            jedisCluster.exists(bytesKey);
+            return jedisCluster.exists(bytesKey);
         }
         return false;
     }
@@ -93,7 +93,7 @@ public class JedisClient extends JedisCommonClient implements IJedisClient {
             return shardedJedis.get(bytesKey);
         } else if (jedisCommands instanceof JedisCluster) {
             JedisCluster jedisCluster = (JedisCluster) jedisCommands;
-            jedisCluster.get(bytesKey);
+            return jedisCluster.get(bytesKey);
         }
         return null;
     }
@@ -107,7 +107,7 @@ public class JedisClient extends JedisCommonClient implements IJedisClient {
             return shardedJedis.set(bytesKey, bytesValue);
         } else if (jedisCommands instanceof JedisCluster) {
             JedisCluster jedisCluster = (JedisCluster) jedisCommands;
-            jedisCluster.set(bytesKey, bytesValue);
+            return jedisCluster.set(bytesKey, bytesValue);
         }
         return null;
     }
@@ -121,7 +121,7 @@ public class JedisClient extends JedisCommonClient implements IJedisClient {
             return shardedJedis.smembers(bytesKey);
         } else if (jedisCommands instanceof JedisCluster) {
             JedisCluster jedisCluster = (JedisCluster) jedisCommands;
-            jedisCluster.smembers(bytesKey);
+            return jedisCluster.smembers(bytesKey);
         }
         return null;
     }

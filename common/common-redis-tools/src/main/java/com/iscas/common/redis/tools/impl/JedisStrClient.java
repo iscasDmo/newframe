@@ -66,7 +66,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.del(key);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.del(key);
+                return shardedJedis.del(key);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.del(key);
@@ -93,7 +93,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.exists(key);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.exists(key);
+                return shardedJedis.exists(key);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.exists(key);
@@ -488,7 +488,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zadd(key, score, member);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zadd(key, score, member);
+                return shardedJedis.zadd(key, score, member);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zadd(key, score, member);
@@ -554,7 +554,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zadd(key, valueScoreMap);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zadd(key, valueScoreMap);
+                return shardedJedis.zadd(key, valueScoreMap);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zadd(key, valueScoreMap);
@@ -575,7 +575,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zcard(key);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zcard(key);
+                return shardedJedis.zcard(key);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zcard(key);
@@ -596,7 +596,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zcount(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zcount(key, min, max);
+                return shardedJedis.zcount(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zcount(key, min, max);
@@ -617,7 +617,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zincrby(key, score, member);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zincrby(key, score, member);
+                return shardedJedis.zincrby(key, score, member);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zincrby(key, score, member);
@@ -638,7 +638,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrange(key, start, end);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrange(key, start, end);
+                return shardedJedis.zrange(key, start, end);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrange(key, start, end);
@@ -671,7 +671,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeWithScores(key, start, end);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeWithScores(key, start, end);
+                return shardedJedis.zrangeWithScores(key, start, end);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeWithScores(key, start, end);
@@ -692,7 +692,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByScore(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByScore(key, min, max);
+                return shardedJedis.zrangeByScore(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByScore(key, min, max);
@@ -713,7 +713,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByScore(key, min, max, offset, count);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByScore(key, min, max, offset, count);
+                return shardedJedis.zrangeByScore(key, min, max, offset, count);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByScore(key, min, max, offset, count);
@@ -734,7 +734,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByScoreWithScores(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByScoreWithScores(key, min, max);
+                return shardedJedis.zrangeByScoreWithScores(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByScoreWithScores(key, min, max);
@@ -767,7 +767,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByScoreWithScores(key, min, max, offset, count);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByScoreWithScores(key, min, max, offset, count);
+                return shardedJedis.zrangeByScoreWithScores(key, min, max, offset, count);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByScoreWithScores(key, min, max, offset, count);
@@ -800,7 +800,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrank(key, member);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrank(key, member);
+                return shardedJedis.zrank(key, member);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrank(key, member);
@@ -821,7 +821,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrevrank(key, member);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrevrank(key, member);
+                return shardedJedis.zrevrank(key, member);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrevrank(key, member);
@@ -842,7 +842,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrem(key, members);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrem(key, members);
+                return shardedJedis.zrem(key, members);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrem(key, members);
@@ -863,7 +863,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zremrangeByRank(key, start, end);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zremrangeByRank(key, start, end);
+                return shardedJedis.zremrangeByRank(key, start, end);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zremrangeByRank(key, start, end);
@@ -884,7 +884,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zremrangeByScore(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zremrangeByScore(key, min, max);
+                return shardedJedis.zremrangeByScore(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zremrangeByScore(key, min, max);
@@ -905,7 +905,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zscore(key, memeber);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zscore(key, memeber);
+                return shardedJedis.zscore(key, memeber);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zscore(key, memeber);
@@ -926,7 +926,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByLex(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByLex(key, min, max);
+                return shardedJedis.zrangeByLex(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByLex(key, min, max);
@@ -947,7 +947,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zrangeByLex(key, min, max, offset, count);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zrangeByLex(key, min, max, offset, count);
+                return shardedJedis.zrangeByLex(key, min, max, offset, count);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zrangeByLex(key, min, max, offset, count);
@@ -968,7 +968,7 @@ public class JedisStrClient extends JedisCommonClient implements IJedisStrClient
                 return jedis.zremrangeByLex(key, min, max);
             } else if (jc instanceof ShardedJedis) {
                 ShardedJedis shardedJedis = (ShardedJedis) jc;
-                shardedJedis.zremrangeByLex(key, min, max);
+                return shardedJedis.zremrangeByLex(key, min, max);
             } else if (jc instanceof JedisCluster) {
                 JedisCluster jedisCluster = (JedisCluster) jc;
                 return jedisCluster.zremrangeByLex(key, min, max);
