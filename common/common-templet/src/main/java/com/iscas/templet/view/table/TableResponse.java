@@ -38,7 +38,7 @@ public class TableResponse<T> extends ResponseEntity<TableResponseData<T>> imple
         return response;
     }
 
-    public List<T> getRecords() {
+    public List<T> records() {
         if (this.getValue() != null) {
             TableResponseData<T> tableResponseData = this.getValue();
             return tableResponseData.getData() != null ? tableResponseData.getData() : new ArrayList<>(0);

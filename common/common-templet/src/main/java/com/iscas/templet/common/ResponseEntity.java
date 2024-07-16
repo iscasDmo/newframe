@@ -80,6 +80,10 @@ public class ResponseEntity<T> implements Serializable {
         return Objects.isNull(value) ? new ResponseEntity<>() : new ResponseEntity<T>().setValue(value);
     }
 
+    public static <T> ResponseEntity<T> ok() {
+        return ok(null);
+    }
+
     public static ResponseEntity<Void> error(int status, String message, Exception e) {
         ResponseEntity<Void> res = new ResponseEntity<>(status, message);
         res.setDesc(e.getMessage());

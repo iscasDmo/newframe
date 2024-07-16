@@ -4,6 +4,7 @@ package com.iscas.biz.test.feign.client;
 import cn.hutool.core.io.IoUtil;
 import com.iscas.biz.test.feign.interceptor.FeignRequestInterceptor;
 import com.iscas.biz.test.feign.remote.RemoteFeignController;
+import com.iscas.common.web.tools.json.JsonUtils;
 import com.iscas.templet.common.ResponseEntity;
 import feign.Feign;
 import feign.Request;
@@ -24,7 +25,7 @@ public class FeignClientTest {
         FeignApi feignApi = Feign.builder()
                 .requestInterceptor(new FeignRequestInterceptor())
                 .encoder(new FormEncoder(new JacksonEncoder()))
-                .decoder(new JacksonDecoder())
+                .decoder(new JacksonDecoder(JsonUtils.getMapper()))
 //                .decoder(new StringDecoder())
                 .options(new Request.Options(1000, 3500))
                 .retryer(new Retryer.Default(5000, 5000, 3))
