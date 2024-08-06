@@ -463,6 +463,7 @@ public class DruidConfiguration implements EnvironmentAware {
         configuration.setJdbcTypeForNull(JdbcType.NULL);
         configuration.setMapUnderscoreToCamelCase(mapUnderscoreToCamelCase);
         configuration.setCacheEnabled(false);
+        configuration.setCallSettersOnNulls(false);
         configuration.setDefaultEnumTypeHandler(defaultEnumTypeHandler);
 //        configuration.setLogImpl(StdOutImpl.class);
         // 添加此配置，防止update xx  set x = null 报错

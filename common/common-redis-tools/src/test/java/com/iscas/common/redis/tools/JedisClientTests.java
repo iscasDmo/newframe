@@ -77,12 +77,12 @@ public class JedisClientTests {
 //        configInfo.setClusterPassword("123456");
         configInfo.setClusterTimeout(2000);
         configInfo.setClusterSoTimeout(2000);
-        RedisInfo redisInfo1 = new RedisInfo("172.16.10.169", 6380, 10000, null);
-        RedisInfo redisInfo2 = new RedisInfo("172.16.10.169", 6381, 10000, null);
-        RedisInfo redisInfo3 = new RedisInfo("172.16.10.169", 6382, 10000, null);
-        RedisInfo redisInfo4 = new RedisInfo("172.16.10.169", 6383, 10000, null);
-        RedisInfo redisInfo5 = new RedisInfo("172.16.10.169", 6384, 10000, null);
-        RedisInfo redisInfo6 = new RedisInfo("172.16.10.169", 6385, 10000, null);
+        RedisInfo redisInfo1 = new RedisInfo("172.16.10.169", 7379, 10000, null);
+        RedisInfo redisInfo2 = new RedisInfo("172.16.10.169", 7380, 10000, null);
+        RedisInfo redisInfo3 = new RedisInfo("172.16.10.169", 7381, 10000, null);
+        RedisInfo redisInfo4 = new RedisInfo("172.16.10.169", 7382, 10000, null);
+        RedisInfo redisInfo5 = new RedisInfo("172.16.10.169", 7383, 10000, null);
+        RedisInfo redisInfo6 = new RedisInfo("172.16.10.169", 7384, 10000, null);
         configInfo.setRedisInfos(Arrays.asList(redisInfo1, redisInfo2, redisInfo3, redisInfo4, redisInfo5, redisInfo6));
         jedisClient = new JedisClient(jedisConnection, configInfo);
     }
@@ -90,7 +90,7 @@ public class JedisClientTests {
     //shared
 //    @Before
 //    @Ignore
-//    public void before() {
+//    public void before() {pass
 //        JedisConnection jedisConnection = new JedisShardConnection();
 //        ConfigInfo configInfo = new ConfigInfo();
 //        configInfo.setMaxIdle(10);
@@ -1557,6 +1557,5 @@ public class JedisClientTests {
     }
 
     /*=============================list end============================================*/
-
 
 }
