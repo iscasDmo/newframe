@@ -1,0 +1,4 @@
+dependencies {
+    api 'fi.solita.clamav:clamav-client:1.0.1'
+
+}

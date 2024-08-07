@@ -76,4 +76,6 @@ include 'special:common-hazelcast-tools'
 findProject(':special:common-hazelcast-tools')?.name = 'common-hazelcast-tools'
 include 'special:common-sms-tools'
 findProject(':special:common-sms-tools')?.name = 'common-sms-tools'
+include 'special:common-clamav-tools'
+findProject(':special:common-clamav-tools')?.name = 'common-clamav-tools'
 
