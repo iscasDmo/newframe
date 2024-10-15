@@ -189,7 +189,7 @@ public class UserService extends ServiceImpl<UserMapper, User> {
 
         List<Integer> roleIds = (List<Integer>) data.remove("user_role_edit");
         List<Integer> orgsIds = (List<Integer>) data.remove("user_org_edit");
-        ResponseEntity responseEntity = tableDefinitionService.saveData(tableIdentity, data, false, null, forceItem);
+        ResponseEntity responseEntity = tableDefinitionService.saveData(tableIdentity, data, true, null, forceItem);
         //新增用户-角色
         int userId = ((BigInteger) data.get("id")).intValue();
         insertUserRole(roleIds, userId);

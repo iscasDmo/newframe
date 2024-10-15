@@ -290,11 +290,10 @@ public class TableDefinitionService {
             Map<String, List> paramMap2 = request.getFilter();
 
             Map<String, Object> paramMap = new HashMap<>();
-            paramMap.putAll(paramMap2);
-            StringBuilder where = new StringBuilder();
-            if (paramMap == null) {
-                paramMap = new HashMap<>(4);
+            if (dynamicParam != null) {
+                paramMap.putAll(paramMap2);
             }
+            StringBuilder where = new StringBuilder();
             Map<String, Object> tmpMap = new HashMap<>(4);
             for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
                 //查询条件为空的忽略
@@ -1125,9 +1124,9 @@ public class TableDefinitionService {
             } else {
                 updateSql.WHERE(String.format("%s = #{param.%s}", primaryKey, primaryKey));
                 int res = tableDefinitionMapper.updateData(updateSql.toString(), item);
-                if (res == 0) {
-                    tableDefinitionMapper.saveData(sqlString, item);
-                }
+//                if (res == 0) {
+//                    tableDefinitionMapper.saveData(sqlString, item);
+//                }
             }
             responseEntity.setValue(item.get(primaryKey));
         } catch (BaseException e) {

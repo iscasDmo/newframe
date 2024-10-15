@@ -17,6 +17,9 @@ public class IdGeneratorUtils {
     }
 
     public static String generator(Class clazz, String primaryKey) {
+        if (clazz == null) {
+            return null;
+        }
         Field declaredField = ReflectUtils.getCurrentField(clazz, primaryKey);
         if (ReflectUtils.isAnnotationPresent(declaredField, TableId.class)) {
             TableId annotation = declaredField.getAnnotation(TableId.class);
