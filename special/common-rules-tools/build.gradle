@@ -1,7 +1,9 @@
 
-
 dependencies {
     api "com.alibaba:QLExpress:${qlExpressVersion}"
     api "com.googlecode.aviator:aviator:${aviatorVersion}"
-
+    api "org.drools:drools-core:${droolsVersion}"
+    api "org.drools:drools-compiler:${droolsVersion}"
+    api "org.drools:drools-decisiontables:${droolsVersion}"
+    api "org.drools:drools-mvel:${droolsVersion}"
 }
