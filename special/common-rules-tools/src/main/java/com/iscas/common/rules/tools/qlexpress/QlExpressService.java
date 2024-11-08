@@ -2,6 +2,7 @@ package com.iscas.common.rules.tools.qlexpress;
 
 import com.ql.util.express.ExpressRunner;
 import com.ql.util.express.IExpressContext;
+import com.ql.util.express.Operator;
 
 import java.lang.reflect.Method;
 
@@ -31,6 +32,17 @@ public class QlExpressService {
     }
 
     /**
+     * 添加自定义函数
+     * @since jdk1.8
+     * @date 2024/11/7
+     * @param name 名
+     * @param operator 操作
+     */
+    public void addFunction(String name, Operator operator) throws Exception {
+        runner.addFunction(name, operator);
+    }
+
+    /**
      * 执行表达式
      * @since jdk1.8
      * @date 2024/11/7
@@ -40,6 +52,18 @@ public class QlExpressService {
      */
     public Object execute(String express, IExpressContext<String, Object> context) throws Exception {
         return runner.execute(express, context, null, true, false);
+    }
+
+
+    /**
+     * 添加自定义操作符
+     * @since jdk1.8
+     * @date 2024/11/7
+     * @param name 名
+     * @param operator 操作符
+     */
+    public void addOperator(String name, Operator operator) throws Exception {
+        runner.addOperator(name, operator);
     }
 
 }
