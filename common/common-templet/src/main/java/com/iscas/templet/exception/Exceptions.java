@@ -224,6 +224,11 @@ public class Exceptions {
         return new ValidDataException(message);
     }
 
+    public static ValidDataException validDataException(String message, Exception e) {
+        return new ValidDataException(message, e);
+    }
+
+
     public static UnsupportedOperationException formatUnsupportedOperationException(String formatter, Object... formatVals) {
         String message = replaceFormat(formatter, formatVals);
         return new UnsupportedOperationException(message);

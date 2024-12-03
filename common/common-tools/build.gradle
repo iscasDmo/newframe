@@ -68,8 +68,12 @@ dependencies {
     api "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
     api "org.apache.pdfbox:pdfbox-tools:${pdfboxVersion}"
     api "com.github.vertical-blank:sql-formatter:${sqlFormatterVersion}"
+    api "org.ofdrw:ofdrw-converter:${ofdConverterVersion}"
 //    api "com.github.liaochong:myexcel:${myexcelVersion}"
 //    api "net.sourceforge.javacsv:javacsv:${javacsvVersion}"
 //    api "e-iceblue:spire.doc.free:${spireDocFreeVersion}"
 //    api 'e-iceblue:spire.doc:3.11.6'
+
+
+
 }
