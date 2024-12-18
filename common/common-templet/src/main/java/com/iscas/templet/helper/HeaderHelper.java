@@ -87,7 +87,7 @@ public class HeaderHelper {
 
                     //构建校验规则
                     TbFieldRule tableFieldRule = tbField.rule();
-                    if (tableFieldRule != null) {
+                    if (tableFieldRule.enabled()) {
 //                    String desc = tableFieldRule.desc();
 //                    if (!Objects.equals("", desc)) {
                         Rule rule = new Rule();

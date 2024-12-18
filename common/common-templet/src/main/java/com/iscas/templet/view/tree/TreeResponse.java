@@ -17,17 +17,17 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Accessors(chain = true)
-public class TreeResponse extends ResponseEntity<TreeResponseData> implements Serializable{
+public class TreeResponse<T> extends ResponseEntity<TreeResponseData<T>> implements Serializable{
 
     /**重写*/
     @Override
-    public TreeResponse setValue(TreeResponseData treeResponseData) {
+    public TreeResponse<T> setValue(TreeResponseData<T> treeResponseData) {
         this.value = treeResponseData;
         return this;
     }
 
-    public static TreeResponse ok(TreeResponseData treeResponseData) {
-        return new TreeResponse().setValue(treeResponseData);
+    public static <T> TreeResponse<T> ok(TreeResponseData<T> treeResponseData) {
+        return new TreeResponse<T>().setValue(treeResponseData);
     }
 
 }

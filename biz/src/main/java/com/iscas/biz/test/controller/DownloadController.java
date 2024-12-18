@@ -32,13 +32,13 @@ public class DownloadController {
 
     @GetMapping("/t2")
     public ResponseEntity<InputStreamResource> down2() throws Exception {
-        return SpringFileDownloadUtils.download("test.txt", "d:/test.csv");
+        return SpringFileDownloadUtils.download("测试.txt", "d:/test.csv");
     }
 
     @GetMapping("/t3")
     public ResponseEntity<ByteArrayResource> down3() throws Exception {
         byte[] bytes = Files.readAllBytes(new File("d:/test.csv").toPath());
-        return SpringFileDownloadUtils.download("test.txt", bytes);
+        return SpringFileDownloadUtils.download("测试.txt", bytes);
     }
 
     @PostMapping("/t4")

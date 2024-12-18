@@ -45,6 +45,6 @@ public @interface TbField {
     /**
      * 校验规则
      * */
-    TbFieldRule rule() default @TbFieldRule(desc = "");
+    TbFieldRule rule() default @TbFieldRule(enabled = false);
 
 }

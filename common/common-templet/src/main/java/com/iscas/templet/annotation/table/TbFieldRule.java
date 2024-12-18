@@ -13,6 +13,9 @@ import java.lang.annotation.*;
 @Target(ElementType.FIELD)
 @Documented
 public @interface TbFieldRule {
+
+    boolean enabled() default true;
+
     @Deprecated
     String desc() default ""; //提示描述
 

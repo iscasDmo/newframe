@@ -59,9 +59,8 @@ public class TreeResponseData<T> implements Serializable, Cloneable {
     @Schema(title = "树的层级")
     protected Integer level;
 
-
-    public static <T> TreeResponseDataBuilder<T> builder() {
-        return new TreeResponseDataBuilder<>();
+    public static <T> TreeResponseDataBuilder<T> builder(Class<T> clazz) {
+        return new TreeResponseDataBuilder<T>();
     }
 
     public static class TreeResponseDataBuilder<T> {
