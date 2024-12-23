@@ -168,6 +168,9 @@ subprojects {
     }
 
     dependencyManagement {
+        imports{
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
         dependencies {
             dependency "cn.hutool:hutool-all:${hutoolVersion}"
             dependency "cn.hutool:hutool-core:${hutoolVersion}"
@@ -232,7 +235,7 @@ subprojects {
             dependency "com.hankcs:hanlp:${hanlpVersion}"
             dependency "net.sourceforge.tess4j:tess4j:${tess4jVersion}"
             dependency "io.minio:minio:${minioVersion}"
-            dependency "org.eclipse.jgit:org.eclipse.jgit:${gjitVersion}"
+            dependency "org.eclipse.jgit:org.eclipse.jgit:${jgitVersion}"
             dependency "javax.ws.rs:javax.ws.rs-api:${javaxWsRsApiVersion}"
             dependency "javax.annotation:javax.annotation-api:${annotationApiVersion}"
             dependency "com.baomidou:mybatis-plus-spring-boot3-starter:${mybatis_plus_boot_starter_version}"
@@ -242,7 +245,7 @@ subprojects {
             dependency "com.mysql:mysql-connector-j:${mysqlVersion}"
             dependency "com.csicit.thirdparty:oscar:${oscarVersion}"
             dependency "com.oracle.database.jdbc:ojdbc6:${ojdbc6Version}"
-            dependency "com.github.pagehelper:pagehelper-spring-boot-starter:${pagehelperVersion}"
+//            dependency "com.github.pagehelper:pagehelper-spring-boot-starter:${pagehelperVersion}"
             dependency "com.alibaba:druid:${druidVersion}"
             dependency "cn.smallbun.screw:screw-core:${screwCoreVersion}"
             dependency "org.mybatis.generator:mybatis-generator-core:${mybatisGeneratorVersion}"

@@ -31,7 +31,8 @@ dependencies {
     api "org.springframework.boot:spring-boot-starter-thymeleaf"
     api "org.springframework:spring-tx"
     api 'org.springframework.boot:spring-boot-starter-validation'
-    api "com.squareup.okhttp3:okhttp"
+//    api "com.squareup.okhttp3:okhttp"
+    api "com.squareup.okhttp3:okhttp:${okHttpVersion}"
     api "com.github.ben-manes.caffeine:caffeine"
     api "com.google.code.gson:gson"
     api "com.auth0:java-jwt"
@@ -75,14 +76,17 @@ dependencies {
     api "com.github.scribejava:scribejava-apis:${scribejavaVersion}"
     api "org.springframework.boot:spring-boot-configuration-processor"
     api "io.micrometer:micrometer-registry-prometheus"
-    api ("org.springframework.boot:spring-boot-starter-actuator")
-            {
-                exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
-            }
+    api ("org.springframework.boot:spring-boot-starter-actuator") {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    }
     api "io.github.resilience4j:resilience4j-spring-boot2:${resilience4jSpringBoot2Version}"
     api "jakarta.transaction:jakarta.transaction-api"
     api group: "com.alibaba", name: "transmittable-thread-local", version: "${transmittableThreadLocalVersion}"
-    api "com.github.xiaoymin:knife4j-springdoc-ui:${knife4jVersion}"
+//    api "com.github.xiaoymin:knife4j-springdoc-ui:${knife4jVersion}"
+
+//    api ('com.github.xiaoymin:knife4j-openapi3-jakarta-spring-boot-starter:4.5.0') {
+//        exclude group: 'org.springdoc', module: 'springdoc-openapi-starter-webmvc-ui'
+//    }
 
 //    api "com.github.kuhn-he:elastic-job-lite-spring-boot-starter:${elasticJobVersion}"
     /**knife4j与springdoc整合后有些参数显示不出来，兼容有些问题，暂时先去掉*/

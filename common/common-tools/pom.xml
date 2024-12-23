@@ -308,6 +308,12 @@
             <artifactId>sql-formatter</artifactId>
             <version>${sqlformatter.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.ofdrw</groupId>
+            <artifactId>ofdrw-converter</artifactId>
+            <version>${ofd-converter.version}</version>
+        </dependency>
+
     </dependencies>
 
 

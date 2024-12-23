@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.util.zip.ZipInputStream;
 
 /**
  * zip工具测试
@@ -20,10 +22,10 @@ public class ZipUtilsTests {
      * 压缩
      * */
     @Test
-    @Disabled
+//    @Disabled
     public void test() throws Exception {
         long start = System.currentTimeMillis();
-        ZipUtils.toZip("f:/es", "f:/testZip", "es");
+        ZipUtils.toZip("c:/tmp/test", "c:/tmp/testZip.zip", "gbk");
         System.out.println("耗时:" + (System.currentTimeMillis() - start) + "毫秒");
     }
 
@@ -31,10 +33,10 @@ public class ZipUtilsTests {
      * 解压缩
      * */
     @Test
-    @Disabled
+//    @Disabled
     public void test2() throws Exception {
         long start = System.currentTimeMillis();
-        ZipUtils.unZip(new File("f:/testZip/es.zip"), "f:/testZip2");
+        ZipUtils.unZip(new File("c:/tmp/testZip.zip/test.zip"), "c:/tmp/testZip2", "gbk");
         System.out.println("耗时:" + (System.currentTimeMillis() - start) + "毫秒");
     }
 }

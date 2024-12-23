@@ -2,12 +2,15 @@ package com.iscas.common.tools.core.io.zip;
 
 import cn.hutool.core.io.IoUtil;
 import org.apache.commons.lang3.StringUtils;
+import org.w3c.css.sac.ElementSelector;
 
 import java.io.*;
+import java.nio.charset.Charset;
 import java.util.Enumeration;
 import java.util.Objects;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
@@ -70,10 +73,11 @@ public class ZipUtils {
      * @param sourcePath          源文件路径
      * @param destinationPath     压缩包存放路径，是否已斜杠结尾均可
      * @param destinationFileName 压缩包名字，带不带后缀名均可
+     * @param fileNameCharset 文件名编码格式
      * @return 处理后的压缩包绝对路径
      */
     @SuppressWarnings({"AlibabaUndefineMagicConstant", "ResultOfMethodCallIgnored"})
-    public static String toZip(String sourcePath, String destinationPath, String destinationFileName)
+    public static String toZip(String sourcePath, String destinationPath, String destinationFileName, String fileNameCharset)
             throws Exception {
         /*参数预处理*/
         if (StringUtils.isEmpty(sourcePath) || StringUtils.isEmpty(destinationPath) || StringUtils.isEmpty(destinationFileName)) {
@@ -99,7 +103,11 @@ public class ZipUtils {
         String result;
         try {
             result = destinationPath + destinationFileName;
-            zip = new ZipOutputStream(new FileOutputStream(result));
+            if (StringUtils.isEmpty(fileNameCharset)) {
+                zip = new ZipOutputStream(new FileOutputStream(result));
+            } else {
+                zip = new ZipOutputStream(new FileOutputStream(result), Charset.forName(fileNameCharset));
+            }
             compress(sourceFile, zip, sourceFileName, true);
         } catch (IOException e) {
             e.printStackTrace();
@@ -123,9 +131,10 @@ public class ZipUtils {
      *
      * @param sourcePath      源文件路径
      * @param destinationPath 压缩包存放路径，是否已斜杠结尾均可
+     * @param fileNameCharset 文件名编码格式
      * @return 处理后的压缩包绝对路径
      */
-    public static String toZip(String sourcePath, String destinationPath) throws Exception {
+    public static String toZip(String sourcePath, String destinationPath, String fileNameCharset) throws Exception {
         /*参数预处理*/
         if (StringUtils.isEmpty(sourcePath)) {
             throw new Exception("parameter is null or empty");
@@ -134,7 +143,7 @@ public class ZipUtils {
         String sourceFileName = sourcePath.substring(1 + Math.max(sourcePath.lastIndexOf("/"), sourcePath.lastIndexOf("\\")));
         int index = sourceFileName.indexOf(".");
         String destinationFileName = (index >= 0 ? sourceFileName.substring(0, index) : sourceFileName) + ".zip";
-        return toZip(sourcePath, destinationPath, destinationFileName);
+        return toZip(sourcePath, destinationPath, destinationFileName, fileNameCharset);
     }
 
     /**
@@ -142,11 +151,12 @@ public class ZipUtils {
      *
      * @param srcFile     zip源文件
      * @param destDirPath 解压后的目标文件夹
+     * @param fileNameCharset 文件名编码格式
      * @throws RuntimeException 解压失败会抛出运行时异常
      **/
 
     @SuppressWarnings("ResultOfMethodCallIgnored")
-    public static void unZip(File srcFile, String destDirPath) throws RuntimeException {
+    public static void unZip(File srcFile, String destDirPath, String fileNameCharset) throws RuntimeException {
         long start = System.currentTimeMillis();
         // 判断源文件是否存在
         if (!srcFile.exists()) {
@@ -155,7 +165,11 @@ public class ZipUtils {
         // 开始解压
         ZipFile zipFile = null;
         try {
-            zipFile = new ZipFile(srcFile);
+            if (StringUtils.isEmpty(fileNameCharset)) {
+                zipFile = new ZipFile(srcFile);
+            } else {
+                zipFile = new ZipFile(srcFile, Charset.forName(fileNameCharset));
+            }
             Enumeration<?> entries = zipFile.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry entry = (ZipEntry) entries.nextElement();
@@ -195,6 +209,53 @@ public class ZipUtils {
                     e.printStackTrace();
                 }
             }
+        }
+    }
+
+    /**
+     * zip解压
+     *
+     * @param zis     zip输入流
+     * @param destDirPath 解压后的目标文件夹
+     * @throws RuntimeException 解压失败会抛出运行时异常
+     **/
+
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    public static void unZip(ZipInputStream zis, String destDirPath) throws RuntimeException {
+        long start = System.currentTimeMillis();
+
+        // 开始解压
+        try {
+
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                // 如果是文件夹，就创建个文件夹
+                if (entry.isDirectory()) {
+                    File dir = new File(destDirPath, entry.getName());
+                    dir.mkdirs();
+                } else {
+                    // 如果是文件，就先创建一个文件，然后用io流把内容copy过去
+                    File targetFile = new File(destDirPath, entry.getName());
+                    //为了不报安全漏洞，做一个判断
+                    if (Objects.equals(targetFile.getCanonicalPath(), "/")) {
+                        throw new RuntimeException("unzip error, targetPath error");
+                    }
+
+                    // 保证这个文件的父文件夹必须要存在
+                    if (!targetFile.getParentFile().exists()) {
+                        targetFile.getParentFile().mkdirs();
+                    }
+                    targetFile.createNewFile();
+                    // 将压缩文件内容写入到这个文件中
+                    try (FileOutputStream fos = new FileOutputStream(targetFile)) {
+                        zis.transferTo(fos);
+                    }
+                }
+            }
+            long end = System.currentTimeMillis();
+            System.out.println("解压完成，耗时：" + (end - start) + " ms");
+        } catch (Exception e) {
+            throw new RuntimeException("unzip error from ZipUtils", e);
         }
     }
 

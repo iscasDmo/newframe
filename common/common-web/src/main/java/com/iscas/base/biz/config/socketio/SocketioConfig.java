@@ -1,7 +1,6 @@
 package com.iscas.base.biz.config.socketio;
 
-import com.corundumstudio.socketio.SocketConfig;
-import com.corundumstudio.socketio.SocketIOServer;
+import com.corundumstudio.socketio.*;
 import com.corundumstudio.socketio.annotation.SpringAnnotationScanner;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -35,7 +34,7 @@ public class SocketioConfig {
         config.setPort(socketIoPort);
         config.setSocketConfig(new SocketConfig());
         config.setWorkerThreads(100);
-        config.setAuthorizationListener(handshakeData -> true);
+        config.setAuthorizationListener(handshakeData -> new AuthorizationResult(true));
         //允许最大帧长度
         config.setMaxFramePayloadLength(1024 * 1024);
         //允许下最大内容

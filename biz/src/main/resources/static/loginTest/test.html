@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <script src="jquery-3.4.1.min.js" charset="utf-8"></script>
+    <script>
+
+
+        function getData(url){
+            // var xhr = new XMLHttpRequest();
+            // xhr.withCredentials = true;
+            // xhr.open('get', );
+            // xhr.setRequestHeader("Content-type", "application/json;charset=utf-8");
+            // xhr.send();
+            // xhr.onreadystatechange = function () {
+            //     if (xhr.readyState == 4 && xhr.status == 200) {
+            //         var json = JSON.parse(xhr.responseText);
+            //         if(json.status != 200){
+            //             console.log(json.message);
+            //         }else{
+            //             console.log(json.data);
+            //         }
+            //     }else{
+            //         // var json = JSON.parse(xhr.responseText);
+            //         console.log(xhr.responseText);
+            //     }
+            // };
+
+            $.ajax({
+                url: "http://192.168.50.49:3283/dmo/combobox/datasource?category=filesystem",
+                //data: $('#loginForm').serialize(),
+                type: "GET",
+                //dataType: "json",
+                contentType:'application/json',
+                // xhrFields: {
+                //     withCredentials: true //允许跨域带Cookie
+                // },
+                crossDomain: true,
+                success: function(data) {
+                    console.log(data);
+                },
+                error: function (res) {
+                    console.log(res);
+                }
+            });
+        }
+    </script>
+    <title>测试</title>
+</head>
+<body>
+<h1>测试测试</h1>
+<input type="button" value="点我测试" onclick="getData();"/>
+</body>
+</html>

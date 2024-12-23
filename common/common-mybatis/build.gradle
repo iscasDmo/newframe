@@ -21,7 +21,7 @@ dependencies {
     api 'com.mysql:mysql-connector-j'
     api 'com.csicit.thirdparty:oscar'
     api 'com.oracle.database.jdbc:ojdbc6'
-    api 'com.github.pagehelper:pagehelper-spring-boot-starter'
+//    api 'com.github.pagehelper:pagehelper-spring-boot-starter'
     api 'com.alibaba:druid'
     api 'cn.smallbun.screw:screw-core'
     api 'org.mybatis.generator:mybatis-generator-core'
@@ -34,6 +34,7 @@ dependencies {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
     api "org.codehaus.groovy:groovy:${codehausGroovyVersion}"
+//     api "org.apache.groovy:groovy:${codehausGroovyVersion}"
     api 'com.alibaba:fastjson'
     api 'com.github.jsqlparser:jsqlparser'
     api 'p6spy:p6spy'

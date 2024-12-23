@@ -8,14 +8,14 @@ import com.github.dockerjava.api.model.*;
 import com.github.dockerjava.core.DefaultDockerClientConfig;
 import com.github.dockerjava.core.DockerClientImpl;
 import com.github.dockerjava.core.command.PushImageResultCallback;
-import com.github.dockerjava.jaxrs.JerseyDockerHttpClient;
+import com.github.dockerjava.httpclient5.ApacheDockerHttpClient;
 import com.github.dockerjava.transport.DockerHttpClient;
 import com.iscas.common.docker.tools.model.CreateContainerReq;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
-import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.Duration;
 import java.util.*;
 
 /**
@@ -38,10 +38,9 @@ public class DockerClientUtils {
     /**
      * docker httpclient连接信息
      */
-    public static int READ_TIMEOUT = 1000;
-    public static int CONNECT_TIMEOUT = 1000;
-    public static int MAX_TOTAL_CONNECTIONS = 100;
-    public static int MAX_PER_ROUTE_CONNECTIONS = 10;
+    public static int RESPONSE_TIMEOUT = 45;
+    public static int CONNECT_TIMEOUT = 30;
+    public static int MAX_CONNECTIONS = 100;
 
 
     private DockerClientUtils() {
@@ -59,13 +58,20 @@ public class DockerClientUtils {
      */
     public static DockerClient connectDocker(String host, String apiVersion) throws URISyntaxException {
         DefaultDockerClientConfig config = DefaultDockerClientConfig.createDefaultConfigBuilder()
-                /*.withDockerHost(host)*/.withApiVersion(apiVersion).build();
-        DockerHttpClient httpClient = new JerseyDockerHttpClient.Builder()
-                .readTimeout(READ_TIMEOUT)
-                .connectTimeout(CONNECT_TIMEOUT)
-                .maxPerRouteConnections(MAX_PER_ROUTE_CONNECTIONS)
-                .maxTotalConnections(MAX_TOTAL_CONNECTIONS)
-                .dockerHost(new URI(host)).build();
+                .withDockerHost(host).withApiVersion(apiVersion).build();
+//        DockerHttpClient httpClient = new JerseyDockerHttpClient.Builder()
+//                .readTimeout(READ_TIMEOUT)
+//                .connectTimeout(CONNECT_TIMEOUT)
+//                .maxPerRouteConnections(MAX_PER_ROUTE_CONNECTIONS)
+//                .maxTotalConnections(MAX_TOTAL_CONNECTIONS)
+//                .dockerHost(new URI(host)).build();
+
+        DockerHttpClient httpClient = new ApacheDockerHttpClient.Builder()
+                .dockerHost(config.getDockerHost())
+                .maxConnections(MAX_CONNECTIONS)
+                .connectionTimeout(Duration.ofSeconds(CONNECT_TIMEOUT))
+                .responseTimeout(Duration.ofSeconds(RESPONSE_TIMEOUT))
+                .build();
         DockerClient dockerClient = DockerClientImpl.getInstance(config, httpClient);
         Info info = dockerClient.infoCmd().exec();
         LogUtils.debug(log, "docker信息:-->" + info.toString());

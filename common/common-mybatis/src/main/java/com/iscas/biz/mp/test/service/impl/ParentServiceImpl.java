@@ -1,7 +1,7 @@
 package com.iscas.biz.mp.test.service.impl;
 
-import com.github.pagehelper.Page;
-import com.github.pagehelper.PageHelper;
+//import com.github.pagehelper.Page;
+//import com.github.pagehelper.PageHelper;
 import com.iscas.biz.mp.aop.enable.ConditionalOnMybatis;
 import com.iscas.biz.mp.test.mapper.ParentMapper;
 import com.iscas.biz.mp.test.model.Parent;
@@ -33,9 +33,9 @@ public class ParentServiceImpl implements IParentService {
     @Override
     public List<Parent> findCascadeAll() {
         //分页插件: 查询第1页，每页2行
-        Page<Parent> page = PageHelper.startPage(1, 2);
-        parentMapper.selectCascadeAll();
-        return page.getResult();
+//        Page<Parent> page = PageHelper.startPage(1, 2);
+        return parentMapper.selectCascadeAll();
+//        return page.getResult();
     }
 
     @Override

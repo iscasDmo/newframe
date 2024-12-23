@@ -2,28 +2,13 @@
 <head>
     <meta charset="utf-8"/>
     <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.1.0/socket.io.js"></script>-->
-    <script src="socket.io-2.1.0.js"></script>
+    <script src="socket.io-4.8.1.js"></script>
     <script>
 
         var socket = null;
         var i = 0;
         window.onload = function(){
             initSocket();
-        }
-        function getCookie(c_name)
-        {
-            if (document.cookie.length>0)
-            {
-                c_start=document.cookie.indexOf(c_name + "=")
-                if (c_start!=-1)
-                {
-                    c_start=c_start + c_name.length+1
-                    c_end=document.cookie.indexOf(";",c_start)
-                    if (c_end==-1) c_end=document.cookie.length
-                    return unescape(document.cookie.substring(c_start,c_end))
-                }
-            }
-            return ""
         }
         function initSocket(){
             socket = io('http://localhost:8974/test?Authorization=' + new Date()); //正式发布环境

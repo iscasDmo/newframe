@@ -1,12 +1,11 @@
 
 dependencies {
     api ("com.github.docker-java:docker-java:${dockerJavaVersion}") {
-        exclude group: 'org.apache.httpcomponents', module: 'httpclient'
         exclude group: 'com.google.guava', module: 'guava'
+        exclude group: 'com.github.docker-java', module: 'docker-java-transport-jersey'
     }
-    api "org.apache.httpcomponents:httpclient:${httpcomponentsVersion}"
     api "com.google.guava:guava:${guavaVersion}"
-    implementation 'javax.ws.rs:javax.ws.rs-api'
-    implementation 'javax.annotation:javax.annotation-api'
-    implementation 'javax.activation:activation'
+
+    api "com.github.docker-java:docker-java-transport-httpclient5:${dockerJavaVersion}"
+
 }

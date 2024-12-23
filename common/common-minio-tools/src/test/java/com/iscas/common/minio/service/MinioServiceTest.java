@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
+ *
  * @author zhuquanwen
  * @version 1.0
  * @date 2021/6/4 17:20
@@ -31,7 +32,7 @@ public class MinioServiceTest {
     @BeforeEach
     public void before() {
         minioService = new MinioService();
-        minioService.init("http://172.16.10.160:30900", "admin", "iscas123");
+        minioService.init("http://127.0.0.1:9000", "minioadmin", "minioadmin");
     }
 
     /**
@@ -196,7 +197,7 @@ public class MinioServiceTest {
     public void putObject() throws MinioServiceException {
         String str = "test";
         ByteArrayInputStream bais = new ByteArrayInputStream(str.getBytes(StandardCharsets.UTF_8));
-        minioService.putObject("test-readonly", "aaa/bbb/test.txt", bais, -1L, 1024*1024*10L,
+        minioService.putObject("test-readonly", "aaa/bbb/test.txt", bais, -1L, 1024 * 1024 * 10L,
                 "application/octet-stream;charset=utf-8");
     }
 
@@ -208,7 +209,7 @@ public class MinioServiceTest {
         String str = "D:\\BaiduNetdiskDownload\\seata-samples-dubbo.zip";
 
         minioService.putObject("test-readonly", "aaa/bbb/seata-samples-dubbo.zip",
-                new FileInputStream(str), -1L, 1024*1024*10L,
+                new FileInputStream(str), -1L, 1024 * 1024 * 10L,
                 "application/octet-stream;charset=utf-8");
     }
 

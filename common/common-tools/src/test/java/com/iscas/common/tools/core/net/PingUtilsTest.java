@@ -19,7 +19,7 @@ public class PingUtilsTest {
 
     @Test
     public void testHostReachable() {
-        boolean isHostReachable = PingUtils.isHostReachable("192.168.100.88", 1000);
+        boolean isHostReachable = PingUtils.isHostReachable("192.168.50.49", 1000);
         System.out.println(isHostReachable);
     }
 

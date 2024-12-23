@@ -21,7 +21,7 @@ class RawUtilsTest {
 
     @Test
     void getFileInfo() throws IOException, InterruptedException, NexusException {
-        List<FileInfo> fileInfos = RawUtils.getFileInfo("http://localhost:8081", "raw-public", "/");
+        List<FileInfo> fileInfos = RawUtils.getFileInfo("http://172.16.10.190:8081", "raw-public", "/");
         fileInfos.forEach(System.out::println);
     }
 

@@ -21,13 +21,13 @@ public class JGitUtilsTest {
 
     @Test
     public void initTest() throws JGitException {
-        JGitUtils.gitInit("d:/tmp/jgit");
+        JGitUtils.gitInit("c:/tmp/jgit");
     }
 
     @Test
     public void cloneTest() throws JGitException {
         JGitUtils.gitClone("http://172.16.10.190:8090/zhuquanwen/data-collect.git",
-                "d:/tmp/jgit2", "master", "zhuquanwen", "zhuquanwen");
+                "c:/tmp/jgit2", "master", "zhuquanwen", "zhuquanwen");
     }
 
     @Test

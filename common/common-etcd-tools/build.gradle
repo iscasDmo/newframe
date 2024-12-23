@@ -1,9 +1,12 @@
 dependencies {
 
     api ("io.etcd:jetcd-core:${jetcdVersion}"){
-        exclude module: "netty-handler"
+//        exclude module: "netty-handler"
     }
+//
+    api "io.netty:netty-tcnative-boringssl-static:${nettyBoringSslVersion}:windows-x86_64"
+//    api "io.netty:netty-tcnative-boringssl-static:${nettyBoringSslVersion}:linux-x86_64"
+//    api "io.netty:netty-tcnative:${nettyBoringSslVersion}:linux-x86_64"
 
-    api "io.netty:netty-tcnative-boringssl-static:${nettyBoringSslVersion}"
-    api "io.netty:netty-handler:${nettyHandlerVersion}"
+//    api "io.netty:netty-handler:${nettyHandlerVersion}"
 }

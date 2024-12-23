@@ -13,7 +13,6 @@ import com.iscas.biz.mp.config.mapwrapper.MapWrapperType;
 import com.iscas.common.tools.core.runtime.RuntimeUtils;
 import com.iscas.templet.exception.Exceptions;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.actuate.autoconfigure.jdbc.DataSourceHealthContributorAutoConfiguration;
 import org.springframework.boot.actuate.autoconfigure.metrics.amqp.RabbitMetricsAutoConfiguration;
@@ -36,6 +35,9 @@ import org.springframework.util.StopWatch;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 
 /**
  * 启动类
@@ -81,7 +83,7 @@ import java.io.OutputStream;
 @EnableAtomikos //开启Atomikos分布式事务（有些数据库需要给权限）
 @EnableShedLock //shedlock开关，spring定时任务锁（暂时只能应用到spring的@Scheduled定时任务上）
 //@EnableShardingJdbc //是否开启分库分表
-@EnableSpringBootAdminClient //是否开启springboot-admin客户端，如果不使用可以关闭，防止一直连接admin服务
+//@EnableSpringBootAdminClient //是否开启springboot-admin客户端，如果不使用可以关闭，防止一直连接admin服务
 //@EnableCustomCasClient //是否开启自定义的Cas客户端
 //@EnableCheckReferer //是否校验referer，需配合配置文件内的域名白名单
 //@RetrofitScan("com.iscas.biz.test.retrofit") //扫描retrofit的包
@@ -90,8 +92,6 @@ import java.io.OutputStream;
 @EnableMapWrapperFactory(type= MapWrapperType.DEFAULT)
 @Slf4j
 public class BizApp extends SpringBootServletInitializer {
-    @Value("${server.port}")
-    private String serverPort;
 
     public static void main(String[] args) throws IOException {
         StopWatch stopWatch = new StopWatch("appStart");
@@ -99,13 +99,7 @@ public class BizApp extends SpringBootServletInitializer {
         SpringApplication springApplication = new SpringApplication(BizApp.class);
         springApplication.run(args);
         stopWatch.stop();
-        log.info("服务已启动，启动耗时：{}秒,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(),
-                SpringUtils.getBean(Environment.class).getProperty("server.port"));
-        try (OutputStream os = new FileOutputStream("newframe.pid")) {
-            IoUtil.writeUtf8(os, true, RuntimeUtils.getCurrentPid());
-        } catch (IOException e) {
-            throw e;
-        }
+        afterStartSetting(stopWatch);
     }
 
     /**
@@ -120,13 +114,32 @@ public class BizApp extends SpringBootServletInitializer {
         stopWatch.start();
         SpringApplicationBuilder sources = builder.sources(BizApp.class);
         stopWatch.stop();
-        log.info("服务已启动，启动耗时：{}秒,进程号:[{}],端口号:[{}]", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(), serverPort);
+        afterStartSetting(stopWatch);
+        return sources;
+    }
+
+    /**
+     * 启动后的一些处理
+     * */
+    private static void afterStartSetting(StopWatch stopWatch) {
+        Environment env = SpringUtils.getBean(Environment.class);
+        String serverPort = env.getProperty("server.port");
+        String contextPath = env.getProperty("server.servlet.context-path");
+        log.info(">>>>>>>>>>>>服务已启动，启动耗时：{}秒,进程号:[{}],端口号:[{}]<<<<<<<<<<<<", stopWatch.getTotalTimeSeconds(), RuntimeUtils.getCurrentPid(), serverPort);
+        try {
+            InetAddress localHost = Inet4Address.getLocalHost();
+            String hostAddress = localHost.getHostAddress();
+            log.info(">>>>>>>>>>>>服务访问地址:http://{}:{}{}<<<<<<<<<<<<", hostAddress, serverPort, contextPath);
+            log.info(">>>>>>>>>>>>springdoc地址1:http://{}:{}{}/swagger.html<<<<<<<<<<<<", hostAddress, serverPort, contextPath);
+            log.info(">>>>>>>>>>>>springdoc地址2[knife4j暂不可用,待修复]:http://{}:{}{}/doc.html<<<<<<<<<<<<", hostAddress, serverPort, contextPath);
+        } catch (UnknownHostException e) {
+            log.warn("获取本机IP出错", e);
+        }
         try (OutputStream os = new FileOutputStream("newframe.pid")) {
             IoUtil.writeUtf8(os, true, RuntimeUtils.getCurrentPid());
         } catch (IOException e) {
             throw Exceptions.runtimeException(e);
         }
-        return sources;
     }
 
 }

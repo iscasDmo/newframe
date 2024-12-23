@@ -12,11 +12,13 @@ import com.iscas.datasong.lib.response.data.SearchDataResponse;
 import net.sf.jsqlparser.JSQLParserException;
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
+
 import net.sf.jsqlparser.expression.operators.relational.ItemsList;
 import net.sf.jsqlparser.expression.operators.relational.MultiExpressionList;
 import net.sf.jsqlparser.schema.Column;
 import net.sf.jsqlparser.schema.Table;
 import net.sf.jsqlparser.statement.insert.Insert;
+import net.sf.jsqlparser.statement.select.WithItem;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -52,6 +54,7 @@ public class ExecuteInsert {
         } else {
             keys = columns.stream().map(Column::getColumnName).toList();
         }
+
         ItemsList itemsList = insert.getItemsList();
         List<List<Object>> data = new ArrayList<>();
         if (itemsList instanceof ExpressionList) {
