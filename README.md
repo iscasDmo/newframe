@@ -10,6 +10,26 @@
 版本更新日志
 ===================================================
 
+- 3.2.0-20241223-1
+
+  - 1、 [新增]springboot升级至3.4.1
+  - 2、 [新增]新增SystemTools、JwtSdkUtils、OfdUtils工具类
+  - 3、 [新增]新增common-clamav-tools模块
+  - 4、 [新增]新增common-rules-tools模块，添加QlExpression、Aviator、drools规则引擎工具类
+  - 5、 [优化]升级common-docker-tools模块的依赖版本
+  - 6、 [优化]升级common-etcd-tools模块的依赖版本
+  - 7、 [优化]升级common-harbor-tools模块的依赖版本
+  - 8、 [优化]ZipUtils工具类中各个方法添加压缩文件名编码方式参数
+  - 9、 [优化]templet模块中优化各个实体的构建方式
+  - 10、[优化]重构ApiSignUtils，工具类名修改为SingApiUtils
+  - 11、[修复]修复springboot3.x以后socketIo不可用的BUG
+  - 12、[修复]修复redis工具类中的BUG
+  - 13、[修复]修复TableDefinitionService工具类中的BUG
+  - 14、[移除]删除pageHelper(可使用mybatis-plus的分页插件)
+  - 15、[移除]暂时移除knife4j(兼容问题)
+
+-----------------------------------------------
+
 - 3.1.2-20240626-2
 
   - 1、 [新增]springboot升级至3.3.0
