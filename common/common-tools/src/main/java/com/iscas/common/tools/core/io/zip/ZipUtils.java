@@ -2,7 +2,6 @@ package com.iscas.common.tools.core.io.zip;
 
 import cn.hutool.core.io.IoUtil;
 import org.apache.commons.lang3.StringUtils;
-import org.w3c.css.sac.ElementSelector;
 
 import java.io.*;
 import java.nio.charset.Charset;
