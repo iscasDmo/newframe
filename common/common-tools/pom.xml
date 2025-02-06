@@ -313,6 +313,12 @@
             <artifactId>ofdrw-converter</artifactId>
             <version>${ofd-converter.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.albfernandez</groupId>
+            <artifactId>juniversalchardet</artifactId>
+            <version>${juniversalchardet.version}</version>
+        </dependency>
+
 
     </dependencies>
 

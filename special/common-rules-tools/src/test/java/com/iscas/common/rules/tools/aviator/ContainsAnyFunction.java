@@ -27,4 +27,7 @@ public class ContainsAnyFunction extends AbstractFunction {
         String str2 = FunctionUtils.getStringValue(arg3, env);
         return AviatorBoolean.valueOf(str.contains(str1) || str.contains(str2));
     }
+
+
+
 }

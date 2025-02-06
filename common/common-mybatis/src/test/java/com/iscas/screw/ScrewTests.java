@@ -30,7 +30,7 @@ public class ScrewTests {
         //数据源
         HikariConfig hikariConfig = new HikariConfig();
         hikariConfig.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        hikariConfig.setJdbcUrl("jdbc:mysql://localhost:3306/world?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&useSSL=false&allowMultiQueries=true");
+        hikariConfig.setJdbcUrl("jdbc:mysql://172.16.10.190:3307/dmo4?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&useSSL=false&allowMultiQueries=true");
         hikariConfig.setUsername("root");
         hikariConfig.setPassword("root");
         //设置可以获取tables remarks信息
@@ -42,7 +42,7 @@ public class ScrewTests {
         //生成配置
         EngineConfig engineConfig = EngineConfig.builder()
                 //生成文件路径
-                .fileOutputDir("d:/aaa")
+                .fileOutputDir("c:/aaa")
                 //打开目录
                 .openOutputDir(true)
                 //文件类型

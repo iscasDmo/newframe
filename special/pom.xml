@@ -22,6 +22,7 @@
         <module>common-hazelcast-tools</module>
         <module>common-sms-tools</module>
         <module>common-clamav-tools</module>
+        <module>common-rules-tools</module>
     </modules>
 
     <parent>

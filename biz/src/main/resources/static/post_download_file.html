@@ -10,10 +10,10 @@
             ajax.withCredentials = true;
             ajax.responseType = "blob";
             let filename = "ttt.txt";
-            ajax.open('post', 'http://localhost:7901/demo/down/file/t4?fileName=' + filename);
+            ajax.open('post', "http://192.168.50.49:3282/dmo/asset/business/70-104-303-664/ref-file/download/v2?filePath=/z&isDir=true");
             ajax.setRequestHeader("Content-Type", "application/json;charset=utf-8");
             // ajax.setRequestHeader("Accept","application/json;charset=utf-8");
-            ajax.send(JSON.stringify({firstName: "Bill", lastName: "Gates", age: 62, eyeColor: "blue"}));
+            ajax.send(JSON.stringify({pic: "tt"}));
             ajax.onreadystatechange = function () {
                 if (ajax.readyState == 4 && ajax.status == 200) {
                     console.log(ajax.response);
