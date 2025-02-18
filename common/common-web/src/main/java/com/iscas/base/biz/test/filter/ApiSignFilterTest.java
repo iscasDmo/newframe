@@ -58,18 +58,16 @@ public class ApiSignFilterTest extends OncePerRequestFilter {
             "lV2s5UnEHb3Yl+tNensxGVTf9YqFAFhusJiFl9Hg7BFGU3Z6h97QIDAQAB";
 
     String appId = "test";
-
-
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-        String token = request.getHeader("Authorization");
-        if (token == null) {
-            throw new AuthorizationRuntimeException("请求头中未携带参数:Authorization");
-        }
+
         String requestURI = request.getRequestURI();
         String url = StringUtils.substringAfter(requestURI, request.getContextPath());
         if (StringUtils.equalsAny(url, "/api/sign/t1", "/api/sign/t2")) {
-
+            String token = request.getHeader("Authorization");
+            if (token == null) {
+                throw new AuthorizationRuntimeException("请求头中未携带参数:Authorization");
+            }
             // Authorization的结构：DMOAPI-SHA256-RSA2048 appId="xxxx",nonce_str="xxxx",signature="xxxx",timestamp="xxxxx"
             String protocol = StringUtils.substringBefore(token, " ");
             String str = StringUtils.substringAfter(token, " ");

@@ -1,8 +1,10 @@
 package com.iscas.base.biz.test.controller;
 
+import com.iscas.base.biz.test.service.CacheTestService;
 import com.iscas.base.biz.util.CacheUtils;
 import com.iscas.base.biz.util.SpringUtils;
 import com.iscas.templet.common.ResponseEntity;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.Cacheable;
@@ -21,14 +23,15 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @RequestMapping("/test/cache")
 public class CacheControllerTest {
+    @Autowired
+    private CacheTestService cacheTestService;
 
     /**
      * 测试缓存失效
      * */
     @GetMapping("/t1")
-    @Cacheable(value = "test", key = "'aaa'")
     public ResponseEntity t1() {
-        return new ResponseEntity("test" + new Date());
+        return cacheTestService.t1();
     }
 
     /**
