@@ -8,6 +8,7 @@ import com.iscas.common.web.tools.file.FileDownloadUtils;
 import com.iscas.templet.exception.Exceptions;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.MediaType;
@@ -40,10 +41,7 @@ public class SpringFileDownloadUtils {
      */
     public static ResponseEntity<InputStreamResource> download(String fileName, InputStream is) throws UnsupportedEncodingException {
         InputStreamResource isr = new InputStreamResource(is);
-        String origin = SpringUtils.getRequest().getHeader("Origin");
-        if (origin == null || "".equals(origin) || "null".equals(origin)) {
-            origin = "*";
-        }
+        String origin = getOrigin();
         SpringUtils.getResponse().reset();
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
@@ -54,6 +52,14 @@ public class SpringFileDownloadUtils {
                 .header("Access-Control-Allow-Headers", "*")
                 .header("Access-Control-Expose-Headers", "content-disposition")
                 .body(isr);
+    }
+
+    private static @NotNull String getOrigin() {
+        String origin = SpringUtils.getRequest().getHeader("Origin");
+        if (origin == null || "".equals(origin) || "null".equals(origin)) {
+            origin = "*";
+        }
+        return origin;
     }
 
     /**
@@ -99,9 +105,15 @@ public class SpringFileDownloadUtils {
      */
     public static ResponseEntity<ByteArrayResource> download(String fileName, byte[] bytes) throws UnsupportedEncodingException {
         ByteArrayResource bar = new ByteArrayResource(bytes);
+        SpringUtils.getResponse().reset();
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .header(HeaderKey.CONTENT_DISPOSITION, FileDownloadUtils.getContentDispositionVal(SpringUtils.getRequest(), fileName))
+                .header("Content-disposition", FileDownloadUtils.getContentDispositionVal(SpringUtils.getRequest(), fileName))
+                .header("Access-Control-Allow-Origin", getOrigin())
+                .header("Access-Control-Allow-Credentials", "true")
+                .header("Access-Control-Allow-Methods", "*")
+                .header("Access-Control-Allow-Headers", "*")
+                .header("Access-Control-Expose-Headers", "content-disposition")
                 .body(bar);
     }
 
