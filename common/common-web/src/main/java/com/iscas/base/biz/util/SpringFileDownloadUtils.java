@@ -40,9 +40,19 @@ public class SpringFileDownloadUtils {
      */
     public static ResponseEntity<InputStreamResource> download(String fileName, InputStream is) throws UnsupportedEncodingException {
         InputStreamResource isr = new InputStreamResource(is);
+        String origin = SpringUtils.getRequest().getHeader("Origin");
+        if (origin == null || "".equals(origin) || "null".equals(origin)) {
+            origin = "*";
+        }
+        SpringUtils.getResponse().reset();
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .header("Content-disposition", FileDownloadUtils.getContentDispositionVal(SpringUtils.getRequest(), fileName))
+                .header("Access-Control-Allow-Origin", origin)
+                .header("Access-Control-Allow-Credentials", "true")
+                .header("Access-Control-Allow-Methods", "*")
+                .header("Access-Control-Allow-Headers", "*")
+                .header("Access-Control-Expose-Headers", "content-disposition")
                 .body(isr);
     }
 

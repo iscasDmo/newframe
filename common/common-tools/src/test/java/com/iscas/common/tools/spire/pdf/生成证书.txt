@@ -1,0 +1,4 @@
+keytool -genkeypair -alias mykey -keyalg RSA -keysize 2048 -keystore mykeystore.jks -validity 365 -storetype PKCS12
+
+keytool -exportcert -alias mykey -keystore mykeystore.jks -rfc -file mycert.cer
+keytool -importkeystore -srckeystore mykeystore.jks -destkeystore mykeystore.pfx -deststoretype PKCS12

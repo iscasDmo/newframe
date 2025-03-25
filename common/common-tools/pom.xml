@@ -20,6 +20,13 @@
             <systemPath>${project.basedir}/libs/spire.doc.free-3.9.0.jar</systemPath>
         </dependency>
         <dependency>
+            <groupId>e-iceblue</groupId>
+            <artifactId>spire.pdf.free</artifactId>
+            <version>9.13.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/spire.pdf.free-9.13.0.jar</systemPath>
+        </dependency>
+        <dependency>
             <groupId>com.jacob</groupId>
             <artifactId>jacob</artifactId>
             <version>1.10</version>
