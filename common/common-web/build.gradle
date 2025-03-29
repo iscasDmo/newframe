@@ -62,11 +62,12 @@ dependencies {
     api "io.github.openfeign:feign-core"
     api "io.github.openfeign:feign-jackson"
     api "io.github.openfeign.form:feign-form"
-    api ("org.springdoc:springdoc-openapi-starter-webmvc-ui")
-//            {
-//        exclude group:"io.swagger.core.v3", module:"swagger-annotations-jakarta"
-//    }
-//    api "io.swagger.core.v3:swagger-annotations-jakarta:${swaggerAnnotationsJakartaVersion}"
+    api ("com.github.xiaoymin:knife4j-openapi3-jakarta-spring-boot-starter:${knife4jVersion}") {
+        exclude group: 'org.springdoc', module:'springdoc-openapi-starter-webmvc-ui'
+    }
+    api "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springDocStarterVersion}"
+
+
     api "org.springframework.retry:spring-retry"
     api "net.javacrumbs.shedlock:shedlock-spring:${shedlockVersion}"
     api "net.javacrumbs.shedlock:shedlock-provider-jdbc-template:${shedlockVersion}"

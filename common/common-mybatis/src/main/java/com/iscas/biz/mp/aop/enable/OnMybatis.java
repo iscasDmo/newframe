@@ -25,6 +25,10 @@ public class OnMybatis extends SpringBootCondition {
     public ConditionOutcome getMatchOutcome(ConditionContext context, AnnotatedTypeMetadata metadata) {
 
         ConditionMessage.Builder message = ConditionMessage.forCondition("");
+        if (context.getBeanFactory() == null) {
+            // todo  解决 swagger 和knife4j 用不了的问题，暂时先这样处理
+            return ConditionOutcome.match(message.foundExactly("EnableMybatis")) ;
+        }
         Map<String, Object> beansWithAnnotation = Objects.requireNonNull(context.getBeanFactory()).getBeansWithAnnotation(EnableMybatis.class);
         boolean match = MapUtils.isNotEmpty(beansWithAnnotation);
         return match ? ConditionOutcome.match(message.foundExactly("EnableMybatis")) :

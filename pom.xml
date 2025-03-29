@@ -137,7 +137,7 @@
         <jsoup.version>1.18.3</jsoup.version>
         <logExpansion.version>0.0.2.RELEASE</logExpansion.version>
         <rsaEncry.version>1.0.1.RELEASE</rsaEncry.version>
-        <knife4j.version>3.0.3</knife4j.version>
+        <knife4j.version>4.5.0</knife4j.version>
         <kaptcha.version>2.3.3</kaptcha.version>
         <screwCore.version>1.0.5</screwCore.version>
         <mybatisGenerator.version>1.4.0</mybatisGenerator.version>
