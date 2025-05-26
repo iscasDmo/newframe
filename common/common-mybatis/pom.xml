@@ -192,6 +192,11 @@
             <artifactId>javax.transaction-api</artifactId>
             <version>${javax-transaction-api.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+            <version>${mybatis_plus_boot_starter.version}</version>
+        </dependency>
 
     </dependencies>
 

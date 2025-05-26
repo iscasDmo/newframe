@@ -27,25 +27,25 @@ public class Menu implements Serializable {
     private Integer menuId;
 
     @Schema(title = "上级菜单")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Integer menuPid;
 
     @Schema(title = "菜单路径")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String menuPage;
 
     @Schema(title = "菜单创建时间")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Date menuCreateTime;
 
     @Schema(title = "菜单修改时间")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Date menuUpdateTime;
 
     @Schema(title = "菜单名称")
     @NotEmpty(message = "{menu.name.empty.constraint.message}")
     @Size(min = 2, max = 50, message = "{menu.name.size.constraint.message}")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String menuName;
 
     @Schema(title = "角色ID（多选）不显示")

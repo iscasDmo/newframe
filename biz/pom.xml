@@ -27,11 +27,11 @@
             <artifactId>common-mybatis</artifactId>
             <version>${revision}</version>
         </dependency>
-        <dependency>
+        <!--<dependency>
             <groupId>com.iscas</groupId>
             <artifactId>datasong-connect-java</artifactId>
             <version>${revision}</version>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>javax.annotation</groupId>
             <artifactId>javax.annotation-api</artifactId>
@@ -116,6 +116,22 @@
             </exclusions>
         </dependency>
 
+        <dependency>
+            <groupId>net.java.dev.jna</groupId>
+            <artifactId>jna</artifactId>
+            <version>5.7.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alphacephei</groupId>
+            <artifactId>vosk</artifactId>
+            <version>0.3.45</version>
+        </dependency>
+        <dependency>
+            <groupId>com.neovisionaries</groupId>
+            <artifactId>nv-websocket-client</artifactId>
+            <version>2.9</version>
+        </dependency>
+
     </dependencies>
 
     <build>
@@ -123,7 +139,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>3.4.3</version>
+                <version>3.4.5</version>
                 <configuration>
                     <mainClass>com.iscas.biz.BizApp</mainClass>
                     <addResources>true</addResources>
@@ -166,15 +182,15 @@
                 </includes>
             </resource>
 
-            <resource>
-                <!--本地jar的目录-->
+           <!-- <resource>
+                &lt;!&ndash;本地jar的目录&ndash;&gt;
                 <directory>${basedir}/../special/datasong-connect-java/libs</directory>
-                <!--打包时，目标jar存放位置-->
+                &lt;!&ndash;打包时，目标jar存放位置&ndash;&gt;
                 <targetPath>BOOT-INF/lib</targetPath>
                 <includes>
                     <include>**/*.jar</include>
                 </includes>
-            </resource>
+            </resource>-->
 
            <!-- <resource>
                 <directory>${basedir}/../common/common-aspose-tools/libs</directory>

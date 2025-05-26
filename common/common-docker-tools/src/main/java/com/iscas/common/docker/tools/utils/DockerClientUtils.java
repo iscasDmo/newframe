@@ -133,6 +133,9 @@ public class DockerClientUtils {
             Objects.requireNonNull(containerCmd.getHostConfig()).withBinds(binds);
         }
 
+        // todo 配置CPU内存限制
+//        containerCmd.withHostConfig(HostConfig.newHostConfig().withMemory(512 * 1024 * 1024L).withCpuCount(1L));
+
         //创建
         return containerCmd.exec();
     }

@@ -54,18 +54,15 @@ import org.springframework.context.EnvironmentAware;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.context.annotation.Primary;
-import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.lang.NonNull;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.jta.JtaTransactionManager;
 
 import javax.sql.DataSource;
-import javax.sql.XADataSource;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -554,14 +551,14 @@ public class DruidConfiguration implements EnvironmentAware {
         return new SqlSessionFactoryCustomizers(customizers.stream().toList());
     }
 
-    /**
-     * mybatis-plus新的分页插件注册方式
-     */
-    @Bean
-    @ConditionalOnMissingBean
-    public PaginationInnerInterceptor paginationInterceptor() {
-        return new PaginationInnerInterceptor();
-    }
+//    /**
+//     * mybatis-plus新的分页插件注册方式
+//     */
+//    @Bean
+//    @ConditionalOnMissingBean
+//    public PaginationInnerInterceptor paginationInterceptor() {
+//        return new PaginationInnerInterceptor();
+//    }
 
 
     private GlobalConfig globalConfiguration() {

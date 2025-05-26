@@ -2,10 +2,14 @@ package com.iscas.biz.service.common;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.iscas.biz.domain.common.FileInfo;
 import com.iscas.biz.mapper.common.FileInfoMapper;
 import com.iscas.common.tools.core.io.file.FileUtils;
+import com.iscas.common.tools.core.reflect.ReflectUtils;
+import com.iscas.common.tools.core.string.StringRaiseUtils;
+import com.iscas.templet.exception.BaseRuntimeException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -15,6 +19,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.text.MessageFormat;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -38,7 +43,26 @@ public class FileInfoService extends ServiceImpl<FileInfoMapper, FileInfo> {
     public void saveFile(FileInfo fileInfo) {
         LambdaQueryWrapper<FileInfo> lambdaQuery = new QueryWrapper<FileInfo>().lambda();
         lambdaQuery.eq(FileInfo::getFileKey, fileInfo.getFileKey());
-        saveOrUpdate(fileInfo, lambdaQuery);
+        if (!list(lambdaQuery).isEmpty()) {
+            // 修改
+            UpdateWrapper<FileInfo> updateWrapper = new UpdateWrapper<>();
+            Field[] fields = ReflectUtils.getFields(FileInfo.class);
+            for (Field field : fields) {
+                String name = field.getName();
+                if (!"fileKey".equals(name)) {
+                    try {
+                        updateWrapper.set(StringRaiseUtils.convertToUnderline(name), ReflectUtils.getValue(field, fileInfo));
+                    } catch (IllegalAccessException e) {
+                        throw new BaseRuntimeException("生成修改条件失败");
+                    }
+                }
+            }
+            updateWrapper.eq("file_key", fileInfo.getFileKey());
+            this.update(updateWrapper);
+        } else {
+             // 保存
+            this.save(fileInfo);
+        }
     }
 
     /**

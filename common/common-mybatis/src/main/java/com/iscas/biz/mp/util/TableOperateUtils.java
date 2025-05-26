@@ -19,6 +19,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -247,13 +248,16 @@ public class TableOperateUtils {
      * @date 2022/12/30
      * @since jdk1.8
      */
-    public static <T> IPage<T> searchData(IService<T> service, TableSearchRequest request, Class<T> clazz) throws HeaderException, ValidDataException {
+    public static <T> IPage<T> searchData(IService<T> service, TableSearchRequest request, Class<T> clazz, Consumer<QueryWrapper<T>> consumer) throws HeaderException, ValidDataException {
         TableInfo tableInfo = TableInfoHelper.getTableInfo(clazz);
         List<TableFieldInfo> fieldList = tableInfo.getFieldList();
         Map<String, TableFieldInfo> fieldInfoMap = fieldList.stream().collect(Collectors.toMap(TableFieldInfo::getProperty, t -> t));
 
         // 构建查询条件
         QueryWrapper<T> queryWrapper = checkAndBuildQueryWrapper(request, clazz, fieldInfoMap);
+        if (consumer != null) {
+            queryWrapper.func(consumer);
+        }
         // 构建分页、排序条件，并执行查询
         Integer pageNumber = request.getPageNumber();
         Integer pageSize = request.getPageSize();
@@ -269,6 +273,18 @@ public class TableOperateUtils {
             page.setOrders(List.of(orderItem));
         }
         return service.page(page, queryWrapper);
+    }
+
+    /**
+     * 通用查询，返回数据
+     *
+     * @param service mybatis-plus的service
+     * @param request 查询条件
+     * @date 2022/12/30
+     * @since jdk1.8
+     */
+    public static <T> IPage<T> searchData(IService<T> service, TableSearchRequest request, Class<T> clazz) throws HeaderException, ValidDataException {
+        return searchData(service, request, clazz, null);
     }
 
     /**

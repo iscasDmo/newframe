@@ -15,6 +15,7 @@ dependencies {
     api 'org.springframework.boot:spring-boot-starter-aop'
     api 'org.springframework.boot:spring-boot-starter-cache'
     api ('com.baomidou:mybatis-plus-spring-boot3-starter')
+    api("com.baomidou:mybatis-plus-jsqlparser:${mybatis_plus_boot_starter_version}")
     api "com.baomidou:mybatis-plus-generator"
 //    api 'org.apache.velocity:velocity-engine-core'
     api 'org.freemarker:freemarker'

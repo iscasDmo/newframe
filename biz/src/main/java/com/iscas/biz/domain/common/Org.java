@@ -27,23 +27,23 @@ public class Org {
     @Schema(title="名称")
     @NotEmpty(message = "{org.name.empty.constraint.message}")
     @Size(min = 2, max = 50, message = "{org.name.size.constraint.message}")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String orgName;
 
     @Schema(title="父ID")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Integer orgPid;
 
     @Schema(title="创建时间")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Date orgCreateTime;
 
     @Schema(title="修改时间")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Date orgUpdateTime;
 
     @Schema(title="描述")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String orgDesc;
 
     @Schema(title="角色(显示)")
