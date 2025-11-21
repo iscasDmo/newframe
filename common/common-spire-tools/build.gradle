@@ -1,0 +1,14 @@
+repositories {
+    maven {
+        url "${nexusUrl}"
+        allowInsecureProtocol = true
+    }
+    maven {
+        url "${iceBlueUrl}"
+    }
+    mavenCentral()
+}
+dependencies {
+    api "e-iceblue:spire.doc.free:${spireDocFreeVersion}"
+    api "e-iceblue:spire.pdf.free:${spirePdfFreeVersion}"
+}

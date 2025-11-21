@@ -1,0 +1,5 @@
+
+dependencies {
+    api "io.swagger.core.v3:swagger-annotations-jakarta:${swaggerAnnotationsJakartaVersion}"
+    api "com.alibaba.fastjson2:fastjson2:${fastjson2Version}"
+}

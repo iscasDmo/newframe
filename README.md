@@ -6,6 +6,26 @@
 工程使用说明可参见码云的wiki(coding的wiki不支持导出PDF和HTML)：[https://gitee.com/quanwenz/newframe/wikis](https://gitee.com/quanwenz/newframe/wikis)
 
 
+# 使用说明
+
+## 1.多数据源切换
+
+`application.yml`中通过spring.datasource.dynamic.datasource.xxx 各个配置指定各组数据源配置，
+同时将数据源的IP、端口、schema等信息提取至db.config.xxx中，方便部署时统一改配置。
+`spring.datasource.dynamic.primary`指定默认数据源。
+可参考`cn.ac.iscas.common.mybatis.test`中的测试查看多数据源切换的使用方法。
+
+### 1.1 注解方式切换数据源
+在需要切换数据源的方法上添加`@Ds`注解，指定数据源名称即可。
+
+### 1.2 配置文件方式切换数据源
+在`application.yml`中配置`db.config.db1.packages`属性，指定数据源1的包名。
+
+### 1.3 代码中切换数据源
+在代码中调用`DynamicDataSourceContextHolder.push(dsName)`方法，指定数据源名称即可。
+
+
+
 
 版本更新日志
 ===================================================

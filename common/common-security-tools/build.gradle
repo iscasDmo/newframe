@@ -1,0 +1,8 @@
+dependencies {
+    api "commons-codec:commons-codec:${commonsCodecVersion}"
+    api "org.apache.commons:commons-lang3:${commonsLang3Version}"
+//    api "org.bouncycastle:bcprov-jdk18on:${bcprovJdk18onVersion}"
+    api "org.bouncycastle:bcprov-jdk15on:${bcprovJdk15onVersion}"
+
+}
+

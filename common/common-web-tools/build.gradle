@@ -1,19 +1,8 @@
 
 dependencies {
-    api 'jakarta.servlet:jakarta.servlet-api'
-    api 'com.fasterxml.jackson.core:jackson-core'
-    api 'com.fasterxml.jackson.core:jackson-databind'
-    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
-    api 'cn.miludeer:jsoncode'
-    api ("net.sf.json-lib:json-lib:${jsonlibVersion}") {
-        exclude group:'commons-collections', module:'commons-collections'
-    }
-    implementation "commons-collections:commons-collections:${commonsCollectionsVersion}"
-    api 'org.json:json'
-    api "xom:xom"
-    api "org.apache.httpcomponents:httpmime"
-    api "eu.bitwalker:UserAgentUtils"
-    api 'commons-beanutils:commons-beanutils'
-    api 'com.github.abel533:ECharts'
-    api 'com.google.code.gson:gson'
+    api "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    api "com.fasterxml.jackson.core:jackson-core:${jacksonVersion}"
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonJsr310Version}"
+    compileOnly "jakarta.servlet:jakarta.servlet-api:${jakartaServletVersion}"
+    api "org.apache.httpcomponents.client5:httpclient5:${httpClient5Version}"
 }

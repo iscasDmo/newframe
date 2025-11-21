@@ -1,0 +1,17 @@
+
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+dependencies {
+
+    api project(':common:common-template')
+    api "com.baomidou:mybatis-plus-spring-boot3-starter:${mybatisPlusVersion}"
+    api "com.baomidou:mybatis-plus-generator:${mybatisPlusVersion}"
+    api "com.baomidou:dynamic-datasource-spring-boot3-starter:${dynamicDatasourceVersion}"
+    api "com.alibaba:druid-spring-boot-3-starter:${druidVersion}"
+    api "com.mysql:mysql-connector-j:${mysqlConnectorJVersion}"
+    api "org.springframework.boot:spring-boot-starter-web"
+    api "org.flywaydb:flyway-core:${flywayVersion}"
+}

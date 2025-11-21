@@ -1,0 +1,7 @@
+
+dependencies {
+    api project(":common:common-tools")
+    api "org.apache.poi:poi:${poiVersion}"
+    api ("org.apache.poi:poi-ooxml:${poiOoxmlVersion}")
+    api "com.alibaba:easyexcel:${easyexcelVersion}"
+}

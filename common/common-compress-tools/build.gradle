@@ -1,0 +1,6 @@
+
+dependencies {
+    api "com.github.junrar:junrar:${junrarVersion}"
+    api "org.apache.commons:commons-compress:${commonsCompressVersion}"
+    api "cn.hutool:hutool-all:${hutoolVersion}"
+}

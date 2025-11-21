@@ -1,0 +1,32 @@
+server:
+  port: 7901
+  servlet:
+    context-path: /demo
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
+  main:
+    allow-circular-references: true
+    lazy-initialization: false
+  profiles:
+    active: dev
+  aop:
+    auto: true
+    proxy-target-class: true
+  flyway:
+    # 关闭flyway自动注册功能
+    enabled: false
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      logic-delete-field: logic
+    banner: true
+  mapper-locations: classpath:mapper/**/*.xml
