@@ -15,17 +15,17 @@ db:
         location: classpath:/db/db1/migration
         baseline-version: 1.0.0
     db2:
-      ip: localhost
-      port: 3306
-      schema: dataease
+      ip: 172.16.10.76
+      port: 5236
+      schema: TEST
       # 使用db2的包名,多个以逗号分隔，切换数据源优先级：DynamicDataSourceContextHolder切换 > 注解切换 > 配置的包名
       packages:
         - cn.ac.iscas.common.mybatis.test.service.db2
       flyway:
-        enabled: false
+        enabled: true
         baseline-on-migrate: true
         encoding: UTF-8
-        location: classpath:/db/mysql2/migration
+        location: classpath:/db/db2/migration
         baseline-version: 1.0.0
 
 spring:
@@ -63,10 +63,10 @@ spring:
             filters: stat,wall,slf4j
         # 从数据源2
         db2:
-          url: jdbc:mysql://${db.config.db2.ip}:${db.config.db2.port}/${db.config.db2.schema}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
-          username: root
-          password: root
-          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:dm://${db.config.db2.ip}:${db.config.db2.port}?schema=${db.config.db2.schema}
+          username: SYSDBA
+          password: Sysdba123
+          driver-class-name: dm.jdbc.driver.DmDriver
           druid:
             initial-size: 5
             min-idle: 5
@@ -83,7 +83,7 @@ spring:
             test-on-return: false
             pool-prepared-statements: true
             max-pool-prepared-statement-per-connection-size: 20
-            filters: stat,wall,slf4j
+            filters: slf4j
     # Druid 监控配置
     druid:
       stat-view-servlet:

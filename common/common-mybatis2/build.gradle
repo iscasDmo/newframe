@@ -14,4 +14,8 @@ dependencies {
     api "com.mysql:mysql-connector-j:${mysqlConnectorJVersion}"
     api "org.springframework.boot:spring-boot-starter-web"
     api "org.flywaydb:flyway-core:${flywayVersion}"
+    api "com.dameng:DmJdbcDriver18:${damengVersion}"
+    api "com.github.mengweijin:db-migration-dm:${dbMigrationDmVersion}"
+
+
 }

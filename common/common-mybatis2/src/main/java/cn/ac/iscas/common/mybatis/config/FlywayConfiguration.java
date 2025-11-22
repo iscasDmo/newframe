@@ -47,6 +47,8 @@ public class FlywayConfiguration {
                         configure.baselineOnMigrate(flyway.getBaselineOnMigrate());
                         configure.encoding(flyway.getEncoding());
                         configure.baselineVersion(flyway.getBaselineVersion());
+                        // 不创建schema
+                        configure.createSchemas(false);
                         configure.load().migrate();
                     }
                 }
