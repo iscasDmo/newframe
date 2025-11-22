@@ -24,7 +24,12 @@
 ### 1.3 代码中切换数据源
 在代码中调用`DynamicDataSourceContextHolder.push(dsName)`方法，指定数据源名称即可。
 
+## 2.多数据源本地事务管理
+单独一个数据源事务添加`@Transactional`注解。
 
+在需要开启事务的方法上添加`@DsTransactional`注解。
+
+更复杂的事务需集成seata进行管理,暂未集成。
 
 
 版本更新日志

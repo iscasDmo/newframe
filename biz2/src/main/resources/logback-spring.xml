@@ -154,6 +154,8 @@
     <logger name="org.springframework" level="INFO" />
     <logger name="org.apache.ibatis" level="DEBUG" />
     <logger name="cn.ac.iscas" level="DEBUG" />
+    <logger name="p6spy" level="INFO" />
+
     <!--<logger name="sun.rmi.transport.tcp" level="INFO" />
     <logger name="org.apache.http" level="INFO" />
     <logger name="com.sun.mail.smtp" level="INFO" />

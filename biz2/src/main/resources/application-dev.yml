@@ -31,17 +31,19 @@ db:
 spring:
   # 数据源配置
   datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
     dynamic:
       primary: db1
       strict: false
       datasource:
         # 主数据源
         db1:
-          url: jdbc:mysql://${db.config.db1.ip}:${db.config.db1.port}/${db.config.db1.schema}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+          url: jdbc:p6spy:mysql://${db.config.db1.ip}:${db.config.db1.port}/${db.config.db1.schema}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
           username: root
           # 密码已经加密，可调用CryptoUtilsTest.testEncryptAndDecrypt进行加密
           password: ENC(JID0Wp/397kyee0zf3uQ+oOb3Uy6NguHVft52yAjzwG/l9bVNaJQSmNQbmHmd43cKnk8wuNhxSKaC5WJ8CeZ6g==)
-          driver-class-name: com.mysql.cj.jdbc.Driver
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+          driver-class-name: com.p6spy.engine.spy.P6SpyDriver
           # 解密的秘钥不建议配置在application.yml中，建议配置在环境变量中 如java -jar xxx.jar --spring.datasource.dynamic.datasource.db1.public-key=xxxx
           public-key: ${db.public-key}
           druid:
@@ -60,7 +62,9 @@ spring:
             test-on-return: false
             pool-prepared-statements: true
             max-pool-prepared-statement-per-connection-size: 20
-            filters: stat,wall,slf4j
+#            filters: stat,wall,slf4j
+            filters: stat,slf4j
+
         # 从数据源2
         db2:
           url: jdbc:dm://${db.config.db2.ip}:${db.config.db2.port}?schema=${db.config.db2.schema}

@@ -6,6 +6,8 @@ import cn.ac.iscas.common.template.common.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * <p>
  *  前端控制器
@@ -30,6 +32,12 @@ public class DemoTable1Controller {
     public ResponseEntity<Void> edit(@RequestBody DemoTable1 demoTable1) {
         demoTable1Service.updateById(demoTable1);
         return ResponseEntity.ok();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<DemoTable1>> search() {
+        List<DemoTable1> demoTable1s = demoTable1Service.list();
+        return ResponseEntity.ok(demoTable1s);
     }
 
 }
