@@ -1,6 +1,11 @@
 package cn.ac.iscas.common.mybatis.config;
 
+import cn.ac.iscas.common.mybatis.extension.aop.DynamicTableNameHolder;
+import cn.ac.iscas.common.mybatis.extension.injector.CustomSqlInjector;
+import com.baomidou.mybatisplus.core.injector.ISqlInjector;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.EnvironmentAware;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
 import org.springframework.core.env.Environment;
 
 /**
@@ -49,11 +53,21 @@ public class DynamicDatasourceConfiguration implements EnvironmentAware {
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
 
+
+        // 构建一个动态表名插件并添加到拦截器中
+        DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = getDynamicTableNameInterceptor();
+        interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);
+
         // 构建一个分页插件并添加到拦截器中
         PaginationInnerInterceptor paginationInnerInterceptor = buildPagination();
         interceptor.addInnerInterceptor(paginationInnerInterceptor);
 
         return interceptor;
+    }
+
+    @Bean
+    public ISqlInjector sqlInjector() {
+        return new CustomSqlInjector();
     }
 
     private PaginationInnerInterceptor buildPagination() {
@@ -71,6 +85,15 @@ public class DynamicDatasourceConfiguration implements EnvironmentAware {
 //        return paginationInnerInterceptor;
         PaginationInnerInterceptor paginationInterceptor = new PaginationInnerInterceptor();
         return paginationInterceptor;
+    }
+
+    private DynamicTableNameInnerInterceptor getDynamicTableNameInterceptor() {
+        DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = new DynamicTableNameInnerInterceptor();
+        dynamicTableNameInnerInterceptor.setTableNameHandler((sql, tableName) -> {
+            String tableName1 = DynamicTableNameHolder.get();
+            return StringUtils.isNotEmpty(tableName1) ? tableName1 : tableName;
+        });
+        return dynamicTableNameInnerInterceptor;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.mybatis.mapper.common;
 
+import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
@@ -7,6 +8,7 @@ import org.apache.ibatis.annotations.*;
 import org.apache.ibatis.mapping.ResultSetType;
 import org.apache.ibatis.session.ResultHandler;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
@@ -52,21 +54,21 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      */
     int insertBatchSomeColumn(List<T> entityList);
 
-//    /**
-//     * 分批插入
-//     *
-//     * @param entityList 原实体对象
-//     * @param size       分批大小
-//     * @return 总插入记录
-//     */
-//    @Transactional(rollbackFor = Exception.class)
-//    default int insertBatchSomeColumn(List<T> entityList, int size) {
-//        if (CollUtil.isEmpty(entityList)) {
-//            return 0;
-//        }
-//        List<List<T>> split = CollUtil.split(entityList, size);
-//        return split.stream().mapToInt(this::insertBatchSomeColumn).sum();
-//    }
+    /**
+     * 分批插入
+     *
+     * @param entityList 原实体对象
+     * @param size       分批大小
+     * @return 总插入记录
+     */
+    @Transactional(rollbackFor = Exception.class)
+    default int insertBatchSomeColumn(List<T> entityList, int size) {
+        if (CollUtil.isEmpty(entityList)) {
+            return 0;
+        }
+        List<List<T>> split = CollUtil.split(entityList, size);
+        return split.stream().mapToInt(this::insertBatchSomeColumn).sum();
+    }
 
 
     /**

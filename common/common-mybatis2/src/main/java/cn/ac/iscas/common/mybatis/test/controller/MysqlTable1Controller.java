@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.mybatis.test.controller;
 
+import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import cn.ac.iscas.common.mybatis.test.db1.model.MysqlTable1;
 import cn.ac.iscas.common.mybatis.test.db1.service.MysqlTable1Service;
 import cn.ac.iscas.common.template.common.ResponseEntity;
@@ -21,30 +22,36 @@ import java.util.List;
 @RequestMapping("/test/mysqlTable1")
 public class MysqlTable1Controller {
     @Autowired
-    private MysqlTable1Service demoTable1Service;
+    private MysqlTable1Service mysqlTable1Service;
 
     @PutMapping
     public ResponseEntity<Void> add(@RequestBody MysqlTable1 demoTable1) {
-        demoTable1Service.save(demoTable1);
+        mysqlTable1Service.save(demoTable1);
         return ResponseEntity.ok();
     }
 
     @PostMapping
     public ResponseEntity<Void> edit(@RequestBody MysqlTable1 demoTable1) {
-        demoTable1Service.updateById(demoTable1);
+        mysqlTable1Service.updateById(demoTable1);
         return ResponseEntity.ok();
     }
 
     @GetMapping("/list")
     public ResponseEntity<List<MysqlTable1>> list() {
-        List<MysqlTable1> demoTable1s = demoTable1Service.list();
+        List<MysqlTable1> demoTable1s = mysqlTable1Service.list();
         return ResponseEntity.ok(demoTable1s);
     }
 
     @GetMapping("/page")
     public ResponseEntity<List<MysqlTable1>> page(int pageNumber, int pageSize) {
-        Page<MysqlTable1> page = demoTable1Service.page(new Page<>(pageNumber, pageSize));
+        Page<MysqlTable1> page = mysqlTable1Service.page(new Page<>(pageNumber, pageSize));
         return ResponseEntity.ok(page.getRecords());
+    }
+
+    @GetMapping("/truncate")
+    public ResponseEntity<Void> truncate() {
+        ((DynamicMapper)mysqlTable1Service.getBaseMapper()).truncate();
+        return ResponseEntity.ok();
     }
 
 }

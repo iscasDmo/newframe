@@ -17,7 +17,7 @@ import java.util.Collections;
 
 public class CodeGenerator {
     public static void main(String[] args) {
-        FastAutoGenerator.create("jdbc:mysql://localhost:3306/newframe?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true",
+        FastAutoGenerator.create("jdbc:mysql://172.16.10.101:3306/newframe_new?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true",
                         "root", "root")
                 .globalConfig(builder -> {
                     builder.author("zqw") // 设置作者
@@ -43,8 +43,12 @@ public class CodeGenerator {
                 )
                 .strategyConfig(builder ->
                         builder
-                                .addInclude("demo_table1")// 设置需要生成的表名
+                                .addInclude("mysql_table1")// 设置需要生成的表名
                                 .addTablePrefix("t_", "c_") // 设置过滤表前缀
+                                // Service策略配置 - 关键配置在这里
+                                .serviceBuilder()
+                                .formatServiceFileName("%sService") // 去掉默认的I前缀
+                                .formatServiceImplFileName("%sServiceImpl") // 实现类命名保持不变
                                 .entityBuilder()
                                 .enableLombok()
 

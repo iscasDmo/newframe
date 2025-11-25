@@ -1,0 +1,51 @@
+package cn.ac.iscas.common.mybatis.extension.injector;
+
+import cn.ac.iscas.common.tools.core.io.file.ScannerUtils;
+import cn.ac.iscas.common.tools.exception.lambda.Lambdas;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.core.injector.AbstractMethod;
+import com.baomidou.mybatisplus.core.injector.DefaultSqlInjector;
+import com.baomidou.mybatisplus.core.metadata.TableInfo;
+import com.baomidou.mybatisplus.extension.injector.methods.InsertBatchSomeColumn;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ *
+ * @author zhuquanwen
+ * @date 2025/11/25 15:08
+ */
+
+public class CustomSqlInjector extends DefaultSqlInjector {
+    private volatile Map<Class, List<AbstractMethod>> methodCache = new ConcurrentHashMap<>();
+
+    @Override
+    public List<AbstractMethod> getMethodList(Class<?> mapperClass, TableInfo tableInfo) {
+        Class<?> entityType = tableInfo.getEntityType();
+        if (!methodCache.containsKey(entityType)) {
+            synchronized (CustomSqlInjector.class) {
+                if (!methodCache.containsKey(entityType)) {
+                    List<AbstractMethod> methodList = super.getMethodList(mapperClass, tableInfo);
+                    methodList.addAll(getCustomMethods());
+                    methodList.add(new InsertBatchSomeColumn(i -> i.getFieldFill() != FieldFill.UPDATE));
+                    methodCache.put(entityType, methodList);
+                    return methodList;
+                }
+            }
+        }
+        return methodCache.get(entityType);
+    }
+
+    /**
+     * 获取methods包下的所有方法类，并实例化
+     */
+    private List<? extends AbstractMethod> getCustomMethods() {
+        String methodsPackageName = CustomSqlInjector.class.getPackageName() + ".methods";
+        return ScannerUtils.getClasses(methodsPackageName)
+                .stream().filter(AbstractMethod.class::isAssignableFrom)
+                .map(Lambdas.wrapperFunction(clazz -> (AbstractMethod) clazz.getDeclaredConstructor().newInstance()))
+                .toList();
+    }
+}
