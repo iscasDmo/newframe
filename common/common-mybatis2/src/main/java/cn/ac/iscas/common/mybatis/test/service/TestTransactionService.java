@@ -4,7 +4,6 @@ import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import cn.ac.iscas.common.template.exception.BaseRuntimeException;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.dynamic.datasource.annotation.DSTransactional;
-import lombok.Data;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

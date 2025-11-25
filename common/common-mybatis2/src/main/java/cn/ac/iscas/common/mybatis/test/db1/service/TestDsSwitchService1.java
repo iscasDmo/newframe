@@ -1,7 +1,6 @@
-package cn.ac.iscas.common.mybatis.test.service.db1;
+package cn.ac.iscas.common.mybatis.test.db1.service;
 
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
-import com.baomidou.dynamic.datasource.annotation.DS;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +22,7 @@ public class TestDsSwitchService1 {
      * 访问第一个数据源
      * */
     public List<Map<String, Object>> getDb1Data(){
-        return dynamicMapper.selectBySql("select * from menu");
+        return dynamicMapper.selectBySql("select * from mysql_table1");
     }
 
 }

@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.test.model;
+package cn.ac.iscas.common.mybatis.test.db1.model;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -21,9 +21,9 @@ import java.io.Serializable;
 @Getter
 @Setter
 @ToString
-@TableName("demo_table1")
+@TableName("mysql_table1")
 @Schema(name = "DemoTable1", description = "")
-public class DemoTable1 implements Serializable {
+public class MysqlTable1 implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

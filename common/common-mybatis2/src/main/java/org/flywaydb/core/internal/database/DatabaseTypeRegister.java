@@ -97,11 +97,11 @@ public class DatabaseTypeRegister {
     public static DatabaseType getDatabaseTypeForUrl(String url) {
         List<DatabaseType> typesAcceptingUrl = getDatabaseTypesForUrl(url);
 
-        if (typesAcceptingUrl.size() > 0) {
+        if (!typesAcceptingUrl.isEmpty()) {
             if (typesAcceptingUrl.size() > 1) {
                 StringBuilder builder = new StringBuilder();
                 for (DatabaseType type : typesAcceptingUrl) {
-                    if (builder.length() > 0) {
+                    if (!builder.isEmpty()) {
                         builder.append(", ");
                     }
                     builder.append(type.getName());
@@ -110,7 +110,7 @@ public class DatabaseTypeRegister {
                 LOG.debug("Multiple databases found that handle url '" + redactJdbcUrl(url) + "'. " + builder);
             }
 
-            return typesAcceptingUrl.get(0);
+            return typesAcceptingUrl.getFirst();
         } else {
             throw new FlywayException("No database found to handle " + redactJdbcUrl(url));
         }

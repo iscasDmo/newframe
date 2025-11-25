@@ -17,5 +17,6 @@ dependencies {
     api "com.dameng:DmJdbcDriver18:${damengVersion}"
     api "com.github.mengweijin:db-migration-dm:${dbMigrationDmVersion}"
     api "p6spy:p6spy:${p6spyVersion}"
+    api "com.baomidou:mybatis-plus-jsqlparser:${mybatisPlusVersion}"
 
 }

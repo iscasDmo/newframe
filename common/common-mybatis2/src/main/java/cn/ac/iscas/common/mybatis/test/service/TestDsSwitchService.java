@@ -25,7 +25,7 @@ public class TestDsSwitchService {
      * */
     @DS("db1")
     public List<Map<String, Object>> getDb1Data(){
-        return dynamicMapper.selectBySql("select * from menu");
+        return dynamicMapper.selectBySql("select * from mysql_table1");
     }
 
     /**
@@ -33,15 +33,15 @@ public class TestDsSwitchService {
      * */
     @DS("db2")
     public List<Map<String, Object>> getDb2Data(){
-        return dynamicMapper.selectBySql("select * from menu");
+        return dynamicMapper.selectBySql("select * from dm_table1");
     }
 
     /**
-     * 访问第二个数据源
+     * 访问动态数据源
      * */
     @DS("#datasourceName")
     public List<Map<String, Object>> getDynamicData(String datasourceName){
-        return dynamicMapper.selectBySql("select * from menu");
+        return dynamicMapper.selectBySql("select * from dm_table1");
     }
 
     /**
@@ -50,10 +50,10 @@ public class TestDsSwitchService {
     public List<Map<String, Object>> getData() {
         try {
             DynamicDataSourceContextHolder.push("db2");
-            List<Map<String, Object>> menus1 = dynamicMapper.selectBySql("select * from menu");
+            List<Map<String, Object>> menus1 = dynamicMapper.selectBySql("select * from dm_table1");
             try {
                 DynamicDataSourceContextHolder.push("db1");
-                List<Map<String, Object>> menus2 = dynamicMapper.selectBySql("select * from menu");
+                List<Map<String, Object>> menus2 = dynamicMapper.selectBySql("select * from mysql_table1");
                 menus1.addAll(menus2);
                 return menus1;
             } finally {

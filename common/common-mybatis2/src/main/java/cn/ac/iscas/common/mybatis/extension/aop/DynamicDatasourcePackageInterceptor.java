@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.aop;
+package cn.ac.iscas.common.mybatis.extension.aop;
 
 
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
@@ -6,8 +6,6 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
-
-import java.util.Map;
 
 
 /**
@@ -18,12 +16,11 @@ import java.util.Map;
 @Data
 @Slf4j
 public class DynamicDatasourcePackageInterceptor implements MethodInterceptor {
-    private Map<String, String> packageDsMap;
-    private String defaultDsName;
+    private String dsName;
 
-    public DynamicDatasourcePackageInterceptor(Map<String, String> packageDsMap,  String defaultDsName) {
-        this.packageDsMap = packageDsMap;
-        this.defaultDsName = defaultDsName;
+
+    public DynamicDatasourcePackageInterceptor(String dsName) {
+        this.dsName = dsName;
     }
 
     @Override
@@ -36,14 +33,7 @@ public class DynamicDatasourcePackageInterceptor implements MethodInterceptor {
         String packageName = aClass.getPackageName();
         String className = aClass.getName();
         String methodName = invocation.getMethod().getName();
-        String dsName = defaultDsName;
-        // 找到包名和数据源的映射关系，如果没有匹配到则使用默认数据源
-        for (Map.Entry<String, String> entry : packageDsMap.entrySet()) {
-            if (packageName.startsWith(entry.getKey())) {
-                dsName = entry.getValue();
-                break;
-            }
-        }
+
         log.debug("切换到数据源 {} 执行方法 {}.{}", dsName, className, methodName);
         DynamicDataSourceContextHolder.push(dsName);
         try {

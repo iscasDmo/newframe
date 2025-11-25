@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.aop;
+package cn.ac.iscas.common.mybatis.extension.aop;
 
 import org.aopalliance.aop.Advice;
 import org.aopalliance.intercept.MethodInterceptor;
@@ -6,7 +6,7 @@ import org.springframework.aop.Pointcut;
 import org.springframework.aop.aspectj.AspectJExpressionPointcut;
 import org.springframework.aop.support.AbstractPointcutAdvisor;
 
-import java.util.Map;
+import java.util.Arrays;
 import java.util.stream.Collectors;
 
 /**
@@ -18,12 +18,12 @@ public class DynamicDatasourcePackageAdvisor extends AbstractPointcutAdvisor {
 
     private final Advice advice;
     private final Pointcut pointcut;
-    private Map<String, String> packageDsMap;
+    private final String packageName;
 
 
-    public DynamicDatasourcePackageAdvisor(MethodInterceptor advice, Map<String, String> packageDsMap) {
+    public DynamicDatasourcePackageAdvisor(MethodInterceptor advice, String packageName) {
         this.advice = advice;
-        this.packageDsMap = packageDsMap;
+        this.packageName = packageName;
         pointcut = buildPointcut();
     }
 
@@ -31,7 +31,8 @@ public class DynamicDatasourcePackageAdvisor extends AbstractPointcutAdvisor {
         AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
         String expressionFormatter = "execution(* %s..*.*(..))";
         // 将多个包名转换为AspectJ表达式
-        String expression = packageDsMap.keySet().stream().map(key -> String.format(expressionFormatter, key))
+        String expression = Arrays.stream(packageName.split(","))
+                .map(key -> String.format(expressionFormatter, key))
                 .collect(Collectors.joining(" || "));
         pointcut.setExpression(expression);
         return pointcut;
