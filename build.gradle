@@ -88,4 +88,14 @@ subprojects {
         archiveClassifier = 'javadoc'
     }
     sourceSets.main.resources.srcDirs = ["src/main/java", "src/main/resources"]
+//    sourceSets.main.resources.includes = ['**/*.xml']
+
+//    sourceSets {
+//        main {
+//            resources {
+//                srcDirs ['src/main/java', 'src/main/resources']
+//                include '**/*.xml'
+//            }
+//        }
+//    }
 }

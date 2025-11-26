@@ -19,5 +19,5 @@ dependencies {
     api "com.github.mengweijin:db-migration-dm:${dbMigrationDmVersion}"
     api "p6spy:p6spy:${p6spyVersion}"
     api "com.baomidou:mybatis-plus-jsqlparser:${mybatisPlusVersion}"
-
 }
+sourceSets.main.resources.srcDirs = ["src/main/java", "src/main/resources"]

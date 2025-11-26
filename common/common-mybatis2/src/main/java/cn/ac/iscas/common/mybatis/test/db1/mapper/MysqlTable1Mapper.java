@@ -2,7 +2,8 @@ package cn.ac.iscas.common.mybatis.test.db1.mapper;
 
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import cn.ac.iscas.common.mybatis.test.db1.model.MysqlTable1;
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,5 +14,8 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @since 2025-11-21
  */
 public interface MysqlTable1Mapper extends DynamicMapper<MysqlTable1> {
-
+        /**
+         * 列表所有
+         */
+        List<MysqlTable1> listAll();
 }

@@ -6,6 +6,8 @@ import cn.ac.iscas.common.mybatis.test.db1.service.MysqlTable1Service;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * <p>
  *  服务实现类
@@ -16,4 +18,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class MysqlTable1ServiceImpl extends ServiceImpl<MysqlTable1Mapper, MysqlTable1> implements MysqlTable1Service {
+    @Override
+    public List<MysqlTable1> listAll() {
+        return baseMapper.listAll();
+    }
 }

@@ -54,4 +54,10 @@ public class MysqlTable1Controller {
         return ResponseEntity.ok();
     }
 
+    @GetMapping("/listAll")
+    public ResponseEntity<List<MysqlTable1>> listAll() {
+        List<MysqlTable1> demoTable1s = mysqlTable1Service.listAll();
+        return ResponseEntity.ok(demoTable1s);
+    }
+
 }
