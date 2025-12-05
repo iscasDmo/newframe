@@ -31,3 +31,12 @@ mybatis-plus:
     banner: true
   mapper-locations:
     - classpath*:cn/ac/iscas/**/*.xml
+
+iscas:
+  table:
+    # 表定义
+    table-definition-table: xxtable_definition
+    # 列定义
+    header-definition-table: xxcolumn_definition
+    # 通用主键名
+    primary-key: id

@@ -119,7 +119,7 @@ public class StringRaiseUtils {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < str.length(); i++) {
                 char ch = str.charAt(i);
-                if (Character.isUpperCase(ch)) {
+                if (Character.isUpperCase(ch) && i != 0) {
                     sb.append("_");
                 }
                 sb.append(Character.toLowerCase(ch));

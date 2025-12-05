@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.template.view.table;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,7 +26,7 @@ public class TableSearchRequest implements Serializable {
     protected Integer pageNumber = 1;
 
     @Schema(title = "每页显示的条数", description = "默认为Integer的最大值")
-    protected Integer pageSize = Integer.MAX_VALUE;
+    protected Integer pageSize = 10;
 
     @Schema(title = "排序的列")
     protected String sortField;
@@ -35,6 +36,7 @@ public class TableSearchRequest implements Serializable {
     /**
      * 查询条件(扩展用)
      */
+    @JsonDeserialize(using = RequestFilterDeserializer.class)
     protected Map<String, List> filter;
     /**
      * 查询方式，为了与原有方式兼容，扩展一个查询方式

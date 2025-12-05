@@ -3,7 +3,6 @@ package cn.ac.iscas.common.mybatis.config;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.util.MapUtil;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.configuration.FluentConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;

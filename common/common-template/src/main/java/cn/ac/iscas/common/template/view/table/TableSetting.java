@@ -56,6 +56,11 @@ public class TableSetting implements Serializable {
     protected List<ButtonSetting> buttonSetting;
 
 
+    /**
+     * 主键列
+     * */
+    protected String primaryKey;
+
     public static TableSettingBuilder builder() {
         return new TableSettingBuilder();
     }

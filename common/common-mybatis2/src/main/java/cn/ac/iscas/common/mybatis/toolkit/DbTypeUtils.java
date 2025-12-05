@@ -34,6 +34,7 @@ public class DbTypeUtils {
         DRIVER_CLASS_MAPPING.put("org.h2.Driver", DbType.H2);
         DRIVER_CLASS_MAPPING.put("org.sqlite.JDBC", DbType.SQLITE);
         DRIVER_CLASS_MAPPING.put("org.mariadb.jdbc.Driver", DbType.MARIADB);
+        DRIVER_CLASS_MAPPING.put("com.shentong.jdbc.STDriver", DbType.OSCAR);
 
         // 初始化URL模式映射
         URL_PATTERN_MAPPING.put(Pattern.compile("^jdbc(:p6spy)?:mysql:"), DbType.MYSQL);
@@ -45,6 +46,7 @@ public class DbTypeUtils {
         URL_PATTERN_MAPPING.put(Pattern.compile("^jdbc(:p6spy)?:h2:"), DbType.H2);
         URL_PATTERN_MAPPING.put(Pattern.compile("^jdbc(:p6spy)?:sqlite:"), DbType.SQLITE);
         URL_PATTERN_MAPPING.put(Pattern.compile("^jdbc(:p6spy)?:mariadb:"), DbType.MARIADB);
+        URL_PATTERN_MAPPING.put(Pattern.compile("^jdbc(:p6spy)?:oscar:"), DbType.OSCAR);
     }
 
     /**
@@ -90,5 +92,6 @@ public class DbTypeUtils {
     public static String getDatabaseDisplayName(DbType databaseType) {
         return databaseType.getDesc();
     }
+
 
 }

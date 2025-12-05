@@ -8,6 +8,7 @@ dependencies {
 
     api project(':common:common-template')
     api project(':common:common-tools')
+    api project(':common:common-web-tools')
     api "com.baomidou:mybatis-plus-spring-boot3-starter:${mybatisPlusVersion}"
     api "com.baomidou:mybatis-plus-generator:${mybatisPlusVersion}"
     api "com.baomidou:dynamic-datasource-spring-boot3-starter:${dynamicDatasourceVersion}"

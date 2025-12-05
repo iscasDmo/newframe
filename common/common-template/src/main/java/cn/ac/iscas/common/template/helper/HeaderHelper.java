@@ -17,7 +17,7 @@ import java.util.*;
 /**
  * @author zhuquanwen
  * @date 2020/8/24 21:50
- * 
+ *
  */
 @SuppressWarnings("rawtypes")
 public class HeaderHelper {
@@ -33,17 +33,22 @@ public class HeaderHelper {
         tableSettingHandle(clazz, headerData);
 
         //构建TableField
-        tableFieldsHandle(clazz, headerData);
+        List<String> primaryKeyFields = tableFieldsHandle(clazz, headerData);
+        if (!primaryKeyFields.isEmpty()) {
+            headerData.getSetting().setPrimaryKey(String.join(",", primaryKeyFields));
+        }
 
         //处理回调，为表头添加个性化处理
         callbackHandle(clazz, headerData);
         return headerData;
     }
 
-    private static void tableFieldsHandle(Class clazz, TableHeaderResponseData headerData) {
+    private static List<String> tableFieldsHandle(Class clazz, TableHeaderResponseData headerData) {
         List<TableField> cols = new ArrayList<>();
 //        Field[] declaredFields = clazz.getDeclaredFields();
         Field[] declaredFields = ReflectHelper.getFieldsDirectly(clazz);
+        Map<String, Integer> sequenceMap = new HashMap<>();
+        List<String> primaryKeyFields = new ArrayList<>();
         for (Field declaredField : declaredFields) {
             if (declaredField.isAnnotationPresent(TbField.class)) {
                 TbField tbField = declaredField.getAnnotation(TbField.class);
@@ -56,7 +61,11 @@ public class HeaderHelper {
                         // 尝试从@Schema中获取title
                         String title = "";
                         if (declaredField.isAnnotationPresent(Schema.class)) {
-                            title = declaredField.getAnnotation(Schema.class).title();
+                            Schema annotation = declaredField.getAnnotation(Schema.class);
+                            title = annotation.title();
+                            if ("".equals(title)) {
+                                title = annotation.description();
+                            }
                         }
                         if ("".equals(title)) {
                             // 如果没有@Schema或其title为空，设置header 为fieldName
@@ -67,9 +76,12 @@ public class HeaderHelper {
                     }
 
                     TableField tableField = new TableField();
-                    List<ComboboxData> comboboxDatas = null;
-                    if (tbField.option() != null && !"".equals(tbField.option().strip())) {
-                        comboboxDatas = JSON.parseArray(tbField.option(), ComboboxData.class);
+                    List<ComboboxData<Void>> comboboxDatas = new ArrayList<>();
+                    if (tbField.option() != null && !tbField.option().isBlank()) {
+                        Map<Object, String> map = JSON.parseObject(tbField.option(), Map.class);
+                        map.forEach((key, value) -> comboboxDatas.add(ComboboxData.builder(Void.class)
+                                .setLabel(value)
+                                .setValue(key).build()));
                     }
                     tableField.setField(fieldName)
                             .setHeader(header)
@@ -80,9 +92,13 @@ public class HeaderHelper {
                             .setSearch(tbField.search())
                             .setSearchType(tbField.searchType())
                             .setHidden(tbField.hidden())
-                            .setOption(comboboxDatas)
+                            .setOption(new ArrayList<>(comboboxDatas))
                             .setSearchWay(Objects.equals("", tbField.searchWay()) ? null : tbField.searchWay())
                             .setSelectUrl(Objects.equals("", tbField.selectUrl()) ? null : tbField.selectUrl());
+                    sequenceMap.put(fieldName, tbField.sequence());
+                    if (tbField.primaryKey()) {
+                        primaryKeyFields.add(fieldName);
+                    }
 
                     //构建校验规则
                     TbFieldRule tableFieldRule = tbField.rule();
@@ -117,18 +133,16 @@ public class HeaderHelper {
                         tableField.setRule(rule);
 //                    }
                     }
-
-                    //下拉列表
-                    //todo 暂不处理
-//                    /**如果是下拉列表,返回的下拉列表信息,当前类的静态属性的名称*/
-//                    String option();
-
                     cols.add(tableField);
                 }
             }
         }
 
+        // 排序
+        cols.sort(Comparator.comparingInt(value -> sequenceMap.get(value.getField())));
+
         headerData.setCols(cols);
+        return primaryKeyFields;
     }
 
     @SuppressWarnings("unchecked")

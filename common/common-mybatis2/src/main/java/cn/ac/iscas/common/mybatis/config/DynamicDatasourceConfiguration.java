@@ -11,6 +11,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInt
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,6 +24,9 @@ import org.springframework.context.annotation.Configuration;
 @EnableMapWrapperFactory(type = MapWrapperType.LOWERCASE)
 @Slf4j
 public class DynamicDatasourceConfiguration {
+
+    @Autowired
+    private TableDefinitionConfig tableDefinitionConfig;
 
     /**
      * 配置Mybatis-Plus拦截器
@@ -69,12 +73,20 @@ public class DynamicDatasourceConfiguration {
     }
 
     private DynamicTableNameInnerInterceptor getDynamicTableNameInterceptor() {
-        DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = new DynamicTableNameInnerInterceptor();
-        dynamicTableNameInnerInterceptor.setTableNameHandler((sql, tableName) -> {
+        return new DynamicTableNameInnerInterceptor((sql, tableName) -> {
+            tableName = handleXxTableName(tableName);
             String tableName1 = DynamicTableNameHolder.get();
             return StringUtils.isNotEmpty(tableName1) ? tableName1 : tableName;
         });
-        return dynamicTableNameInnerInterceptor;
+    }
+
+    private String handleXxTableName(String tableName) {
+        if ("table_definition".equalsIgnoreCase(tableName)) {
+            return tableDefinitionConfig.getTableDefinitionTableName();
+        } else if ("column_definition".equalsIgnoreCase(tableName)) {
+            return tableDefinitionConfig.getHeaderDefinitionTableName();
+        }
+        return tableName;
     }
 
 }

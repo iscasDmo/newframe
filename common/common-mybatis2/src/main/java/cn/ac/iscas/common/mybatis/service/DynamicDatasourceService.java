@@ -1,5 +1,8 @@
 package cn.ac.iscas.common.mybatis.service;
 
+import cn.ac.iscas.common.mybatis.table.TableDefinitionSqlContext;
+import cn.ac.iscas.common.mybatis.toolkit.DbTypeUtils;
+import com.alibaba.druid.pool.DruidDataSource;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.baomidou.dynamic.datasource.creator.druid.DruidDataSourceCreator;
@@ -30,6 +33,9 @@ public class DynamicDatasourceService {
         DynamicRoutingDataSource ds = (DynamicRoutingDataSource) dataSource;
         DataSource dataSource = druidDataSourceCreator.createDataSource(dataSourceProperty);
         ds.addDataSource(dsName, dataSource);
+        DruidDataSource druidDataSource = (DruidDataSource) dataSource;
+        String url = druidDataSource.getUrl();
+        TableDefinitionSqlContext.DB_TYPE_MAP.put(dsName, DbTypeUtils.getDatabaseTypeByUrl(url));
     }
 
     /**
@@ -40,5 +46,6 @@ public class DynamicDatasourceService {
     public void removeDatasource(String dsName) {
         DynamicRoutingDataSource ds = (DynamicRoutingDataSource) dataSource;
         ds.removeDataSource(dsName);
+        TableDefinitionSqlContext.DB_TYPE_MAP.remove(dsName);
     }
 }

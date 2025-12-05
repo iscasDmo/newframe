@@ -28,4 +28,9 @@ public class ComboboxResponse<T> extends ResponseEntity<List<ComboboxData<T>>> i
         return new ComboboxResponse<T>().setValue(comboboxDatas);
     }
 
+    @Override
+    public List<ComboboxData<T>> getValue() {
+        return value;
+    }
+
 }

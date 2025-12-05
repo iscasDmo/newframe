@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        mavenLocal()
         maven {
             url "${nexusUrl}"
             allowInsecureProtocol = true
@@ -101,11 +102,19 @@ rootProject.name = 'newframe'
 
 include 'common'
 include 'common:common-tools'
+//findProject(':common:common-tools')?.name = 'common-tools'
 include 'common:common-template'
+//findProject(':common:common-template')?.name = 'common-template'
 include 'common:common-compress-tools'
+//findProject(':common:common-compress-tools')?.name = 'common-compress-tools'
 include 'common:common-poi-tools'
+//findProject(':common:common-poi-tools')?.name = 'common-poi-tools'
 include 'common:common-security-tools'
+//findProject(':common:common-security-tools')?.name = 'common-security-tools'
 include 'common:common-spire-tools'
+//findProject(':common:common-spire-tools')?.name = 'common-spire-tools'
 include 'common:common-web-tools'
+//findProject(':common:common-web-tools')?.name = 'common-web-tools'
 include 'common:common-mybatis2'
+//findProject(':common:common-mybatis2')?.name = 'common-mybatis2'
 include 'biz2'
