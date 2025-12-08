@@ -1,54 +1,24 @@
 
-dependencies {
-    api project (":common:common-tools")
-    api project (":common:common-web-tools")
-    api project (":common:common-templet")
-    api fileTree(dir:'libs',include:['*.jar'])
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    api ('org.springframework.boot:spring-boot-starter-web')
-            {
-                exclude group: 'ch.qos.logback', module: 'logback-access'
-                exclude group: 'ch.qos.logback', module: 'logback-classic'
-                exclude group: 'ch.qos.logback', module: 'logback-core'
-                exclude group: 'org.slf4j', module: 'slf4j-api'
-            }
-    api 'org.springframework.boot:spring-boot-starter-aop'
-    api 'org.springframework.boot:spring-boot-starter-cache'
-    api ('com.baomidou:mybatis-plus-spring-boot3-starter')
-    api("com.baomidou:mybatis-plus-jsqlparser:${mybatis_plus_boot_starter_version}")
-    api "com.baomidou:mybatis-plus-generator"
-//    api 'org.apache.velocity:velocity-engine-core'
-    api 'org.freemarker:freemarker'
-    api 'com.mysql:mysql-connector-j'
-    api 'com.csicit.thirdparty:oscar'
-    api 'com.oracle.database.jdbc:ojdbc6'
-//    api 'com.github.pagehelper:pagehelper-spring-boot-starter'
-    api 'com.alibaba:druid'
-    api 'cn.smallbun.screw:screw-core'
-    api 'org.mybatis.generator:mybatis-generator-core'
-    api 'org.springframework.boot:spring-boot-starter-quartz'
-    api 'org.springframework:spring-jdbc'
-    api ("org.apache.shardingsphere:sharding-jdbc-core:${shardingJdbcCoreVersion}") {
-        exclude group: 'com.h2database', module: 'h2'
-        exclude group: 'mysql', module: 'mysql-connector-java'
-        exclude group: 'org.postgresql', module: 'postgresql'
-        exclude group: 'org.codehaus.groovy', module: 'groovy'
-    }
-    api "org.codehaus.groovy:groovy:${codehausGroovyVersion}"
-//     api "org.apache.groovy:groovy:${codehausGroovyVersion}"
-    api 'com.alibaba:fastjson'
-    api 'com.github.jsqlparser:jsqlparser'
-    api 'p6spy:p6spy'
-    api group: 'org.flywaydb', name: 'flyway-core'
-    api group: 'com.atomikos', name: 'transactions-spring-boot3-starter', version: '6.0.0'
-    api group: 'javax.transaction', name: 'javax.transaction-api', version: '1.3'
-
-
-//    annotationProcessor 'org.springframework:spring-context-indexer'
-//    api "org.springframework.cloud:spring-cloud-starter-config:${springCloudConfigVersion}"
-//    api 'org.springframework.boot:spring-boot-starter-validation'
-//    api "com.alibaba:druid-spring-boot-starter:${druidVersion}"
-
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
 }
 
-
+dependencies {
+    api project(':common:common-template')
+    api project(':common:common-tools')
+    api project(':common:common-web-tools')
+    api "com.baomidou:mybatis-plus-spring-boot3-starter:${mybatisPlusVersion}"
+    api "com.baomidou:mybatis-plus-generator:${mybatisPlusVersion}"
+    api "com.baomidou:dynamic-datasource-spring-boot3-starter:${dynamicDatasourceVersion}"
+    api "com.alibaba:druid-spring-boot-3-starter:${druidVersion}"
+    api "com.mysql:mysql-connector-j:${mysqlConnectorJVersion}"
+    api "org.springframework.boot:spring-boot-starter-web"
+    api "org.flywaydb:flyway-core:${flywayVersion}"
+    api "com.dameng:DmJdbcDriver18:${damengVersion}"
+    api "com.github.mengweijin:db-migration-dm:${dbMigrationDmVersion}"
+    api "p6spy:p6spy:${p6spyVersion}"
+    api "com.baomidou:mybatis-plus-jsqlparser:${mybatisPlusVersion}"
+    api "org.springframework.boot:spring-boot-starter-quartz"
+}
+sourceSets.main.resources.srcDirs = ["src/main/java", "src/main/resources"]

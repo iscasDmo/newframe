@@ -40,3 +40,7 @@ iscas:
     header-definition-table: xxcolumn_definition
     # 通用主键名
     primary-key: id
+  quartz:
+    # 使用quartz的数据源
+    datasource-name: ${spring.datasource.dynamic.primary}
+

@@ -22,7 +22,7 @@ db:
       packages:
         - cn.ac.iscas.common.mybatis.test.db2
       flyway:
-        enabled: false
+        enabled: true
         baseline-on-migrate: true
         encoding: UTF-8
         location: classpath:/db/db2/migration
@@ -102,3 +102,33 @@ spring:
         enabled: true
         url-pattern: /*
         exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+  # quartz配置
+  quartz:
+    scheduler-name: myScheduler
+    job-store-type: jdbc
+    auto-startup: false
+    overwrite-existing-jobs: false
+    datasource:
+      name: dataSource
+    jdbc:
+      # 如果是空库，第一次执行时配置成always，后续执行时配置成never
+      initialize-schema: never
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceId: AUTO
+            instanceName: myScheduler
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+            isClustered: false
+            tablePrefix: qrtz_
+            clusterCheckinInterval: 10000
+            useProperties: false
+            dataSource: quartzDataSource
+          threadPool:
+            class: org.quartz.simpl.SimpleThreadPool
+            threadCount: 10
+            threadPriority: 5
+

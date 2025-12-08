@@ -4,6 +4,6 @@ plugins {
 }
 
 dependencies {
-    api project(":common:common-mybatis2")
+    api project(":common:common-mybatis")
     api project(":common:common-tools")
 }
