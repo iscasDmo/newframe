@@ -1,6 +1,6 @@
 package cn.ac.iscas.common.mybatis.table.service;
 
-import cn.ac.iscas.common.mybatis.config.TableDefinitionConfig;
+import cn.ac.iscas.common.mybatis.config.db.TableDefinitionConfig;
 import cn.ac.iscas.common.mybatis.table.TableDefinitionSqlContext;
 import cn.ac.iscas.common.mybatis.table.mapper.ColumnDefinitionMapper;
 import cn.ac.iscas.common.mybatis.table.mapper.TableDefinitionMapper;

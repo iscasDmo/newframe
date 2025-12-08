@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.config;
+package cn.ac.iscas.common.mybatis.config.db;
 
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import jakarta.annotation.PostConstruct;

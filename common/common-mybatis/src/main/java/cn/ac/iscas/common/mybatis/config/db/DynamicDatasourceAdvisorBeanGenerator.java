@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.config;
+package cn.ac.iscas.common.mybatis.config.db;
 
 import cn.ac.iscas.common.mybatis.extension.aop.DynamicDatasourcePackageAdvisor;
 import cn.ac.iscas.common.mybatis.extension.aop.DynamicDatasourcePackageInterceptor;

@@ -57,15 +57,7 @@ public class TableDefinitionSqlContext {
     public TableDefinitionSqlContext() {
     }
 
-    public String getTableByIdentify() {
-        return getCreatorService().getTableByIdentifySql();
-    }
-
-    public String getHeaderByIdentify() {
-        return getCreatorService().getHeaderByIdentifySql();
-    }
-
-    public String getRefTable() {
+    public String getRefTableSql() {
         return getCreatorService().getRefTableSql();
     }
 
@@ -75,30 +67,6 @@ public class TableDefinitionSqlContext {
 
     public String getCountBySql() {
         return getCreatorService().sql();
-    }
-
-    public String getTableColumns() {
-        return getCreatorService().getTableColumnsSql();
-    }
-
-    public String saveData() {
-        return getCreatorService().saveDataSql();
-    }
-
-    public String updateData() {
-        return getCreatorService().sql();
-    }
-
-    public String deleteData() {
-        return getCreatorService().deleteDataSql();
-    }
-
-    public String batchDeleteData() {
-        return getCreatorService().batchDeleteDataSql();
-    }
-
-    public String getCountByField() {
-        return getCreatorService().getCountByFieldSql();
     }
 
     public String pageSql(String dataSql, int pageNumber, int pageSize) {
