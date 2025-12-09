@@ -42,7 +42,7 @@ import java.util.UUID;
 @Tag(name = "登陆控制器-LoginController")
 @SkipAuthentication
 @Validated
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 @RequiredArgsConstructor
 public class LoginController extends BaseController implements Constants {
 

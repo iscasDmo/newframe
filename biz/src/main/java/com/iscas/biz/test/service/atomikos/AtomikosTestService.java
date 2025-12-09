@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class AtomikosTestService {
     @Autowired
     private Db1TestService db1TestService;

@@ -41,7 +41,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/param")
 @Tag(name = "参数管理-ParamController")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ParamController extends BaseController {
 
 

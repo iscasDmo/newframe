@@ -3,7 +3,6 @@ package cn.ac.iscas.common.mybatis.toolkit;
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import cn.ac.iscas.common.template.view.tree.TreeResponseData;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,7 +15,6 @@ import java.util.Map;
  * @author zhuquanwen
  * @date 2024/12/6 17:28
  */
-@Component
 public class TreeOperateUtils {
 
     public static List<TreeResponseData<Map>> createTree(DynamicMapper dynamicMapper, String tableName, String valueCol,

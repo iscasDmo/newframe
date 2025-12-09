@@ -40,7 +40,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/dictDataType")
 @Tag(name = "字典数据-DictDataTypeController")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class DictDataTypeController extends BaseController {
     private final static String TABLE_IDENTITY = "dict_data_type";
     @Autowired

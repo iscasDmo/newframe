@@ -20,7 +20,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/multi/db")
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class MultiDbController {
     @Autowired
     private AtomikosTestService atomikosTestService;

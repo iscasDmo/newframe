@@ -29,6 +29,63 @@ db:
         baseline-version: 1.0.0
 
 spring:
+  cache:
+    # 支持两种方式 simple或redis
+    type: redis
+    specs:
+      auth:
+        expire-time: 100m
+        max-size: 10000
+      test:
+        expire-time: 5s
+        max-size: 10
+      permission:
+        expire-time: 100m
+        max-size: 10000
+      param:
+        expire-time: 600s
+        max-size: 10000
+      dict:
+        expire-time: 10m
+        max-size: 10000
+      captcha:
+        expire-time: 10m
+        max-size: 10000
+      lockuser:
+        expire-time: 2m
+        max-size: 10000
+    redis:
+      time-to-live: 30d
+  data:
+    redis:
+      #单机
+      host: 172.16.10.190
+      port: 6379
+      # 哨兵
+#      sentinel:
+#        master: mymaster
+#        nodes:
+#          - 172.16.10.169:26379
+      # 集群
+#      cluster:
+#        nodes:
+#          - 172.16.11.11:6379
+#          - 172.16.11.12:6379
+#          - 172.16.11.13:6379
+#          - 172.16.11.14:6379
+#          - 172.16.11.15:6379
+#          - 172.16.11.16:6379
+#        max-redirects: 3
+      database: 0
+      timeout: 30s
+#      password: 123456
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: 100s
+
   # 数据源配置
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource

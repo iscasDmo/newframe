@@ -16,7 +16,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class TOrderService {
     @Autowired
     private DynamicMapper dynamicMapper;

@@ -18,7 +18,7 @@ import org.springframework.context.ApplicationContext;
 @SuppressWarnings("unused")
 @StartedFilterComponent()
 @Slf4j
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ClearWsDataFilter extends AbstractStartedFilter {
 
     private final CronTaskRegister cronTaskRegister;

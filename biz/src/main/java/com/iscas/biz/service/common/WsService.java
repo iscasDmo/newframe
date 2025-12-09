@@ -26,7 +26,7 @@ import java.util.Objects;
 @SuppressWarnings("rawtypes")
 @Service
 @Slf4j
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class WsService {
     private WsDataMapper getWsDataMapper() {
         try {

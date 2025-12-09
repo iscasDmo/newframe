@@ -17,5 +17,4 @@ public class TableDefinitionConfig {
     private String headerDefinitionTableName;
     @Value("${iscas.table.primary-key:id}")
     private String primaryKey = null;
-
 }

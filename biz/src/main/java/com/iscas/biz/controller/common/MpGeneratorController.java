@@ -20,7 +20,7 @@
 //@SuppressWarnings({"unused", "rawtypes"})
 //@RestController
 //@RequestMapping("/mp")
-//@ConditionalOnMybatis
+////@ConditionalOnMybatis
 //public class MpGeneratorController extends BaseController {
 //    @Autowired
 //    private MybatisPlusGeneratorHelper mpGenerator;

@@ -34,7 +34,7 @@ import java.util.Optional;
 @SuppressWarnings("unused")
 @StartedFilterComponent(order = 1)
 @Slf4j
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 @ConditionalOnBean(LoginFilter.class)
 public class InitUserRoleFilter extends AbstractStartedFilter {
 

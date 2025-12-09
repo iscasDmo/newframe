@@ -17,8 +17,8 @@ import java.util.Map;
  * @author zhuquanwen
  * @date 2025/11/21 15:20
  */
-@Configuration
 @Slf4j
+@Configuration
 public class FlywayConfiguration {
     @Autowired
     private DataSource dataSource;

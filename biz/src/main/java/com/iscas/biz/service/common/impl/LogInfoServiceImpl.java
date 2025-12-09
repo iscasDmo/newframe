@@ -28,7 +28,7 @@ import java.util.Optional;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class LogInfoServiceImpl extends ServiceImpl<LogInfoMapper, LogInfo> implements LogInfoService {
     @Autowired
     private CronTaskRegister cronTaskRegister;

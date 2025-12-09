@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class ParamServiceImpl extends ServiceImpl<ParamMapper, Param> implements ParamService {
 
     @Autowired

@@ -18,6 +18,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/dynamicTableName")
+//@ConditionalOnMybatis
 public class DynamicTableNameController {
     @Autowired
     private DynamicTableNameService dynamicTableNameService;

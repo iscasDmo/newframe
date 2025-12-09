@@ -1,0 +1,5 @@
+cn.ac.iscas.common.web.autoconfigure.cache.redis.RedisCacheAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.cache.simple.SimpleCacheAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.common.ErrorPageAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.cors.GlobalCorsAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.redisson.RedissonAutoConfiguration

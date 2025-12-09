@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class Db2TestService {
     @Autowired
     private DynamicMapper dynamicMapper;

@@ -26,7 +26,7 @@ import java.util.Objects;
 @SuppressWarnings("unused")
 @Component
 @ConditionalOnShedLock
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 @Slf4j
 public class MyShedLockDatasourceCreator implements ShedLockDatasourceCreator, EnvironmentAware {
     private Environment environment;

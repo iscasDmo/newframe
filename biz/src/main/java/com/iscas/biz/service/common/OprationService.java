@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class OprationService extends ServiceImpl<OprationMapper, Opration> {
 
     public List<ComboboxData<Opration>> combobox() {

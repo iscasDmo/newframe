@@ -18,7 +18,7 @@ import java.util.Date;
 @Component("ClearWsDataTask")
 @Lazy(value = false)
 @Slf4j
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ClearWsDataTask {
 
     @DurationUnit(ChronoUnit.HOURS)

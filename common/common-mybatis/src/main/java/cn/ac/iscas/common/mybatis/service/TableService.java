@@ -1,7 +1,6 @@
 package cn.ac.iscas.common.mybatis.service;
 
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
-
 import cn.ac.iscas.common.template.exception.Exceptions;
 import cn.ac.iscas.common.template.view.table.*;
 import cn.ac.iscas.common.template.view.validator.Rule;
@@ -31,6 +30,7 @@ import java.util.Objects;
 @Service
 @Slf4j
 @Transactional(rollbackFor = Throwable.class)
+//@ConditionalOnMybatis
 public class TableService {
     @Autowired
     private DynamicMapper dynamicMapper;

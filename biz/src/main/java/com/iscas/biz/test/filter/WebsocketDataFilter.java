@@ -17,7 +17,7 @@ import org.springframework.context.ApplicationContext;
  */
 @StartedFilterComponent(order = 2)
 @Slf4j
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class WebsocketDataFilter extends AbstractStartedFilter {
 
     @Override

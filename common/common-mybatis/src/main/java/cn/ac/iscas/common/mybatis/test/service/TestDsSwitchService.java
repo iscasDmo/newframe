@@ -16,6 +16,7 @@ import java.util.Map;
  * @date 2025/11/19 19:04
  */
 @Service
+//@ConditionalOnMybatis
 public class TestDsSwitchService {
     @Autowired
     private DynamicMapper dynamicMapper;

@@ -18,6 +18,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/test/transaction")
 @RequiredArgsConstructor
+//@ConditionalOnMybatis
 public class TestTransactionController {
     private final TestTransactionService testTransactionService;
 

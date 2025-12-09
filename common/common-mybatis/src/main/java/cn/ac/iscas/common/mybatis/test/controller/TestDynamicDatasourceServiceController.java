@@ -21,6 +21,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/test/dynamic-ds")
+//@ConditionalOnMybatis
 public class TestDynamicDatasourceServiceController {
     @Autowired
     private DynamicDatasourceService datasourceService;

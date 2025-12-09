@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.mybatis.mapwrapper;
 
 
-import cn.ac.iscas.common.mybatis.extension.enable.EnableMapWrapperFactory;
+import cn.ac.iscas.common.mybatis.config.enable.EnableMapWrapperFactory;
 import cn.ac.iscas.common.mybatis.mapwrapper.defaults.DefaultMapWrapperConfiguration;
 import cn.ac.iscas.common.mybatis.mapwrapper.hump.HumpMapWrapperConfiguration;
 import cn.ac.iscas.common.mybatis.mapwrapper.lowercase.LowercaseMapWrapperConfiguration;
@@ -16,6 +16,7 @@ import org.springframework.core.type.AnnotationMetadata;
  * @version 1.0
  * @date 2023/12/12 8:45
  */
+//@ConditionalOnMybatis
 public class MapWrapperTypeSelector implements ImportSelector {
     @Override
     public String[] selectImports(AnnotationMetadata importingClassMetadata) {

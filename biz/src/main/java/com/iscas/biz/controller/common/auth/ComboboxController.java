@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/combobox")
 @Tag(name = "下拉列表-ComboboxController")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ComboboxController extends BaseController {
     private final RoleService roleService;
     private final OrgService orgService;

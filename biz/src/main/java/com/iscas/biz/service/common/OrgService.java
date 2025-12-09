@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
  */
 @SuppressWarnings({"FieldCanBeLocal", "unused", "rawtypes", "unchecked"})
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class OrgService extends ServiceImpl<OrgMapper, Org> {
     private final OrgMapper orgMapper;
     private final OrgRoleMapper orgRoleMapper;

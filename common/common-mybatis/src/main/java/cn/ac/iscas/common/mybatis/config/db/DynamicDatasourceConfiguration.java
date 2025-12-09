@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.mybatis.config.db;
 
 import cn.ac.iscas.common.mybatis.extension.aop.DynamicTableNameHolder;
-import cn.ac.iscas.common.mybatis.extension.enable.EnableMapWrapperFactory;
+import cn.ac.iscas.common.mybatis.config.enable.EnableMapWrapperFactory;
 import cn.ac.iscas.common.mybatis.extension.injector.CustomSqlInjector;
 import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperType;
 import com.baomidou.mybatisplus.core.injector.ISqlInjector;
@@ -20,9 +20,9 @@ import org.springframework.context.annotation.Configuration;
  * @author zhuquanwen
  * @date 2025/11/20 16:45
  */
-@Configuration
-@EnableMapWrapperFactory(type = MapWrapperType.LOWERCASE)
+
 @Slf4j
+@Configuration
 public class DynamicDatasourceConfiguration {
 
     @Autowired

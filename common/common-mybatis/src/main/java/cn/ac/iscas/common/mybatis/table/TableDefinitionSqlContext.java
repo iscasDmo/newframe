@@ -31,6 +31,7 @@ import java.util.Objects;
  */
 @SuppressWarnings("unused")
 @Component
+//@ConditionalOnMybatis
 public class TableDefinitionSqlContext {
     public static final Map<String, DbType> DB_TYPE_MAP = new HashMap<>();
 

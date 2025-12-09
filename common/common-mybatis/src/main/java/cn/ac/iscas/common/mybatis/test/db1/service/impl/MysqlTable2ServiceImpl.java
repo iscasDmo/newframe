@@ -12,5 +12,6 @@ import org.springframework.stereotype.Service;
  * @date 2025/12/4 16:07
  */
 @Service
+//@ConditionalOnMybatis
 public class MysqlTable2ServiceImpl extends ServiceImpl<MysqlTable2Mapper, MysqlTable2> implements MysqlTable2Service {
 }

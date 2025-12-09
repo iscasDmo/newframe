@@ -38,7 +38,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/dictData")
 @Tag(name = "字典管理-DicDataController")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class DictDataController extends BaseController {
 
     private final static String TABLE_IDENTITY = "dict_data";

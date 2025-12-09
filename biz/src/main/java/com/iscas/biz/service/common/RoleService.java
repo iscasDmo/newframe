@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class RoleService extends ServiceImpl<RoleMapper, Role> {
     private final RoleMapper roleMapper;
     private final RoleMenuMapper roleMenuMapper;

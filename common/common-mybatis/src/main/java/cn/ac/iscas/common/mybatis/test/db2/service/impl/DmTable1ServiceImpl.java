@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
  * @date 2025/11/24 13:20
  */
 @Service
+//@ConditionalOnMybatis
 public class DmTable1ServiceImpl extends ServiceImpl<DmTable1Mapper, DmTable1> implements DmTable1Service {
     @Override
     public Page<DmTable1> testPage(int pageNumber, int pageSize) {

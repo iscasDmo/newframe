@@ -16,7 +16,7 @@ import java.util.UUID;
 @Component("TestWsTask")
 @Lazy(value = false)
 @Slf4j
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class TestWsTask {
     private final WsService wsService;
 //    private final WsDataMapper wsDataMapper;

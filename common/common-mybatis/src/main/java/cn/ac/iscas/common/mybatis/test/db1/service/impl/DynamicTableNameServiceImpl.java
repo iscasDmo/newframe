@@ -12,5 +12,6 @@ import org.springframework.stereotype.Service;
  * @date 2025/11/25 14:14
  */
 @Service
+//@ConditionalOnMybatis
 public class DynamicTableNameServiceImpl extends ServiceImpl<DynamicTableNameMapper, DynamicTableName> implements DynamicTableNameService {
 }

@@ -21,7 +21,7 @@ import java.util.Date;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @Component
 @Slf4j
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ClearLogTask {
 
     @Autowired

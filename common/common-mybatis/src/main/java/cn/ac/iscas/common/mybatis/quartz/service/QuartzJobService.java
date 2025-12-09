@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.mybatis.quartz.service;
 
+import cn.ac.iscas.common.mybatis.config.enable.ConditionalOnQuartz;
 import org.quartz.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,6 +11,8 @@ import org.springframework.stereotype.Service;
  * @date 2025/12/8 15:14
  */
 @Service
+//@ConditionalOnMybatis
+@ConditionalOnQuartz
 public class QuartzJobService {
     @Autowired
     private Scheduler scheduler;

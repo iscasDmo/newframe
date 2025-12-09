@@ -17,6 +17,7 @@ import javax.sql.DataSource;
  * @date 2025/11/20 17:20
  */
 @Service
+//@ConditionalOnMybatis
 public class DynamicDatasourceService {
     @Autowired
     private DataSource dataSource;

@@ -40,7 +40,7 @@ import java.util.Properties;
 @SuppressWarnings("unused")
 @Slf4j
 @Component
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ShardingJdbcHandler implements IShardingJdbcHandler, EnvironmentAware {
     private Environment environment;
 

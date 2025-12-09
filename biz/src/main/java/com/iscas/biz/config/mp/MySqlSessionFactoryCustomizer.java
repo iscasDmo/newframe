@@ -23,7 +23,7 @@ import java.lang.reflect.Field;
 @SuppressWarnings({"unused", "rawtypes"})
 @Slf4j
 @Component
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class MySqlSessionFactoryCustomizer implements SqlSessionFactoryCustomizer {
     @Override
     public void customize(Configuration configuration, FactoryBean sessionFactory) {

@@ -43,7 +43,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/role")
 @Validated
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class RoleController extends BaseController {
     private final String tableIdentity = "role";
     private final TableDefinitionService tableDefinitionService;

@@ -17,6 +17,7 @@ import java.util.List;
  * @since 2025-11-21
  */
 @Service
+//@ConditionalOnMybatis
 public class MysqlTable1ServiceImpl extends ServiceImpl<MysqlTable1Mapper, MysqlTable1> implements MysqlTable1Service {
     @Override
     public List<MysqlTable1> listAll() {

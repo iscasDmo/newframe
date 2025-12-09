@@ -44,3 +44,18 @@ iscas:
     # 使用quartz的数据源
     datasource-name: ${spring.datasource.dynamic.primary}
 
+#跨域配置
+cors:
+  # 允许的跨域源
+  allowed-origin-patterns: "*"
+  # 允许的请求方法
+  allowed-methods: "POST, GET, PUT, DELETE, OPTIONS"
+  # 允许的请求头（* 表示所有）
+  allowed-headers: "Content-Type, Data-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Accept, DataType, responseType"
+  # 是否允许携带 Cookie（true 时 allowedOriginPatterns 不能为 *，需指定具体源）
+  allowed-credentials: false
+  # 预检请求缓存时间（秒），避免频繁发 OPTIONS 请求
+  max-age: 3600
+  # 允许的响应头
+  allowed-exposed-headers: "content-disposition"
+

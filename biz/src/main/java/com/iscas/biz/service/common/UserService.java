@@ -46,7 +46,7 @@ import java.util.stream.Collectors;
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @Service
 @Slf4j
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class UserService extends ServiceImpl<UserMapper, User> {
     @Value("${user_default_pwd:123456}")
     private String userDefaultPwd;

@@ -42,7 +42,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/user")
 @Validated
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class MyUserController extends BaseController {
 
     private final String tableIdentity = "user";

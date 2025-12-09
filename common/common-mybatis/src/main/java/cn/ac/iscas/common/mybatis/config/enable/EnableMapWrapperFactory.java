@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.mybatis.extension.enable;
+package cn.ac.iscas.common.mybatis.config.enable;
 
 import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperType;
 import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperTypeSelector;

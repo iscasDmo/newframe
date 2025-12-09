@@ -50,7 +50,7 @@ import java.util.stream.Collectors;
 @SuppressWarnings({"rawtypes", "unchecked"})
 @Service()
 @Slf4j
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class AuthServiceImpl extends AbstractAuthService {
     private static final String CACHE_KEY_LOGIN_ERROR_COUNT = "CACHE_KEY_LOGIN_ERROR_COUNT";
     private static final String CACHE_KEY_USER_LOCK = "CACHE_KEY_USER_LOCK";

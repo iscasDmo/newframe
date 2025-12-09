@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.AutoConfigurationImportFilter=\
+ cn.ac.iscas.common.mybatis.filter.DbAutoConfigurationExclusionFilter

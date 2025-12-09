@@ -1,8 +1,8 @@
 package cn.ac.iscas.common.mybatis.test.controller;
 
-import cn.ac.iscas.common.mybatis.test.service.TestDsSwitchService;
 import cn.ac.iscas.common.mybatis.test.db1.service.TestDsSwitchService1;
 import cn.ac.iscas.common.mybatis.test.db2.service.TestDsSwitchService2;
+import cn.ac.iscas.common.mybatis.test.service.TestDsSwitchService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +20,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/test/switch-ds")
+//@ConditionalOnMybatis
 public class TestDsSwitchController {
     @Autowired
     private TestDsSwitchService testDsSwitchService;

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
  */
 @SuppressWarnings({"unused", "AlibabaServiceOrDaoClassShouldEndWithImpl"})
 @Service
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class SotreLogService implements IStoreLogService {
     @Autowired
     private LogInfoService logInfoService;

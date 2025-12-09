@@ -21,8 +21,8 @@ import org.springframework.util.CollectionUtils;
  * @author zhuquanwen
  * @date 2025/11/25 9:59
  */
-@Configuration
 @EnableConfigurationProperties(DbProps.class)
+@Configuration
 public class DynamicDatasourceAdvisorBeanGenerator implements BeanDefinitionRegistryPostProcessor, EnvironmentAware {
     private Environment environment;
 

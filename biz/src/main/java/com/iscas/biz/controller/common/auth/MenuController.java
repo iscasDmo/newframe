@@ -30,7 +30,7 @@ import java.util.List;
 @Tag(name = "菜单管理-MenuController")
 @RestController
 @RequestMapping("/menu")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class MenuController extends BaseController {
     private final MenuService menuService;
 

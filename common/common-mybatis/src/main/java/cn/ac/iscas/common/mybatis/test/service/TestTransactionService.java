@@ -17,6 +17,7 @@ import java.util.Map;
  * @date 2025/11/21 11:02
  */
 @Service
+//@ConditionalOnMybatis
 public class TestTransactionService {
 
     @Autowired
@@ -50,6 +51,7 @@ public class TestTransactionService {
 
     @Service
     @DS("db1")
+    //@ConditionalOnMybatis
     public static class Db1Service {
         @Autowired
         private DynamicMapper dynamicMapper;
@@ -61,6 +63,7 @@ public class TestTransactionService {
 
     @Service
     @DS("db2")
+    //@ConditionalOnMybatis
     public static class Db2Service {
         @Autowired
         private DynamicMapper dynamicMapper;

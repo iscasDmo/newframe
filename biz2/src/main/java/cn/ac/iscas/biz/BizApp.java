@@ -1,10 +1,13 @@
 package cn.ac.iscas.biz;
 
+import cn.ac.iscas.common.mybatis.config.enable.EnableMapWrapperFactory;
+import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperType;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.util.StopWatch;
 
 /**
@@ -15,6 +18,9 @@ import org.springframework.util.StopWatch;
  */
 @SpringBootApplication(scanBasePackages = {"cn.ac.iscas"})
 @MapperScan("cn.ac.iscas.**.mapper")
+@EnableMapWrapperFactory(type = MapWrapperType.LOWERCASE)
+@EnableCaching
+//@EnableQuartz
 public class BizApp extends SpringBootServletInitializer {
 
     public static void main(String[] args) {

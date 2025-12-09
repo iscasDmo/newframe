@@ -4,7 +4,6 @@ package cn.ac.iscas.common.mybatis.table.controller;
 import cn.ac.iscas.common.mybatis.table.service.TableDefinitionService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.template.exception.BaseException;
-import cn.ac.iscas.common.template.exception.HeaderException;
 import cn.ac.iscas.common.template.exception.ValidDataException;
 import cn.ac.iscas.common.template.view.table.TableHeaderResponse;
 import cn.ac.iscas.common.template.view.table.TableResponse;
@@ -29,6 +28,7 @@ import java.util.Optional;
 @SuppressWarnings({"unused", "rawtypes"})
 @RestController
 @RequestMapping("/table")
+//@ConditionalOnMybatis
 public class TableDefinitionController {
 
     @Autowired

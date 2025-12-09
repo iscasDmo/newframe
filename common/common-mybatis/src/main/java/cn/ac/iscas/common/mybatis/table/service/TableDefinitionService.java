@@ -71,6 +71,7 @@ import java.util.stream.Collectors;
 @SuppressWarnings({"deprecation", "AlibabaLowerCamelCaseVariableNaming", "AliDeprecation", "AlibabaMethodTooLong", "rawtypes", "unchecked", "unused"})
 @Service
 @Slf4j
+//@ConditionalOnMybatis
 public class TableDefinitionService {
 
     @Autowired

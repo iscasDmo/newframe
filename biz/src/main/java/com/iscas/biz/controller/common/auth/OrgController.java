@@ -34,7 +34,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/org")
 @Validated
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class OrgController extends BaseController {
     private final OrgService orgService;
 

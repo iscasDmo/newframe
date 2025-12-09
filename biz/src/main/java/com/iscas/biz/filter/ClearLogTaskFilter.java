@@ -18,7 +18,7 @@ import org.springframework.context.ApplicationContext;
 @SuppressWarnings("unused")
 @StartedFilterComponent(order = 4)
 @Slf4j
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class ClearLogTaskFilter extends AbstractStartedFilter {
 
     @Autowired

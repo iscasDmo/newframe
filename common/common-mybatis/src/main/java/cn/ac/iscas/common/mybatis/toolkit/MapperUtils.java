@@ -66,6 +66,4 @@ public class MapperUtils implements ApplicationContextAware {
         MapperUtils.applicationContext = applicationContext;
     }
 
-
-
 }

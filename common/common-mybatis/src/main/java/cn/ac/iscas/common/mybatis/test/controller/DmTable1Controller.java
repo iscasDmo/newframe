@@ -5,7 +5,9 @@ import cn.ac.iscas.common.mybatis.test.db2.service.DmTable1Service;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -16,6 +18,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/dmTable1")
+//@ConditionalOnMybatis
 public class DmTable1Controller {
     @Autowired
     private DmTable1Service dmTable1Service;

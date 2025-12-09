@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.mybatis.test.controller;
 
+import cn.ac.iscas.common.mybatis.config.enable.ConditionalOnQuartz;
 import cn.ac.iscas.common.mybatis.quartz.service.QuartzJobService;
 import cn.ac.iscas.common.mybatis.test.job.MyQuartzJob;
 import org.quartz.JobDataMap;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/test-quartz")
+@ConditionalOnQuartz
 public class QuartzJobTestController {
     @Autowired
     private QuartzJobService quartzJobService;

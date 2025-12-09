@@ -31,7 +31,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/logInfo")
 @Tag(name = "访问日志-LogInfoController")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class LogInfoController extends BaseController {
 
     private final static String TABLE_IDENTITY = "log_info";

@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
  * @since jdk1.8
  */
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class DictDataServiceImpl extends ServiceImpl<DictDataMapper, DictData> implements DictDataService {
     @Autowired
     private DictDataMapper dictDataMapper;

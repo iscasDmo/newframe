@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
  */
 @SuppressWarnings({"FieldCanBeLocal", "unused", "rawtypes"})
 @Service
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class MenuService extends ServiceImpl<MenuMapper, Menu> {
     private final RoleMapper roleMapper;
     private final MenuMapper menuMapper;

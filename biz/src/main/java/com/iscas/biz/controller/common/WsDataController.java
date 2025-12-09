@@ -33,7 +33,7 @@ import java.security.Principal;
 @Tag(name = "消息管理-WsDataController")
 @RestController
 @RequestMapping("/wsData")
-@ConditionalOnMybatis
+////@ConditionalOnMybatis
 public class WsDataController extends BaseController {
     private final String tableIdentity = "ws_data";
     private final TableDefinitionService tableDefinitionService;

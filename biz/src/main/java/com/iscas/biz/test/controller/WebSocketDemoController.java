@@ -30,7 +30,7 @@ import java.util.UUID;
 @RestController
 @Slf4j
 @EnableScheduling
-@ConditionalOnMybatis
+//@ConditionalOnMybatis
 public class WebSocketDemoController {
     @Autowired
     private SimpMessagingTemplate simpMessagingTemplate;

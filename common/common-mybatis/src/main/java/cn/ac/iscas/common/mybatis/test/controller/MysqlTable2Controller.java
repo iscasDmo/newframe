@@ -20,6 +20,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/mysqlTable2")
+//@ConditionalOnMybatis
 public class MysqlTable2Controller {
     @Autowired
     private MysqlTable2Service mysqlTable2Service;
