@@ -25,7 +25,7 @@ import org.springframework.util.StopWatch;
 //@EnableRateLimiter
 public class BizApp extends SpringBootServletInitializer {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         StopWatch stopWatch = new StopWatch("appStart");
         stopWatch.start();
         SpringApplication springApplication = new SpringApplication(BizApp.class);

@@ -4,9 +4,11 @@ import cn.ac.iscas.common.web.config.StaticInfo;
 import cn.ac.iscas.common.web.filter.RateLimiterFilter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 
 /**
@@ -16,6 +18,8 @@ import org.springframework.core.Ordered;
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 @Slf4j
+@Configuration
+@ConditionalOnProperty(prefix = "rate.limiter", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(RateLimiterProps.class)
 public class RateLimiterConfig {
     @Autowired

@@ -17,7 +17,7 @@ import org.springframework.core.Ordered;
 @SuppressWarnings({"rawtypes", "unused", "unchecked"})
 @Slf4j
 @AutoConfiguration
-@ConditionalOnProperty(value = "requestbody.replaced.enabled", havingValue = "true")
+@ConditionalOnProperty(value = "iscas.requestbody.replaced.enabled", havingValue = "true")
 public class RequestBodyReplacedAutoConfiguration {
 
     @Bean

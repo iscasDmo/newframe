@@ -10,7 +10,7 @@ import java.util.List;
  * @author zhuquanwen
  * @date 2025/12/10 17:27
  */
-@ConfigurationProperties(prefix = "referer")
+@ConfigurationProperties(prefix = "iscas.referer")
 @Data
 public class RefererProps {
     /**

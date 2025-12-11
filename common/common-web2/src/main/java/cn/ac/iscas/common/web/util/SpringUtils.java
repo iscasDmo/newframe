@@ -276,6 +276,10 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
         return ipAddress == null || ipAddress.length() == 0 || UNKNOWN.equalsIgnoreCase(ipAddress);
     }
 
+    public static <T> ObjectProvider<T> getBeanProvider(Class<T> clazz) {
+        return applicationContext.getBeanProvider(clazz);
+    }
+
     @Override
     public void setApplicationContext(@NotNull ApplicationContext applicationContext) throws BeansException {
         SpringUtils.applicationContext = applicationContext;

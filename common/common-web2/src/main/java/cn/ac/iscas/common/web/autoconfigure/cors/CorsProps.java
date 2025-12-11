@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * @author zhuquanwen
  */
-@ConfigurationProperties(prefix = "cors")
+@ConfigurationProperties(prefix = "iscas.cors")
 @Data
 @NoArgsConstructor
 public class CorsProps {

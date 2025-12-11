@@ -8,7 +8,7 @@ import java.lang.annotation.*;
  * @date 2019/5/27 21:13
  */
 @Retention(value = RetentionPolicy.RUNTIME)
-@Target(value = ElementType.METHOD)
+@Target(value = {ElementType.METHOD, ElementType.TYPE})
 @Documented
 public @interface NoRepeatSubmit {
 

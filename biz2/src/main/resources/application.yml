@@ -52,49 +52,59 @@ iscas:
     # 使用quartz的数据源
     datasource-name: ${spring.datasource.dynamic.primary}
 
-#跨域配置
-cors:
-  # 允许的跨域源
-  allowed-origin-patterns: "*"
-  # 允许的请求方法
-  allowed-methods: "POST, GET, PUT, DELETE, OPTIONS"
-  # 允许的请求头（* 表示所有）
-  allowed-headers: "Content-Type, Data-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Accept, DataType, responseType"
-  # 是否允许携带 Cookie（true 时 allowedOriginPatterns 不能为 *，需指定具体源）
-  allowed-credentials: false
-  # 预检请求缓存时间（秒），避免频繁发 OPTIONS 请求
-  max-age: 3600
-  # 允许的响应头
-  allowed-exposed-headers: "content-disposition"
+  #跨域配置
+  cors:
+    # 允许的跨域源
+    allowed-origin-patterns: "*"
+    # 允许的请求方法
+    allowed-methods: "POST, GET, PUT, DELETE, OPTIONS"
+    # 允许的请求头（* 表示所有）
+    allowed-headers: "Content-Type, Data-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Accept, DataType, responseType"
+    # 是否允许携带 Cookie（true 时 allowedOriginPatterns 不能为 *，需指定具体源）
+    allowed-credentials: false
+    # 预检请求缓存时间（秒），避免频繁发 OPTIONS 请求
+    max-age: 3600
+    # 允许的响应头
+    allowed-exposed-headers: "content-disposition"
 
-rate:
-  limiter:
-    #每秒产生令牌数目，不配置默认20个
-    permitsPerSecond: 2000
-    #获取令牌最大等待时间毫秒，不配置默认500ms
-    max-wait: 500ms
-    #配置静态资源路径，防止被过滤器过滤
-    static-url:
-      - /api/**
-      - /loginTest/**
-      - "**.js"
-      - /webjars/**
-      - /swagger-resources/**
-      - /webSocketServer/**
-      - /webSocketTest/**
-      - /online_setting.html
-      - /druid2/**
-      - /swagger-ui/**
+  # 限流配置
+  rate:
+    limiter:
+      enabled: false
+      #每秒产生令牌数目，不配置默认20个
+      permitsPerSecond: 2000
+      #获取令牌最大等待时间毫秒，不配置默认500ms
+      max-wait: 500ms
+      #配置静态资源路径，防止被过滤器过滤
+      static-url:
+        - /api/**
+        - /loginTest/**
+        - "**.js"
+        - /webjars/**
+        - /swagger-resources/**
+        - /webSocketServer/**
+        - /webSocketTest/**
+        - /online_setting.html
+        - /druid2/**
+        - /swagger-ui/**
 
-requestbody:
-  replaced:
-    enabled: false
+  # 替换请求体，做API签名认证的时候可以使用
+  requestbody:
+    replaced:
+      enabled: false
 
-# referer check
-referer:
-  enabled:
-    false
-  allowed:
-    domains:
-      - "127.0.0.1"
-      - localhost
+  # referer check
+  referer:
+    enabled:
+      false
+    allowed:
+      domains:
+        - "127.0.0.1"
+        - localhost
+
+# 防重复提交配置
+  norepeat:
+    submit:
+      enabled: true
+      # 默认JVM，还支持REDIS
+      type: jvm

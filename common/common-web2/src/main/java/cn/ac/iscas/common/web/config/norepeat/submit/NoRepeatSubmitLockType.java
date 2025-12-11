@@ -8,5 +8,5 @@ package cn.ac.iscas.common.web.config.norepeat.submit;
  */
 @SuppressWarnings("AlibabaEnumConstantsMustHaveComment")
 public enum NoRepeatSubmitLockType {
-    NONE,JVM,REDIS
+    JVM,REDIS
 }

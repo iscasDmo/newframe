@@ -13,9 +13,14 @@ import java.util.List;
  *
  * @author zhuquanwen
  */
-@ConfigurationProperties(prefix = "rate.limiter")
+@ConfigurationProperties(prefix = "iscas.rate.limiter")
 @Data
 public class RateLimiterProps {
+
+    /**
+     * 是否启用限流
+     * */
+    private boolean enabled = false;
 
     /**
      * 每秒产生令牌数
