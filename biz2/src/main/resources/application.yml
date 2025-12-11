@@ -108,3 +108,46 @@ iscas:
       enabled: true
       # 默认JVM，还支持REDIS
       type: jvm
+
+  # okhttp配置
+  okhttp:
+    read-timeout: 20000
+    write-timeout: 10000
+    connect-timeout: 10000
+    max-idle-connection: 15
+    keep-alive-duration: 5
+    max-requests: 100
+    max-requests-per-host: 100
+    interceptor-classes: cn.ac.iscas.biz.interceptor.OkHttpInterceptor
+
+  # websocket配置
+  ws:
+    stomp:
+      enabled: false
+      # 默认SIMPLE, 还支持RABBITMQ
+      type: SIMPLE
+      # 是否启用sockjs
+      sockjs-enabled: true
+      endpoints:
+        - /webSocketServer
+        - /webSsh
+      rabbitmq-props:
+        virtual-host: /
+        relay-host: 192.168.100.88
+        user: guest
+        password: guest
+        heartbeatSendInterval: 5000
+        heartbeatReceiveInterval: 5000
+        # stomp协议端口
+        stomp-port: 61613
+        # amqp协议端口
+        amqp-port: 5672
+
+  # api前缀配置
+  api:
+    prefix:
+      v1: /apis/v1
+      v2: /apis/v2
+      v3: /apis/v3
+      v4: /apis/v4
+      v5: /apis/v5

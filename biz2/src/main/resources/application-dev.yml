@@ -166,7 +166,7 @@ spring:
     auto-startup: false
     overwrite-existing-jobs: false
     datasource:
-      name: dataSource
+      name: ${spring.datasource.dynamic.primary}
     jdbc:
       # 如果是空库，第一次执行时配置成always，后续执行时配置成never
       initialize-schema: never

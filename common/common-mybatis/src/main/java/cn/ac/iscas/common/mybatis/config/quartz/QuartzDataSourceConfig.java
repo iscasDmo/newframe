@@ -3,7 +3,6 @@ package cn.ac.iscas.common.mybatis.config.quartz;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import org.quartz.utils.ConnectionProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.quartz.SchedulerFactoryBean;
@@ -19,7 +18,6 @@ import java.sql.SQLException;
  */
 public class QuartzDataSourceConfig {
     @Autowired
-    @Qualifier("dataSource")
     private DataSource dataSource;
 
     @Value("${iscas.quartz.datasource-name}")

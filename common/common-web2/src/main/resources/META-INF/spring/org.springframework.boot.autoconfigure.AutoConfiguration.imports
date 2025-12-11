@@ -10,3 +10,5 @@ cn.ac.iscas.common.web.autoconfigure.okhttp.OkHttpClientAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.requestbody.replaced.RequestBodyReplacedAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.valid.ValidatorAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.health.HealthCheckAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.task.SchedulingAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.task.AsyncAutoConfiguration

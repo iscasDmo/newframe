@@ -21,8 +21,6 @@ import org.springframework.util.StopWatch;
 @EnableMapWrapperFactory(type = MapWrapperType.LOWERCASE)
 @EnableCaching
 //@EnableQuartz
-//@EnableNoRepeatSubmit
-//@EnableRateLimiter
 public class BizApp extends SpringBootServletInitializer {
 
     static void main(String[] args) {

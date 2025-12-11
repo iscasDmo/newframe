@@ -10,7 +10,7 @@ import org.springframework.validation.annotation.Validated;
  *
  * @author zhuquanwen
  */
-@ConfigurationProperties(prefix = "okhttp")
+@ConfigurationProperties(prefix = "iscas.okhttp")
 @Data
 @Validated
 public class OkHttpProps {
