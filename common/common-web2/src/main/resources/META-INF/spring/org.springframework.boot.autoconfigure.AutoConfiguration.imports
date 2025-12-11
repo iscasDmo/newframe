@@ -3,3 +3,10 @@ cn.ac.iscas.common.web.autoconfigure.cache.simple.SimpleCacheAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.common.ErrorPageAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.cors.GlobalCorsAutoConfiguration
 cn.ac.iscas.common.web.autoconfigure.redisson.RedissonAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.https.HttpsAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.i18n.I18nAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.jackson.Jackson2ObjectMapperCustomizerConfig
+cn.ac.iscas.common.web.autoconfigure.okhttp.OkHttpClientAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.requestbody.replaced.RequestBodyReplacedAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.valid.ValidatorAutoConfiguration
+cn.ac.iscas.common.web.autoconfigure.health.HealthCheckAutoConfiguration

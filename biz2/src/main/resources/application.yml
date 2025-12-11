@@ -2,6 +2,13 @@ server:
   port: 7901
   servlet:
     context-path: /demo
+  ssl:
+    http:
+      port: 7000
+    enabled: false
+    key-store: classpath:httpsKey.p12
+    key-alias: tomcathttps
+    key-store-password: 123456
 spring:
   mvc:
     pathmatch:
@@ -9,6 +16,7 @@ spring:
   main:
     allow-circular-references: true
     lazy-initialization: false
+    allow-bean-definition-overriding: true
   profiles:
     active: dev
   aop:
@@ -59,3 +67,34 @@ cors:
   # 允许的响应头
   allowed-exposed-headers: "content-disposition"
 
+rate:
+  limiter:
+    #每秒产生令牌数目，不配置默认20个
+    permitsPerSecond: 2000
+    #获取令牌最大等待时间毫秒，不配置默认500ms
+    max-wait: 500ms
+    #配置静态资源路径，防止被过滤器过滤
+    static-url:
+      - /api/**
+      - /loginTest/**
+      - "**.js"
+      - /webjars/**
+      - /swagger-resources/**
+      - /webSocketServer/**
+      - /webSocketTest/**
+      - /online_setting.html
+      - /druid2/**
+      - /swagger-ui/**
+
+requestbody:
+  replaced:
+    enabled: false
+
+# referer check
+referer:
+  enabled:
+    false
+  allowed:
+    domains:
+      - "127.0.0.1"
+      - localhost

@@ -17,4 +17,5 @@ dependencies {
     }
     api "commons-codec:commons-codec:${commonsCodecVersion}"
     api "org.jodconverter:jodconverter-local:${jodconverterVersion}"
+    api "com.google.guava:guava:${guavaVersion}"
 }

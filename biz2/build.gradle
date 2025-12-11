@@ -8,4 +8,5 @@ dependencies {
     api project(":common:common-tools")
     api project(":common:common-web2")
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
 }
