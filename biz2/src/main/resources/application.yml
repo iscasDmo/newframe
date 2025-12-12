@@ -40,6 +40,10 @@ mybatis-plus:
   mapper-locations:
     - classpath*:cn/ac/iscas/**/*.xml
 
+springdoc:
+  swagger-ui:
+    enabled: true
+
 iscas:
   table:
     # 表定义
@@ -151,3 +155,8 @@ iscas:
       v3: /apis/v3
       v4: /apis/v4
       v5: /apis/v5
+
+  # 是否配置安全过滤器
+  security:
+    filter:
+      enabled: true

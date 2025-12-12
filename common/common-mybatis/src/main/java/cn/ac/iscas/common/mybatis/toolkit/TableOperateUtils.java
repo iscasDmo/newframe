@@ -33,23 +33,9 @@ import java.util.stream.Collectors;
  */
 public class TableOperateUtils {
 
-    private volatile static CustomHttpClient httpClient;
     private TableOperateUtils() {
     }
 
-    /**
-     * 单例模式获取HttpClient
-     * */
-    private static CustomHttpClient getHttpClient() {
-        if (httpClient == null) {
-            synchronized (TableOperateUtils.class) {
-                if (httpClient == null) {
-                    httpClient = new CustomHttpClient(new CustomHttpClient.HttpClientProps());
-                }
-            }
-        }
-        return httpClient;
-    }
 
     /**
      * 获取表头（实体类中必须有对应的表头注解）
@@ -446,7 +432,7 @@ public class TableOperateUtils {
                     url = url.replaceAll("//+", "/");
                     // todo 这里可能还有其他转换，以后处理，暂时未支持selectUrl中有变量的情况，也未支持此URL带认证的情况
                     try {
-                        String options = getHttpClient().doGet(url);
+                        String options = CustomHttpClient.getDefaultClient().doGet(url);
                         List<ComboboxData> comboboxDatas = null;
                         if (StringUtils.isNotBlank(options)) {
                             comboboxDatas = JSON.parseArray(options, ComboboxData.class);

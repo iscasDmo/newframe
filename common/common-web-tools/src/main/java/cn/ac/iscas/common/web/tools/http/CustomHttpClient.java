@@ -43,6 +43,23 @@ public class CustomHttpClient {
     private HttpClientProps httpClientProps;
     private static final int TWO = 2;
 
+    private volatile static CustomHttpClient httpClient;
+
+    /**
+     * 单例模式获取HttpClient
+     * */
+    public static CustomHttpClient getDefaultClient() {
+        if (httpClient == null) {
+            synchronized (CustomHttpClient.class) {
+                if (httpClient == null) {
+                    httpClient = new CustomHttpClient(new CustomHttpClient.HttpClientProps());
+                }
+            }
+        }
+        return httpClient;
+    }
+
+
     public CustomHttpClient(HttpClientProps httpClientProps) {
         if (client == null) {
             synchronized (CustomHttpClient.class) {

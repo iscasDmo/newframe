@@ -26,6 +26,7 @@ dependencies {
     api "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springDocStarterVersion}"
     api "org.jsoup:jsoup:${jsoupVersion}"
     api group: "com.alibaba", name: "transmittable-thread-local", version: "${transmittableThreadLocalVersion}"
+    api "com.github.abel533:ECharts:${echartsVersion}"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 }
