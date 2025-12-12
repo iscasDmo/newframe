@@ -1,6 +1,7 @@
 package cn.ac.iscas.biz;
 
 import cn.ac.iscas.common.mybatis.config.enable.EnableMapWrapperFactory;
+import cn.ac.iscas.common.mybatis.config.enable.EnableQuartz;
 import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperType;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;

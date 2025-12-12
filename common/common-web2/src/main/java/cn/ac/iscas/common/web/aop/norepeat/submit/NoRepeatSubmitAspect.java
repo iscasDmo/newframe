@@ -39,8 +39,6 @@ public class NoRepeatSubmitAspect {
     @Autowired
     private NoRepeatSubmitProps noRepeatSubmitProps;
 
-
-
     @Pointcut(value = "@annotation(cn.ac.iscas.common.web.aop.norepeat.submit.NoRepeatSubmit) || " +
             "@within(cn.ac.iscas.common.web.aop.norepeat.submit.NoRepeatSubmit)")
     public void pointcut() {
@@ -57,14 +55,20 @@ public class NoRepeatSubmitAspect {
 //            token = request.getSession().getId();
 //        }
         HttpServletRequest request = SpringUtils.getRequest();
+        // 绑定一个此次Http请求,多次嵌套调用的次数
+        Integer callMethodCount = (Integer) request.getAttribute("callMethodCount");
+        callMethodCount = Objects.isNull(callMethodCount) ? 0 : callMethodCount;
+        request.setAttribute("callMethodCount", ++callMethodCount);
+
         HttpSession session = request.getSession();
         if (session == null) {
             return joinPoint.proceed();
         }
+        // todo TOKEN
         String token = session.getId();
-        String key = "norepeat_submit_" + token + "->" + request.getRequestURI() + "_" + request.getMethod();
-
-        if (JVM.equals(noRepeatSubmitProps.getType()))  {
+        String key = "norepeat_submit_" + token + "->" + request.getRequestURI() + "__" + request.getMethod() + "___" + callMethodCount;
+        log.debug("----生成复重复提交key为:{}", key);
+        if (JVM.equals(noRepeatSubmitProps.getType())) {
             try {
                 String cacheValue = UUID.randomUUID().toString();
                 String flag = NoRepeatSubmits.REQUESTS.computeIfAbsent(key, k -> cacheValue);
@@ -75,7 +79,7 @@ public class NoRepeatSubmitAspect {
             } finally {
                 NoRepeatSubmits.REQUESTS.remove(key);
             }
-        } else if (REDIS.equals(noRepeatSubmitProps.getType()))  {
+        } else if (REDIS.equals(noRepeatSubmitProps.getType())) {
             RedissonService redissonService = SpringUtils.getBeanProvider(RedissonService.class).getIfAvailable();
             if (Objects.isNull(redissonService)) {
                 throw Exceptions.repeatSubmitException("无法执行防重复提交校验，Redisson未配置或Redis未启用");

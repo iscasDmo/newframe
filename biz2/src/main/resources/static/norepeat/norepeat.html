@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1 minimum-scale=1 maximum-scale=1 user-scalable=no" />
+    <link rel="stylesheet" href="css/style.css" type="text/css" />
+    <title>测试防重复提交</title>
+</head>
+
+<body>
+    <button id ="testBtn" onclick="test();">测&nbsp;&nbsp;&nbsp;&nbsp;试</button>
+</body>
+
+</html>
+<script>
+    function test(){
+        toTest();
+    }
+
+    function toTest() {
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.open('get', 'http://localhost:7901/demo/apis/v1/test/no-repeat-submit/test');
+        xhr.setRequestHeader("Content-type", "application/json;charset=utf-8");
+        //发送请求
+        xhr.send();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    console.log(xhr.responseText);
+                } else {
+                    console.log(xhr.responseText);
+                }
+            }
+        };
+    }
+
+</script>
+
