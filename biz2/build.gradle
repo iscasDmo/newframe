@@ -6,8 +6,7 @@ plugins {
 dependencies {
     api project(":common:common-mybatis")
     api project(":common:common-tools")
-    api project(":common:common-web2")
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    api project(":common:common-web")
     api fileTree(dir: 'libs', include: '*.jar')
-
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }

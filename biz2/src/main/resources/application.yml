@@ -69,7 +69,7 @@ iscas:
     # 预检请求缓存时间（秒），避免频繁发 OPTIONS 请求
     max-age: 3600
     # 允许的响应头
-    allowed-exposed-headers: "content-disposition"
+    allowed-exposed-headers: "content-disposition, x-traceId-header"
 
   # 限流配置
   rate:
@@ -122,7 +122,7 @@ iscas:
     keep-alive-duration: 5
     max-requests: 100
     max-requests-per-host: 100
-    interceptor-classes: cn.ac.iscas.biz.interceptor.OkHttpInterceptor
+    interceptor-classes: cn.ac.iscas.biz.common.interceptor.OkHttpInterceptor
 
   # websocket配置
   ws:
