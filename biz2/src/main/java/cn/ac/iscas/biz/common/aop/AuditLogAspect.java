@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -64,7 +65,8 @@ public class AuditLogAspect {
     // 填充请求基础信息
     private void fillRequestInfo(AuditLog auditLog, HttpServletRequest request, AuditLogRecord auditLogRecord, ProceedingJoinPoint joinPoint) {
         // 链路ID（可替换为SkyWalking/TraceId）
-        auditLog.setTraceId((String) request.getAttribute(Constants.TRACE_ID_HEADER));
+//        auditLog.setTraceId((String) request.getAttribute(Constants.TRACE_ID_HEADER));
+        auditLog.setTraceId(MDC.get(Constants.TRACE_ID));
         // 模块
         auditLog.setModule(auditLogRecord.module());
         // 描述

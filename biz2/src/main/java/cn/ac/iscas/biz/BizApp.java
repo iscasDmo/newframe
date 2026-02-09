@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.util.StopWatch;
 
 /**
@@ -20,6 +21,7 @@ import org.springframework.util.StopWatch;
 @MapperScan("cn.ac.iscas.**.mapper")
 @EnableMapWrapperFactory(type = MapWrapperType.LOWERCASE)
 @EnableCaching
+@EnableScheduling
 //@EnableQuartz
 public class BizApp extends SpringBootServletInitializer {
 

@@ -2,6 +2,8 @@ package cn.ac.iscas.biz.common.mapper;
 
 import cn.ac.iscas.biz.common.model.AuditLog;
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 
 /**
  *
@@ -10,4 +12,7 @@ import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
  */
 
 public interface AuditLogMapper extends DynamicMapper<AuditLog> {
+
+    @Update("CREATE TABLE ${tableName}_${yyyyMM} LIKE ${tableName}")
+    int createAuditLogTable(@Param("tableName") String tableName, @Param("yyyyMM") String yyyyMM);
 }

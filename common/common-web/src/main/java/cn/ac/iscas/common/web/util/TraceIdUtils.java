@@ -14,7 +14,7 @@ public class TraceIdUtils {
     private TraceIdUtils() {}
 
     // ThreadLocal存储当前线程的traceId
-    public static final ThreadLocal<String> TRACE_ID_THREAD_LOCAL = new ThreadLocal<>();
+//    public static final ThreadLocal<String> TRACE_ID_THREAD_LOCAL = new ThreadLocal<>();
 
 
     /**
@@ -22,7 +22,7 @@ public class TraceIdUtils {
      */
     public static String generateAndBindTraceId() {
         String traceId = IdUtil.fastUUID();
-        TRACE_ID_THREAD_LOCAL.set(traceId);
+//        TRACE_ID_THREAD_LOCAL.set(traceId);
         MDC.put(Constants.TRACE_ID, traceId);
         return traceId;
     }
@@ -32,14 +32,15 @@ public class TraceIdUtils {
      * 从当前线程获取traceId
      */
     public static String getTraceId() {
-        String traceId = TRACE_ID_THREAD_LOCAL.get();
+//        String traceId = TRACE_ID_THREAD_LOCAL.get();
+        String traceId = MDC.get(Constants.TRACE_ID);
         return traceId == null ? "UNKNOWN" : traceId;
     }
     /**
      * 清除当前线程的traceId（防止内存泄漏）
      */
     public static void removeTraceId() {
-        TRACE_ID_THREAD_LOCAL.remove();
+//        TRACE_ID_THREAD_LOCAL.remove();
         MDC.remove(Constants.TRACE_ID);
     }
 

@@ -30,7 +30,7 @@ public class TraceIdFilter extends OncePerRequestFilter {
             traceId = TraceIdUtils.generateAndBindTraceId();
         } else {
             // 绑定上游传递的traceId
-            TraceIdUtils.TRACE_ID_THREAD_LOCAL.set(traceId);
+//            TraceIdUtils.TRACE_ID_THREAD_LOCAL.set(traceId);
             MDC.put(Constants.TRACE_ID, traceId);
         }
         // 将traceId写入响应头，便于前端/下游获取

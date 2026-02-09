@@ -13,7 +13,7 @@ pluginManagement {
     }
     // 统一声明插件版本（所有模块共用）
     plugins {
-        id 'java' version JavaVersion.VERSION_21.toString() apply false // apply false 表示不自动应用，仅声明版本
+        id 'java' version JavaVersion.VERSION_25.toString() apply false // apply false 表示不自动应用，仅声明版本
         id 'org.springframework.boot' version "${springBootVersion}" apply false
         id 'io.spring.dependency-management' version "${springDependencyManagementVersion}" apply false
 //        id 'org.graalvm.buildtools.native' version "${graalvmBuildtoolsNativeVersion}" apply false
