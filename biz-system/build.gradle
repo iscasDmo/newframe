@@ -7,6 +7,7 @@ dependencies {
     api project(":common:common-mybatis")
     api project(":common:common-tools")
     api project(":common:common-web")
+    api project(":common:common-security-tools")
     api fileTree(dir: 'libs', include: '*.jar')
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }

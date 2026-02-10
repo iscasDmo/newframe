@@ -24,7 +24,7 @@ public class CryptoUtilsTest {
     @Test
     public void testEncryptAndDecrypt() throws Exception {
         // 测试
-        String password = "root";
+        String password = "123456";
         String encryptedPassword = CryptoUtils.encrypt(CryptoKeys.PUBLIC_KEY, password);
         System.out.println(encryptedPassword);
         String decryptedPassword = CryptoUtils.decrypt(CryptoKeys.PRIVATE_KEY, encryptedPassword);

@@ -35,7 +35,7 @@ mybatis-plus:
       id-type: auto
       logic-delete-value: 1
       logic-not-delete-value: 0
-      logic-delete-field: logic
+      logic-delete-field: deleted
     banner: true
   mapper-locations:
     - classpath*:cn/ac/iscas/**/*.xml
