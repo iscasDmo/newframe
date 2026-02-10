@@ -209,3 +209,5 @@ sa-token:
     # 全局登录排除需要登录的接口
     exclude-path-patterns:
       - /apis/v1/test-permission/login
+  # 是否放开认证和鉴权(模拟一直使用admin操作接口)
+  simulate-admin: false
