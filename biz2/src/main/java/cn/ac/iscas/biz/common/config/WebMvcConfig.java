@@ -1,9 +1,11 @@
 package cn.ac.iscas.biz.common.config;
 
 import cn.ac.iscas.common.web.config.apiprefix.*;
+import cn.ac.iscas.common.web.config.satoken.SaTokenGlobalLoginProps;
 import cn.ac.iscas.common.web.interceptor.AccessLogInterceptor;
+import cn.dev33.satoken.interceptor.SaInterceptor;
+import cn.dev33.satoken.stp.StpUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.servlet.config.annotation.*;
@@ -21,6 +23,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Autowired
     private ApiPrefix apiPrefix;
+
+    @Autowired
+    private SaTokenGlobalLoginProps saTokenGlobalLoginProps;
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -42,6 +47,16 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/404");
 //                .excludePathPatterns("/login","/userLogin")
 //                .excludePathPatterns("/image/**");
+
+        if (saTokenGlobalLoginProps.isEnabled()) {
+            // 注册 Sa-Token 拦截器，校验规则为 StpUtil.checkLogin() 登录校验。
+            registry.addInterceptor(new SaInterceptor(handle -> StpUtil.checkLogin()))
+                    .addPathPatterns("/**")
+                    .excludePathPatterns(saTokenGlobalLoginProps.getExcludePathPatterns());
+        }
+        // 注册 Sa-Token 拦截器，打开注解式鉴权功能
+        registry.addInterceptor(new SaInterceptor()).addPathPatterns("/**");
+
     }
 
 

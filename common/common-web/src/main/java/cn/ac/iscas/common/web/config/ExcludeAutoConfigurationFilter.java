@@ -26,6 +26,11 @@ public class ExcludeAutoConfigurationFilter implements AutoConfigurationImportFi
                 if ("simple".equals(cacheType)) {
                     matches[i] = false;
                 }
+            } else if ("cn.dev33.satoken.dao.SaTokenDaoForRedisTemplate".equals(autoConfigurationClasses[i])) {
+                String cacheType = environment.getProperty("spring.cache.type");
+                if ("simple".equals(cacheType)) {
+                    matches[i] = false;
+                }
             }
         }
         return matches;

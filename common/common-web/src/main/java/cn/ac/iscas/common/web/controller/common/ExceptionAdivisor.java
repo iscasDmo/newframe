@@ -9,6 +9,9 @@ import cn.ac.iscas.common.web.config.Constants;
 import cn.ac.iscas.common.web.config.StaticInfo;
 import cn.ac.iscas.common.web.util.AccessLogUtils;
 import cn.ac.iscas.common.web.util.SpringUtils;
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
+import cn.dev33.satoken.exception.NotRoleException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -81,6 +84,30 @@ public class ExceptionAdivisor implements Constants {
     public ResponseEntity to400(ValidDataException e) {
         AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.BAD_REQUEST.value());
         return res(HttpStatus.BAD_REQUEST.value(), e.getMessage(), e);
+    }
+
+    // 处理未登录异常
+    @ExceptionHandler(NotLoginException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ResponseEntity handleNotLoginException(NotLoginException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.UNAUTHORIZED.value());
+        return res(HttpStatus.UNAUTHORIZED.value(), "错误：" + e.getMessage(), e);
+    }
+
+    // 处理无权限异常
+    @ExceptionHandler(NotPermissionException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ResponseEntity handleNotPermissionException(NotPermissionException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.FORBIDDEN.value());
+        return res(HttpStatus.FORBIDDEN.value(), "错误：你没有 " + e.getPermission() + " 权限", e);
+    }
+
+    // 处理无角色异常
+    @ExceptionHandler(NotRoleException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ResponseEntity handleNotRoleException(NotRoleException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.FORBIDDEN.value());
+        return res(HttpStatus.FORBIDDEN.value(), "错误：你没有 " + e.getRole() + " 角色", e);
     }
 
     @ExceptionHandler(value = LoginException.class)

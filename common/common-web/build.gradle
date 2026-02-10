@@ -27,6 +27,9 @@ dependencies {
     api "org.jsoup:jsoup:${jsoupVersion}"
     api group: "com.alibaba", name: "transmittable-thread-local", version: "${transmittableThreadLocalVersion}"
     api "com.github.abel533:ECharts:${echartsVersion}"
+    api("cn.dev33:sa-token-spring-boot3-starter:${saStarterVersion}")
+    api("cn.dev33:sa-token-redis-template:${saStarterVersion}")
+    api("cn.dev33:sa-token-jwt:${saStarterVersion}")
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 }

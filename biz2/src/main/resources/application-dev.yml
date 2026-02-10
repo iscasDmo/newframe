@@ -189,3 +189,23 @@ spring:
             threadCount: 10
             threadPriority: 5
 
+#sa-token配置
+sa-token:
+  token-name: Authorization
+  token-style: uuid
+  timeout: 2592000
+  # 是否允许多账号同时登录
+  is-concurrent: true
+  is-log: true
+  # 多人登录同一账号，是否使用通一个token
+  is-share: false
+  # 是否开启jwt风格token
+  is-jwt: false
+  # jwt 秘钥,默认加密方式为HS256，如果要修改的话，需要重写SaJwtTemplate中方法
+  jwt-secret-key: iscas
+  global-login:
+    # 是否全局开启所有接口都需登录
+    enabled: false
+    # 全局登录排除需要登录的接口
+    exclude-path-patterns:
+      - /apis/v1/test-permission/login

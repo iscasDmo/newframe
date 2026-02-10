@@ -13,6 +13,6 @@ import org.apache.ibatis.annotations.Update;
 
 public interface AuditLogMapper extends DynamicMapper<AuditLog> {
 
-    @Update("CREATE TABLE ${tableName}_${yyyyMM} LIKE ${tableName}")
+    @Update("CREATE TABLE IF NOT EXISTS ${tableName}_${yyyyMM} LIKE ${tableName}")
     int createAuditLogTable(@Param("tableName") String tableName, @Param("yyyyMM") String yyyyMM);
 }
