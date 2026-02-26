@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -57,7 +58,7 @@ public class StpPermissionService implements StpInterface {
         // 将菜单中的权限标识取出来
         return menus.stream().map(SysMenu::getPerms)
                 .filter(StringUtils::isNotBlank)
-                .distinct().toList();
+                .distinct().collect(Collectors.toList());
     }
 
     @Override
@@ -85,7 +86,7 @@ public class StpPermissionService implements StpInterface {
 
     private List<String> getRoleNames(List<Integer> roleIds) {
         return sysRoleMapper.selectList(Wrappers.lambdaQuery(SysRole.class).in(SysRole::getId, roleIds))
-                .stream().map(SysRole::getRoleCode).toList();
+                .stream().map(SysRole::getRoleCode).collect(Collectors.toList());
     }
 
 }
