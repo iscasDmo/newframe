@@ -15,6 +15,7 @@ import cn.ac.iscas.common.template.exception.BaseException;
 import cn.ac.iscas.common.template.exception.Exceptions;
 import cn.ac.iscas.common.template.exception.ValidDataException;
 import cn.ac.iscas.common.template.view.table.*;
+import cn.ac.iscas.common.web.service.common.CacheService;
 import cn.hutool.core.convert.Convert;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -23,6 +24,8 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +46,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements SysUserService {
     private final TableDefinitionService tableDefinitionService;
+    private final CacheService cacheService;
 
     @Autowired
     private SysRoleMapper sysRoleMapper;
@@ -109,6 +113,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    @Caching(evict = {
+            @CacheEvict(value = UserPermissions.CACHE_PREFIX_PERMISSIONS, key = "#user.username"),
+            @CacheEvict(value = UserPermissions.CACHE_PREFIX_ROLE, key = "#user.username")
+    })
     public void editUser(SysUser user) throws BaseException {
         SysUser userInDb = getById(user.getId());
         tableDefinitionService.editData(SysUser.class, user);
@@ -141,6 +149,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 //            userRoleMapper.deletePhysicallyByUserId((Integer) id);
 //        }
         tableDefinitionService.batchDeleteData(SysUser.class, ids);
+
+        // 清除用户权限缓存
+        List<SysUser> sysUsers = listByIds(ids);
+        sysUsers.forEach(user -> cacheService.evict(UserPermissions.CACHE_PREFIX_PERMISSIONS, user.getUsername()));
+        sysUsers.forEach(user -> cacheService.evict(UserPermissions.CACHE_PREFIX_ROLE, user.getUsername()));
     }
 
     @Override

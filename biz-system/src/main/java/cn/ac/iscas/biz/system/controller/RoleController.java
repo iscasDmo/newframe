@@ -60,12 +60,6 @@ public class RoleController {
     @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "角色数据",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = SysRole.class)))
     @PostMapping("/data")
-//    @Caching(evict = {
-//            @CacheEvict(value = "permission", key = "'url_map'"),
-//            @CacheEvict(value = "permission", key = "'menus'"),
-//            @CacheEvict(value = "permission", key = "'role_map'"),
-//            @CacheEvict(value = "permission", key = "'username:*'")
-//    })
     public ResponseEntity<Void> saveData(@RequestBody SysRole sysRole) throws BaseException {
         roleService.saveRole(sysRole);
         return ResponseEntity.ok();
@@ -75,12 +69,6 @@ public class RoleController {
     @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, description = "角色数据",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = SysRole.class)))
     @PutMapping("/data")
-//    @Caching(evict = {
-//            @CacheEvict(value = "permission", key = "'url_map'"),
-//            @CacheEvict(value = "permission", key = "'menus'"),
-//            @CacheEvict(value = "permission", key = "'role_map'"),
-//            @CacheEvict(value = "permission", key = "'username:*'")
-//    })
     public ResponseEntity<Void> editData(@RequestBody SysRole sysRole) throws BaseException {
         roleService.editData(sysRole);
         return ResponseEntity.ok();
@@ -91,12 +79,6 @@ public class RoleController {
             @ExampleObject(value = "[123, 124]")
     }))
     @PostMapping("/del")
-//    @Caching(evict = {
-//            @CacheEvict(value = "permission", key = "'url_map'"),
-//            @CacheEvict(value = "permission", key = "'menus'"),
-//            @CacheEvict(value = "permission", key = "'role_map'"),
-//            @CacheEvict(value = "permission", key = "'username:*'")
-//    })
     public ResponseEntity<Void> deleteData(@RequestBody List<Serializable> ids) throws ValidDataException {
         roleService.batchDeleteData(ids);
         return ResponseEntity.ok();

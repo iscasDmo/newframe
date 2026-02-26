@@ -13,7 +13,7 @@ import cn.ac.iscas.common.template.view.table.TableHeaderResponse;
 import cn.ac.iscas.common.template.view.table.TableResponse;
 import cn.ac.iscas.common.template.view.table.TableSearchRequest;
 import cn.ac.iscas.common.template.view.tree.TreeResponseData;
-import cn.hutool.core.util.ObjectUtil;
+import cn.ac.iscas.common.web.service.common.CacheService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -39,6 +39,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements SysRoleService {
     private final TableDefinitionService tableDefinitionService;
+    private final CacheService cacheService;
 
     @Autowired
     private SysRoleMenuMapper roleMenuMapper;
@@ -58,7 +59,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 
     @Override
     public TableResponse<SysRole> search(TableSearchRequest request, Boolean withDeleted) throws ValidDataException {
-        String dynamicSql = "role_code != '"+ UserPermissions.ROLE_CODE_SUPER_ADMIN +"'";
+        String dynamicSql = "role_code != '" + UserPermissions.ROLE_CODE_SUPER_ADMIN + "'";
         if (withDeleted != null && withDeleted) {
             return tableDefinitionService.searchDataToRes("sys_role", request, null, dynamicSql);
         } else {
@@ -86,6 +87,12 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if (sysRole != null && ids.contains(sysRole.getId())) {
             throw Exceptions.validDataException("超级管理员角色不允许删除");
         }
+        // 找到角色关联的用户，将它的权限缓存清空
+        List<Integer> userIds = userRoleMapper.selectList(Wrappers.lambdaQuery(SysUserRole.class)
+                        .in(SysUserRole::getRoleId, ids))
+                .stream().map(SysUserRole::getUserId).distinct().toList();
+        List<SysUser> sysUsers = userMapper.selectByIds(userIds);
+
         // 删除角色菜单关联关系
         roleMenuMapper.delete(Wrappers.lambdaQuery(SysRoleMenu.class).in(SysRoleMenu::getRoleId, ids));
 //        roleMenuMapper.deletePhysicallyByRoleIds(ids);
@@ -94,6 +101,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 //        userRoleMapper.deletePhysicallyByRoleIds(ids);
         // 删除角色
         tableDefinitionService.batchDeleteData(SysRole.class, ids);
+
+        sysUsers.forEach(sysUser -> cacheService.evict(UserPermissions.CACHE_PREFIX_PERMISSIONS, sysUser.getUsername()));
+        sysUsers.forEach(sysUser -> cacheService.evict(UserPermissions.CACHE_PREFIX_ROLE, sysUser.getUsername()));
     }
 
     @Override
@@ -172,6 +182,16 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         insertMenuIds.removeAll(oldMenuIds);
         List<SysRoleMenu> inertRoleMenus = insertMenuIds.stream().map(menuId -> new SysRoleMenu().setRoleId(roleId).setMenuId(menuId)).toList();
         roleMenuMapper.insert(inertRoleMenus);
+
+        // 找到角色关联的用户，将它的权限缓存清空
+        List<Integer> userIds = userRoleMapper.selectList(Wrappers.lambdaQuery(SysUserRole.class)
+                        .eq(SysUserRole::getRoleId, roleId))
+                .stream().map(SysUserRole::getUserId).distinct().toList();
+        List<SysUser> sysUsers = userMapper.selectByIds(userIds);
+        sysUsers.forEach(sysUser -> cacheService.evict(UserPermissions.CACHE_PREFIX_PERMISSIONS, sysUser.getUsername()));
+        sysUsers.forEach(sysUser -> cacheService.evict(UserPermissions.CACHE_PREFIX_ROLE, sysUser.getUsername()));
+
+
 
     }
 

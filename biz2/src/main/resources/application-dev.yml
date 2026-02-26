@@ -33,15 +33,15 @@ spring:
     # 支持两种方式 simple或redis
     type: redis
     specs:
-      auth:
-        expire-time: 100m
-        max-size: 10000
+      role:
+        expire-time: 30m
+        max-size: 1000000
       test:
         expire-time: 5s
         max-size: 10
       permission:
-        expire-time: 100m
-        max-size: 10000
+        expire-time: 30m
+        max-size: 1000000
       param:
         expire-time: 600s
         max-size: 10000

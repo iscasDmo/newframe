@@ -38,4 +38,13 @@ public class UserPermissions {
      * */
     public static final String USER_NORMAL_PWD_ADMIN = "ENC(guq3+hCPtjCZINxphyyEgjLOMbGTQyo5GeX7l+gp0BZ7wNcTnSSWKKefs37AgcwHxd6zmrib9iIlCzK/xTGjWA==)";
 
+    /**
+     * 权限缓存前缀
+     * */
+    public static final String CACHE_PREFIX_PERMISSIONS = "permission";
+
+    /**
+     * 角色缓存前缀
+     * */
+    public static final String CACHE_PREFIX_ROLE = "role";
 }

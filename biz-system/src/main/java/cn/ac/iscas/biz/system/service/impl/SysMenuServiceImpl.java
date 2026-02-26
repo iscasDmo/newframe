@@ -1,5 +1,6 @@
 package cn.ac.iscas.biz.system.service.impl;
 
+import cn.ac.iscas.biz.system.consts.UserPermissions;
 import cn.ac.iscas.biz.system.mapper.SysRoleMapper;
 import cn.ac.iscas.biz.system.mapper.SysRoleMenuMapper;
 import cn.ac.iscas.biz.system.model.SysMenu;
@@ -12,6 +13,7 @@ import cn.ac.iscas.common.mybatis.table.service.TableDefinitionService;
 import cn.ac.iscas.common.template.exception.BaseException;
 import cn.ac.iscas.common.template.view.table.TableHeaderResponse;
 import cn.ac.iscas.common.template.view.tree.TreeResponseData;
+import cn.ac.iscas.common.web.service.common.CacheService;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +40,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> implements SysMenuService {
     private final TableDefinitionService tableDefinitionService;
+    private final CacheService cacheService;
 
     @Autowired
     private SysRoleMenuMapper roleMenuMapper;
@@ -70,6 +73,8 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public void addMenu(SysMenu menu) throws BaseException {
         tableDefinitionService.saveData(SysMenu.class, menu);
+        // 删除超级管理员的缓存
+        cacheService.evict(UserPermissions.CACHE_PREFIX_PERMISSIONS, UserPermissions.USER_NAME_ADMIN);
     }
 
     @Override
