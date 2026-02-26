@@ -2,11 +2,13 @@ package cn.ac.iscas.biz.system.model;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -24,6 +26,7 @@ import java.time.LocalDateTime;
 @ToString
 @TableName("sys_role_menu")
 @Schema(name = "SysRoleMenu", description = "角色菜单关联表")
+@Accessors(chain = true)
 public class SysRoleMenu implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -51,6 +54,7 @@ public class SysRoleMenu implements Serializable {
      * 逻辑删除 0-未删 1-已删
      */
     @Schema(description = "逻辑删除 0-未删 1-已删")
+    @TableLogic
     private Byte deleted;
 
     /**

@@ -8,7 +8,7 @@ package cn.ac.iscas.common.mybatis.table.service.creator;
  * @date 2021/12/2 13:52
  *
  */
-public interface ITableDefinitionSqlCreatorService {
+public interface TableDefinitionSqlCreatorService {
 
 
     /**

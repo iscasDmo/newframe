@@ -1,7 +1,6 @@
 package cn.ac.iscas.biz.business.service;
 
 import cn.dev33.satoken.stp.StpInterface;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

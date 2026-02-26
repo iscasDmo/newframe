@@ -21,6 +21,7 @@ import cn.ac.iscas.common.template.helper.HeaderHelper;
 import cn.ac.iscas.common.template.helper.ReflectHelper;
 import cn.ac.iscas.common.template.view.table.*;
 import cn.ac.iscas.common.template.view.validator.Rule;
+import cn.ac.iscas.common.tools.core.collection.MapRaiseUtils;
 import cn.ac.iscas.common.tools.core.reflect.ReflectUtils;
 import cn.ac.iscas.common.tools.core.string.StringRaiseUtils;
 import cn.ac.iscas.common.web.tools.http.CustomHttpClient;
@@ -45,6 +46,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,6 +62,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.*;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -90,7 +93,8 @@ public class TableDefinitionService {
 
     /**
      * 单例模式获取HttpClient
-     * */
+     *
+     */
     private static CustomHttpClient getHttpClient() {
         if (httpClient == null) {
             synchronized (TableOperateUtils.class) {
@@ -131,10 +135,11 @@ public class TableDefinitionService {
 
     /**
      * 获取表头
-     * @date 2025/12/4
-     * @param clazz 实体类class
+     *
+     * @param clazz                实体类class
      * @param autoConvertSelectUrl 是否从url中获取下拉列表选项
      * @return cn.ac.iscas.common.template.view.table.TableHeaderResponse
+     * @date 2025/12/4
      */
     @Transactional(rollbackFor = Exception.class)
     public TableHeaderResponse getTableHeader(Class clazz, boolean autoConvertSelectUrl) throws BaseException {
@@ -233,8 +238,8 @@ public class TableDefinitionService {
     /**
      * 获取表格的表头定义
      *
-     * @param tableIdentity tableIdentity
-     * @param autoConvertSelectUrl    是否将selectUrl读取到表头中
+     * @param tableIdentity        tableIdentity
+     * @param autoConvertSelectUrl 是否将selectUrl读取到表头中
      * @return TableHeaderResponse
      */
     @SuppressWarnings("UnusedAssignment")
@@ -280,64 +285,88 @@ public class TableDefinitionService {
 
     /**
      * 通过实体类查询表格数据
-     * @date 2025/12/5
-     * @param clazz 实体类Class
-     * @param request 请求
+     *
+     * @param clazz        实体类Class
+     * @param request      请求
      * @param dynamicParam 额外的动态参数
-     * @param dynamicSql 额外的动态SQL
+     * @param dynamicSql   额外的动态SQL
      * @return cn.ac.iscas.common.template.view.table.TableResponse<T>
+     * @date 2025/12/5
      */
-    public <T> TableResponse<T> getData(Class<T> clazz, TableSearchRequest request, Map<String, Object> dynamicParam,
-                                        String dynamicSql) throws ValidDataException {
-        TableResponse tableResponse = new TableResponse();
-        long start = System.currentTimeMillis();
+    public <T> TableResponseData<T> searchData(Class<T> clazz, TableSearchRequest request, Map<String, Object> dynamicParam,
+                                               String dynamicSql) throws ValidDataException {
         BaseMapper<T> mapper = MapperUtils.getMapper(clazz);
         TableInfo tableInfo = TableInfoHelper.getTableInfo(clazz);
         List<TableFieldInfo> fieldList = tableInfo.getFieldList();
         String tableName = tableInfo.getTableName();
+
+        //查询表格定义
+        TableDefinition tableDefinition = getTableDefinition(tableName);
+        trimStrOfObj(tableDefinition);
+        List<ColumnDefinition> columnDefinitions = getColumnDefinitions(tableName);
+        //noinspection ConstantConditions
+        addDynamicParamToRequest(request, dynamicParam);
+
+        // 通过request构建查询条件
+        LambdaQueryWrapper<T> queryWrapper = checkAndBuildQueryWrapper(request, clazz, columnDefinitions);
+        // 构建动态查询条件
+        if (StringUtils.isNoneBlank(dynamicSql)) {
+            queryWrapper.apply(dynamicSql);
+        }
+
+        // 构建分页、排序条件，并执行查询
+        Integer pageNumber = request.getPageNumber();
+        Integer pageSize = request.getPageSize();
+        String sortField = request.getSortField();
+        TableSortType sortOrder = request.getSortOrder();
+        Page<T> page = Page.of(pageNumber, pageSize);
+        if (sortField != null) {
+            OrderItem orderItem = sortOrder == null || TableSortType.asc == sortOrder ? OrderItem.asc(sortField) : OrderItem.desc(sortField);
+            page.setOrders(List.of(orderItem));
+        }
+        page = mapper.selectPage(page, queryWrapper);
+        TableResponseData<T> tableResponseData = new TableResponseData<>();
+        tableResponseData.setRows(page.getTotal());
+        tableResponseData.setData(page.getRecords());
+        return tableResponseData;
+
+    }
+
+    /**
+     * 通过实体类查询表格数据
+     *
+     * @param clazz        实体类Class
+     * @param request      请求
+     * @param dynamicParam 额外的动态参数
+     * @param dynamicSql   额外的动态SQL
+     * @return cn.ac.iscas.common.template.view.table.TableResponse<T>
+     * @date 2025/12/5
+     */
+    public <T> TableResponse<T> searchDataToRes(Class<T> clazz, TableSearchRequest request, Map<String, Object> dynamicParam,
+                                                String dynamicSql) throws ValidDataException {
+        TableResponse tableResponse = new TableResponse();
+        long start = System.currentTimeMillis();
         try {
-            //查询表格定义
-            TableDefinition tableDefinition = getTableDefinition(tableName);
-            trimStrOfObj(tableDefinition);
-            List<ColumnDefinition> columnDefinitions = getColumnDefinitions(tableName);
-            //noinspection ConstantConditions
-            addDynamicParamToRequest(request, dynamicParam);
-
-            // 通过request构建查询条件
-            LambdaQueryWrapper<T> queryWrapper = checkAndBuildQueryWrapper(request, clazz, columnDefinitions);
-            // 构建动态查询条件
-            if (StringUtils.isNoneBlank(dynamicSql)) {
-                queryWrapper.apply(dynamicSql);
-            }
-
-            // 构建分页、排序条件，并执行查询
-            Integer pageNumber = request.getPageNumber();
-            Integer pageSize = request.getPageSize();
-            String sortField = request.getSortField();
-            TableSortType sortOrder = request.getSortOrder();
-            Page<T> page = Page.of(pageNumber, pageSize);
-            if (sortField != null) {
-                OrderItem orderItem = sortOrder == null || TableSortType.asc == sortOrder ? OrderItem.asc(sortField) : OrderItem.desc(sortField);
-                page.setOrders(List.of(orderItem));
-            }
-            page = mapper.selectPage(page, queryWrapper);
-            return TableResponse.ok(page.getTotal(), page.getRecords());
+            TableResponseData<T> tableResponseData = searchData(clazz, request, dynamicParam, dynamicSql);
+            tableResponse.setValue(tableResponseData);
         } finally {
             tableResponse.setTookInMillis(System.currentTimeMillis() - start);
         }
+        return tableResponse;
     }
 
     /**
      * 通过tableIdentity查询表格数据
-     * @date 2025/12/5
+     *
      * @param tableIdentity 表格标识
-     * @param request 请求
-     * @param dynamicParam 额外的动态参数
-     * @param dynamicSql 额外的动态SQL
-     * @return cn.ac.iscas.common.template.view.table.TableResponse<T>
+     * @param request       请求
+     * @param dynamicParam  额外的动态参数
+     * @param dynamicSql    额外的动态SQL
+     * @return cn.ac.iscas.common.template.view.table.TableResponseData<T>
+     * @date 2025/12/5
      */
-    public <T> TableResponse<T> getData(String tableIdentity, TableSearchRequest request, Map<String, Object> dynamicParam,
-                                        String dynamicSql) throws ValidDataException {
+    public <T> TableResponseData<T> searchData(String tableIdentity, TableSearchRequest request, Map<String, Object> dynamicParam,
+                                               String dynamicSql) throws ValidDataException {
         Map<String, TableFieldInfo> tableFieldInfoMap = new HashMap<>();
         TableInfo tableInfo = TableInfoHelper.getTableInfo(tableIdentity);
         if (Objects.nonNull(tableInfo)) {
@@ -347,45 +376,66 @@ public class TableDefinitionService {
 
         TableResponse tableResponse = new TableResponse();
         long start = System.currentTimeMillis();
+
+        //查询表格定义
+        TableDefinition tableDefinition = getTableDefinition(tableIdentity);
+        List<ColumnDefinition> columnDefinitions = getColumnDefinitions(tableIdentity);
+        //noinspection ConstantConditions
+
+        //将动态参数放在Request中
+        addDynamicParamToRequest(request, dynamicParam);
+        Map<String, List> paramMap = request.getFilter();
+
+        // 构建查询条件
+        WhereResult result = getWhereResult(request, dynamicSql, paramMap, columnDefinitions, tableFieldInfoMap, tableDefinition);
+        String dataSql;
+        String countSql;
+
+        if (!result.where().isEmpty()) {
+            countSql = "SELECT COUNT(1) FROM (" + result.sql() + " WHERE " + result.where() + ") t";
+            dataSql = "SELECT * FROM (" + result.sql() + " WHERE " + result.where() + ") t";
+        } else {
+            countSql = "SELECT COUNT(1) FROM (" + result.sql() + ") t";
+            dataSql = result.sql();
+        }
+
+        //查询count
+        TableResponseData tableResponseData = new TableResponseData();
+        log.debug("count sql : " + countSql);
+        int count = tableDefinitionMapper.getCountBySql(countSql, result.sqlParamMap());
+        tableResponseData.setRows((long) count);
+
+        //查询数据
+        if (count > (request.getPageSize() * (request.getPageNumber() - 1))) {
+            if (!StringUtils.isEmpty(request.getSortField())) {
+                dataSql = String.format(dataSql + " ORDER BY %s %s ", convertKeyToColumn(request.getSortField(), tableFieldInfoMap), request.getSortOrder().name().toUpperCase());
+            }
+            dataSql = tableDefinitionSqlContext.pageSql(dataSql, request.getPageNumber(), request.getPageSize());
+            log.debug("get data sql : " + result.sql());
+            List<Map<String, Object>> datas = tableDefinitionMapper.getDataBySql(dataSql, result.sqlParamMap());
+            // 将结果转为驼峰
+            datas = datas.stream().map(MapRaiseUtils::convertToHump).collect(Collectors.toList());
+            tableResponseData.setData(datas);
+        }
+        return tableResponseData;
+    }
+
+    /**
+     * 通过tableIdentity查询表格数据
+     *
+     * @param tableIdentity 表格标识
+     * @param request       请求
+     * @param dynamicParam  额外的动态参数
+     * @param dynamicSql    额外的动态SQL
+     * @return cn.ac.iscas.common.template.view.table.TableResponse<T>
+     * @date 2025/12/5
+     */
+    public <T> TableResponse<T> searchDataToRes(String tableIdentity, TableSearchRequest request, Map<String, Object> dynamicParam,
+                                                String dynamicSql) throws ValidDataException {
+        TableResponse tableResponse = new TableResponse();
+        long start = System.currentTimeMillis();
         try {
-            //查询表格定义
-            TableDefinition tableDefinition = getTableDefinition(tableIdentity);
-            List<ColumnDefinition> columnDefinitions = getColumnDefinitions(tableIdentity);
-            //noinspection ConstantConditions
-
-            //将动态参数放在Request中
-            addDynamicParamToRequest(request, dynamicParam);
-            Map<String, List> paramMap = request.getFilter();
-
-            // 构建查询条件
-            WhereResult result = getWhereResult(request, dynamicSql, paramMap, columnDefinitions, tableFieldInfoMap, tableDefinition);
-            String dataSql;
-            String countSql;
-
-            if (!result.where().isEmpty()) {
-                countSql = "SELECT COUNT(1) FROM (" + result.sql() + " WHERE " + result.where() + ") t";
-                dataSql = "SELECT * FROM (" + result.sql() + " WHERE " + result.where() + ") t";
-            } else {
-                countSql = "SELECT COUNT(1) FROM (" + result.sql() + ") t";
-                dataSql = result.sql();
-            }
-
-            //查询count
-            TableResponseData tableResponseData = new TableResponseData();
-            log.debug("count sql : " + countSql);
-            int count = tableDefinitionMapper.getCountBySql(countSql, result.sqlParamMap());
-            tableResponseData.setRows((long) count);
-
-            //查询数据
-            if (count > (request.getPageSize() * (request.getPageNumber() - 1))) {
-                if (!StringUtils.isEmpty(request.getSortField())) {
-                    dataSql = String.format(dataSql + " ORDER BY %s %s ", convertKeyToColumn(request.getSortField(), tableFieldInfoMap), request.getSortOrder().name().toUpperCase());
-                }
-                dataSql = tableDefinitionSqlContext.pageSql(dataSql, request.getPageNumber(), request.getPageSize());
-                log.debug("get data sql : " + result.sql());
-                List<Map<String, Object>> datas = tableDefinitionMapper.getDataBySql(dataSql, result.sqlParamMap());
-                tableResponseData.setData(datas);
-            }
+            TableResponseData<T> tableResponseData = searchData(tableIdentity, request, dynamicParam, dynamicSql);
             tableResponse.setValue(tableResponseData);
         } finally {
             tableResponse.setTookInMillis(System.currentTimeMillis() - start);
@@ -393,12 +443,11 @@ public class TableDefinitionService {
         return tableResponse;
     }
 
-
     /**
      * 删除表格记录
      *
-     * @param clazz          实体类Class
-     * @param ids            id列表
+     * @param clazz 实体类Class
+     * @param ids   id列表
      * @return ResponseEntity
      */
     public <T> ResponseEntity<Void> batchDeleteData(Class<T> clazz, List<Serializable> ids) {
@@ -417,8 +466,8 @@ public class TableDefinitionService {
     /**
      * 删除表格记录
      *
-     * @param tableIdentity          表名
-     * @param ids            id列表
+     * @param tableIdentity 表名
+     * @param ids           id列表
      * @return ResponseEntity
      */
     public <T> ResponseEntity<Void> batchDeleteData(String tableIdentity, List<Serializable> ids) throws ValidDataException {
@@ -429,8 +478,8 @@ public class TableDefinitionService {
     /**
      * 删除表格记录
      *
-     * @param tableIdentity          表格标识
-     * @param id                    id
+     * @param tableIdentity 表格标识
+     * @param id            id
      * @return ResponseEntity
      */
     public <T> ResponseEntity<Void> deleteData(String tableIdentity, Serializable id) throws ValidDataException {
@@ -442,8 +491,8 @@ public class TableDefinitionService {
     /**
      * 删除表格记录
      *
-     * @param clazz          表格实体类Class
-     * @param id                    id
+     * @param clazz 表格实体类Class
+     * @param id    id
      * @return ResponseEntity
      */
     public <T> ResponseEntity<Void> deleteData(Class<T> clazz, Serializable id) throws ValidDataException {
@@ -461,10 +510,11 @@ public class TableDefinitionService {
 
     /**
      * 保存数据
-     * @date 2025/12/5
+     *
      * @param clazz 实体类名
-     * @param item 值
+     * @param item  值
      * @return cn.ac.iscas.common.template.common.ResponseEntity<java.lang.Void>
+     * @date 2025/12/5
      */
     public <T> ResponseEntity<Void> saveOrUpdateData(Class<T> clazz, T item) {
         ResponseEntity<Void> responseEntity = new ResponseEntity<>();
@@ -480,10 +530,11 @@ public class TableDefinitionService {
 
     /**
      * 保存数据
-     * @date 2025/12/5
+     *
      * @param tableIdentity 表的标识
-     * @param item 值
+     * @param item          值
      * @return cn.ac.iscas.common.template.common.ResponseEntity<java.lang.Void>
+     * @date 2025/12/5
      */
     public <T> ResponseEntity<Void> saveOrUpdateData(String tableIdentity, T item) throws ValidDataException {
         Class<T> clazz = getClazzByTableIdentity(tableIdentity);
@@ -492,16 +543,139 @@ public class TableDefinitionService {
 
     /**
      * 保存数据
-     * @date 2025/12/5
+     *
      * @param tableIdentity 表的标识
-     * @param data 数据
+     * @param data          数据
      * @return cn.ac.iscas.common.template.common.ResponseEntity<java.lang.Void>
+     * @date 2025/12/5
      */
     public <T> ResponseEntity<Void> saveOrUpdateData(String tableIdentity, Map<String, Object> data) throws ValidDataException {
         Class<T> clazz = getClazzByTableIdentity(tableIdentity);
         T item = Convert.convert(clazz, data);
         return saveOrUpdateData(clazz, item);
     }
+
+    public <T> ResponseEntity<Void> saveData(Class<T> clazz, T item) throws BaseException {
+        // 校验数据
+        validateProps(clazz, item, false);
+        return saveOrUpdateData(clazz, item);
+    }
+
+    public <T> ResponseEntity<Void> editData(Class<T> clazz, T item) throws BaseException {
+        // 校验数据
+        validateProps(clazz, item, true);
+        return saveOrUpdateData(clazz, item);
+    }
+
+    private <T> void validateProps(Class<T> clazz, T item, boolean isEdit) throws BaseException {
+        TableHeaderResponse tableHeader = getTableHeader(clazz, false);
+        TableHeaderResponseData resData = tableHeader.getValue();
+        List<TableField> cols = resData.getCols();
+        // 校验数据
+        Field[] fields = ReflectUtils.getFields(clazz, "serialVersionUID");
+        for (TableField col : cols) {
+            String field = col.getField();
+            if (StringUtils.isBlank(field)) {
+                continue;
+            }
+            Optional<Field> fieldOptional = Arrays.stream(fields).filter(f -> Objects.equals(f.getName(), field)).findFirst();
+            if (fieldOptional.isPresent()) {
+                Field itemField = fieldOptional.get();
+                Object value;
+                try {
+                    value = ReflectUtils.getValue(itemField, item);
+                } catch (IllegalAccessException e) {
+                    throw new ValidDataException("获取字段:[" + field + "]值失败", e);
+                }
+                Rule rule = col.getRule();
+                if (Objects.nonNull(rule)) {
+                    if (rule.isRequired() && (Objects.isNull(value) || StringUtils.isBlank(value.toString()))) {
+                        // 校验必填字段
+                        throw new ValidDataException("字段:[" + field + "]必填");
+                    }
+                    if (StringUtils.isNotBlank(rule.getReg()) && Objects.nonNull(value)) {
+                        // 校验正则表达式
+                        if (!Pattern.matches(rule.getReg(), value.toString())) {
+                            throw new ValidDataException("字段:[" + field + "]值不符合正则表达式");
+                        }
+                    }
+                    if (rule.getLength() != null && Objects.nonNull(value)) {
+                        // 校验长度
+                        Map<String, Integer> length = rule.getLength();
+                        if (MapUtils.isNotEmpty(length)) {
+                            Integer min = length.get("min");
+                            Integer max = length.get("min");
+                            if (min > 0 && value.toString().length() < min) {
+                                throw new ValidDataException("字段:[" + field + "]值长度不能小于" + min);
+                            }
+                            if (max > 0 && value.toString().length() > max) {
+                                throw new ValidDataException("字段:[" + field + "]值长度不能大于" + max);
+                            }
+                        }
+                    }
+                    if (rule.getHighVal() != null && Objects.nonNull(value)) {
+                        // 校验最大值
+                        if (rule.isContainsHigh()) {
+                            if (value.toString().compareTo(rule.getHighVal().toString()) > 0) {
+                                throw new ValidDataException("字段:[" + field + "]值不能大于" + rule.getHighVal());
+                            }
+                        } else {
+                            if (value.toString().compareTo(rule.getHighVal().toString()) >= 0) {
+                                throw new ValidDataException("字段:[" + field + "]值不能大于" + rule.getHighVal());
+                            }
+                        }
+                    }
+                    if (rule.getLowVal() != null && Objects.nonNull(value)) {
+                        // 校验最小值
+                        if (rule.isContainsLow()) {
+                            if (value.toString().compareTo(rule.getLowVal().toString()) < 0) {
+                                throw new ValidDataException("字段:[" + field + "]值不能小于" + rule.getLowVal());
+                            }
+                        } else {
+                            if (value.toString().compareTo(rule.getLowVal().toString()) <= 0) {
+                                throw new ValidDataException("字段:[" + field + "]值不能小于" + rule.getLowVal());
+                            }
+                        }
+                    }
+                    if (ArrayUtils.isNotEmpty(rule.getMustIn()) && Objects.nonNull(value)) {
+                        if (!ArrayUtils.contains(rule.getMustIn(), value.toString())) {
+                            throw new ValidDataException("字段:[" + field + "]值必须是" + Arrays.toString(rule.getMustIn()) + "其中一种");
+                        }
+                    }
+                    if (ArrayUtils.isNotEmpty(rule.getMustNotIn()) && Objects.nonNull(value)) {
+                        if (ArrayUtils.contains(rule.getMustNotIn(), value.toString())) {
+                            throw new ValidDataException("字段:[" + field + "]值不能是" + Arrays.toString(rule.getMustNotIn()) + "其中一种");
+                        }
+                    }
+                    if (rule.isDistinct() && !isEdit) {
+                        LambdaQueryWrapper<T> queryWrapper = getTLambdaQueryWrapper(clazz);
+                        SFunction<T, ?> function = t -> ReflectUtil.getFieldValue(t, field);
+                        queryWrapper.eq(function, value);
+                        BaseMapper<T> mapper = MapperUtils.getMapper(clazz);
+                        List<T> ts = mapper.selectList(queryWrapper);
+                        if (!ts.isEmpty()) {
+                            throw new ValidDataException("字段:[" + field + "]值不能重复");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private <T> LambdaQueryWrapper<T> getTLambdaQueryWrapper(Class<T> clazz) {
+        LambdaQueryWrapper<T> queryWrapper = new LambdaQueryWrapper<>(clazz) {
+            @Override
+            protected String columnToString(SFunction<T, ?> column) {
+                try {
+                    return getLambdaCapturedField(column);
+                } catch (BaseException e) {
+                    throw new RuntimeException(e.getMessage(), e);
+                }
+            }
+        };
+        return queryWrapper;
+    }
+
 
     public void convertAnnotationToTableDefinition(Class clazz,
                                                    Connection connection,
@@ -628,16 +802,7 @@ public class TableDefinitionService {
         Map<String, ColumnDefinition> colMap = columnDefinitions.stream()
                 .collect(Collectors.toMap(ColumnDefinition::getField, tf -> tf));
         Map<String, List> filter = request.getFilter();
-        LambdaQueryWrapper<T> queryWrapper = new LambdaQueryWrapper<>(clazz) {
-            @Override
-            protected String columnToString(SFunction<T, ?> column) {
-                try {
-                    return getLambdaCapturedField(column);
-                } catch (BaseException e) {
-                    throw new RuntimeException(e.getMessage(), e);
-                }
-            }
-        };
+        LambdaQueryWrapper<T> queryWrapper = getTLambdaQueryWrapper(clazz);
         if (MapUtil.isNotEmpty(filter)) {
             for (Map.Entry<String, List> entry : filter.entrySet()) {
                 String field = entry.getKey();
@@ -810,6 +975,7 @@ public class TableDefinitionService {
     private List<ColumnDefinition> getColumnDefinitions(String tableIdentity) {
         List<ColumnDefinition> columnDefinitions = columnDefinitionMapper.selectList(Wrappers.lambdaQuery(ColumnDefinition.class)
                 .eq(ColumnDefinition::getTableIdentity, tableIdentity));
+        columnDefinitions.sort(Comparator.comparingInt(ColumnDefinition::getSeq));
         trimColumnDefinitions(columnDefinitions);
         return columnDefinitions;
     }

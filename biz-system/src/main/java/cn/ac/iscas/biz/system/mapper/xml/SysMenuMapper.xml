@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.ac.iscas.biz.system.mapper.SysMenuMapper">
+    <select id="physicallyList" resultType="cn.ac.iscas.biz.system.model.SysMenu">
+        select * from sys_menu;
+    </select>
 
+    <update id="restoreDatas">
+        update sys_menu set deleted = 0 where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
 </mapper>

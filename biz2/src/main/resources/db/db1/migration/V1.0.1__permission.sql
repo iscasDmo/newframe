@@ -59,11 +59,11 @@ CREATE TABLE `sys_user_role` (
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu` (
                             `id` int NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
-                            `parent_id` bigint DEFAULT 0 COMMENT '父菜单ID（0为顶级菜单）',
+                            `parent_id` int DEFAULT 0 COMMENT '父菜单ID（0为顶级菜单）',
                             `menu_name` varchar(50) NOT NULL COMMENT '菜单名称',
                             `menu_type` tinyint NOT NULL COMMENT '菜单类型 1-目录 2-菜单 3-按钮',
                             `path` varchar(255) DEFAULT '#' COMMENT '路由路径',
-                            `component` varchar(255) DEFAULT '' COMMENT '前端组件路径',
+                            `component` varchar(255) DEFAULT '' COMMENT '前端组件标识',
                             `perms` varchar(100) DEFAULT '' COMMENT '权限标识（Sa-Token权限校验用，如：sys:user:list）',
                             `icon` varchar(100) DEFAULT '' COMMENT '菜单图标',
                             `sort` int DEFAULT 0 COMMENT '排序',

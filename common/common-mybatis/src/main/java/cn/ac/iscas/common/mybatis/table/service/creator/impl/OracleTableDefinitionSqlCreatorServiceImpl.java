@@ -1,7 +1,8 @@
 package cn.ac.iscas.common.mybatis.table.service.creator.impl;
 
 
-import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreatorService;
+import cn.ac.iscas.common.mybatis.table.service.creator.TableDefinitionSqlCreatorService;
+import org.springframework.stereotype.Component;
 
 /**
  * oracle xxtable的sql拼接实现
@@ -12,7 +13,8 @@ import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreat
  * @date 2021/12/2 13:53
  * 
  */
-public class OracleTableDefinitionSqlCreatorServiceImpl implements ITableDefinitionSqlCreatorService {
+@Component("oracleTableDefinitionSqlCreatorServiceImpl")
+public class OracleTableDefinitionSqlCreatorServiceImpl implements TableDefinitionSqlCreatorService {
 
     @Override
     public String getRefTableSql() {

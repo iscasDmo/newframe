@@ -20,7 +20,7 @@ public class CodeGenerator {
         FastAutoGenerator.create("jdbc:mysql://172.16.10.101:3306/newframe_new?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&autoReconnectForPools=true&connectTimeout=30000&socketTimeout=60000&allowMultiQueries=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true",
                         "root", "root")
                 .globalConfig(builder -> {
-                    builder.author("zqw") // 设置作者
+                    builder.author("zhuquanwen") // 设置作者
 //                            .enableSwagger() // 开启 swagger 模式
                             .enableSpringdoc() // 开启 springdoc 模式
                             .outputDir("c:/tmp/mp"); // 指定输出目录
@@ -36,15 +36,15 @@ public class CodeGenerator {
                         })
                 )
                 .packageConfig(builder ->
-                        builder.parent("cn.ac.iscas.samples.generator") // 设置父包名
+                        builder.parent("cn.ac.iscas.biz.sys") // 设置父包名
                                 .moduleName("test") // 设置父包模块名
                                 .entity("model")
                                 .pathInfo(Collections.singletonMap(OutputFile.xml, "c:/tmp/mp")) // 设置mapperXml生成路径
                 )
                 .strategyConfig(builder ->
                         builder
-                                .addInclude("mysql_table1")// 设置需要生成的表名
-                                .addTablePrefix("t_", "c_") // 设置过滤表前缀
+                                .addInclude("sys_menu", "sys_role", "sys_role_menu", "sys_user", "sys_user_role")// 设置需要生成的表名
+//                                .addTablePrefix("sys_") // 设置过滤表前缀
                                 // Service策略配置 - 关键配置在这里
                                 .serviceBuilder()
                                 .formatServiceFileName("%sService") // 去掉默认的I前缀

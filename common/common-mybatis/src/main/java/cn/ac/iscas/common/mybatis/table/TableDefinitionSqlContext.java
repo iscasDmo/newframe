@@ -1,6 +1,6 @@
 package cn.ac.iscas.common.mybatis.table;
 
-import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreatorService;
+import cn.ac.iscas.common.mybatis.table.service.creator.TableDefinitionSqlCreatorService;
 import cn.ac.iscas.common.mybatis.table.service.creator.impl.DmTableDefinitionSqlCreatorServiceImpl;
 import cn.ac.iscas.common.mybatis.table.service.creator.impl.MysqlTableDefinitionSqlCreatorServiceImpl;
 import cn.ac.iscas.common.mybatis.table.service.creator.impl.OracleTableDefinitionSqlCreatorServiceImpl;
@@ -12,14 +12,15 @@ import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.ds.ItemDataSource;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.baomidou.mybatisplus.annotation.DbType;
-import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -31,28 +32,19 @@ import java.util.Objects;
  */
 @SuppressWarnings("unused")
 @Component
-//@ConditionalOnMybatis
-public class TableDefinitionSqlContext {
+public class TableDefinitionSqlContext implements CommandLineRunner {
     public static final Map<String, DbType> DB_TYPE_MAP = new HashMap<>();
+    private static List<TableDefinitionSqlCreatorService> tableDefinitionSqlCreatorServices;
+    private static String pDs;
 
     @Autowired
     private DataSource dataSource;
 
     @Autowired
-    private ObjectProvider<ITableDefinitionSqlCreatorService> tableDefinitionSqlCreatorService;
+    private ObjectProvider<TableDefinitionSqlCreatorService> tableDefinitionSqlCreatorServiceObjectProvider;
 
     @Value("${spring.datasource.dynamic.primary}")
     private String primaryDs;
-
-    @PostConstruct
-    public void init() {
-        DynamicRoutingDataSource ds = (DynamicRoutingDataSource) dataSource;
-        Map<String, DataSource> dataSources = ds.getDataSources();
-        dataSources.forEach((dsName, dataSource) -> {
-            DruidDataSource realDataSource = (DruidDataSource) ((ItemDataSource) dataSource).getRealDataSource();
-            DB_TYPE_MAP.put(dsName, DbTypeUtils.getDatabaseTypeByUrl(realDataSource.getUrl()));
-        });
-    }
 
 
     public TableDefinitionSqlContext() {
@@ -76,14 +68,14 @@ public class TableDefinitionSqlContext {
 
     private DbType getDsName() {
         String dsName = DynamicDataSourceContextHolder.peek();
-        dsName = StringUtils.isBlank(dsName) ? primaryDs : dsName;
+        dsName = StringUtils.isBlank(dsName) ? pDs : dsName;
         DbType dbType = DB_TYPE_MAP.get(dsName);
         // 如果没有获取到dsName对应的dbType，默认使用mysql
         return Objects.isNull(dbType) ? DbType.MYSQL : dbType;
     }
 
-    private ITableDefinitionSqlCreatorService getCreatorService() {
-        return tableDefinitionSqlCreatorService.stream()
+    private TableDefinitionSqlCreatorService getCreatorService() {
+        return tableDefinitionSqlCreatorServices.stream()
                 .filter(creatorService -> switch (getDsName()) {
                     case MYSQL -> creatorService instanceof MysqlTableDefinitionSqlCreatorServiceImpl;
                     case ORACLE -> creatorService instanceof OracleTableDefinitionSqlCreatorServiceImpl;
@@ -93,4 +85,15 @@ public class TableDefinitionSqlContext {
                 }).findFirst().orElseThrow(() -> new IllegalArgumentException("未找到对应的TableDefinitionSqlCreatorService"));
     }
 
+    @Override
+    public void run(String... args) {
+        DynamicRoutingDataSource ds = (DynamicRoutingDataSource) dataSource;
+        Map<String, DataSource> dataSources = ds.getDataSources();
+        dataSources.forEach((dsName, dataSource) -> {
+            DruidDataSource realDataSource = (DruidDataSource) ((ItemDataSource) dataSource).getRealDataSource();
+            DB_TYPE_MAP.put(dsName, DbTypeUtils.getDatabaseTypeByUrl(realDataSource.getUrl()));
+        });
+        tableDefinitionSqlCreatorServices = tableDefinitionSqlCreatorServiceObjectProvider.stream().toList();
+        pDs = primaryDs;
+    }
 }

@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.ac.iscas.biz.system.mapper.SysRoleMenuMapper">
+    <delete id="deletePhysicallyByMenuIds">
+        delete from sys_role_menu where menu_id in
+                                  <foreach collection="menuIds" item="menuId" open="(" close=")" separator=",">
+                                    #{menuId}
+                                  </foreach>
+    </delete>
 
+    <delete id="deletePhysicallyByRoleIds">
+        delete from sys_role_menu where role_id in
+        <foreach collection="roleIds" item="roleId" open="(" close=")" separator=",">
+            #{roleId}
+        </foreach>
+    </delete>
+
+    <select id="listPhysicallyByMenuIds" resultType="cn.ac.iscas.biz.system.model.SysRoleMenu">
+        select * from sys_role_menu where menu_id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="restoreDatas">
+        update sys_role_menu set deleted = 0 where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="listPhysicallyByRoleIds" resultType="cn.ac.iscas.biz.system.model.SysRoleMenu">
+        select * from sys_role_menu where role_id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
 </mapper>

@@ -1,7 +1,8 @@
 package cn.ac.iscas.common.mybatis.table.service.creator.impl;
 
 
-import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreatorService;
+import cn.ac.iscas.common.mybatis.table.service.creator.TableDefinitionSqlCreatorService;
+import org.springframework.stereotype.Component;
 
 /**
  * 神州通用 xxtable的sql拼接实现
@@ -12,7 +13,8 @@ import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreat
  * @date 2021/12/2 13:53
  *
  */
-public class OscarTableDefinitionSqlCreatorServiceImpl implements ITableDefinitionSqlCreatorService {
+@Component("oscarTableDefinitionSqlCreatorServiceImpl")
+public class OscarTableDefinitionSqlCreatorServiceImpl implements TableDefinitionSqlCreatorService {
 
     @Override
     public String getRefTableSql() {

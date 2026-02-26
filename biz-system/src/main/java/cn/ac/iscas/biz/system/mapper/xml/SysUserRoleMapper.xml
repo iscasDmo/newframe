@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.ac.iscas.biz.system.mapper.SysUserRoleMapper">
+    <delete id="deletePhysicallyByUserId" parameterType="java.lang.Integer">
+        delete from sys_user_role where user_id = #{userId}
+    </delete>
+
+    <delete id="deletePhysicallyByRoleIds" >
+        delete from sys_user_role where role_id in
+        <foreach collection="roleIds" item="roleId" open="(" close=")" separator=",">
+            #{roleId}
+        </foreach>
+    </delete>
+
+    <select id="listPhysicallyByUserIds" resultType="cn.ac.iscas.biz.system.model.SysUserRole">
+        select * from sys_user_role where user_id in
+        <foreach collection="ids" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+    </select>
+
+    <update id="restoreDatas">
+        update sys_user_role set deleted = 0 where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="listPhysicallyByRoleIds" resultType="cn.ac.iscas.biz.system.model.SysUserRole">
+        select * from sys_user_role where role_id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
 
 </mapper>

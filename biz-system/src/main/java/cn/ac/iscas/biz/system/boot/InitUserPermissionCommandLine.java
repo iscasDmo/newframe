@@ -39,7 +39,7 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
     private RedissonService redissonService;
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
         // 初始化角色
         initRoles();
         // 初始化用户
@@ -66,12 +66,18 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
             if (superUsers.isEmpty() || superRoles.isEmpty()) {
                 return;
             }
-            SysUser sysUser = superUsers.getFirst();
-            SysRole sysRole = superRoles.getFirst();
-            SysUserRole sysUserRole = new SysUserRole();
-            sysUserRole.setUserId(sysUser.getId());
-            sysUserRole.setRoleId(sysRole.getId());
-            userRoleService.save(sysUserRole);
+            LambdaQueryWrapper<SysUserRole> userRoleWrapper = Wrappers.lambdaQuery(SysUserRole.class)
+                    .eq(SysUserRole::getUserId, superUsers.getFirst().getId())
+                    .eq(SysUserRole::getRoleId, superRoles.getFirst().getId());
+            List<SysUserRole> userRoles = userRoleService.list(userRoleWrapper);
+            if (userRoles.isEmpty()) {
+                SysUser sysUser = superUsers.getFirst();
+                SysRole sysRole = superRoles.getFirst();
+                SysUserRole sysUserRole = new SysUserRole();
+                sysUserRole.setUserId(sysUser.getId());
+                sysUserRole.setRoleId(sysRole.getId());
+                userRoleService.save(sysUserRole);
+            }
         } finally {
             if (redissonService != null) {
                 redissonService.unlock(lockKey);

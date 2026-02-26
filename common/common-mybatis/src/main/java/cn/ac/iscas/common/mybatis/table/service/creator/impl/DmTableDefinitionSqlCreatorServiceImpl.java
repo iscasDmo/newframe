@@ -1,13 +1,15 @@
 package cn.ac.iscas.common.mybatis.table.service.creator.impl;
 
 
-import cn.ac.iscas.common.mybatis.table.service.creator.ITableDefinitionSqlCreatorService;
+import cn.ac.iscas.common.mybatis.table.service.creator.TableDefinitionSqlCreatorService;
+import org.springframework.stereotype.Component;
 
 /**
  * @author zhuquanwen
  * @date 2023/12/11 15:30
  */
-public class DmTableDefinitionSqlCreatorServiceImpl implements ITableDefinitionSqlCreatorService {
+@Component("dmTableDefinitionSqlCreatorServiceImpl")
+public class DmTableDefinitionSqlCreatorServiceImpl implements TableDefinitionSqlCreatorService {
 
     @Override
     public String getRefTableSql() {

@@ -1,5 +1,8 @@
 package cn.ac.iscas.biz.business.controller.permission;
 
+import cn.ac.iscas.biz.system.model.SysUser;
+import cn.ac.iscas.biz.system.service.SysUserService;
+import cn.ac.iscas.common.security.tools.BCryptUtils;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.template.exception.LoginException;
 import cn.ac.iscas.common.web.config.apiprefix.ApiV1RestController;
@@ -27,11 +30,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequiredArgsConstructor
 public class TestPermissionController {
     private final LoginService loginService;
+    private final SysUserService userService;
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody UserPwd userPwd) throws LoginException {
         // 这里根据实际项目情况修改回调函数，这里只是简单判断用户名密码是否正确
-        String token = loginService.login(userPwd.getUsername(), username -> "admin".equals(username) &&
-                "admin".equals(userPwd.getPassword()));
+        String token = loginService.login(userPwd.getUsername(), username -> {
+            // 校验用户名和密码,校验成功返回true,校验失败返回false
+            SysUser user = userService.lambdaQuery().eq(SysUser::getUsername, username).one();
+            if (user == null) {
+                return false;
+            }
+            boolean matches = BCryptUtils.matches(userPwd.getPassword(), user.getPassword());
+            if (!matches) {
+                return false;
+            }
+            return true;
+        });
         return ResponseEntity.ok(token);
     }
 

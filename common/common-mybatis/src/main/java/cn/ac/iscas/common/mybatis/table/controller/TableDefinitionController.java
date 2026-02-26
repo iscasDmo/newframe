@@ -53,9 +53,9 @@ public class TableDefinitionController {
         Optional<TableInfo> tableInfoOptional = tableInfos.stream().filter(tableInfo ->
                 tableInfo.getTableName().equalsIgnoreCase(tableIdentity)).findFirst();
         if (tableInfoOptional.isPresent()) {
-            return tableDefinitionService.getData(tableInfoOptional.get().getEntityType(), request, null, null);
+            return tableDefinitionService.searchDataToRes(tableInfoOptional.get().getEntityType(), request, null, null);
         }
-        return tableDefinitionService.getData(tableIdentity, request, null, null);
+        return tableDefinitionService.searchDataToRes(tableIdentity, request, null, null);
     }
 
     @DeleteMapping(value = "/{tableIdentity}/{primaryKey}")
