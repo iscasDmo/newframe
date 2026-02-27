@@ -1,6 +1,6 @@
 //订单积分规则
 package com.order
-import com.iscas.common.rules.tools.drools.model.Order
+import cn.ac.iscas.common.rules.tools.drools.model.Order
 
 //规则一：100元以下 不加分
 rule "order_rule_1"

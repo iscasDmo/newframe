@@ -1,6 +1,6 @@
 
 dependencies {
-    api 'org.ehcache:ehcache'
-    implementation 'javax.xml.bind:jaxb-api'
-    implementation 'javax.xml:jaxb-impl'
+    api "org.ehcache:ehcache:${ehcacheVersion}"
+    implementation "javax.xml.bind:jaxb-api:${jaxbApiVersion}"
+    implementation "javax.xml:jaxb-impl:${jaxbImplVersion}"
 }

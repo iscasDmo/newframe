@@ -1,5 +1,5 @@
 
 dependencies {
-    api "net.sf.ucanaccess:ucanaccess"
+    api "net.sf.ucanaccess:ucanaccess:${ucanaccessVersion}"
 }
 

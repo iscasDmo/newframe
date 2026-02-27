@@ -1,4 +1,4 @@
 dependencies {
-    api 'com.jcraft:jsch'
+    api "com.jcraft:jsch:${jschVersion}"
     api project (":common:common-tools")
 }
