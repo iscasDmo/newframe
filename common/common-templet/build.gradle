@@ -1,9 +1,0 @@
-dependencies {
-    api ("cglib:cglib:${cglibVersion}") {
-        exclude group: 'org.ow2.asm', module: 'asm'
-    }
-    api 'org.ow2.asm:asm'
-    api 'com.alibaba:fastjson'
-    implementation "io.swagger.core.v3:swagger-annotations-jakarta:${swaggerAnnotationsJakartaVersion}"
-
-}

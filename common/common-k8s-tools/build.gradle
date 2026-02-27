@@ -1,8 +1,8 @@
 
 dependencies {
     api project (":common:common-tools")
-    api project (":common:common-templet")
+    api project (":common:common-template")
     api "io.fabric8:kubernetes-client:${kubernetesClientVersion}"
     api "io.kubernetes:client-java:${k8sJavaClientVersion}"
-    api "org.yaml:snakeyaml"
+    api "org.yaml:snakeyaml:${snakeyamlVersion}"
 }

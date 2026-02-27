@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package com.iscas.common.rpc.tools.grpc.test;
 
-option java_package = "com.iscas.common.rpc.tools.grpc.test";
+option java_package = "cn.ac.iscas.common.rpc.tools.grpc.test";
 option java_outer_classname = "PersonProto";
 option java_multiple_files = true;
 

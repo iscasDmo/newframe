@@ -9,6 +9,7 @@ pluginManagement {
             url "${aliyunGradlePluginUrl}"
         }
         gradlePluginPortal()
+        google()
         mavenCentral()
     }
     // 统一声明插件版本（所有模块共用）
@@ -16,6 +17,7 @@ pluginManagement {
         id 'java' version JavaVersion.VERSION_25.toString() apply false // apply false 表示不自动应用，仅声明版本
         id 'org.springframework.boot' version "${springBootVersion}" apply false
         id 'io.spring.dependency-management' version "${springDependencyManagementVersion}" apply false
+        id 'com.google.protobuf' version "${protobufPluginVersion}" apply false
 //        id 'org.graalvm.buildtools.native' version "${graalvmBuildtoolsNativeVersion}" apply false
     }
 }
@@ -112,3 +114,15 @@ include 'common:common-mybatis'
 include 'biz2'
 include 'common:common-web'
 include 'biz-system'
+include 'common:common-aspose-tools'
+include 'common:common-docker-tools'
+include 'common:common-etcd-tools'
+include 'common:common-influxdb-tools'
+include 'common:common-jgit-tools'
+include 'common:common-k8s-tools'
+include 'common:common-minio-tools'
+include 'common:common-nexus-tools'
+include 'common:common-ocr-tools'
+include 'common:common-prometheus-tools'
+include 'common:common-rocketmq-tools'
+include 'common:common-rpc-tools'

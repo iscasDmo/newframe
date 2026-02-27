@@ -1,6 +1,6 @@
 
 dependencies {
-    api 'io.minio:minio'
+    api "io.minio:minio:${minioVersion}"
     api "com.squareup.okio:okio:${okioVersion}"
 }
 

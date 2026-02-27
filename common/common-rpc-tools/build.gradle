@@ -1,5 +1,8 @@
 
-apply plugin: "com.google.protobuf"
+plugins {
+    id 'com.google.protobuf'
+}
+
 
 protobuf {
     protoc {
