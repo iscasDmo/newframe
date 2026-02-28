@@ -1,0 +1,17 @@
+INSERT INTO `sys_menu` VALUES (1, 0, '系统管理', 1, '/system-manage', 'xitongguanli', 'sys:manage', '', 0, 1, 0, '2026-02-24 09:57:24', '2026-02-26 15:32:59');
+INSERT INTO `sys_menu` VALUES (4, 1, '用户管理', 2, '/system-manage/user-manage', 'yonghuguanli', 'sys:user:manage', '', 0, 1, 0, '2026-02-26 15:32:55', '2026-02-26 15:32:55');
+INSERT INTO `sys_menu` VALUES (5, 1, '菜单管理', 2, '/system-manage/menu-manage', 'caidanguanli', 'sys:menu:manage', '', 0, 1, 0, '2026-02-26 15:33:22', '2026-02-26 15:33:42');
+INSERT INTO `sys_menu` VALUES (6, 1, '角色管理', 2, '/system-manage/role-manage', 'jueseguanli', 'sys:role:manage', '', 0, 1, 0, '2026-02-26 15:33:53', '2026-02-26 15:34:11');
+INSERT INTO `sys_menu` VALUES (7, 4, '查询用户', 3, '', '', 'sys:user:search', '', 0, 1, 0, '2026-02-26 15:37:12', '2026-02-28 09:57:35');
+INSERT INTO `sys_menu` VALUES (8, 4, '新增用户', 3, '', '', 'sys:user:insert', '', 0, 1, 0, '2026-02-26 15:37:45', '2026-02-28 09:57:36');
+INSERT INTO `sys_menu` VALUES (9, 4, '修改用户', 3, '', '', 'sys:user:update', '', 0, 1, 0, '2026-02-26 15:38:05', '2026-02-28 09:57:37');
+INSERT INTO `sys_menu` VALUES (10, 4, '删除用户 ', 3, '', '', 'sys:user:del', '', 0, 1, 0, '2026-02-26 15:38:21', '2026-02-28 09:57:39');
+INSERT INTO `sys_menu` VALUES (11, 5, '查询菜单', 3, '', '', 'sys:menu:search', '', 0, 1, 0, '2026-02-28 09:54:31', '2026-02-28 09:57:41');
+INSERT INTO `sys_menu` VALUES (12, 5, '新增菜单', 3, '', '', 'sys:menu:insert', '', 0, 1, 0, '2026-02-28 09:54:47', '2026-02-28 09:57:47');
+INSERT INTO `sys_menu` VALUES (13, 5, '修改菜单', 3, '', '', 'sys:menu:update', '', 0, 1, 0, '2026-02-28 09:54:57', '2026-02-28 09:57:48');
+INSERT INTO `sys_menu` VALUES (14, 5, '删除菜单', 3, '', '', 'sys:menu:del', '', 0, 1, 0, '2026-02-28 09:55:31', '2026-02-28 09:57:50');
+INSERT INTO `sys_menu` VALUES (15, 6, '查询角色', 3, '', '', 'sys:role:search', '', 0, 1, 0, '2026-02-28 09:55:51', '2026-02-28 09:57:52');
+INSERT INTO `sys_menu` VALUES (16, 6, '修改角色', 3, '', '', 'sys:role:update', '', 0, 1, 0, '2026-02-28 09:56:02', '2026-02-28 09:57:53');
+INSERT INTO `sys_menu` VALUES (17, 6, '新增角色', 3, '', '', 'sys:role:insert', '', 0, 1, 0, '2026-02-28 09:56:30', '2026-02-28 09:57:53');
+INSERT INTO `sys_menu` VALUES (18, 6, '删除角色', 3, '', '', 'sys:role:del', '', 0, 1, 0, '2026-02-28 09:56:49', '2026-02-28 09:57:54');
+INSERT INTO `sys_menu` VALUES (19, 6, '配置角色权限', 3, '', '', 'sys:role:perm', '', 0, 1, 0, '2026-02-28 09:57:21', '2026-02-28 09:57:55');
