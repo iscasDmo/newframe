@@ -38,7 +38,94 @@
             <scope>test</scope>
         </dependency>
 
-
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>3.5.11</version>
+                <configuration>
+                    <mainClass>cn.ac.iscas.biz.BizApp</mainClass>
+                    <addResources>true</addResources>
+                    <includeSystemScope>true</includeSystemScope>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <resources>
+
+            <!--<resource>
+                &lt;!&ndash;本地jar的目录&ndash;&gt;
+                <directory>${basedir}/../biz-base/libs</directory>
+                &lt;!&ndash;打包时，目标jar存放位置&ndash;&gt;
+                <targetPath>BOOT-INF/lib</targetPath>
+                <includes>
+                    <include>**/*.jar</include>
+                </includes>
+            </resource>
+
+            <resource>
+                &lt;!&ndash;本地jar的目录&ndash;&gt;
+                <directory>${basedir}/../common/common-tools/libs</directory>
+                &lt;!&ndash;打包时，目标jar存放位置&ndash;&gt;
+                <targetPath>BOOT-INF/lib</targetPath>
+                <includes>
+                    <include>**/*.jar</include>
+                </includes>
+            </resource>-->
+
+            <!-- <resource>
+                 &lt;!&ndash;本地jar的目录&ndash;&gt;
+                 <directory>${basedir}/../special/datasong-connect-java/libs</directory>
+                 &lt;!&ndash;打包时，目标jar存放位置&ndash;&gt;
+                 <targetPath>BOOT-INF/lib</targetPath>
+                 <includes>
+                     <include>**/*.jar</include>
+                 </includes>
+             </resource>-->
+
+            <!-- <resource>
+                 <directory>${basedir}/../common/common-aspose-tools/libs</directory>
+                 <targetPath>BOOT-INF/lib</targetPath>
+                 <includes>
+                     <include>**/*.jar</include>
+                 </includes>
+             </resource>-->
+            <!-- <resource>
+                <directory>${basedir}/../special/common-csvjdbc-tools/libs</directory>
+                <targetPath>BOOT-INF/lib</targetPath>
+                <includes>
+                    <include>**/*.jar</include>
+                </includes>
+            </resource>-->
+
+            <resource>
+                <directory>src/main/resources</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.xml</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
 
 </project>
