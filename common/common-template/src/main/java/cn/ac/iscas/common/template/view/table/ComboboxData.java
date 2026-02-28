@@ -92,7 +92,7 @@ public class ComboboxData<T> implements Serializable {
      * @param value 唯一标识
      * @param data 附带的数据
      * @param children 子节点值，适用于树形下拉列表
-     * @return com.iscas.templet.view.table.ComboboxData<T>
+     * @return cn.ac.iscas.template.view.table.ComboboxData<T>
      */
     public static <T> ComboboxData<T> wrapper(String label, Object value, T data,
             List<ComboboxData<T>> children) {
@@ -106,7 +106,7 @@ public class ComboboxData<T> implements Serializable {
      * @param label 显示的值
      * @param value 唯一标识
      * @param data 附带的数据
-     * @return com.iscas.templet.view.table.ComboboxData<T>
+     * @return cn.ac.iscas.template.view.table.ComboboxData<T>
      */
     public static <T> ComboboxData<T> wrapper(String label, Object value, T data) {
         return wrapper(label, value, data, null);
@@ -117,7 +117,7 @@ public class ComboboxData<T> implements Serializable {
      * @date 2024/3/6
      * @param label 显示的值
      * @param value 唯一标识
-     * @return com.iscas.templet.view.table.ComboboxData<T>
+     * @return cn.ac.iscas.template.view.table.ComboboxData<T>
      */
     public static <T> ComboboxData<T> wrapper(String label, Object value) {
         return wrapper(label, value, null);

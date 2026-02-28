@@ -21,7 +21,7 @@ public class UriUtils {
      *
      * @date 2021/8/27
      * @param url url
-     * @return com.iscas.common.tools.core.net.UriUtils.UriInfo
+     * @return cn.ac.iscas.common.tools.core.net.UriUtils.UriInfo
      */
     public static UriInfo getHostPort(String url) {
         try {

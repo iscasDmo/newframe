@@ -61,7 +61,7 @@ public class PrometheusService implements ApiPaths, Constants {
      * 查询指标
      *
      * @param promSql promSql
-     * @return com.iscas.common.prometheus.tools.model.query.QueryResponse<T>
+     * @return cn.ac.iscas.common.prometheus.tools.model.query.QueryResponse<T>
      * @date 2023/3/30
      */
     public QueryResponse<? extends Result> query(String promSql) throws PrometheusException {
@@ -88,7 +88,7 @@ public class PrometheusService implements ApiPaths, Constants {
      * @param start   start
      * @param end     end
      * @param step    step
-     * @return com.iscas.common.prometheus.tools.model.query.QueryResponse<T>
+     * @return cn.ac.iscas.common.prometheus.tools.model.query.QueryResponse<T>
      * @date 2023/3/30
      */
     public QueryResponse<? extends Result> queryRange(String promSql, Integer start, Integer end, Integer step) throws PrometheusException {
@@ -291,7 +291,7 @@ public class PrometheusService implements ApiPaths, Constants {
     /**
      * 获取活动的告警
      *
-     * @return java.util.List<com.iscas.common.prometheus.tools.model.alert.Alert>
+     * @return java.util.List<cn.ac.iscas.common.prometheus.tools.model.alert.Alert>
      * @date 2023/4/6
      */
     public List<Alert> getActiveAlert() throws PrometheusException {
@@ -322,7 +322,7 @@ public class PrometheusService implements ApiPaths, Constants {
     /**
      * 获取告警信息，从alertManager获取
      *
-     * @return java.util.List<com.iscas.common.prometheus.tools.model.alert.AlertInfo>
+     * @return java.util.List<cn.ac.iscas.common.prometheus.tools.model.alert.AlertInfo>
      * @date 2023/4/6
      */
     public List<AlertInfo> getAlertInfo() throws PrometheusException {

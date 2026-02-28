@@ -4,7 +4,7 @@
 package cn.ac.iscas.common.rpc.tools.grpc;
 
 public interface MyResponseOrBuilder extends
-    // @@protoc_insertion_point(interface_extends:com.iscas.common.rpc.tools.grpc.MyResponse)
+    // @@protoc_insertion_point(interface_extends:cn.ac.iscas.common.rpc.tools.grpc.MyResponse)
     com.google.protobuf.MessageOrBuilder {
 
   /**

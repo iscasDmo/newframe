@@ -8,11 +8,11 @@ package cn.ac.iscas.common.rpc.tools.grpc;
  *请求
  * </pre>
  *
- * Protobuf type {@code com.iscas.common.rpc.tools.grpc.MyRequest}
+ * Protobuf type {@code cn.ac.iscas.common.rpc.tools.grpc.MyRequest}
  */
 public  final class MyRequest extends
     com.google.protobuf.GeneratedMessageV3 implements
-    // @@protoc_insertion_point(message_implements:com.iscas.common.rpc.tools.grpc.MyRequest)
+    // @@protoc_insertion_point(message_implements:cn.ac.iscas.common.rpc.tools.grpc.MyRequest)
     MyRequestOrBuilder {
   // Use MyRequest.newBuilder() to construct.
   private MyRequest(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
@@ -252,11 +252,11 @@ public  final class MyRequest extends
    *请求
    * </pre>
    *
-   * Protobuf type {@code com.iscas.common.rpc.tools.grpc.MyRequest}
+   * Protobuf type {@code cn.ac.iscas.common.rpc.tools.grpc.MyRequest}
    */
   public static final class Builder extends
       com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-      // @@protoc_insertion_point(builder_implements:com.iscas.common.rpc.tools.grpc.MyRequest)
+      // @@protoc_insertion_point(builder_implements:cn.ac.iscas.common.rpc.tools.grpc.MyRequest)
           MyRequestOrBuilder {
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -270,7 +270,7 @@ public  final class MyRequest extends
               MyRequest.class, MyRequest.Builder.class);
     }
 
-    // Construct using com.iscas.common.rpc.tools.grpc.MyRequest.newBuilder()
+    // Construct using cn.ac.iscas.common.rpc.tools.grpc.MyRequest.newBuilder()
     private Builder() {
       maybeForceBuilderInitialization();
     }
@@ -462,10 +462,10 @@ public  final class MyRequest extends
     }
 
 
-    // @@protoc_insertion_point(builder_scope:com.iscas.common.rpc.tools.grpc.MyRequest)
+    // @@protoc_insertion_point(builder_scope:cn.ac.iscas.common.rpc.tools.grpc.MyRequest)
   }
 
-  // @@protoc_insertion_point(class_scope:com.iscas.common.rpc.tools.grpc.MyRequest)
+  // @@protoc_insertion_point(class_scope:cn.ac.iscas.common.rpc.tools.grpc.MyRequest)
   private static final MyRequest DEFAULT_INSTANCE;
   static {
     DEFAULT_INSTANCE = new MyRequest();

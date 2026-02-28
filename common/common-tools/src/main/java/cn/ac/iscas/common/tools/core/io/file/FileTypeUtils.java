@@ -39,7 +39,7 @@ public class FileTypeUtils {
      * 判断一个文件的类型
      *
      * @param is 输入流
-     * @return com.iscas.common.tools.core.io.file.FileTypeEnum
+     * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @throws IOException io异常
      * @date 2021/1/6
      * @since jdk1.8
@@ -58,7 +58,7 @@ public class FileTypeUtils {
      * 判断一个文件的类型
      *
      * @param b FILE_PREFIX_LENGTH个字符串
-     * @return com.iscas.common.tools.core.io.file.FileTypeEnum
+     * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @date 2021/1/6
      * @since jdk1.8
      */
@@ -83,7 +83,7 @@ public class FileTypeUtils {
      * 判断一个文件的类型
      *
      * @param path 文件路径
-     * @return com.iscas.common.tools.core.io.file.FileTypeEnum
+     * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @throws IOException IO异常
      * @date 2021/1/6
      * @since jdk1.8

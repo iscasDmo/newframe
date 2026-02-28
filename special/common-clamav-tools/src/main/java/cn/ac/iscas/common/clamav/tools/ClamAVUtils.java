@@ -46,7 +46,7 @@ public class ClamAVUtils {
      * @since jdk1.8
      * @date 2024/8/7
      * @param is 输入流
-     * @return com.iscas.common.clamav.tools.ClamAVResEnum
+     * @return cn.ac.iscas.common.clamav.tools.ClamAVResEnum
      */
     public static ClamAVResEnum scan(InputStream is) throws ClamAVClientException, IOException {
         byte[] scan = clamAVClient.scan(is);
@@ -64,7 +64,7 @@ public class ClamAVUtils {
      * @since jdk1.8
      * @date 2024/8/7
      * @param bytes 文件的字节数组
-     * @return com.iscas.common.clamav.tools.ClamAVResEnum
+     * @return cn.ac.iscas.common.clamav.tools.ClamAVResEnum
      */
     public static ClamAVResEnum scan(byte[] bytes) throws ClamAVClientException, IOException {
         ByteArrayInputStream bais = new ByteArrayInputStream(bytes);

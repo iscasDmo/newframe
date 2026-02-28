@@ -142,7 +142,7 @@ public class KcSecretUtils {
      * 获取secret
      *
      * @param namespace 命名空间
-     * @return java.util.List<com.iscas.common.k8s.tools.model.secret.KcSecret>
+     * @return java.util.List<cn.ac.iscas.common.k8s.tools.model.secret.KcSecret>
      * @throws ParseException               ParseException
      * @throws UnsupportedEncodingException 不支持的编码格式
      * @date 2021/2/18

@@ -24,7 +24,7 @@ import org.springframework.stereotype.Component;
 public class ControllerAspect {
 
     /**
-     * 定义拦截规则：拦截com.iscas.biz.controller..*(..))包下面的所有类中
+     * 定义拦截规则：拦截cn.ac.iscas.biz.controller..*(..))包下面的所有类中
      */
     @Pointcut("execution(* cn.ac.iscas.biz..controller..*.*(..)) || execution(* cn.ac.iscas.biz.test.controller..*.*(..))")
     public void controllerMethodPointcut() {

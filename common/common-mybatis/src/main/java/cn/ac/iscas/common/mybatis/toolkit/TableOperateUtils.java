@@ -41,7 +41,7 @@ public class TableOperateUtils {
      * 获取表头（实体类中必须有对应的表头注解）
      *
      * @param clazz 实体类
-     * @return com.iscas.templet.view.table.TableHeaderResponse
+     * @return cn.ac.iscas.common.template.view.table.TableHeaderResponse
      * @date 2022/12/29
      * 
      */
@@ -54,7 +54,7 @@ public class TableOperateUtils {
      *
      * @param clazz 实体类
      * @param requestOptionsFromUrl 是否通过selectUrl获取下拉列表选项
-     * @return com.iscas.templet.view.table.TableHeaderResponse
+     * @return cn.ac.iscas.common.template.view.table.TableHeaderResponse
      * @date 2022/12/29
      *
      */

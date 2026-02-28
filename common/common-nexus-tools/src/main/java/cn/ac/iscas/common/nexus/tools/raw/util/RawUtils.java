@@ -59,7 +59,7 @@ public class RawUtils {
      * @param nexusAddress 服务地，例如：{@link <a href="http://172.16.10.190:8081">...</a>}
      * @param repoName     仓库名字
      * @param path         地址
-     * @return java.util.List<com.iscas.common.nexus.tools.raw.model.FileInfo>
+     * @return java.util.List<cn.ac.iscas.common.nexus.tools.raw.model.FileInfo>
      * @date 2023/1/19
      */
     public static List<FileInfo> getFileInfo(String nexusAddress, String repoName, String path) throws IOException, InterruptedException, NexusException {

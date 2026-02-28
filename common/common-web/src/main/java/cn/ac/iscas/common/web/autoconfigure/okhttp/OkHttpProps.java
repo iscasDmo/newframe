@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.web.autoconfigure.okhttp;//package com.iscas.cmi.config.okhttp;
+package cn.ac.iscas.common.web.autoconfigure.okhttp;
 
 import jakarta.validation.constraints.Min;
 import lombok.Data;

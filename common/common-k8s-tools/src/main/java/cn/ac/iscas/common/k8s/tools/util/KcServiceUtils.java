@@ -157,7 +157,7 @@ public class KcServiceUtils {
      * 获取service的信息
      *
      * @param namespace 命名空间
-     * @return java.util.List<com.iscas.common.k8s.tools.model.deployment.KcDeployment>
+     * @return java.util.List<cn.ac.iscas.common.k8s.tools.model.deployment.KcDeployment>
      * @throws ParseException 异常
      * @date 2020/12/30
      * @since jdk1.8

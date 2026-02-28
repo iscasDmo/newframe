@@ -30,7 +30,7 @@ public class JarClassloaderTests {
                 "/component/mysqlreader.jar"});
         ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
         classLoaderSwapper2.setCurrentThreadClassLoader(jarLoader2);
-        Class<?> bClass = JarLoader.outerLoadClass("com.iscas.datasong.ig.component.mysqlreader.MysqlReader");
+        Class<?> bClass = JarLoader.outerLoadClass("cn.ac.iscas.datasong.ig.component.mysqlreader.MysqlReader");
         Object o2 = bClass.getDeclaredConstructor().newInstance();
 
         classLoaderSwapper2.restoreCurrentThreadClassLoader();
@@ -52,8 +52,8 @@ public class JarClassloaderTests {
         ClassLoaderSwapper classLoaderSwapper = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
         classLoaderSwapper.setCurrentThreadClassLoader(jarLoader);
         try {
-            Class<?> adClass = JarLoader.outerLoadClass("com.iscas.datasong.ig.component.mysqlreader.MysqlReader");
-//        Class<?> aClass = Class.forName("com.iscas.test.base2.MyEntity");
+            Class<?> adClass = JarLoader.outerLoadClass("cn.ac.iscas.datasong.ig.component.mysqlreader.MysqlReader");
+//        Class<?> aClass = Class.forName("cn.ac.iscas.test.base2.MyEntity");
             Object o = adClass.getDeclaredConstructor().newInstance();
 
             Method initMethod = adClass.getDeclaredMethod("init", Map.class);
@@ -82,7 +82,7 @@ public class JarClassloaderTests {
                 "/component/csvreader.jar"});
         ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
         classLoaderSwapper2.setCurrentThreadClassLoader(jarLoader2);
-        Class<?> bClass = JarLoader.outerLoadClass("com.iscas.datasong.ig.component.csvreader.CsvReader");
+        Class<?> bClass = JarLoader.outerLoadClass("cn.ac.iscas.datasong.ig.component.csvreader.CsvReader");
         Object o2 = bClass.getDeclaredConstructor().newInstance();
 
 

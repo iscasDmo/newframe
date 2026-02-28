@@ -21,7 +21,7 @@ public class BaseController {
      * 获取空的返回
      * @since jdk11
      * @date 2022/5/24
-     * @return cn.ac.iscas.dmo.templet.common.ResponseEntity
+     * @return cn.ac.iscas.dmo.template.common.ResponseEntity
      */
     public ResponseEntity<Void> emptyRes() {
         return BaseController.EMPTY_RES;
@@ -31,7 +31,7 @@ public class BaseController {
      * 获取返回模板
      * @since jdk1.8
      * @date 2018/7/16
-     * @return com.iscas.templet.common.ResponseEntity
+     * @return cn.ac.iscas.template.common.ResponseEntity
      */
     public ResponseEntity getResponse() {
         return new ResponseEntity();
@@ -43,7 +43,7 @@ public class BaseController {
      * @since jdk1.8
      * @date 2018/7/16
      * @param tClass 返回的泛型Class
-     * @return com.iscas.templet.common.ResponseEntity
+     * @return cn.ac.iscas.template.common.ResponseEntity
      */
     @SuppressWarnings("unused")
     public <T> ResponseEntity<T> getResponse(Class<T> tClass) {
@@ -54,7 +54,7 @@ public class BaseController {
      * 获取树返回模板
      * @since jdk1.8
      * @date 2021/11/27
-     * @return com.iscas.templet.common.TreeResponse
+     * @return cn.ac.iscas.template.common.TreeResponse
      */
     public TreeResponse getTreeResponse() {
         return new TreeResponse();
@@ -64,7 +64,7 @@ public class BaseController {
      * 获取表头返回模板
      * @since jdk1.8
      * @date 2021/11/27
-     * @return com.iscas.templet.common.TableHeaderResponse
+     * @return cn.ac.iscas.template.common.TableHeaderResponse
      */
     public TableHeaderResponse getTableHeaderResponse() {
         return new TableHeaderResponse();
@@ -74,7 +74,7 @@ public class BaseController {
      * 获取表返回模板
      * @since jdk1.8
      * @date 2021/11/27
-     * @return com.iscas.templet.common.TableResponse
+     * @return cn.ac.iscas.template.common.TableResponse
      */
     public TableResponse getTableResponse() {
         return new TableResponse();

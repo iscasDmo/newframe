@@ -7,7 +7,7 @@ import lombok.Setter;
  * 自定义基础异常，继承{@link RuntimeException}<br/>
  * 自定义一些属性,定义这个属性{@link #msgDetail}可以在抛出异常的时候,<br/>
  * 定义一些详细描述,这些信息可以不告诉前台用户，但是可以方便调试<br/>
- * 这些信息可以写入{@link com.iscas.templet.common.ResponseEntity#setDesc(String)} 中。
+ * 这些信息可以写入{@link cn.ac.iscas.common.template.common.ResponseEntity#setDesc(String)} 中。
  *
  * @author zhuquanwen
  * @date 2018/7/16 21:17

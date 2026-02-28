@@ -26,7 +26,7 @@ public class TreeHelper {
      * @param idKey     数据实体或map需要映射为树节点的id的属性key
      * @param pidKey    数据实体或map需要映射为树节点的pid的属性key
      * @param labelKey  数据实体或map需要映射为树节点的label的属性key
-     * @return com.iscas.templet.view.tree.TreeResponseData<T>
+     * @return cn.ac.iscas.common.template.view.tree.TreeResponseData<T>
      * @date 2022/6/16
      * 
      */

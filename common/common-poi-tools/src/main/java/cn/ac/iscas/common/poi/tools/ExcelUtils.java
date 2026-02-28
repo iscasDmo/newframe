@@ -197,7 +197,7 @@ public class ExcelUtils {
      *
      * @param file xls文件
      * @param type excel类型
-     * @return java.util.List<com.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
+     * @return java.util.List<cn.ac.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
      */
     public static List<ExcelResult<Map<String, Object>>> readExcel(File file, Type type) throws ExcelHandlerException {
         try (InputStream is = new FileInputStream(file)) {
@@ -216,7 +216,7 @@ public class ExcelUtils {
      *
      * @param is   输入流
      * @param type excel类型
-     * @return java.util.List<com.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
+     * @return java.util.List<cn.ac.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
      */
     public static List<ExcelResult<Map<String, Object>>> readExcel(InputStream is, Type type) throws ExcelHandlerException {
         if (type == Type.XLS) {
@@ -561,7 +561,7 @@ public class ExcelUtils {
      * 读取xls内容，转为ExcelResult结构
      *
      * @param inputStream 输入流
-     * @return java.util.List<com.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
+     * @return java.util.List<cn.ac.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
      */
     private static List<ExcelResult<Map<String, Object>>> readXls(InputStream inputStream) throws ExcelHandlerException {
         List<ExcelResult<Map<String, Object>>> excelResults = new ArrayList<>();
@@ -621,7 +621,7 @@ public class ExcelUtils {
      * 读取xlsx内容，转为ExcelResult结构
      *
      * @param inputStream 输入流
-     * @return java.util.List<com.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
+     * @return java.util.List<cn.ac.iscas.common.tools.office.excel.ExcelUtils.ExcelResult < java.util.Map < java.lang.String, java.lang.Object>>>
      * @date 2024/4/23
      */
     private static List<ExcelResult<Map<String, Object>>> readXlsx(InputStream inputStream) throws ExcelHandlerException {

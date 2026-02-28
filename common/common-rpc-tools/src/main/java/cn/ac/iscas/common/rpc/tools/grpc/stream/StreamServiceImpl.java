@@ -1,4 +1,4 @@
-//package com.iscas.common.rpc.tools.grpc.stream;
+//package cn.ac.iscas.common.rpc.tools.grpc.stream;
 //
 //import io.grpc.stub.StreamObserver;
 //

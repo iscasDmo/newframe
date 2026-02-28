@@ -33,13 +33,13 @@ public final class PersonProto {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\014Person.proto\022$com.iscas.common.rpc.too" +
+      "\n\014Person.proto\022$cn.ac.iscas.common.rpc.too" +
       "ls.grpc.test\"\035\n\tMyRequest\022\020\n\010username\030\001 " +
       "\001(\t\"\036\n\nMyResponse\022\020\n\010realname\030\002 \001(\t2\215\001\n\r" +
       "PersonService\022|\n\025GetRealNameByUsername\022/" +
-      ".com.iscas.common.rpc.tools.grpc.test.My" +
-      "Request\0320.com.iscas.common.rpc.tools.grp" +
-      "c.test.MyResponse\"\000B5\n$com.iscas.common." +
+      ".cn.ac.iscas.common.rpc.tools.grpc.test.My" +
+      "Request\0320.cn.ac.iscas.common.rpc.tools.grp" +
+      "c.test.MyResponse\"\000B5\n$cn.ac.iscas.common." +
       "rpc.tools.grpc.testB\013PersonProtoP\001b\006prot" +
       "o3"
     };

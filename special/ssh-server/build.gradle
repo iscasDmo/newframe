@@ -1,7 +1,0 @@
-
-dependencies {
-    api project (":special:common-ssh-tools")
-    api project (":common:common-web")
-    api 'com.alibaba:fastjson'
-
-}

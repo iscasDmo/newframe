@@ -1,4 +1,4 @@
-package cn.ac.iscas.common.nexus.tools;//package com.iscas.cmi.config.okhttp;
+package cn.ac.iscas.common.nexus.tools;
 
 import lombok.Data;
 

@@ -42,7 +42,7 @@ public class MybatisUnCommitUtils {
     public static List<Map> executeSearch(SqlSession session, String sql) {
         Map<String, String> sqlMap = createSqlMap(sql);
         List<Map> result;
-        String method = "com.iscas.biz.mp.enhancer.mapper.DynamicMapper.dynamicSelect";
+        String method = "cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper.selectBySql";
         result = session.selectList(method, sqlMap);
         return result;
 
@@ -50,21 +50,21 @@ public class MybatisUnCommitUtils {
 
     public static void executeInsert(SqlSession session, String sql) {
         Map<String, String> sqlMap = createSqlMap(sql);
-        String method = "com.iscas.biz.mp.enhancer.mapper.DynamicMapper.dynamicInsert";
+        String method = "cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper.insertBySql";
         session.insert(method, sqlMap);
     }
 
 
     public static void executeUpdate(SqlSession session, String sql) {
         Map<String, String> sqlMap = createSqlMap(sql);
-        String method = "com.iscas.biz.mp.enhancer.mapper.DynamicMapper.dynamicUpdate";
+        String method = "cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper.updateBySql";
         session.update(method, sqlMap);
     }
 
 
     public static void executeDelete(SqlSession session, String sql) {
         Map<String, String> sqlMap = createSqlMap(sql);
-        String method = "com.iscas.biz.mp.enhancer.mapper.DynamicMapper.dynamicDelete";
+        String method = "cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper.deleteBySql";
         session.update(method, sqlMap);
     }
 

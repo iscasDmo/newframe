@@ -517,7 +517,7 @@ public class KcDeploymentUtils {
      * @date 2019/12/9
      * @param namespace 命名空间
      * @throws K8sClientException K8S异常
-     * @return java.util.List<com.iscas.common.k8s.tools.model.deployment.KcDeployment>
+     * @return java.util.List<cn.ac.iscas.common.k8s.tools.model.deployment.KcDeployment>
      */
     public static List<KcDeployment> getDeployments(String namespace) throws K8sClientException {
 
@@ -866,7 +866,7 @@ public class KcDeploymentUtils {
      * @param namespace 命名空间
      * @param name deployment的名字
      * @throws ParseException ParseException
-     * @return com.iscas.common.k8s.tools.model.autoscale.KcAutoscale
+     * @return cn.ac.iscas.common.k8s.tools.model.autoscale.KcAutoscale
      */
     public static KcAutoscale getAutoScale(String namespace, String name) throws ParseException {
         @Cleanup KubernetesClient kc = K8sClient.getInstance();

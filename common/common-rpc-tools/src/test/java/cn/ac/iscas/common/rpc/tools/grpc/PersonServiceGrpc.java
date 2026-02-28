@@ -20,7 +20,7 @@ public final class PersonServiceGrpc {
 
   private PersonServiceGrpc() {}
 
-  public static final String SERVICE_NAME = "com.iscas.common.rpc.tools.grpc.test.PersonService";
+  public static final String SERVICE_NAME = "cn.ac.iscas.common.rpc.tools.grpc.test.PersonService";
 
   // Static method descriptors that strictly reflect the proto.
   @io.grpc.ExperimentalApi("https://github.com/grpc/grpc-java/issues/1901")
@@ -29,7 +29,7 @@ public final class PersonServiceGrpc {
       io.grpc.MethodDescriptor.<MyRequest, MyResponse>newBuilder()
           .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
           .setFullMethodName(generateFullMethodName(
-              "com.iscas.common.rpc.tools.grpc.test.PersonService", "GetRealNameByUsername"))
+              "cn.ac.iscas.common.rpc.tools.grpc.test.PersonService", "GetRealNameByUsername"))
           .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
               MyRequest.getDefaultInstance()))
           .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
