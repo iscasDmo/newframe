@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.iscas</groupId>
+        <groupId>cn.ac.iscas</groupId>
         <artifactId>special</artifactId>
         <version>${revision}</version>
     </parent>
@@ -15,6 +15,7 @@
         <dependency>
             <groupId>net.sf.ucanaccess</groupId>
             <artifactId>ucanaccess</artifactId>
+            <version>${ucanaccess.version}</version>
         </dependency>
     </dependencies>
 

@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <modules>
-        <module>admin-server</module>
         <module>common-access-tools</module>
+        <module>common-clamav-tools</module>
         <module>common-csvjdbc-tools</module>
         <module>common-ehcache2-tools</module>
         <module>common-ehcache-tools</module>
@@ -16,17 +16,16 @@
         <module>common-rocksdb-tools</module>
         <module>common-ssh-tools</module>
         <module>common-zeromq-tools</module>
-<!--        <module>datasong-connect-java</module>-->
-        <module>rule-engine</module>
-        <module>ssh-server</module>
+        <!--<module>rule-engine</module>
+        <module>ssh-server</module>-->
         <module>common-hazelcast-tools</module>
         <module>common-sms-tools</module>
-        <module>common-clamav-tools</module>
+
         <module>common-rules-tools</module>
     </modules>
 
     <parent>
-        <groupId>com.iscas</groupId>
+        <groupId>cn.ac.iscas</groupId>
         <artifactId>newframe</artifactId>
         <version>${revision}</version>
     </parent>

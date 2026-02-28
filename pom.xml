@@ -6,16 +6,17 @@
         <module>common</module>
         <module>special</module>
         <module>biz</module>
+        <module>biz-system</module>
 
     </modules>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.0</version>
+        <version>3.5.8</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.iscas</groupId>
+    <groupId>cn.ac.iscas</groupId>
     <artifactId>newframe</artifactId>
     <version>${revision}</version>
     <name>newframe</name>
@@ -23,96 +24,149 @@
     <packaging>pom</packaging>
 
     <properties>
-        <!--<springboot.version>3.1.5</springboot.version>-->
         <revision>3.2.0-20241223-1</revision>
-        <java.version>21</java.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.test.skip>true</maven.test.skip>
 
-        <junit.version>4.13.2</junit.version>
+        <junrar.version>7.5.7</junrar.version>
+        <commons-compress.version>1.28.0</commons-compress.version>
+        <hutool.version>5.8.41</hutool.version>
+        <dockerJava.version>3.4.1</dockerJava.version>
+        <guava.version>32.1.1-jre</guava.version>
+        <jetcd.version>0.8.4</jetcd.version>
+        <nettyBoringSsl.version>2.0.69.Final</nettyBoringSsl.version>
+        <nettyHandler.version>4.1.116.Final</nettyHandler.version>
+        <influxdb.version>2.24</influxdb.version>
+        <jgit.version>7.5.0.202512021534-r</jgit.version>
+        <kubernetesClient.version>7.5.2</kubernetesClient.version>
+        <k8sJavaClient.version>18.0.1</k8sJavaClient.version>
+        <snakeyaml.version>2.5</snakeyaml.version>
+        <minio.version>8.5.14</minio.version>
+        <okio.version>3.9.1</okio.version>
+        <mybatis_plus_boot_starter.version>3.5.14</mybatis_plus_boot_starter.version>
+        <dynamicDatasource.version>4.3.1</dynamicDatasource.version>
+        <druid.version>1.2.27</druid.version>
+        <mysql.version>8.4.0</mysql.version>
+        <flyway.version>7.1.1</flyway.version>
+        <dameng.version>8.1.3.140</dameng.version>
+        <dbMigrationDm.version>1.1.3</dbMigrationDm.version>
+        <p6spy.version>3.9.1</p6spy.version>
+        <jsoup.version>1.18.3</jsoup.version>
+        <okhttp3.version>4.12.0</okhttp3.version>
+        <jackson.version>2.19.2</jackson.version>
+        <tess4j.version>5.8.0</tess4j.version>
+        <poi.version>5.5.0</poi.version>
+        <poiOoxml.version>5.5.0</poiOoxml.version>
+        <easyexcel.version>4.0.3</easyexcel.version>
+        <commonsExec.version>1.5.0</commonsExec.version>
+        <rocketmqClient.version>4.9.4</rocketmqClient.version>
+        <fastjson.version>1.2.83</fastjson.version>
+        <commonsBeanutils.version>1.9.4</commonsBeanutils.version>
+        <codec.version>1.19.0</codec.version>
+        <commons-lang3.version>3.20.0</commons-lang3.version>
+        <bcprov.version>1.70</bcprov.version>
+        <swagger-annotations-jakarta.version>2.2.25</swagger-annotations-jakarta.version>
+        <fastjson2.version>2.0.60</fastjson2.version>
+        <commonsCollections4.version>4.5.0</commonsCollections4.version>
+        <kryo.version>5.6.2</kryo.version>
+        <disruptor.version>3.4.4</disruptor.version>
+        <freemarker.version>2.3.34</freemarker.version>
+        <dom4j.version>2.2.0</dom4j.version>
+        <jodconverter.version>4.4.11</jodconverter.version>
+        <redission.version>3.52.0</redission.version>
+        <caffeine.version>3.1.8</caffeine.version>
+        <knife4j.version>4.5.0</knife4j.version>
+        <springDocStarter.version>2.7.0</springDocStarter.version>
+        <transmittable-thread-local.version>2.14.5</transmittable-thread-local.version>
+        <echarts.version>3.0.0.6</echarts.version>
+        <saStarter.version>1.44.0</saStarter.version>
+        <jakartaServletApi.version>6.1.0</jakartaServletApi.version>
+        <httpClient5.version>5.5.1</httpClient5.version>
+        <ucanaccess.version>5.0.1</ucanaccess.version>
+        <ehcache.version>3.10.8</ehcache.version>
+        <ehcache2.version>2.10.9.2</ehcache2.version>
+        <jaxbImpl.version>2.1</jaxbImpl.version>
+        <jaxbApi.version>2.3.1</jaxbApi.version>
+        <hazelcast.version>5.3.5</hazelcast.version>
+        <luajJse.version>3.0.1</luajJse.version>
+        <commonMark.version>0.21.0</commonMark.version>
+        <mqttv3.version>1.2.5</mqttv3.version>
+        <commonsPool2.version>2.11.1</commonsPool2.version>
+        <rocksdbjni.version>5.17.2</rocksdbjni.version>
+        <aviator.version>5.3.1</aviator.version>
+        <drools.version>9.44.0.Final</drools.version>
+        <qlexpresion.version>3.3.4</qlexpresion.version>
+        <aliyun-sms.version>2.0.4</aliyun-sms.version>
+        <jsch.version>0.1.55</jsch.version>
+        <zeromq.version>0.5.2</zeromq.version>
+        <slf4j.api.version>2.0.17</slf4j.api.version>
         <lombok.version>1.18.38</lombok.version>
-        <slf4j.api.version>2.0.6</slf4j.api.version>
-        <javaassist.version>3.25.0-GA</javaassist.version>
+        <junit.version>4.13.2</junit.version>
+        <jetbrains-annotations.version>20.0.0</jetbrains-annotations.version>
+        <junit-jupiter.version>6.0.1</junit-jupiter.version>
+        <junitPlatform.version>1.14.3</junitPlatform.version>
+        <transmittableThreadLocal.version>2.14.5</transmittableThreadLocal.version>
+        <aliyun-sms.version>2.0.4</aliyun-sms.version>
+        <spireDocFree.version>5.3.2</spireDocFree.version>
+        <spirePdfFree.version>9.13.0</spirePdfFree.version>
+
+
+
+
+
+
+        <!--<javaassist.version>3.25.0-GA</javaassist.version>
         <servlet-api.version>4.0.1</servlet-api.version>
         <jedis.version>3.8.0</jedis.version>
-        <junit-jupiter.version>5.11.4</junit-jupiter.version>
-        <mysql.version>8.3.0</mysql.version>
-        <okhttp3.version>4.12.0</okhttp3.version>
-        <freemarker.version>2.3.33</freemarker.version>
-        <caffeine.version>3.1.8</caffeine.version>
         <gson.version>2.11.0</gson.version>
         <logback.version>1.5.6</logback.version>
-        <jackson.version>2.18.2</jackson.version>
-        <commons-lang3.version>3.17.0</commons-lang3.version>
         <commons-dbcp2.version>2.9.0</commons-dbcp2.version>
-        <!--<rabbit-amqp-client.version>5.16.0</rabbit-amqp-client.version>-->
-        <fastjson.version>1.2.83</fastjson.version>
+        &lt;!&ndash;<rabbit-amqp-client.version>5.16.0</rabbit-amqp-client.version>&ndash;&gt;
         <lettuce.core.version>6.0.1.RELEASE</lettuce.core.version>
         <jrejson.version>1.5.0</jrejson.version>
         <jredisearch.version>2.2.0</jredisearch.version>
         <hanlp.version>portable-1.8.2</hanlp.version>
-        <jakartaServletApi.version>6.1.0</jakartaServletApi.version>
         <jsoncode.version>1.2.7</jsoncode.version>
         <yuicompressor.version>2.4.8</yuicompressor.version>
         <jsonlib.version>2.4</jsonlib.version>
         <orgJson.version>20230618</orgJson.version>
         <xom.version>1.3.9</xom.version>
         <UserAgentUtils.version>1.21</UserAgentUtils.version>
-        <echarts.version>3.0.0.6</echarts.version>
-        <httpcomponents.version>4.5.14</httpcomponents.version>
         <oscar.version>1.0.1</oscar.version>
         <ojdbc6.version>11.2.0.4</ojdbc6.version>
         <htmlsucker.version>0.0.2</htmlsucker.version>
         <ostermiller.version>1.07.00</ostermiller.version>
-        <dom4j.version>2.1.4</dom4j.version>
-        <poi.version>5.3.0</poi.version>
-        <poiOoxml.version>5.3.0</poiOoxml.version>
-        <poiTl.version>1.12.2</poiTl.version>
         <xmlbeans.version>5.3.0</xmlbeans.version>
         <emojiJava.version>5.1.1</emojiJava.version>
-        <okio.version>3.9.1</okio.version>
         <bopomofo4j.version>1.0.0</bopomofo4j.version>
         <junrar.version>7.5.5</junrar.version>
-        <easyexcel.version>4.0.3</easyexcel.version>
-        <snakeyaml.version>2.3</snakeyaml.version>
-        <kryo.version>5.6.2</kryo.version>
-        <junitPlatform.version>1.8.2</junitPlatform.version>
         <javacsv.version>2.0</javacsv.version>
         <javatuples.version>1.2</javatuples.version>
         <affinity.version>3.27ea0</affinity.version>
         <mapStruct.version>1.5.2.Final</mapStruct.version>
-        <dockerJava.version>3.4.1</dockerJava.version>
+
         <truelicense.version>1.33</truelicense.version>
-        <commonsExec.version>1.4.0</commonsExec.version>
         <activation.version>1.1.1</activation.version>
         <javaxWsRsApi.version>2.1.1</javaxWsRsApi.version>
-        <jaxbImpl.version>2.1</jaxbImpl.version>
-        <jaxbApi.version>2.3.1</jaxbApi.version>
         <myexcel.version>4.2.0</myexcel.version>
-        <bcprov.version>1.70</bcprov.version>
-        <jetcd.version>0.8.4</jetcd.version>
-        <nettyBoringSsl.version>2.0.69.Final</nettyBoringSsl.version>
-        <nettyHandler.version>4.1.116.Final</nettyHandler.version>
         <sofa.version>5.7.6</sofa.version>
         <grpc.version>1.33.1</grpc.version>
         <protoc.version>3.2.0</protoc.version>
         <protocGenGrpcJava.version>1.4.0</protocGenGrpcJava.version>
         <libthrift.version>0.13.0</libthrift.version>
         <commonsIo.version>2.18.0</commonsIo.version>
-        <codec.version>1.17.1</codec.version>
         <stax.version>1.0.1</stax.version>
-        <commonsBeanutils.version>1.9.4</commonsBeanutils.version>
         <itextAsian.version>5.2.0</itextAsian.version>
         <itext.version>2.1.7</itext.version>
         <zxingCore.version>3.5.3</zxingCore.version>
         <apacheAnt.version>1.10.12</apacheAnt.version>
         <ip2region.version>2.7.0</ip2region.version>
-        <hutool.version>5.8.34</hutool.version>
+
         <cglib.version>3.3.0</cglib.version>
         <asm.version>9.3</asm.version>
-        <guava.version>32.1.1-jre</guava.version>
         <pingyin4j.version>2.5.1</pingyin4j.version>
         <itextpdf.version>5.5.13.3</itextpdf.version>
         <lowagie.version>2.1.7</lowagie.version>
@@ -121,7 +175,6 @@
         <fel.version>0.8</fel.version>
         <annotationApi.version>1.3.2</annotationApi.version>
         <pagehelper.version>1.4.7</pagehelper.version>
-        <druid.version>1.2.23</druid.version>
         <jwt.version>3.3.0</jwt.version>
         <swagger.version>3.0.0</swagger.version>
         <netty.version>4.1.116.Final</netty.version>
@@ -129,15 +182,13 @@
         <asciidoctorPDF.version>1.5.0-alpha.10.1</asciidoctorPDF.version>
         <swagger2markupDoc.version>1.3.3</swagger2markupDoc.version>
         <userAgentUtil.version>1.2.4</userAgentUtil.version>
-        <mybatis_plus_boot_starter.version>3.5.11</mybatis_plus_boot_starter.version>
-        <!--<mybatis_plus_generator.version>3.4.1</mybatis_plus_generator.version>-->
-        <!--<mybatis_plus_dts.version>3.3.1</mybatis_plus_dts.version>-->
-        <!--<mybatis_spring.version>3.0.3</mybatis_spring.version>-->
+
+        &lt;!&ndash;<mybatis_plus_generator.version>3.4.1</mybatis_plus_generator.version>&ndash;&gt;
+        &lt;!&ndash;<mybatis_plus_dts.version>3.3.1</mybatis_plus_dts.version>&ndash;&gt;
+        &lt;!&ndash;<mybatis_spring.version>3.0.3</mybatis_spring.version>&ndash;&gt;
         <velocity_engine_core.version>2.3</velocity_engine_core.version>
-        <jsoup.version>1.18.3</jsoup.version>
         <logExpansion.version>0.0.2.RELEASE</logExpansion.version>
         <rsaEncry.version>1.0.1.RELEASE</rsaEncry.version>
-        <knife4j.version>4.5.0</knife4j.version>
         <kaptcha.version>2.3.3</kaptcha.version>
         <screwCore.version>1.0.5</screwCore.version>
         <mybatisGenerator.version>1.4.0</mybatisGenerator.version>
@@ -157,28 +208,17 @@
         <jasyptStarter.version>3.0.3</jasyptStarter.version>
         <retrofit.version>2.3.7</retrofit.version>
         <casClient.version>3.6.2</casClient.version>
-        <disruptor.version>3.4.4</disruptor.version>
         <el.version>3.0.1-b06</el.version>
         <scribejava.version>8.3.1</scribejava.version>
-        <p6spy.version>3.9.1</p6spy.version>
         <oshiCore.version>5.8.7</oshiCore.version>
         <resilience4jSpringBoot2.version>1.7.1</resilience4jSpringBoot2.version>
-        <springDocStarter.version>2.7.0</springDocStarter.version>
         <jakartaElAapi.version>5.0.1</jakartaElAapi.version>
         <jakartaEl.version>5.0.0-M1</jakartaEl.version>
         <javaxValidation.version>2.0.1.Final</javaxValidation.version>
         <shadow.version>5.0.0</shadow.version>
-        <kubernetesClient.version>5.4.2</kubernetesClient.version>
-        <k8sJavaClient.version>18.0.0</k8sJavaClient.version>
-        <minio.version>8.5.14</minio.version>
         <bootAdmin.version>3.1.7</bootAdmin.version>
-        <aviator.version>5.3.1</aviator.version>
-        <jsch.version>0.1.55</jsch.version>
         <commonsFileUpload.version>1.3.3</commonsFileUpload.version>
-        <luajJse.version>3.0.1</luajJse.version>
-        <rocketmqClient.version>4.9.7</rocketmqClient.version>
         <jafu.version>0.4.3</jafu.version>
-        <zeromq.version>0.5.2</zeromq.version>
         <zookeeper.version>3.8.4</zookeeper.version>
         <graphqlStarter.version>5.3.1</graphqlStarter.version>
         <graphiqlStarter.version>5.3.1</graphiqlStarter.version>
@@ -190,38 +230,19 @@
         <flowable.version>6.5.0</flowable.version>
         <xercesImpl.version>2.12.2</xercesImpl.version>
         <gjit.version>5.13.0.202109080827-r</gjit.version>
-        <influxdb.version>2.24</influxdb.version>
         <liquibase.version>4.16.1</liquibase.version>
         <jolCore.version>0.16</jolCore.version>
         <jakartaTransaction.version>2.0.1</jakartaTransaction.version>
-        <rocksdbjni.version>5.17.2</rocksdbjni.version>
-        <ehcache.version>3.10.8</ehcache.version>
-        <ehcache2.version>2.10.9.2</ehcache2.version>
-        <tess4j.version>5.8.0</tess4j.version>
-        <mqttv3.version>1.2.5</mqttv3.version>
-        <commonsPool2.version>2.11.1</commonsPool2.version>
-        <commonMark.version>0.21.0</commonMark.version>
-        <ucanaccess.version>5.0.1</ucanaccess.version>
-        <jetbrains-annotations.version>20.0.0</jetbrains-annotations.version>
-        <jgit.version>7.1.0.202411261347-r</jgit.version>
-        <flyway.version>7.1.1</flyway.version>
-        <swagger-annotations-jakarta.version>2.2.25</swagger-annotations-jakarta.version>
-        <commonsCollections.version>3.2.2</commonsCollections.version>
-        <commons-compress.version>1.27.1</commons-compress.version>
+
+
         <batik-bridge.version>1.17</batik-bridge.version>
         <codehaus.groovy.version>2.5.22</codehaus.groovy.version>
-        <transmittable-thread-local.version>2.14.5</transmittable-thread-local.version>
-        <hazelcast.version>5.3.5</hazelcast.version>
-        <aliyun-sms.version>2.0.4</aliyun-sms.version>
-        <jodconverter.version>4.4.7</jodconverter.version>
         <pdfbox.version>2.0.29</pdfbox.version>
         <atomikos-starter.version>6.0.0</atomikos-starter.version>
         <javax-transaction-api.version>1.3</javax-transaction-api.version>
         <sqlformatter.version>2.0.5</sqlformatter.version>
         <ofd-converter.version>1.17.19</ofd-converter.version>
-        <qlexpresion.version>3.3.4</qlexpresion.version>
-        <drools.version>9.44.0.Final</drools.version>
-        <juniversalchardet.version>2.5.0</juniversalchardet.version>
+        <juniversalchardet.version>2.5.0</juniversalchardet.version>-->
 
     </properties>
 
@@ -232,538 +253,6 @@
                 <artifactId>lombok</artifactId>
                 <version>${lombok.version}</version>
             </dependency>
-            <dependency>
-                <groupId>junit</groupId>
-                <artifactId>junit</artifactId>
-                <version>${junit.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter-api</artifactId>
-                <version>${junit-jupiter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter-engine</artifactId>
-                <version>${junit-jupiter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter-params</artifactId>
-                <version>${junit-jupiter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.vintage</groupId>
-                <artifactId>junit-vintage-engine</artifactId>
-                <version>${junit-jupiter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.platform</groupId>
-                <artifactId>junit-platform-launcher</artifactId>
-                <version>${junitPlatform.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.platform</groupId>
-                <artifactId>junit-platform-runner</artifactId>
-                <version>${junitPlatform.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.platform</groupId>
-                <artifactId>junit-platform-suite-api</artifactId>
-                <version>${junitPlatform.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>cn.hutool</groupId>
-                <artifactId>hutool-all</artifactId>
-                <version>${hutool.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>cn.hutool</groupId>
-                <artifactId>hutool-core</artifactId>
-                <version>${hutool.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>cglib</groupId>
-                <artifactId>cglib</artifactId>
-                <version>${cglib.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>fastjson</artifactId>
-                <version>${fastjson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.ow2.asm</groupId>
-                <artifactId>asm</artifactId>
-                <version>${asm.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.googlecode.aviator</groupId>
-                <artifactId>aviator</artifactId>
-                <version>${aviator.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-api</artifactId>
-                <version>${slf4j.api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.jsqlparser</groupId>
-                <artifactId>jsqlparser</artifactId>
-                <version>${jsqlparser.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.httpcomponents</groupId>
-                <artifactId>httpmime</artifactId>
-                <version>${httpcomponents.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.servlet</groupId>
-                <artifactId>javax.servlet-api</artifactId>
-                <version>${servlet-api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.javatuples</groupId>
-                <artifactId>javatuples</artifactId>
-                <version>${javatuples.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.zeromq</groupId>
-                <artifactId>jeromq</artifactId>
-                <version>${zeromq.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.jcraft</groupId>
-                <artifactId>jsch</artifactId>
-                <version>${jsch.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.rocksdb</groupId>
-                <artifactId>rocksdbjni</artifactId>
-                <version>${rocksdbjni.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.luaj</groupId>
-                <artifactId>luaj-jse</artifactId>
-                <version>${luajJse.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.ehcache</groupId>
-                <artifactId>ehcache</artifactId>
-                <version>${ehcache.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.xml.bind</groupId>
-                <artifactId>jaxb-api</artifactId>
-                <version>${jaxbApi.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.xml</groupId>
-                <artifactId>jaxb-impl</artifactId>
-                <version>${jaxbImpl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.sf.ucanaccess</groupId>
-                <artifactId>ucanaccess</artifactId>
-                <version>${ucanaccess.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.servlet</groupId>
-                <artifactId>jakarta.servlet-api</artifactId>
-                <version>${jakartaServletApi.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>cn.miludeer</groupId>
-                <artifactId>jsoncode</artifactId>
-                <version>${jsoncode.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.json</groupId>
-                <artifactId>json</artifactId>
-                <version>${orgJson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>xom</groupId>
-                <artifactId>xom</artifactId>
-                <version>${xom.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>eu.bitwalker</groupId>
-                <artifactId>UserAgentUtils</artifactId>
-                <version>${UserAgentUtils.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>commons-beanutils</groupId>
-                <artifactId>commons-beanutils</artifactId>
-                <version>${commonsBeanutils.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.abel533</groupId>
-                <artifactId>ECharts</artifactId>
-                <version>${echarts.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.code.gson</groupId>
-                <artifactId>gson</artifactId>
-                <version>${gson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>commons-codec</groupId>
-                <artifactId>commons-codec</artifactId>
-                <version>${codec.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.ostermiller</groupId>
-                <artifactId>utils</artifactId>
-                <version>${ostermiller.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-lang3</artifactId>
-                <version>${commons-lang3.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.xmlbeans</groupId>
-                <artifactId>xmlbeans</artifactId>
-                <version>${xmlbeans.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>commons-io</groupId>
-                <artifactId>commons-io</artifactId>
-                <version>${commonsIo.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>stax</groupId>
-                <artifactId>stax-api</artifactId>
-                <version>${stax.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itextpdf</groupId>
-                <artifactId>itext-asian</artifactId>
-                <version>${itextAsian.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.zxing</groupId>
-                <artifactId>core</artifactId>
-                <version>${zxingCore.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.ant</groupId>
-                <artifactId>ant</artifactId>
-                <version>${apacheAnt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.lionsoul</groupId>
-                <artifactId>ip2region</artifactId>
-                <version>${ip2region.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.belerweb</groupId>
-                <artifactId>pinyin4j</artifactId>
-                <version>${pingyin4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.vdurmont</groupId>
-                <artifactId>emoji-java</artifactId>
-                <version>${emojiJava.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.freemarker</groupId>
-                <artifactId>freemarker</artifactId>
-                <version>${freemarker.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.yahoo.platform.yui</groupId>
-                <artifactId>yuicompressor</artifactId>
-                <version>${yuicompressor.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.rnkrsoft.bopomofo4j</groupId>
-                <artifactId>bopomofo4j</artifactId>
-                <version>${bopomofo4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.junrar</groupId>
-                <artifactId>junrar</artifactId>
-                <version>${junrar.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.oschina.htmlsucker</groupId>
-                <artifactId>HtmlSucker</artifactId>
-                <version>${htmlsucker.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jsoup</groupId>
-                <artifactId>jsoup</artifactId>
-                <version>${jsoup.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.esotericsoftware</groupId>
-                <artifactId>kryo</artifactId>
-                <version>${kryo.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>${snakeyaml.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.openhft</groupId>
-                <artifactId>affinity</artifactId>
-                <version>${affinity.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-exec</artifactId>
-                <version>${commonsExec.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.esotericsoftware</groupId>
-                <artifactId>reflectasm</artifactId>
-                <version>${reflectasm.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.esotericsoftware</groupId>
-                <artifactId>minlog</artifactId>
-                <version>${minlog.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.lmax</groupId>
-                <artifactId>disruptor</artifactId>
-                <version>${disruptor.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>de.schlichtherle.truelicense</groupId>
-                <artifactId>truelicense-core</artifactId>
-                <version>${truelicense.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.activation</groupId>
-                <artifactId>activation</artifactId>
-                <version>${activation.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>redis.clients</groupId>
-                <artifactId>jedis</artifactId>
-                <version>${jedis.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.redislabs</groupId>
-                <artifactId>jrejson</artifactId>
-                <version>${jrejson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.redislabs</groupId>
-                <artifactId>jredisearch</artifactId>
-                <version>${jredisearch.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.hankcs</groupId>
-                <artifactId>hanlp</artifactId>
-                <version>${hanlp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.sourceforge.tess4j</groupId>
-                <artifactId>tess4j</artifactId>
-                <version>${tess4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.minio</groupId>
-                <artifactId>minio</artifactId>
-                <version>${minio.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>javax.annotation</groupId>
-                <artifactId>javax.annotation-api</artifactId>
-                <version>${annotationApi.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-                <version>${mybatis_plus_boot_starter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-generator</artifactId>
-                <version>${mybatis_plus_boot_starter.version}</version>
-            </dependency>
- <!--           <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-dts</artifactId>
-                <version>${mybatis_plus_dts.version}</version>
-            </dependency>-->
-            <dependency>
-                <groupId>com.mysql</groupId>
-                <artifactId>mysql-connector-j</artifactId>
-                <version>${mysql.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.csicit.thirdparty</groupId>
-                <artifactId>oscar</artifactId>
-                <version>${oscar.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.oracle.database.jdbc</groupId>
-                <artifactId>ojdbc6</artifactId>
-                <version>${ojdbc6.version}</version>
-            </dependency>
-            <!--<dependency>
-                <groupId>com.github.pagehelper</groupId>
-                <artifactId>pagehelper-spring-boot-starter</artifactId>
-                <version>${pagehelper.version}</version>
-            </dependency>-->
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>druid</artifactId>
-                <version>${druid.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>cn.smallbun.screw</groupId>
-                <artifactId>screw-core</artifactId>
-                <version>${screwCore.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mybatis.generator</groupId>
-                <artifactId>mybatis-generator-core</artifactId>
-                <version>${mybatisGenerator.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>p6spy</groupId>
-                <artifactId>p6spy</artifactId>
-                <version>${p6spy.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.auth0</groupId>
-                <artifactId>java-jwt</artifactId>
-                <version>${jwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>pro.fessional</groupId>
-                <artifactId>kaptcha</artifactId>
-                <version>${kaptcha.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-dbcp2</artifactId>
-                <version>${dbcp2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.openfeign</groupId>
-                <artifactId>feign-core</artifactId>
-                <version>${feign.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.openfeign</groupId>
-                <artifactId>feign-jackson</artifactId>
-                <version>${feign.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.github.openfeign.form</groupId>
-                <artifactId>feign-form</artifactId>
-                <version>${feignForm.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.springdoc</groupId>
-                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-                <version>${springDocStarter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.transaction</groupId>
-                <artifactId>jakarta.transaction-api</artifactId>
-                <version>${jakartaTransaction.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eweb4j</groupId>
-                <artifactId>fel</artifactId>
-                <version>${fel.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>xerces</groupId>
-                <artifactId>xercesImpl</artifactId>
-                <version>${xercesImpl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.openjdk.jol</groupId>
-                <artifactId>jol-core</artifactId>
-                <version>${jolCore.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.el</groupId>
-                <artifactId>jakarta.el-api</artifactId>
-                <version>${jakartaElAapi.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish</groupId>
-                <artifactId>jakarta.el</artifactId>
-                <version>${jakartaEl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.validation</groupId>
-                <artifactId>validation-api</artifactId>
-                <version>${javaxValidation.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bcprov.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.paho</groupId>
-                <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
-                <version>${mqttv3.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-pool2</artifactId>
-                <version>${commonsPool2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jetbrains</groupId>
-                <artifactId>annotations</artifactId>
-                <version>${jetbrains-annotations.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.flywaydb</groupId>
-                <artifactId>flyway-core</artifactId>
-                <version>${flyway.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.swagger.core.v3</groupId>
-                <artifactId>swagger-annotations-jakarta</artifactId>
-                <version>${swagger-annotations-jakarta.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>commons-collections</groupId>
-                <artifactId>commons-collections</artifactId>
-                <version>${commonsCollections.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-compress</artifactId>
-                <version>${commons-compress.version}</version>
-            </dependency>
-            <!--<dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-springdoc-ui</artifactId>
-                <version>${knife4j.version}</version>
-            </dependency>-->
-
         </dependencies>
     </dependencyManagement>
 
@@ -776,27 +265,27 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
+            <version>${jetbrains-annotations.version}</version>
         </dependency>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit-jupiter.version}</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit-jupiter.version}</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-params</artifactId>
+            <version>${junit-jupiter.version}</version>
             <scope>test</scope>
         </dependency>
 
@@ -810,18 +299,21 @@
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-launcher</artifactId>
+            <version>${junitPlatform.version}</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-runner</artifactId>
+            <version>${junitPlatform.version}</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite-api</artifactId>
+            <version>${junitPlatform.version}</version>
             <scope>test</scope>
         </dependency>
 

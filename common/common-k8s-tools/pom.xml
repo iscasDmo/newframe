@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.iscas</groupId>
+        <groupId>cn.ac.iscas</groupId>
         <artifactId>common</artifactId>
         <version>${revision}</version>
     </parent>
@@ -14,13 +14,13 @@
     <dependencies>
         <!--suppress VulnerableLibrariesLocal -->
         <dependency>
-            <groupId>com.iscas</groupId>
+            <groupId>cn.ac.iscas</groupId>
             <artifactId>common-tools</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
-            <groupId>com.iscas</groupId>
-            <artifactId>common-templet</artifactId>
+            <groupId>cn.ac.iscas</groupId>
+            <artifactId>common-template</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>

@@ -4,32 +4,35 @@
     <modelVersion>4.0.0</modelVersion>
 
     <modules>
-        <module>common-templet</module>
-        <module>common-web</module>
-        <module>common-mybatis</module>
-        <module>common-tools</module>
-        <module>common-web-tools</module>
-        <module>common-rocketmq-tools</module>
-        <module>common-redis-tools</module>
-        <module>common-prometheus-tools</module>
-        <module>common-ocr-tools</module>
-        <module>common-nexus-tools</module>
-        <module>common-minio-tools</module>
-        <module>common-k8s-tools</module>
-        <module>common-jgit-tools</module>
-        <module>common-influxdb-tools</module>
-        <module>common-etcd-tools</module>
-        <module>common-docker-tools</module>
         <module>common-aspose-tools</module>
+        <module>common-compress-tools</module>
+        <module>common-docker-tools</module>
+        <module>common-etcd-tools</module>
+        <module>common-influxdb-tools</module>
+        <module>common-jgit-tools</module>
+        <module>common-k8s-tools</module>
+        <module>common-minio-tools</module>
+        <module>common-mybatis</module>
+        <module>common-nexus-tools</module>
+        <module>common-ocr-tools</module>
+        <module>common-poi-tools</module>
+        <module>common-prometheus-tools</module>
+        <module>common-rocketmq-tools</module>
+        <!--<module>common-rpc-tools</module>-->
+        <module>common-security-tools</module>
+        <module>common-spire-tools</module>
+        <module>common-template</module>
+        <module>common-tools</module>
+        <module>common-web</module>
+        <module>common-web-tools</module>
     </modules>
 
     <parent>
-        <groupId>com.iscas</groupId>
+        <groupId>cn.ac.iscas</groupId>
         <artifactId>newframe</artifactId>
         <version>${revision}</version>
     </parent>
     <artifactId>common</artifactId>
     <packaging>pom</packaging>
-
 
 </project>
