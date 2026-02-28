@@ -13,7 +13,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.8</version>
+        <version>3.5.11</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>cn.ac.iscas</groupId>
@@ -24,7 +24,7 @@
     <packaging>pom</packaging>
 
     <properties>
-        <revision>3.2.0-20241223-1</revision>
+        <revision>3.3.0-20260228-1</revision>
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
