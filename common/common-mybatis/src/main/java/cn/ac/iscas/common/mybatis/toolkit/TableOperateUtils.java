@@ -22,6 +22,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.util.ObjectUtils;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -188,7 +189,7 @@ public class TableOperateUtils {
                     }
                     if (rule.getHighVal() != null && !ObjectUtils.isEmpty(value)) {
                         // 校验最大值
-                        int compare = value.toString().compareTo(rule.getHighVal().toString());
+                        int compare = compareNumber(value, rule.getHighVal());
                         if (rule.isContainsHigh() && compare > 0) {
                             throw Exceptions.formatValidDataException("[{}]值必须小于等于:[{}]", tableField.getHeader(), rule.getHighVal());
                         } else if (!rule.isContainsHigh() && compare >= 0) {
@@ -197,7 +198,7 @@ public class TableOperateUtils {
                     }
                     if (rule.getLowVal() != null && !ObjectUtils.isEmpty(value)) {
                         // 校验最小值
-                        int compare = value.toString().compareTo(rule.getLowVal().toString());
+                        int compare = compareNumber(value, rule.getLowVal());
                         if (rule.isContainsLow() && compare < 0) {
                             throw Exceptions.formatValidDataException("[{}]值必须大于等于:[{}]", tableField.getHeader(), rule.getLowVal());
                         } else if (!rule.isContainsLow() && compare <= 0) {
@@ -444,6 +445,18 @@ public class TableOperateUtils {
                 }
             }
         }
+    }
+
+    private static int compareNumber(Object value, Object target) {
+        int compare;
+        if (value instanceof String) {
+            compare = value.toString().compareTo(target.toString());
+        } else {
+            BigDecimal d1 = new BigDecimal(value.toString());
+            BigDecimal d2 = new BigDecimal(target.toString());
+            compare = d1.compareTo(d2);
+        }
+        return compare;
     }
 
 }
