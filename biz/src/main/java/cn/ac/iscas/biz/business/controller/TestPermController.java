@@ -1,6 +1,6 @@
 package cn.ac.iscas.biz.business.controller;
 
-import cn.ac.iscas.biz.common.aop.AuditLogRecord;
+import cn.ac.iscas.biz.system.aop.AuditLogRecord;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.web.config.apiprefix.ApiV1RestController;
 import cn.dev33.satoken.annotation.SaCheckLogin;

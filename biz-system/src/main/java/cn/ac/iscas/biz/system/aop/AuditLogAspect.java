@@ -1,10 +1,11 @@
-package cn.ac.iscas.biz.common.aop;
+package cn.ac.iscas.biz.system.aop;
 
-import cn.ac.iscas.biz.common.model.AuditLog;
-import cn.ac.iscas.biz.common.service.AuditLogService;
+import cn.ac.iscas.biz.system.model.AuditLog;
+import cn.ac.iscas.biz.system.service.AuditLogService;
 import cn.ac.iscas.common.tools.exception.ExceptionUtils;
 import cn.ac.iscas.common.web.config.Constants;
 import cn.ac.iscas.common.web.util.SpringUtils;
+import cn.dev33.satoken.stp.StpUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 /**
  *
@@ -102,8 +104,12 @@ public class AuditLogAspect {
 
     // 填充用户信息（需根据实际认证方式实现，如JWT/Spring Security）
     private void fillUserInfo(AuditLog auditLog, HttpServletRequest request) {
+        Object loginId = StpUtil.getLoginId();
+        if (Objects.nonNull(loginId)) {
+            auditLog.setUsername(loginId.toString());
+        }
         // 示例：从Header获取Token，解析用户信息
-        String token = request.getHeader("Authorization");
+//        String token = request.getHeader("Authorization");
 //        if (StrUtil.isNotBlank(token)) {
 //            // 自定义解析逻辑：parseToken(token)
 //            auditLog.setUserId("10001");

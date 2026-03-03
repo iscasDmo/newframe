@@ -1,4 +1,4 @@
-package cn.ac.iscas.biz.common.aop;
+package cn.ac.iscas.biz.system.aop;
 
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.web.config.StaticInfo;

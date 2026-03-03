@@ -1,6 +1,6 @@
 package cn.ac.iscas.biz.test.controller;
 
-import cn.ac.iscas.biz.common.aop.AuditLogRecord;
+import cn.ac.iscas.biz.system.aop.AuditLogRecord;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.web.config.apiprefix.ApiV1RestController;
 import org.springframework.web.bind.annotation.GetMapping;

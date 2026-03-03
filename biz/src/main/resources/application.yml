@@ -43,6 +43,8 @@ mybatis-plus:
 springdoc:
   swagger-ui:
     enabled: true
+    doc-expansion: none
+    path: /swagger.html
 
 iscas:
   table:

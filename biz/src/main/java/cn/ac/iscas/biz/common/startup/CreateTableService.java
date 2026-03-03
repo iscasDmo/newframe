@@ -1,7 +1,7 @@
 package cn.ac.iscas.biz.common.startup;
 
-import cn.ac.iscas.biz.common.mapper.AuditLogMapper;
-import cn.ac.iscas.biz.common.model.AuditLog;
+import cn.ac.iscas.biz.system.mapper.AuditLogMapper;
+import cn.ac.iscas.biz.system.model.AuditLog;
 import cn.ac.iscas.common.tools.core.date.DateFormatSafeUtils;
 import com.baomidou.mybatisplus.core.metadata.TableInfo;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;

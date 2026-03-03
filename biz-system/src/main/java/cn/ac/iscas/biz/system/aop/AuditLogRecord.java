@@ -1,4 +1,4 @@
-package cn.ac.iscas.biz.common.aop;
+package cn.ac.iscas.biz.system.aop;
 
 import java.lang.annotation.*;
 

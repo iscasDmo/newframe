@@ -1,5 +1,4 @@
 package cn.ac.iscas.common.mybatis.test.db2.model;
-
 import cn.ac.iscas.common.template.annotation.table.TbField;
 import cn.ac.iscas.common.template.annotation.table.TbSetting;
 import com.baomidou.mybatisplus.annotation.IdType;

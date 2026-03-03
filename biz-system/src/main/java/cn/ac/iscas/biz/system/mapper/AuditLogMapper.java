@@ -1,6 +1,6 @@
-package cn.ac.iscas.biz.common.mapper;
+package cn.ac.iscas.biz.system.mapper;
 
-import cn.ac.iscas.biz.common.model.AuditLog;
+import cn.ac.iscas.biz.system.model.AuditLog;
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Update;

@@ -1,11 +1,11 @@
 package cn.ac.iscas.common.mybatis.test.db1.model;
 
+
 import cn.ac.iscas.common.template.annotation.table.TbField;
 import cn.ac.iscas.common.template.annotation.table.TbSetting;
 import cn.ac.iscas.common.template.view.table.TableFieldType;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
