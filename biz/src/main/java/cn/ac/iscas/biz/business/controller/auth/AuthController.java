@@ -12,9 +12,9 @@ import cn.dev33.satoken.stp.StpUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  *
@@ -53,21 +53,46 @@ public class AuthController {
     @SaCheckLogin
     @PostMapping("/open-safe-auth")
     public ResponseEntity<Boolean> safeAuth(String verifyCode) throws LoginException {
-        // 模拟验证码校验,实际需对接短信/邮箱等验证系统,或者也可以设置二级密码
-        if ("666666".equals(verifyCode)) {
-            // 开启二级认证，有效期300秒（10分钟）
-            StpUtil.openSafe(10*60);
-            return ResponseEntity.ok(true);
-        }
-        throw new LoginException("验证码错误，二级认证失败");
+        // 模拟一个校验规则，校验验证码是否为666666，实际按需修改
+        loginService.openSafeAuth(10 * 60, verifyCode, "666666"::equals);
+        return ResponseEntity.ok(true);
     }
 
     @Operation(summary = "当前会话关闭二级认证")
     @SaCheckLogin
     @PostMapping("/close-safe-auth")
-    public ResponseEntity<Boolean> closeSafeAuth() throws LoginException {
-        StpUtil.closeSafe();
+    public ResponseEntity<Boolean> closeSafeAuth() {
+        loginService.closeSafeAuth();
         return ResponseEntity.ok(true);
+    }
+
+    @Operation(summary = "查看二级认证有效期(秒)")
+    @SaCheckLogin
+    @PostMapping("/remaining-safe-auth")
+    public ResponseEntity<Long> remainingSafeAuth() {
+        return ResponseEntity.ok(loginService.remainingSafeAuth());
+    }
+
+    @Operation(summary = "根据用户名踢人下线", description = "踢掉当前用户的所有登录会话")
+    @SaCheckLogin
+    @PostMapping("/kick-user/{username}")
+    public ResponseEntity<Boolean> kickUser(@PathVariable String username) {
+        loginService.kickUser(username);
+        return ResponseEntity.ok(true);
+    }
+
+    @Operation(summary = "根据token踢人下线")
+    @SaCheckLogin
+    @PostMapping("/kick-token")
+    public ResponseEntity<Boolean> kickToken(@RequestParam String token) {
+        return ResponseEntity.ok(loginService.kickToken(token));
+    }
+
+    @Operation(summary = "获取指定用户的登录token")
+    @SaCheckLogin
+    @PostMapping("/list-token/{username}")
+    public ResponseEntity<List<String>> listToken(@PathVariable String username) {
+        return ResponseEntity.ok(loginService.listToken(username));
     }
 
     @Operation(summary = "登出")
@@ -76,8 +101,6 @@ public class AuthController {
         StpUtil.logout();
         return ResponseEntity.ok();
     }
-
-
 
     @Data
     public static class UserPwd {
