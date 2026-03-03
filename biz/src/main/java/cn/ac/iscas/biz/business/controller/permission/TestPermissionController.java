@@ -34,7 +34,7 @@ public class TestPermissionController {
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody UserPwd userPwd) throws LoginException {
         // 这里根据实际项目情况修改回调函数，这里只是简单判断用户名密码是否正确
-        String token = loginService.login(userPwd.getUsername(), username -> {
+        String token = loginService.login(userPwd.getUsername(), userPwd.isRememberMe(), username -> {
             // 校验用户名和密码,校验成功返回true,校验失败返回false
             SysUser user = userService.lambdaQuery().eq(SysUser::getUsername, username).one();
             if (user == null) {
@@ -86,5 +86,6 @@ public class TestPermissionController {
     public static class UserPwd {
         String username;
         String password;
+        boolean rememberMe = true;
     }
 }

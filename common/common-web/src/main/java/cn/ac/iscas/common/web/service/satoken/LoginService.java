@@ -20,11 +20,16 @@ public class LoginService {
      * @param checkPwd 密码校验逻辑回调
      * @return java.lang.String
      */
-    public String login(String username, CheckPwdFunction checkPwd) throws LoginException {
+    public String login(String username, boolean rememberMe, CheckPwdFunction checkPwd) throws LoginException {
         boolean checkRes = checkPwd.check(username);
         if (checkRes) {
-            // 登录成功，返回token
-            StpUtil.login(username);
+            if (rememberMe) {
+                // 登录成功，返回token
+                StpUtil.login(username);
+            } else {
+                // 30分钟有效期
+                StpUtil.login(username, 30 * 60);
+            }
             return StpUtil.getTokenValue();
         } else {
             throw new LoginException("用户名或密码错误");
