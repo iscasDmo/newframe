@@ -57,6 +57,27 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // 注册 Sa-Token 拦截器，打开注解式鉴权功能
         registry.addInterceptor(new SaInterceptor()).addPathPatterns("/**");
 
+        // 注册 Sa-Token 拦截器，自定义认证规则
+//        registry.addInterceptor(new SaInterceptor(handle -> {
+//            // 定义路由规则：
+//            //    - 登录接口、静态资源、开放接口 放行
+//            //    - 其他接口需要登录
+//            //    - 特定接口需要指定权限/角色
+//            SaRouter.match("/**")  // 匹配所有路由
+//                    // 放行的路由（无需登录）
+//                    .notMatch("/user/login", "/user/register", "/static/**", "/public/**")
+//                    // 要求登录的路由（未登录会抛出 NotLoginException）
+//                    .check(r -> StpUtil.checkLogin())
+//
+//                    // 单独为 /admin/** 路由添加权限校验（需要 admin 角色）
+//                    .match("/admin/**")
+//                    .check(r -> StpUtil.checkRole("admin"))
+//
+//                    // 单独为 /order/edit/** 路由添加权限校验（需要 order:edit 权限）
+//                    .match("/order/edit/**")
+//                    .check(r -> StpUtil.checkPermission("order:edit"));
+//        })).addPathPatterns("/**"); // 拦截所有请求
+
     }
 
 
