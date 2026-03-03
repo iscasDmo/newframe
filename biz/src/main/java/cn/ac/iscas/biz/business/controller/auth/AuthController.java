@@ -1,4 +1,4 @@
-package cn.ac.iscas.biz.business.controller.permission;
+package cn.ac.iscas.biz.business.controller.auth;
 
 import cn.ac.iscas.biz.system.model.SysUser;
 import cn.ac.iscas.biz.system.service.SysUserService;
@@ -8,13 +8,10 @@ import cn.ac.iscas.common.template.exception.LoginException;
 import cn.ac.iscas.common.web.config.apiprefix.ApiV1RestController;
 import cn.ac.iscas.common.web.service.satoken.LoginService;
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.dev33.satoken.annotation.SaCheckRole;
 import cn.dev33.satoken.stp.StpUtil;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,11 +23,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * @date 2026/2/10 9:01
  */
 @ApiV1RestController
-@RequestMapping("/test-permission")
+@RequestMapping("/auth")
 @RequiredArgsConstructor
-public class TestPermissionController {
+public class AuthController {
     private final LoginService loginService;
     private final SysUserService userService;
+
+
+    @Operation(summary = "登录")
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody UserPwd userPwd) throws LoginException {
         // 这里根据实际项目情况修改回调函数，这里只是简单判断用户名密码是否正确
@@ -49,38 +49,35 @@ public class TestPermissionController {
         return ResponseEntity.ok(token);
     }
 
+    @Operation(summary = "开启二级认证")
+    @SaCheckLogin
+    @PostMapping("/open-safe-auth")
+    public ResponseEntity<Boolean> safeAuth(String verifyCode) throws LoginException {
+        // 模拟验证码校验,实际需对接短信/邮箱等验证系统,或者也可以设置二级密码
+        if ("666666".equals(verifyCode)) {
+            // 开启二级认证，有效期300秒（10分钟）
+            StpUtil.openSafe(10*60);
+            return ResponseEntity.ok(true);
+        }
+        throw new LoginException("验证码错误，二级认证失败");
+    }
+
+    @Operation(summary = "当前会话关闭二级认证")
+    @SaCheckLogin
+    @PostMapping("/close-safe-auth")
+    public ResponseEntity<Boolean> closeSafeAuth() throws LoginException {
+        StpUtil.closeSafe();
+        return ResponseEntity.ok(true);
+    }
+
+    @Operation(summary = "登出")
     @PostMapping("/logout")
     public ResponseEntity<Void> logout() {
         StpUtil.logout();
         return ResponseEntity.ok();
     }
 
-    /**
-     * 此接口必须登录
-     * */
-    @GetMapping("/test1")
-    @SaCheckLogin
-    public ResponseEntity<String> test1() {
-        return ResponseEntity.ok("test1");
-    }
 
-    /**
-     * 此接口必须有权限user:add
-     * */
-    @GetMapping("/test2")
-    @SaCheckPermission("user:add")
-    public ResponseEntity<String> test2() {
-        return ResponseEntity.ok("test2");
-    }
-
-    /**
-     * 此接口必须有角色 admin
-     * */
-    @GetMapping("/test3")
-    @SaCheckRole("admin")
-    public ResponseEntity<String> test3() {
-        return ResponseEntity.ok("test3");
-    }
 
     @Data
     public static class UserPwd {

@@ -12,6 +12,7 @@ import cn.ac.iscas.common.web.util.SpringUtils;
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.exception.NotPermissionException;
 import cn.dev33.satoken.exception.NotRoleException;
+import cn.dev33.satoken.exception.NotSafeException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -115,6 +116,14 @@ public class ExceptionAdivisor implements Constants {
     public ResponseEntity loginException(LoginException e) {
         AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.UNAUTHORIZED.value());
         return res(HttpStatus.UNAUTHORIZED.value(), e.getMessage(), e);
+    }
+
+
+    @ExceptionHandler(value = NotSafeException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ResponseEntity notSafeException(NotSafeException e) {
+        AccessLogUtils.log(SpringUtils.getRequest(), HttpStatus.UNAUTHORIZED.value());
+        return res(HttpStatus.UNAUTHORIZED.value(), "二级认证校验失败", e);
     }
 
     @ExceptionHandler(value = AuthenticationRuntimeException.class)
