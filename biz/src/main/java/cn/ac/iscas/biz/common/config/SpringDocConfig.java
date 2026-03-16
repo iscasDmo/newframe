@@ -53,6 +53,4 @@ public class SpringDocConfig {
                 .build();
     }
 
-
-
 }
