@@ -13,7 +13,7 @@ import java.util.Map;
  * 从alertmanager获取的告警信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/6 9:02
  */
 @Data

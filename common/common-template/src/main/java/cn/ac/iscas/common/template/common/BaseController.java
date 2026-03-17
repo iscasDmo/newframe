@@ -9,9 +9,9 @@ import cn.ac.iscas.common.template.view.tree.TreeResponse;
  * Controller基础控制类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/7/16
- * @since jdk1.8
+
  */
 @SuppressWarnings({"rawtypes", "unused"})
 public class BaseController {
@@ -29,7 +29,7 @@ public class BaseController {
 
     /**
      * 获取返回模板
-     * @since jdk1.8
+
      * @date 2018/7/16
      * @return cn.ac.iscas.template.common.ResponseEntity
      */
@@ -40,7 +40,7 @@ public class BaseController {
 
     /**
      * 获取返回模板
-     * @since jdk1.8
+
      * @date 2018/7/16
      * @param tClass 返回的泛型Class
      * @return cn.ac.iscas.template.common.ResponseEntity
@@ -52,7 +52,7 @@ public class BaseController {
 
     /**
      * 获取树返回模板
-     * @since jdk1.8
+
      * @date 2021/11/27
      * @return cn.ac.iscas.template.common.TreeResponse
      */
@@ -62,7 +62,7 @@ public class BaseController {
 
     /**
      * 获取表头返回模板
-     * @since jdk1.8
+
      * @date 2021/11/27
      * @return cn.ac.iscas.template.common.TableHeaderResponse
      */
@@ -72,7 +72,7 @@ public class BaseController {
 
     /**
      * 获取表返回模板
-     * @since jdk1.8
+
      * @date 2021/11/27
      * @return cn.ac.iscas.template.common.TableResponse
      */

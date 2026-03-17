@@ -10,9 +10,9 @@ import org.apache.ibatis.mapping.SqlSource;
  * truncate表
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/12/23 13:57
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class TruncateMethod extends AbstractMethod {

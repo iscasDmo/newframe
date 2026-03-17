@@ -17,7 +17,7 @@ import java.util.Map;
  * 为了连接非配置文件内的数据库，
  * 适用于数据归并或抽取时
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/10 0010 下午 15:48
  * @since jdk11
  */

@@ -7,9 +7,9 @@ import cn.ac.iscas.common.rpc.tools.sofa.SofaRpcOptions;
  * sofa-rpc客户端工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 11:44
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class SofaRpcClientUtils {
@@ -31,7 +31,7 @@ public class SofaRpcClientUtils {
      *         // 拿到代理类
      *         HelloService service = consumerConfig.refer();
      *
-     * @since jdk1.8
+
      * @date 2020/11/20
      * @param consumerConfig 消费者定义
      * @return T

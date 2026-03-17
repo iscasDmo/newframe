@@ -9,9 +9,9 @@ import java.io.IOException;
  * grpc 服务端工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 17:56
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 @Slf4j
@@ -28,7 +28,7 @@ public class GrpcServerUtils {
      * @throws IOException          IO异常
      * @throws InterruptedException 线程打断异常
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     public static Server start(BindableService entity, int port) throws IOException, InterruptedException {
         Server server = ServerBuilder.forPort(port).addService(entity).build().start();
@@ -50,7 +50,7 @@ public class GrpcServerUtils {
      * @throws IOException          IO异常
      * @throws InterruptedException 线程打断异常
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     public static Server start(BindableService entity, int port, ServerTransportFilter serverTransportFilter) throws IOException, InterruptedException {
         Server server = ServerBuilder.forPort(port).addService(entity).addTransportFilter(serverTransportFilter).build().start();
@@ -72,7 +72,7 @@ public class GrpcServerUtils {
      * @throws IOException          IO异常
      * @throws InterruptedException 线程打断异常
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     public static Server start(BindableService entity, int port, ServerInterceptor serverInterceptor) throws IOException, InterruptedException {
         Server server = ServerBuilder.forPort(port).addService(entity).intercept(serverInterceptor).build().start();
@@ -90,7 +90,7 @@ public class GrpcServerUtils {
      * @param server 服务
      * @throws InterruptedException 线程打断异常
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     @SuppressWarnings("unused")
     public static void awaitTermination(Server server) throws InterruptedException {
@@ -102,7 +102,7 @@ public class GrpcServerUtils {
      *
      * @param server 服务
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     public static void shutdown(Server server) {
         if (server != null) {
@@ -115,7 +115,7 @@ public class GrpcServerUtils {
      *
      * @param server 服务
      * @date 2020/11/20
-     * @since jdk1.8
+
      */
     public static void shutdownNow(Server server) {
         server.shutdownNow();

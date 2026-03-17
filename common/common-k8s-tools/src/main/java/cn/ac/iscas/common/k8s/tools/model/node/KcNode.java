@@ -10,9 +10,9 @@ import java.util.List;
  * 节点信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 16:05
- * @since jdk1.8
+
  */
 @Data
 @Accessors(chain = true)

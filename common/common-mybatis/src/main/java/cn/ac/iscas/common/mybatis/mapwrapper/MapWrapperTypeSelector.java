@@ -13,7 +13,7 @@ import org.springframework.core.type.AnnotationMetadata;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/12/12 8:45
  */
 //@ConditionalOnMybatis

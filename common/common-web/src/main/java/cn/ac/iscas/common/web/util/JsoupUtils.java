@@ -8,9 +8,9 @@ import org.jsoup.safety.Safelist;
  * Jsoup工具尅
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/1/18 14:40
- * @since jdk1.8
+
  */
 public class JsoupUtils {
     /**

@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.enums;
  * 文件类型枚举
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/8/6 8:48
- * @since jdk1.8
+ 
  */
 
 public enum FileTypeEnum {

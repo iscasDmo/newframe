@@ -23,9 +23,9 @@ import java.util.*;
  * <p>需要开启远程访问，可参见：<a href="https://blog.csdn.net/u011943534/article/details/112134818">...</a><p/>
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/9/14 15:58
- * @since jdk1.8
+
  */
 @SuppressWarnings("deprecation")
 @Slf4j
@@ -54,7 +54,7 @@ public class DockerClientUtils {
      * @return com.github.dockerjava.api.DockerClient
      * @throws URISyntaxException uri异常
      * @date 2021/9/14
-     * @since jdk1.8
+
      */
     public static DockerClient connectDocker(String host, String apiVersion) throws URISyntaxException {
         DefaultDockerClientConfig config = DefaultDockerClientConfig.createDefaultConfigBuilder()
@@ -85,7 +85,7 @@ public class DockerClientUtils {
      * @return com.github.dockerjava.api.DockerClient
      * @throws URISyntaxException uri异常
      * @date 2021/9/14
-     * @since jdk1.8
+
      */
     public static DockerClient connectDocker(String host) throws URISyntaxException {
         return connectDocker(host, API_VERSION);
@@ -98,7 +98,7 @@ public class DockerClientUtils {
      * @param createContainerReq 创建容器请求
      * @return com.github.dockerjava.api.command.CreateContainerResponse
      * @date 2021/9/15
-     * @since jdk1.8
+
      */
     public static CreateContainerResponse createContainer(DockerClient client, CreateContainerReq createContainerReq) {
         CreateContainerCmd containerCmd = client.createContainerCmd(createContainerReq.getImageName());

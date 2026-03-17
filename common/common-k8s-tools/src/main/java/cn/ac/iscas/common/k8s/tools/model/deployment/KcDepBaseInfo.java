@@ -9,9 +9,9 @@ import java.util.List;
  * deployment基本信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/9 9:50
- * @since jdk1.8
+
  */
 @Data
 @Accessors(chain = true)

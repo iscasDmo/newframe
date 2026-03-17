@@ -22,9 +22,9 @@ import java.util.*;
  * 增强反射工具类测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/7/16
- * @since jdk1.8
+ 
  */
 public class ReflectUtilsTests {
     private static A a = null;

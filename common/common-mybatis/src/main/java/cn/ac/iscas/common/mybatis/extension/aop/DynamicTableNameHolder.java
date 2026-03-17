@@ -3,7 +3,7 @@ package cn.ac.iscas.common.mybatis.extension.aop;
 /**
  * 动态表名处理
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/4/11 13:28
  * @since jdk11
  */

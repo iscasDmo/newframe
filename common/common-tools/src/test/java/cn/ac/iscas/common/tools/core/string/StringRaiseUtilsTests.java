@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/5/22 20:13
- * @since jdk1.8
+
  */
 public class StringRaiseUtilsTests {
     @Test

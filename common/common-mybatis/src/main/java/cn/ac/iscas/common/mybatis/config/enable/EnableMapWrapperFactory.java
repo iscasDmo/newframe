@@ -10,7 +10,7 @@ import java.lang.annotation.*;
  * 允许设置 mybatis返回map结构时的key的方式
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/12/12 8:35
  */
 @Documented

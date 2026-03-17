@@ -9,9 +9,9 @@ import lombok.extern.slf4j.Slf4j;
  * sofa-rpc服务端工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 11:29
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("rawtypes")
 @Slf4j
@@ -41,7 +41,7 @@ public class SofaRpcServerUtils {
      *         providerConfig.export();
      *
      *
-     * @since jdk1.8
+     
      * @date 2020/11/20
      * @param providerConfig 服务的定义
      */
@@ -56,7 +56,7 @@ public class SofaRpcServerUtils {
 
     /**
      * 发布一个服务，不使用注册中心，使用bolt协议，其他参数都是默认参数
-     * @since jdk1.8
+     
      * @date 2020/11/20
      * @param interfaceClass 服务接口的Class
      * @param entity 服务接口的实现类

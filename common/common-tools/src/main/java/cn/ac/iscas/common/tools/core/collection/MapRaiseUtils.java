@@ -11,9 +11,9 @@ import java.util.*;
  * Map扩展工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/3/26 15:55
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused", "rawtypes"})
 public class MapRaiseUtils {
@@ -21,7 +21,7 @@ public class MapRaiseUtils {
 
     /**
      * 删除map中多个对象
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param map map
      * @param keys 待删除的key
@@ -35,7 +35,7 @@ public class MapRaiseUtils {
 
     /**
      * 判断Map是不是为空，如果Map里全都是null也判断
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param map map
      * @return boolean
@@ -59,7 +59,7 @@ public class MapRaiseUtils {
 
     /**
      * 判断Map是不是不为空，如果Map里全都是null也判断
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param map map
      * @return boolean
@@ -70,7 +70,7 @@ public class MapRaiseUtils {
 
     /**
      * 移除Map中的null值
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param map map
      */
@@ -92,7 +92,7 @@ public class MapRaiseUtils {
 
     /**
      * 将Map的Key转为驼峰的
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param map map
      * @return java.util.Map<K,V>

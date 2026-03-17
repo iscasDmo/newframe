@@ -11,9 +11,9 @@ import java.io.InputStream;
  * 判断一个文件类型的工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/8/6 8:48
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class FileTypeUtils {
@@ -42,7 +42,7 @@ public class FileTypeUtils {
      * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @throws IOException io异常
      * @date 2021/1/6
-     * @since jdk1.8
+
      */
     @SuppressWarnings("ResultOfMethodCallIgnored")
     public static FileTypeEnum getFileType(InputStream is) throws IOException {
@@ -60,7 +60,7 @@ public class FileTypeUtils {
      * @param b FILE_PREFIX_LENGTH个字符串
      * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @date 2021/1/6
-     * @since jdk1.8
+
      */
     public static FileTypeEnum getFileType(byte[] b) {
 
@@ -86,7 +86,7 @@ public class FileTypeUtils {
      * @return cn.ac.iscas.common.tools.core.io.file.FileTypeEnum
      * @throws IOException IO异常
      * @date 2021/1/6
-     * @since jdk1.8
+
      */
     public static FileTypeEnum getFileType(String path) throws IOException {
         try (InputStream is = new FileInputStream(path)) {

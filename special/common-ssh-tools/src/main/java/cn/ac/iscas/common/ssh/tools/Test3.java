@@ -12,9 +12,9 @@ import java.util.concurrent.TimeUnit;
  *
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/9 17:58
- * @since jdk1.8
+
  */
 public class Test3 {
     public static void main(String[] args) throws IOException, JSchException, InterruptedException {

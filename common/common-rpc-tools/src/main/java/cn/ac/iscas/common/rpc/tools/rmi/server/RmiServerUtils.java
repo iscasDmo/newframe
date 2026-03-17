@@ -11,9 +11,9 @@ import java.rmi.registry.LocateRegistry;
  * RMI服务工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 18:46
- * @since jdk1.8
+
  */
 public class RmiServerUtils {
     private RmiServerUtils() {
@@ -30,7 +30,7 @@ public class RmiServerUtils {
      * @throws AlreadyBoundException 异常
      * @throws MalformedURLException 异常
      * @date 2020/11/21
-     * @since jdk1.8
+
      */
     public static <T extends Remote> void bind(String host, int port, String publishName, T entity) throws RemoteException,
             AlreadyBoundException, MalformedURLException {

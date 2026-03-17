@@ -9,9 +9,9 @@ import java.util.Date;
  * kubernetes 版本号详情
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 14:28
- * @since jdk1.8
+ 
  */
 @Data
 @Accessors(chain = true)

@@ -12,16 +12,16 @@ import java.nio.charset.StandardCharsets;
  * Jar包路径工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/7/13
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public class JarPathUtils {
     private JarPathUtils(){}
     /**
      * 获得jar包或者class 文件所在的位置
-     * @since jdk1.8
+     
      * @date 2018/7/14
      * @param clazz 随便传入一个类的class对象
      * @return java.lang.String

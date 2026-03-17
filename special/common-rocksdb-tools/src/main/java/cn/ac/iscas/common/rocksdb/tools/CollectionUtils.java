@@ -5,9 +5,9 @@ import java.util.Collection;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/12/27 17:25
- * @since jdk1.8
+ 
  */
 public class CollectionUtils {
     private CollectionUtils() {}

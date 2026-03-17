@@ -6,9 +6,8 @@ import lombok.experimental.Accessors;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
  * @date 2019/12/9 14:51
- * @since jdk1.8
+
  */
 @SuppressWarnings("Lombok")
 @Data

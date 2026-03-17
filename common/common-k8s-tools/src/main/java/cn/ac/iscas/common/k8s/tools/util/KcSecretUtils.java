@@ -27,9 +27,9 @@ import java.util.*;
  * secret工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/2/18 13:37
- * @since jdk1.8
+ 
  */
 public class KcSecretUtils {
     private KcSecretUtils() {
@@ -43,7 +43,7 @@ public class KcSecretUtils {
      * @throws UnsupportedEncodingException 不支持的编码格式
      * @throws BaseException                基础异常
      * @date 2021/2/19
-     * @since jdk1.8
+     
      */
     public static void createOrEditSecret(String namespace, KcSecret kcSecret, boolean edit) throws UnsupportedEncodingException, BaseException {
 
@@ -124,7 +124,7 @@ public class KcSecretUtils {
      *
      * @return java.util.List<io.fabric8.kubernetes.api.model.Secret>
      * @date 2021/2/20
-     * @since jdk1.8
+     
      */
     public static List<Secret> getSecrets() {
         @Cleanup KubernetesClient kc = K8sClient.getInstance();
@@ -146,7 +146,7 @@ public class KcSecretUtils {
      * @throws ParseException               ParseException
      * @throws UnsupportedEncodingException 不支持的编码格式
      * @date 2021/2/18
-     * @since jdk1.8
+     
      */
     public static List<KcSecret> getSecrets(String namespace) throws ParseException, UnsupportedEncodingException {
         List<KcSecret> kcSecrets = new ArrayList<>();

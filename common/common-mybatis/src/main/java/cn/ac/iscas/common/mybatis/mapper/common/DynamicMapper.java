@@ -17,9 +17,9 @@ import java.util.Map;
  * 执行SQL语句的Mapper
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/9/27 10:23
- * @since jdk1.8
+
  */
 @SuppressWarnings({"rawtypes", "unused"})
 @Repository

@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * https://www.cnblogs.com/ioufev/p/17559480.html
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/1/28 11:37
  */
 @Component

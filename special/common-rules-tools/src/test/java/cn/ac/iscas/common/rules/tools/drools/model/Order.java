@@ -2,7 +2,7 @@ package cn.ac.iscas.common.rules.tools.drools.model;
 
 /**
  *
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2024/11/8 8:55
  */

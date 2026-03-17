@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentMap;
 /**
  * 线程安全的WeakMap实现，参考hutool，方便不引用hutool的情况下使用
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/6/29 13:35
  * @since jdk11
  */

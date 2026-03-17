@@ -27,7 +27,7 @@ import java.util.concurrent.Executor;
  * JDK的HttpClient工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/11/29 20:27
  * @since jdk11
  */

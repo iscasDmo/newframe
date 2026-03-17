@@ -15,9 +15,9 @@ import java.util.concurrent.ThreadPoolExecutor;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/2/26 10:41
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 @AutoConfiguration

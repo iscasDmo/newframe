@@ -12,9 +12,9 @@ import java.util.Map;
  * 类加载器测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/4/11 10:07
- * @since jdk1.8
+ 
  */
 public class JarClassloaderTests {
 //    String jar2_5 = "C:/Users/Administrator/Desktop/jar/base2/2.5";

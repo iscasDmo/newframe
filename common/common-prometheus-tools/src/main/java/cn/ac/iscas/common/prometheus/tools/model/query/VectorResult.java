@@ -6,7 +6,7 @@ import lombok.Data;
  * vector结果
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/3/30 16:55
  */
 @Data

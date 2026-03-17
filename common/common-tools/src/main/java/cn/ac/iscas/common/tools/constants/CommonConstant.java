@@ -3,9 +3,9 @@ package cn.ac.iscas.common.tools.constants;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/11/27 17:19
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public interface CommonConstant {

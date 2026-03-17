@@ -3,7 +3,7 @@ package cn.ac.iscas.common.tools.core.string;
 /**
  * 来自lang3
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/6/29 14:29
  * 
  */

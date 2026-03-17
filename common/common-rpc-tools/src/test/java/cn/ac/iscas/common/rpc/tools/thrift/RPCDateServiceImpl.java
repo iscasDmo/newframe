@@ -8,9 +8,9 @@ import java.util.Date;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 12:40
- * @since jdk1.8
+
  */
 public class RPCDateServiceImpl implements RPCDateService.Iface{
     @Override

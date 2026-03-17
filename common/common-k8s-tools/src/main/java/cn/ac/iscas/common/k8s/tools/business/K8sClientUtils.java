@@ -23,9 +23,9 @@ import java.util.List;
  * 使用的例子见test包下的单元测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/13 21:32
- * @since jdk1.8
+
  */
 public class K8sClientUtils {
 
@@ -46,7 +46,7 @@ public class K8sClientUtils {
 
     /**
      * 删除一个deployment
-     * @since jdk1.8
+
      * @date 2019/12/15
      * @param name deployment的name，也就是启动时传入的pattern {@link K8sClientUtils#startDeployment}
      */
@@ -61,7 +61,7 @@ public class K8sClientUtils {
      * 存活检查使用默认的参数，可见函数代码内的值
      * 服务重启规则为只要服务挂了就会重启
      *
-     * @since jdk1.8
+
      * @date 2019/12/13
      * @param pattern 启动的当前的规则解析器的标记，会放入环境变量内key为“pattern”，解析器内部可获取，
      *                也作为deploment的name和label.

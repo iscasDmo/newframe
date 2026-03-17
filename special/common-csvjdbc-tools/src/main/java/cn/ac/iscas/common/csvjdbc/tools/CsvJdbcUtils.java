@@ -8,7 +8,7 @@ import java.util.Properties;
  *
  *  参考：https://csvjdbc.sourceforge.net/doc.html
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/28 17:22
  */
 public class CsvJdbcUtils {

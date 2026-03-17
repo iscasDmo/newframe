@@ -3,9 +3,9 @@ package cn.ac.iscas.common.mybatis.extension.injector;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/12/23 14:09
- * @since jdk1.8
+
  */
 public enum CustomSqlMethod {
 

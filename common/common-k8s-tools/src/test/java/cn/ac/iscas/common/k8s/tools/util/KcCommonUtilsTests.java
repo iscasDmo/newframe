@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 14:24
- * @since jdk1.8
+
  */
 public class KcCommonUtilsTests {
 

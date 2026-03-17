@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/8/7 9:38
  */
 public class ClamAVUtils {
@@ -33,7 +33,7 @@ public class ClamAVUtils {
 
     /**
      * 测试与服务的连通
-     * @since jdk1.8
+     
      * @date 2024/8/7
      * @return boolean
      */
@@ -43,7 +43,7 @@ public class ClamAVUtils {
 
     /**
      * 扫描
-     * @since jdk1.8
+     
      * @date 2024/8/7
      * @param is 输入流
      * @return cn.ac.iscas.common.clamav.tools.ClamAVResEnum
@@ -61,7 +61,7 @@ public class ClamAVUtils {
 
     /**
      * 扫描
-     * @since jdk1.8
+     
      * @date 2024/8/7
      * @param bytes 文件的字节数组
      * @return cn.ac.iscas.common.clamav.tools.ClamAVResEnum

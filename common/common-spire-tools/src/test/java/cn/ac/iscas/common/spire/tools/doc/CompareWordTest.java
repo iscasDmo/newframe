@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/11/24 9:51
- * @since jdk1.8
+
  */
 public class CompareWordTest {
     @Test

@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.enums;
  * 月份枚举
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/19 14:28
- * @since jdk1.8
+ 
  */
 public enum MonthEnum {
 

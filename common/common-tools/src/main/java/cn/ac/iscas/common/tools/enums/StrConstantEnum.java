@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.enums;
  * 特殊字符枚举
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/19 14:42
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public enum StrConstantEnum {

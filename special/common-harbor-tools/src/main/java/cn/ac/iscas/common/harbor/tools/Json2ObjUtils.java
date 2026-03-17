@@ -12,9 +12,9 @@ import java.util.function.BiFunction;
  * JSON转为对象的工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/8 21:23
- * @since jdk1.8
+ 
  */
 public class Json2ObjUtils {
     private Json2ObjUtils() {}

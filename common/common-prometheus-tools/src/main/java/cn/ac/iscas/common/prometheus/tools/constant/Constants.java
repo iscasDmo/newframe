@@ -2,7 +2,7 @@ package cn.ac.iscas.common.prometheus.tools.constant;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/3/30 17:09
  */
 public interface Constants {

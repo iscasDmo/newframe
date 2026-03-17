@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.enums;
  *
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/26 8:50
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public interface CharsetConstant {

@@ -6,9 +6,9 @@
 // * 自定义的服务端实现类
 // *
 // * @author zhuquanwen
-// * @version 1.0
+//
 // * @date 2020/12/12 17:40
-// * @since jdk1.8
+// 
 // */
 //public class StreamServiceImpl extends StreamServiceGrpc.StreamServiceImplBase {
 //    @Override

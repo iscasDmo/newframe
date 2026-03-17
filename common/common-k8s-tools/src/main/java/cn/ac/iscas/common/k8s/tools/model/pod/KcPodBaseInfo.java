@@ -11,9 +11,9 @@ import java.util.List;
  * pod基本信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/31 16:27
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("DanglingJavadoc")
 @Data

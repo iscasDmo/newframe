@@ -3,9 +3,9 @@ package cn.ac.iscas.common.minio.exception;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/6/4 17:11
- * @since jdk1.8
+ 
  */
 public class MinioServiceException extends Exception {
     public MinioServiceException() {

@@ -18,9 +18,9 @@ import java.util.concurrent.TimeUnit;
  * 测试DeferredResult
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/9/9 21:02
- * @since jdk1.8
+
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = BizApp.class)
 @Slf4j

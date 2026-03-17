@@ -27,9 +27,9 @@ import java.util.List;
 
 /**
  * @author lirenshen
- * @version 1.0
+
  * @date 2021/2/26 14:37
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused"})
 @ApiV1RestController

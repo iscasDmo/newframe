@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
  * - "*-rule.yml"
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/6 14:43
  */
 public class RefreshRuleService implements Constants {

@@ -22,7 +22,7 @@ import java.util.jar.JarFile;
 
 /**
  *  https://blog.csdn.net/chy_18883701161/article/details/124027004
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2024/11/8 8:48
  */

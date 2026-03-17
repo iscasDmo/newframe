@@ -22,9 +22,9 @@ import java.util.Optional;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/6/4 17:20
- * @since jdk1.8
+
  */
 public class MinioServiceTest {
     private MinioService minioService;

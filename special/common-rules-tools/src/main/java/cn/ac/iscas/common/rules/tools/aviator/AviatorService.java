@@ -42,7 +42,7 @@ import java.util.Map;
  * seq.nil()	返回判断是否为nil的谓词
  * seq.exists()	返回判断不为nil的谓词``
  *
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2024/11/7 17:28
  */

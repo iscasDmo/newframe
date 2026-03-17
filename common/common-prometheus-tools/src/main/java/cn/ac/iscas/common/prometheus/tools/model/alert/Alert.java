@@ -12,7 +12,7 @@ import java.util.List;
  * 告警
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/3/31 15:22
  */
 @Data

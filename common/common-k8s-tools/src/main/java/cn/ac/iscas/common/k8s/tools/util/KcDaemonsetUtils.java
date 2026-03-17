@@ -25,9 +25,9 @@ import java.util.*;
  * 守护服务工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/10/27
- * @since jdk1.8
+ 
  */
 @SuppressWarnings({"unused", "unchecked", "DuplicatedCode"})
 public class KcDaemonsetUtils {
@@ -35,7 +35,7 @@ public class KcDaemonsetUtils {
 
     /**
      * 获取daemonset的信息
-     * @since jdk1.8
+     
      * @date 2021/10/27
      * @param namespace 命名空间
      * @throws K8sClientException k8s异常

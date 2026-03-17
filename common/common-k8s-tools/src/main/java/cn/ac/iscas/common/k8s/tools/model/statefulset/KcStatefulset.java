@@ -13,9 +13,9 @@ import java.util.List;
  * Statefulset
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/8 17:39
- * @since jdk1.8
+
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

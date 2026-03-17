@@ -14,9 +14,9 @@ import java.util.Arrays;
 /**
  * 测试@PropertyResource
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/6/21 21:37
- * @since jdk1.8
+ 
  */
 @ApiV1RestController
 @RequestMapping("/test/property/resource")

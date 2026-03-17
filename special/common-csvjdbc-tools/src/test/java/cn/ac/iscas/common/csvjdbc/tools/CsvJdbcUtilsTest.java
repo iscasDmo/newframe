@@ -10,7 +10,7 @@ import java.util.Properties;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/28 17:25
  */
 class CsvJdbcUtilsTest {

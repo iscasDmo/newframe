@@ -27,7 +27,7 @@ public class SpringFileDownloadUtils {
      * @return org.springframework.http.ResponseEntity<cn.hutool.core.io.resource.InputStreamResource>
      * @throws UnsupportedEncodingException 不支持的编码格式异常
      * @date 2021/5/19
-     * @since jdk1.8
+
      */
     public static ResponseEntity<InputStreamResource> download(String fileName, InputStream is) throws UnsupportedEncodingException {
         InputStreamResource isr = new InputStreamResource(is);
@@ -61,7 +61,7 @@ public class SpringFileDownloadUtils {
      * @throws FileNotFoundException        文件未找到异常
      * @throws UnsupportedEncodingException 不支持的编码格式异常
      * @date 2021/5/19
-     * @since jdk1.8
+
      */
     public static ResponseEntity<InputStreamResource> download(String fileName, File file) throws FileNotFoundException, UnsupportedEncodingException {
         return download(fileName, new FileInputStream(file));
@@ -77,7 +77,7 @@ public class SpringFileDownloadUtils {
      * @throws FileNotFoundException        文件未找到异常
      * @throws UnsupportedEncodingException 不支持的编码格式异常
      * @date 2021/5/19
-     * @since jdk1.8
+
      */
     public static ResponseEntity<InputStreamResource> download(String fileName, String filePath) throws FileNotFoundException, UnsupportedEncodingException {
         return download(fileName, new FileInputStream(filePath));
@@ -91,7 +91,7 @@ public class SpringFileDownloadUtils {
      * @return org.springframework.http.ResponseEntity<cn.hutool.core.io.resource.ByteArrayResource>
      * @throws UnsupportedEncodingException 不支持的编码格式异常
      * @date 2021/5/19
-     * @since jdk1.8
+
      */
     public static ResponseEntity<ByteArrayResource> download(String fileName, byte[] bytes) throws UnsupportedEncodingException {
         ByteArrayResource bar = new ByteArrayResource(bytes);
@@ -116,7 +116,7 @@ public class SpringFileDownloadUtils {
 //     *                              直至返回为空,第一个参数为调用的次数，从1开始，第二个参数为sheet页的名字
 //     * @throws Throwable 异常
 //     * @date 2021/5/19
-//     * @since jdk1.8
+//
 //     */
 //    public static void createAndDownloadExcel(String fileName, List<String> sheetNames, FlowExcelDataProducer flowExcelDataProducer) throws Throwable {
 //        if (!fileName.endsWith(FileConstant.FILENAME_SUFFIX_XLSX)) {

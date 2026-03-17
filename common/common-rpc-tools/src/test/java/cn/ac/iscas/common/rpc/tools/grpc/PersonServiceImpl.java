@@ -5,9 +5,9 @@ import io.grpc.stub.StreamObserver;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 18:03
- * @since jdk1.8
+
  */
 public class PersonServiceImpl extends PersonServiceGrpc.PersonServiceImplBase {
     @Override

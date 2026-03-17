@@ -7,9 +7,9 @@ import org.apache.thrift.transport.TTransport;
  * thrift客户端工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 13:02
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class ThriftRpcClientUtils {
@@ -44,7 +44,7 @@ public class ThriftRpcClientUtils {
      * @param timeout 超时时间
      * @return TTransport
      * @date 2020/11/21
-     * @since jdk1.8
+
      */
     public static TTransport getTransport(String ip, int port, long timeout) {
         return new TSocket("127.0.0.1", 6367, 2000);

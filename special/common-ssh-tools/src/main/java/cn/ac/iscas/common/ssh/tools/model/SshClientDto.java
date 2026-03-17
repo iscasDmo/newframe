@@ -14,9 +14,9 @@ import java.io.PrintWriter;
  * Ssh-Client创建结果
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/9 17:07
- * @since jdk1.8
+ 
  */
 @Data
 @NoArgsConstructor

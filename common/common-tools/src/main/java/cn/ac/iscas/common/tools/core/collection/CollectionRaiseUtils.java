@@ -10,9 +10,9 @@ import java.util.function.Predicate;
  * 集合扩展工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/4/19 14:45
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused", "rawtypes"})
 public class CollectionRaiseUtils {
@@ -23,7 +23,7 @@ public class CollectionRaiseUtils {
 
     /**
      * 判断集合是不是为空，如果集合里全都是null也判断
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param collection 集合
      * @return boolean
@@ -46,7 +46,7 @@ public class CollectionRaiseUtils {
 
     /**
      * 判断集合是不是不为空，如果集合里全都是null也判断
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param collection 集合
      * @return boolean
@@ -57,7 +57,7 @@ public class CollectionRaiseUtils {
 
     /**
      * 将一个集合按照一个条件分割
-     * @since jdk1.8
+
      * @date 2021/8/23
      * @param list 待分割的集合
      * @param predicate 分割条件

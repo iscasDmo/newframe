@@ -11,9 +11,9 @@ import org.apache.thrift.transport.TTransportException;
  * thrift服务端工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 12:47
- * @since jdk1.8
+ 
  */
 public class ThriftRpcServerUtils {
     private ThriftRpcServerUtils() {}
@@ -22,7 +22,7 @@ public class ThriftRpcServerUtils {
     /**
      * 发布服务
      *
-     * @since jdk1.8
+     
      * @date 2020/11/21
      * @param tprocessor  TProcessor tprocessor = new RPCDateService.Processor<RPCDateService.Iface>( new RPCDateServiceImpl());
      * @param port 对外发布的端口

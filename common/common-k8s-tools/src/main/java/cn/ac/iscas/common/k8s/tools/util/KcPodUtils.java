@@ -34,9 +34,9 @@ import java.util.*;
  * 操作POD的工具
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/31 17:52
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class KcPodUtils {

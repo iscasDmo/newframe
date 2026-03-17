@@ -25,9 +25,9 @@ import java.util.UUID;
  * 注意，如果使用此过滤器测试，需要将requestbody.replaced.enabled 设置为true
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/2/21 15:52
- * @since jdk1.8
+ 
  */
 @Component
 public class ApiSignFilterTest extends OncePerRequestFilter {

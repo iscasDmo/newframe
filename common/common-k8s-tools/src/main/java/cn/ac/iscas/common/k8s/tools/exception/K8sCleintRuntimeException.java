@@ -7,9 +7,9 @@ import lombok.Setter;
 /**
 
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/7/16 21:17
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 @Getter

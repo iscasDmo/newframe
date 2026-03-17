@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.constants;
  * 文件相关常量
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/25 17:24
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public interface FileConstant {

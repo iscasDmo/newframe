@@ -2,7 +2,7 @@ package an.ac.iscas.common.sms.tools.exception;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/12/24 10:16
  */
 public class SmsException extends Exception {

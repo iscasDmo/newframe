@@ -5,7 +5,7 @@ import java.util.Base64;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/1/20 8:42
  */
 public class HttpBasicUtils {

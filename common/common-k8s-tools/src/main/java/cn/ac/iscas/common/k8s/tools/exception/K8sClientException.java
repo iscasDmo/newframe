@@ -7,9 +7,9 @@ import cn.ac.iscas.common.template.exception.BaseException;
  * K8S客户端错误信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 14:05
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public class K8sClientException extends BaseException {

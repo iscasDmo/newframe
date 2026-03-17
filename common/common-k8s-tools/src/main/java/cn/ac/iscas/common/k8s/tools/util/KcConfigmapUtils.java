@@ -23,9 +23,9 @@ import java.util.Objects;
 /**
  * configmap相关操作
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/6/10 8:43
- * @since jdk1.8
+
  */
 @SuppressWarnings("unchecked")
 public class KcConfigmapUtils {

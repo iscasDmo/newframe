@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
  * 对象断言测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/3/14 17:59
- * @since jdk1.8
+ 
  */
 public class AssertObjUtilsTests {
     @Test

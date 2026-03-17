@@ -15,9 +15,9 @@ import java.util.List;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/03/22 14:24
- * @since jdk1.8
+
  */
 public class KcStatefulsetUtilsTests {
 

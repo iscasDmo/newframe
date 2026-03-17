@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
  * @author zhuquanwen
  *  @version 1.0
  * @date 2020/11/20 18:47
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 @Slf4j
@@ -28,7 +28,7 @@ public class GrpcClientUtils {
      * MyResponse myResponse = blockingStub
      *                 .getRealNameByUsername(MyRequest.newBuilder().setUsername("zhangsan").build());
      *
-     * @since jdk1.8
+     
      * @date 2020/11/20
      * @param ip 服务端IP
      * @param port 端口

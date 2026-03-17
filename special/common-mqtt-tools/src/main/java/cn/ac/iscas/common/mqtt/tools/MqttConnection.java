@@ -6,7 +6,7 @@ import org.eclipse.paho.client.mqttv3.MqttMessage;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/17 8:28
  */
 public class MqttConnection {

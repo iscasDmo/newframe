@@ -2,7 +2,7 @@ package cn.ac.iscas.biz.system.consts;
 
 /**
  *
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2026/2/10 14:05
  */

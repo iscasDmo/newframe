@@ -13,9 +13,9 @@ import java.util.List;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 16:00
- * @since jdk1.8
+
  */
 public class KcNamespaceUtilsTests {
 

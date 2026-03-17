@@ -10,9 +10,9 @@ import java.lang.reflect.Method;
  * 服务启动后过滤器，
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/4/20 9:45
- * @since jdk1.8
+
  */
 @Slf4j
 public abstract class AbstractStartedFilter {

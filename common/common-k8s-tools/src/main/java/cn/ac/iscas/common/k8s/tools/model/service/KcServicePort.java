@@ -7,9 +7,9 @@ import lombok.experimental.Accessors;
  * service的端口
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/30 13:18
- * @since jdk1.8
+
  */
 @Data
 @Accessors(chain = true)

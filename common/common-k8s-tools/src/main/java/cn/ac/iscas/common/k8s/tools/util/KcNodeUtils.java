@@ -28,9 +28,9 @@ import java.util.stream.Collectors;
  * 节点信息操作工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 16:04
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public class KcNodeUtils {
@@ -562,7 +562,7 @@ public class KcNodeUtils {
      * @param kcTaint  编辑的污点
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void editTaint(String nodeName, KcNodeBaseInfoTaint kcTaint) throws K8sClientException {
         Pair<Resource<Node>, Node> resourceAndNode = getResourceAndNode(nodeName);
@@ -592,7 +592,7 @@ public class KcNodeUtils {
      * @param kcTaint  新增的污点
      * @throws K8sClientException k8s异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void addTaint(String nodeName, KcNodeBaseInfoTaint kcTaint) throws K8sClientException {
         Pair<Resource<Node>, Node> resourceAndNode = getResourceAndNode(nodeName);
@@ -622,7 +622,7 @@ public class KcNodeUtils {
      * @param taintKey 污点的key
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void deleteTaint(String nodeName, String taintKey) throws K8sClientException {
         Pair<Resource<Node>, Node> resourceAndNode = getResourceAndNode(nodeName);
@@ -654,7 +654,7 @@ public class KcNodeUtils {
      * @param label    新增的label
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void addLabel(String nodeName, String[] label) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeLabels = getResourceNodeLabels(nodeName);
@@ -677,7 +677,7 @@ public class KcNodeUtils {
      * @param label    编辑的label
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void editLabel(String nodeName, String[] label) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeLabels = getResourceNodeLabels(nodeName);
@@ -702,7 +702,7 @@ public class KcNodeUtils {
      * @param labelKey label的key
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void deleteLabel(String nodeName, String labelKey) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeLabels = getResourceNodeLabels(nodeName);
@@ -727,7 +727,7 @@ public class KcNodeUtils {
      * @param annotation 新增的annotation
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void addAnnotation(String nodeName, String[] annotation) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeAnnotations = getResourceNodeAnnotations(nodeName);
@@ -750,7 +750,7 @@ public class KcNodeUtils {
      * @param annotations 编辑的annotations
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void editAnnotation(String nodeName, String[] annotations) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeAnnotations = getResourceNodeAnnotations(nodeName);
@@ -777,7 +777,7 @@ public class KcNodeUtils {
      * @param annotationKey annotation的key
      * @throws K8sClientException K8S异常
      * @date 2019/12/4
-     * @since jdk1.8
+     
      */
     public static void deleteAnnotation(String nodeName, String annotationKey) throws K8sClientException {
         Triple<Resource<Node>, Node, Map<String, String>> resourceNodeAnnotations = getResourceNodeAnnotations(nodeName);

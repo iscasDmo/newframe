@@ -2,7 +2,7 @@ package cn.ac.iscas.common.clamav.tools.exception;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/8/7 9:56
  */
 public class ClamAVClientException extends Exception {

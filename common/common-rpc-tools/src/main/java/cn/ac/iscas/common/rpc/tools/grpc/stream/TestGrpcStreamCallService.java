@@ -10,9 +10,9 @@
 // * 测试GRPC流式调用
 // *
 // * @author zhuquanwen
-// * @version 1.0
+//
 // * @date 2020/12/12 17:39
-// * @since jdk1.8
+//
 // */
 //
 //public class TestGrpcStreamCallService {

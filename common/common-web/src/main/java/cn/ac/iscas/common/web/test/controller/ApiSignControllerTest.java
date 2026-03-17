@@ -10,9 +10,9 @@ import java.util.Map;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/2/21 14:29
- * @since jdk1.8
+
  */
 @RestController
 @RequestMapping("/api/sign")

@@ -19,9 +19,9 @@ import java.util.*;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/30 17:30
- * @since jdk1.8
+ 
  */
 public class KcServiceUtils {
     private KcServiceUtils() {
@@ -34,7 +34,7 @@ public class KcServiceUtils {
      * @param kcService 这里主要使用内部的两个属性：namespace,name
      * @throws K8sClientException K8S异常
      * @date 2021/1/12
-     * @since jdk1.8
+     
      */
     public static void deleteService(KcService kcService) throws K8sClientException {
         @Cleanup KubernetesClient kc = K8sClient.getInstance();
@@ -80,7 +80,7 @@ public class KcServiceUtils {
      * @param kcService service对应的一些属性，如端口，selector等
      * @throws K8sClientException K8S异常
      * @date 2021/1/12
-     * @since jdk1.8
+     
      */
     public static void createService(KcService kcService) throws K8sClientException {
         @Cleanup KubernetesClient kc = K8sClient.getInstance();
@@ -160,7 +160,7 @@ public class KcServiceUtils {
      * @return java.util.List<cn.ac.iscas.common.k8s.tools.model.deployment.KcDeployment>
      * @throws ParseException 异常
      * @date 2020/12/30
-     * @since jdk1.8
+     
      */
     public static List<KcService> getServices(String namespace) throws ParseException {
 

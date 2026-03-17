@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.constants;
  * HTTP请求的常用KEY
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/25 17:40
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public interface HeaderKey {

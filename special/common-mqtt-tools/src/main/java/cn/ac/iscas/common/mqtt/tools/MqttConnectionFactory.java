@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/17 8:34
  */
 public class MqttConnectionFactory extends BasePooledObjectFactory<MqttConnection> {

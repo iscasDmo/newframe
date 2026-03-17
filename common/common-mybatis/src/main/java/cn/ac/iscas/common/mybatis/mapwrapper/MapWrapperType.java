@@ -2,7 +2,7 @@ package cn.ac.iscas.common.mybatis.mapwrapper;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/12/12 8:41
  */
 public enum MapWrapperType {

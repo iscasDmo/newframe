@@ -9,9 +9,9 @@ import java.util.Date;
  * 运行时信息
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 16:43
- * @since jdk1.8
+
  */
 @Data
 @Accessors(chain = true)

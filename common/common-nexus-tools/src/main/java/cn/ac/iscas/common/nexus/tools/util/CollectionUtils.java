@@ -5,7 +5,7 @@ import java.util.Objects;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/1/19 10:01
  */
 public class CollectionUtils {

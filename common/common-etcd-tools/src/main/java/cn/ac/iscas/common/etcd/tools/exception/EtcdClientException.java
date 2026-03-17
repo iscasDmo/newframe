@@ -3,9 +3,9 @@ package cn.ac.iscas.common.etcd.tools.exception;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/10/28 9:15
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class EtcdClientException extends RuntimeException {

@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.core.date;
  * 时间相关的静态数据
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/3/21 15:57
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public interface TimeConstants {

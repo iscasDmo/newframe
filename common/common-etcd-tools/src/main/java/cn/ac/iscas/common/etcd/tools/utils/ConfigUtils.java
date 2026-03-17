@@ -8,9 +8,9 @@ import java.nio.file.Paths;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/10/28 9:02
- * @since jdk1.8
+ 
  */
 public class ConfigUtils {
     private static final String CLASSPATH = "classpath:";

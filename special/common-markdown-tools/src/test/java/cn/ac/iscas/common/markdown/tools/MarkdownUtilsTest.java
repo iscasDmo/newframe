@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/18 19:19
  */
 class MarkdownUtilsTest {

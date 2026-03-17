@@ -5,7 +5,7 @@ import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/17 9:12
  */
 public class MqttConnectionPool<T> extends GenericObjectPool<MqttConnection> {

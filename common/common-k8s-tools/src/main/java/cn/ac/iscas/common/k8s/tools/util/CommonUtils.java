@@ -13,9 +13,9 @@ import java.util.concurrent.TimeUnit;
  * 通用工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 15:00
- * @since jdk1.8
+ 
  */
 public class CommonUtils {
 

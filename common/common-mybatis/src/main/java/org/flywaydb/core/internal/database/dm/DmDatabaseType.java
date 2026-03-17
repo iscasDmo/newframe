@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/1/4 16:29
  */
 public class DmDatabaseType extends DatabaseType {

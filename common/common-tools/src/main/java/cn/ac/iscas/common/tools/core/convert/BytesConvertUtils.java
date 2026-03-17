@@ -4,9 +4,9 @@ package cn.ac.iscas.common.tools.core.convert;
  * 字节转换工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/4/18 10:28
- * @since jdk1.8
+ 
  */
 @SuppressWarnings({"unused", "AlibabaLowerCamelCaseVariableNaming", "AlibabaAvoidStartWithDollarAndUnderLineNaming"})
 public class BytesConvertUtils {
@@ -14,7 +14,7 @@ public class BytesConvertUtils {
 
     /**
      * 以大端模式将一个32位的数值转成byte[]，目前支持float、int
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param value 数据
      * @return byte[]
@@ -31,7 +31,7 @@ public class BytesConvertUtils {
 
     /**
      * 以小端模式将32位的数值转成byte[]，目前支持float、int
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param value 数据
      * @return byte[]
@@ -48,7 +48,7 @@ public class BytesConvertUtils {
 
     /**
      * 以大端模式将byte[]转成32位
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param src 待转换字节数组
      * @param offset 偏移量
@@ -68,7 +68,7 @@ public class BytesConvertUtils {
 
     /**
      * 以小端模式将byte[]转成32位
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param src 待转换字节数组
      * @param offset 偏移量
@@ -88,7 +88,7 @@ public class BytesConvertUtils {
 
     /**
      * 以大端模式将byte[]转成16位short
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param src 字节数组
      * @param offset 偏移量
@@ -101,7 +101,7 @@ public class BytesConvertUtils {
 
     /**
      * 以小端模式将byte[]转成16位short
-     * @since jdk1.8
+     
      * @date 2021/1/6
      * @param src 字节数组
      * @param offset 偏移量

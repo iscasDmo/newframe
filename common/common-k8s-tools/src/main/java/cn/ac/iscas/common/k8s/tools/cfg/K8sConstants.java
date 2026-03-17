@@ -4,9 +4,9 @@ package cn.ac.iscas.common.k8s.tools.cfg;
  * K8S工具相关常量
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/30 10:38
- * @since jdk1.8
+ 
  */
 public interface K8sConstants {
     /**相差的时间*/

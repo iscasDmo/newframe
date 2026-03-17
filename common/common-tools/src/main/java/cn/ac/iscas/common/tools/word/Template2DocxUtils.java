@@ -22,9 +22,9 @@ import java.util.zip.ZipOutputStream;
  *  <p>模板文件构建方式参见</p>
  *  <p><a href="https://blog.csdn.net/fenfenguai/article/details/78731331">https://blog.csdn.net/fenfenguai/article/details/78731331</a></p>
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/5/23 15:34
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 public class Template2DocxUtils {

@@ -14,7 +14,7 @@ import java.util.stream.StreamSupport;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/7/11 13:29
  * @since jdk11
  */
@@ -269,7 +269,7 @@ public class WordOperateUtils {
 
     /**
      * 拼接多个word，在每个尾部另起一页按顺序拼接
-     * @since jdk1.8
+
      * @date 2022/12/28
      * @param docs 待拼接的Document
      * @return com.aspose.words.Document
@@ -374,7 +374,7 @@ public class WordOperateUtils {
      * @param colEnd       需要处理的列结束下标
      * @param colCount     需处理的几个列处理后变为的列数
      * @date 2022/11/29
-     * @since jdk1.8
+
      */
     public static void copyCell(int sectionIndex, int tableIndex, String srcFilePath, String dstFilePath, int rowOffset,
                                 int copyRowCount, int colOffset, int colEnd, int colCount) throws Exception {

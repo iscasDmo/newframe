@@ -15,9 +15,9 @@ import java.util.concurrent.CompletableFuture;
  *
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/23 14:50
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class K8sCustomUtils {

@@ -14,9 +14,9 @@ import java.util.concurrent.TimeUnit;
  * SSH客户端测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/9 17:15
- * @since jdk1.8
+
  */
 public class SshClientUtilsTests {
 

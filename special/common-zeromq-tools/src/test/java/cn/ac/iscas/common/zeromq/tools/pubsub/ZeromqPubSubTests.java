@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
  * 测试zeromq发布订阅模式
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/16 11:23
- * @since jdk1.8
+ 
  */
 public class ZeromqPubSubTests {
 

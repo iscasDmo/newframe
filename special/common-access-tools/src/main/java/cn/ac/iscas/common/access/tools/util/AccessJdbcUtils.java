@@ -6,7 +6,7 @@ import java.util.Properties;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/8/2 14:12
  * @since jdk11
  */

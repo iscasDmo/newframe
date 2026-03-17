@@ -22,7 +22,7 @@ import java.util.Optional;
 /**
  * @author zhuquanwen
  * @date 2021/6/4 17:03
- * @since jdk1.8
+ 
  */
 @SuppressWarnings({"unused", "unchecked"})
 public class MinioService {
@@ -39,7 +39,7 @@ public class MinioService {
      * @return boolean
      * @throws MinioServiceException 异常
      * @date 2021/6/4
-     * @since jdk1.8
+     
      */
     public boolean bucketExists(String bucketName) throws MinioServiceException {
         check();
@@ -56,7 +56,7 @@ public class MinioService {
      * @param bucketName 存储桶名称
      * @throws MinioServiceException 异常
      * @date 2021/6/4
-     * @since jdk1.8
+     
      */
     public void makeBucket(String bucketName) throws MinioServiceException {
         check();
@@ -76,7 +76,7 @@ public class MinioService {
      *
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public List<Bucket> listBuckets() throws MinioServiceException {
         check();
@@ -93,7 +93,7 @@ public class MinioService {
      * @param bucketName 存储桶名称
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void removeBucket(String bucketName) throws MinioServiceException {
         check();
@@ -117,7 +117,7 @@ public class MinioService {
      * @return java.lang.Iterable<io.minio.Result < io.minio.messages.Item>>
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public Iterable<Result<Item>> listObjects(String bucketName, String prefix, boolean recursive) throws MinioServiceException {
         check();
@@ -136,7 +136,7 @@ public class MinioService {
      * @return String
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public String getBucketPolicy(String bucketName) throws MinioServiceException {
         check();
@@ -158,7 +158,7 @@ public class MinioService {
      * @param policyJson 策略JSON
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void setBucketPolicy(String bucketName, String policyJson) throws MinioServiceException {
         check();
@@ -181,7 +181,7 @@ public class MinioService {
      * @return io.minio.StatObjectResponse
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     @SuppressWarnings("UnusedReturnValue")
     public StatObjectResponse statObject(String bucketName, String objectName) throws MinioServiceException {
@@ -202,7 +202,7 @@ public class MinioService {
      * @return InputStream 输入流
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public InputStream getObject(String bucketName, String objectName, Long offset) throws MinioServiceException {
         check();
@@ -223,7 +223,7 @@ public class MinioService {
      * @param os         输出
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void getObject(String bucketName, String objectName, OutputStream os) throws MinioServiceException {
         check();
@@ -247,7 +247,7 @@ public class MinioService {
      * @throws MinioServiceException 异常
      * @throws IOException           IO异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void getObject(String bucketName, String objectName, File file) throws MinioServiceException, IOException {
         try (OutputStream os = new FileOutputStream(file)) {
@@ -264,7 +264,7 @@ public class MinioService {
      * @throws MinioServiceException 异常
      * @throws IOException           IO异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void getObject(String bucketName, String objectName, String filePath) throws MinioServiceException, IOException {
         getObject(bucketName, objectName, new File(filePath));
@@ -280,7 +280,7 @@ public class MinioService {
      * @return InputStream 输入流
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public InputStream getObject(String bucketName, String objectName, Long offset, Long len) throws MinioServiceException {
         check();
@@ -300,7 +300,7 @@ public class MinioService {
      * @param objectName 对象名称
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void mkdirs(String bucketName, String objectName) throws MinioServiceException {
         putObject(bucketName, objectName, new ByteArrayInputStream(new byte[0]), 0L, -1L, null);
@@ -320,7 +320,7 @@ public class MinioService {
      *                    如果传null，默认为application/octet-stream;charset=utf-8
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void putObject(String bucketName, String objectName, InputStream stream, Long size, Long partSize, String contentType) throws MinioServiceException {
         check();
@@ -349,7 +349,7 @@ public class MinioService {
      * @throws MinioServiceException 异常
      * @throws IOException           IO异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void putObject(String bucketName, String objectName, File file, String contentType) throws IOException, MinioServiceException {
         try (InputStream is = new FileInputStream(file)) {
@@ -369,7 +369,7 @@ public class MinioService {
      * @throws MinioServiceException 异常
      * @throws IOException           IO异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void putObject(String bucketName, String objectName, String filePath, String contentType) throws IOException, MinioServiceException {
         putObject(bucketName, objectName, new File(filePath), contentType);
@@ -384,7 +384,7 @@ public class MinioService {
      * @param sourceObjectName 原始对象名
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void copyObject(String bucketName, String objectName, String sourceBucketName,
                            String sourceObjectName) throws MinioServiceException {
@@ -415,7 +415,7 @@ public class MinioService {
      * @param objectName 对象名
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void removeObject(String bucketName, String objectName) throws MinioServiceException {
         try {
@@ -436,7 +436,7 @@ public class MinioService {
      * @param objectNames 对象名
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public void removeObject(String bucketName, Collection<String> objectNames) throws MinioServiceException {
         try {
@@ -466,7 +466,7 @@ public class MinioService {
      * @return String url
      * @throws MinioServiceException 异常
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public String getPresignedObjectUrl(String bucketName, String objectName, Method method, Integer expires) throws MinioServiceException {
         try {
@@ -556,7 +556,7 @@ public class MinioService {
      *
      * @return io.minio.MinioClient
      * @date 2021/6/5
-     * @since jdk1.8
+     
      */
     public MinioClient getClient() {
         return minioClient;

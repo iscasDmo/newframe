@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 11:41
- * @since jdk1.8
+ 
  */
 public class SofaRpcCallTests {
     @BeforeEach

@@ -16,9 +16,9 @@ import java.util.List;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/9/14 16:25
- * @since jdk1.8
+
  */
 public class DockerClientUtilsTest {
     private DockerClient dockerClient = null;

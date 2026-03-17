@@ -13,9 +13,9 @@ import java.util.concurrent.TimeUnit;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/20 19:19
- * @since jdk1.8
+
  */
 public class GrpcCallTests {
 

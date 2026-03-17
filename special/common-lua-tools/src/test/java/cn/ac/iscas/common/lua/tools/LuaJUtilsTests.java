@@ -9,9 +9,9 @@ import org.luaj.vm2.LuaValue;
  * LuaJ测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/2 18:01
- * @since jdk1.8
+
  */
 public class LuaJUtilsTests {
     @Test

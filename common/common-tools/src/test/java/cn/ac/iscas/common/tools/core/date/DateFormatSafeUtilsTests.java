@@ -16,8 +16,8 @@ public class DateFormatSafeUtilsTests {
     private static final String Pattern = "yyyy-MM-dd HH:mm:ss";
     /**
      * <p>时间类型转为字符串<p/>
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2018/7/16
      * @return void
      */
@@ -31,8 +31,8 @@ public class DateFormatSafeUtilsTests {
     }
     /**
      * <p>字符串类型转为时间<p/>
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2018/7/16
      * @return void
      */

@@ -14,9 +14,9 @@ import java.util.Base64;
  * gzip工具测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/7/12 15:00
- * @since jdk1.8
+ 
  */
 public class GzipUtilsTests {
     @Test

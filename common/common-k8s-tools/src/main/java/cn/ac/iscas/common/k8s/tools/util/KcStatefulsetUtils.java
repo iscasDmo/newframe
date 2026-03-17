@@ -29,9 +29,9 @@ import java.util.stream.Collectors;
  * 有状态服务工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/3/22 16:28
- * @since jdk1.8
+
  */
 @SuppressWarnings("unchecked")
 public class KcStatefulsetUtils {
@@ -40,7 +40,7 @@ public class KcStatefulsetUtils {
 
     /**
      * 获取statefulset的信息
-     * @since jdk1.8
+
      * @date 2021/03/22
      * @param namespace 命名空间
      * @throws K8sClientException K8S异常

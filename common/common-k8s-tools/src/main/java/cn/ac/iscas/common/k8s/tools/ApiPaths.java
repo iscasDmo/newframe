@@ -5,9 +5,9 @@ package cn.ac.iscas.common.k8s.tools;
  * 访问K8s的API 路径
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/23 15:05
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public interface ApiPaths {

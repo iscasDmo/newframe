@@ -10,9 +10,9 @@ import java.io.ByteArrayOutputStream;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/28 21:42
- * @since jdk1.8
+
  */
 public class KryoSerializerUtils {
 
@@ -50,7 +50,7 @@ public class KryoSerializerUtils {
      * @param obj 待序列化得对象
      * @return byte[]
      * @date 2021/1/29
-     * @since jdk1.8
+
      */
     public static <T> byte[] serialize(T obj) {
         Kryo kryo = getKryo();
@@ -75,7 +75,7 @@ public class KryoSerializerUtils {
      * @param obj 待序列化对象
      * @param os  输出流
      * @date 2021/1/29
-     * @since jdk1.8
+
      */
     public static <T> void serialize(T obj, Output os) {
         Kryo kryo = getKryo();
@@ -95,7 +95,7 @@ public class KryoSerializerUtils {
      * @param clazz 对象
      * @return T
      * @date 2021/1/29
-     * @since jdk1.8
+
      */
     public static <T> T deserialize(byte[] bytes, Class<T> clazz) {
         ByteArrayInputStream is = new ByteArrayInputStream(bytes);
@@ -115,7 +115,7 @@ public class KryoSerializerUtils {
      * @param clazz 对象
      * @return T
      * @date 2021/1/29
-     * @since jdk1.8
+
      */
     public static <T> T deserialize(Input input, Class<T> clazz) {
 

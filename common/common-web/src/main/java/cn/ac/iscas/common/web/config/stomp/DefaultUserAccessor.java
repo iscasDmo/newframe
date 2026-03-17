@@ -11,9 +11,9 @@ import java.util.Map;
 
 /**
  * @author lirenshen
- * @version 1.0
+
  * @date 2021/1/7 14:34
- * @since jdk1.8
+
  * 注册用户信息的默认方式
  */
 @SuppressWarnings("rawtypes")

@@ -10,7 +10,7 @@ import java.util.Locale;
  * LocalDate和LocalDateTime操作工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/4/6 18:17
  * @since jdk11
  */
@@ -81,7 +81,7 @@ public class LocalDateTimeUtils {
      * @param dateStr 时间字符串，格式必须为：yyyy-MM-dd
      * @return java.time.LocalDate
      * @date 2023/1/13
-     * @since jdk1.8
+
      */
     public static LocalDate parseLocalDate(String dateStr) {
         return LocalDate.parse(dateStr, DateTimeFormatter.ofPattern(DEFAULT_DATE_PATTERN));

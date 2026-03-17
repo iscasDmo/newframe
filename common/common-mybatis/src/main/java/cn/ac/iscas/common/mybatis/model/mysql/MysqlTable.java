@@ -10,9 +10,9 @@ import java.util.Date;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/5/30 9:55
- * @since jdk1.8
+ 
  */
 @Data
 @Accessors(chain = true)

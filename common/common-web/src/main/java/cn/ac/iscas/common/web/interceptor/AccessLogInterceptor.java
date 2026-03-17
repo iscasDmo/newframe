@@ -15,9 +15,9 @@ import java.util.Objects;
 /**
  * 访问/审计日志
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/8/29 20:42
- * @since jdk1.8
+ 
  */
 public class AccessLogInterceptor implements HandlerInterceptor, Constants {
 

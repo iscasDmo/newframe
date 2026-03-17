@@ -11,7 +11,7 @@ import java.io.InputStream;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/8/7 10:00
  */
 class ClamAVUtilsTest {

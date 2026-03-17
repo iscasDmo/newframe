@@ -43,9 +43,9 @@ import java.util.*;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/8 17:30
- * @since jdk1.8
+
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
 public class KcDeploymentUtils {
@@ -513,7 +513,7 @@ public class KcDeploymentUtils {
 
     /**
      * 获取deployment的信息
-     * @since jdk1.8
+
      * @date 2019/12/9
      * @param namespace 命名空间
      * @throws K8sClientException K8S异常
@@ -861,7 +861,7 @@ public class KcDeploymentUtils {
 
     /**
      * 获取自动扩容信息
-     * @since jdk1.8
+
      * @date 2021/1/22
      * @param namespace 命名空间
      * @param name deployment的名字

@@ -15,9 +15,9 @@ import java.util.Base64;
  * 判断文件的类型
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/8/6 9:11
- * @since jdk1.8
+
  */
 public class FileTypeUtilsTests {
     private static byte[] TEST_PIC_BYTES = null;

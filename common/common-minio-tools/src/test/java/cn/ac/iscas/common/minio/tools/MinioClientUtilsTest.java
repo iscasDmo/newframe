@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/6/4 16:49
- * @since jdk1.8
+ 
  */
 public class MinioClientUtilsTest {
     private MinioClient minioClient;

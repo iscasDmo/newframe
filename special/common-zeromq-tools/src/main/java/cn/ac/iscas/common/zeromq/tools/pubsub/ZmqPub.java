@@ -7,9 +7,9 @@ import org.zeromq.ZMQ;
  * zeromq推送数据端
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/16 10:24
- * @since jdk1.8
+
  */
 public class ZmqPub {
 
@@ -41,8 +41,8 @@ public class ZmqPub {
 
     /**
      * 推送字符串数据
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2021/1/16
      * @param msg
      * @throws
@@ -55,8 +55,8 @@ public class ZmqPub {
 
     /**
      * 推送字节数组
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2021/1/16
      * @param msg
      * @throws
@@ -68,8 +68,8 @@ public class ZmqPub {
 
     /**
      * 获取ZMQ.Socket对象，可以做其他类型的推送
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2021/1/16
      * @param
      * @throws
@@ -81,8 +81,8 @@ public class ZmqPub {
 
     /**
      * 关闭
-     * @version 1.0
-     * @since jdk1.8
+
+
      * @date 2021/1/16
      * @param
      * @throws

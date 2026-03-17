@@ -9,9 +9,9 @@ import java.util.Arrays;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/1/18 14:42
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public class XssHttpServletRequestWrapper extends HttpServletRequestWrapper {

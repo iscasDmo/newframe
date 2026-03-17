@@ -60,7 +60,7 @@ public class EscapeUtils {
 
     /**
      * 编码
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param s 字符串
      * @return java.lang.String
@@ -96,7 +96,7 @@ public class EscapeUtils {
 
     /**
      * 解码 说明：本方法保证 不论参数s是否经过escape()编码，均能得到正确的“解码”结果
-     * @since jdk1.8
+
      * @date 2021/1/6
      * @param s 待解码字符串
      * @return java.lang.String

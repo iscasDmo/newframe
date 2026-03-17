@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 /**
  * 使用hazelcast的工具类
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/11/3 17:15
  */
 public class HazelcastInstanceUtils {

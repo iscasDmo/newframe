@@ -11,9 +11,9 @@ import java.io.*;
  * 命令处理
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/14 15:55
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class KcExecUtils {

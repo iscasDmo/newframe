@@ -9,16 +9,16 @@ import java.text.DecimalFormat;
  * 数学运算扩展函数
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/12/23 17:30
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class MathUtils {
 
     /**
      * 为浮点型数据取有效数字
-     * @since jdk1.8
+
      * @date 2020/12/23
      * @param data 数据
      * @param scale 保留有效数字

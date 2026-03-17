@@ -2,7 +2,7 @@ package cn.ac.iscas.common.nexus.tools.exception;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/1/19 9:50
  */
 public class NexusException extends Exception {

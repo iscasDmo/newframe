@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
  * 参考Hutool中的实现，方便不引用hutool的情况下使用
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/6/29 13:31
  * @since jdk11
  */

@@ -13,9 +13,9 @@ import java.util.Map;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/28 21:33
- * @since jdk1.8
+
  */
 public class KryoSerializerTests {
     @Test

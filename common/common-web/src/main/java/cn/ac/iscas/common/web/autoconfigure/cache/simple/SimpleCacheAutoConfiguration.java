@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/2/22 9:05
  */
 @AutoConfiguration

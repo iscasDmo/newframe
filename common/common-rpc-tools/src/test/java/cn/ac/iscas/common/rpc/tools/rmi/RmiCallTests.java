@@ -14,9 +14,9 @@ import java.rmi.RemoteException;
  * Rmi调用测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 18:56
- * @since jdk1.8
+
  */
 public class RmiCallTests {
     @BeforeEach

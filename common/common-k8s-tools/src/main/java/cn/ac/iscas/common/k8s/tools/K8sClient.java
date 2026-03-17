@@ -11,9 +11,9 @@ import io.fabric8.kubernetes.client.KubernetesClient;
  * kubernetes-client github地址 <a href="https://github.com/fabric8io/kubernetes-client">...</a>
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 13:49
- * @since jdk1.8
+
  */
 @SuppressWarnings("unused")
 public class K8sClient {

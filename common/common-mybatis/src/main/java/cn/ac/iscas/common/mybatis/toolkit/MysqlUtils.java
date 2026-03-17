@@ -11,9 +11,9 @@ import java.util.*;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/5/30 9:48
- * @since jdk1.8
+
  */
 public class MysqlUtils {
     private static final String PRIMARY_KEY = "PRIMARY KEY";

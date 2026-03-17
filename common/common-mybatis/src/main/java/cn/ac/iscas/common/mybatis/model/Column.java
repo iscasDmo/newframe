@@ -7,9 +7,9 @@ import lombok.experimental.Accessors;
  * 列
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/5/30 8:57
- * @since jdk1.8
+
  */
 @Data
 @Accessors(chain = true)

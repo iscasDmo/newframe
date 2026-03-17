@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/10/28 9:23
- * @since jdk1.8
+ 
  */
 class EtcdUtilsTests {
 

@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/12/12 8:56
  */
 public class LowercaseMapWrapperFactory implements ObjectWrapperFactory {

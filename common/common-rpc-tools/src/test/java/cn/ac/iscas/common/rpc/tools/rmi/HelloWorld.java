@@ -7,9 +7,9 @@ import java.rmi.server.UnicastRemoteObject;
  * RMI实现类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 18:58
- * @since jdk1.8
+
  */
 public class HelloWorld extends UnicastRemoteObject implements IHelloWorld {
     private static final long serialVersionUID = -3215090123894879218L;

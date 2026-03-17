@@ -11,7 +11,7 @@ import java.io.OutputStream;
  * 添加水印的方法
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/7/9 12:58
  * @since jdk11
  */

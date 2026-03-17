@@ -12,8 +12,8 @@ import java.util.Date;
 /**
  * <p>date操作增强类</p>
  * @author zhuquanwen
- * @version 1.0
- * @since jdk1.8
+
+ 
  */
 
 @SuppressWarnings("unused")
@@ -35,7 +35,7 @@ public class DateRaiseUtils {
 
     /**
      * 获取当前日期里的年份
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 年份
      * @see DateFormatSafeUtils
@@ -48,7 +48,7 @@ public class DateRaiseUtils {
 
     /**
      * 获取当前日期里的月份
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 月份
      * @see DateFormatSafeUtils
@@ -61,7 +61,7 @@ public class DateRaiseUtils {
 
     /**
      * 获取当前日期里的天
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 天
      * @see DateFormatSafeUtils
@@ -74,7 +74,7 @@ public class DateRaiseUtils {
 
     /**
      * 获取当前日期里的小时
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 小时
      * @see DateFormatSafeUtils
@@ -86,7 +86,7 @@ public class DateRaiseUtils {
     }
     /**
      * 获取当前日期里的分钟
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 分钟
      * @see DateFormatSafeUtils
@@ -99,7 +99,7 @@ public class DateRaiseUtils {
 
     /**
      * 获取当前日期里的秒数
-     * @since jdk1.8
+     
      * @param date 日期
      * @return int 秒数
      * @see DateFormatSafeUtils
@@ -112,7 +112,7 @@ public class DateRaiseUtils {
 
     /**
      * 判断当前月份是否是季度末
-     * @since jdk1.8
+     
      * @param date 时间
      * @return boolean
      * @see #getMonth(Date)
@@ -138,7 +138,7 @@ public class DateRaiseUtils {
     }
     /**
      * 计算从现在开始偏移毫秒数后的时间,支持负数
-     * @since jdk1.8
+     
      * @param offset 偏移的时候毫秒数
      * @return java.util.Date
      * @see #afterOffsetDate(Date, long)
@@ -149,7 +149,7 @@ public class DateRaiseUtils {
 
     /**
      * 计算从某个时间偏移毫秒数后的时间,支持负数
-     * @since jdk1.8
+     
      * @param offset 偏移的时候毫秒数
      * @param date 日期时间
      * @return java.util.Date

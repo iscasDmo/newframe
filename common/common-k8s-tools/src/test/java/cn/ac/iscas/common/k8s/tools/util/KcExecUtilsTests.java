@@ -15,9 +15,9 @@ import java.util.concurrent.TimeUnit;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/14 15:56
- * @since jdk1.8
+ 
  */
 public class KcExecUtilsTests {
 

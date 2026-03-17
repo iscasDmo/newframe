@@ -15,7 +15,7 @@ import java.util.Base64;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2024/1/28 11:42
  */
 @Component

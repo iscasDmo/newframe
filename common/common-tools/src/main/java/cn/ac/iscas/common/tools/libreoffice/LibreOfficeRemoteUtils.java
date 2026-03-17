@@ -30,7 +30,7 @@ public class LibreOfficeRemoteUtils {
      * @param url libreoffice-online的地址
      * @return void
      * @date 2024/1/6
-     * @since jdk1.8
+     
      */
     public static void init(String url) throws OfficeException {
 

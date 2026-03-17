@@ -43,7 +43,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/2/15 15:55
  */
 class TokenUtilsTest {

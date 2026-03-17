@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/11/6 18:42
  */
 class HazelcastInstanceUtilsTest {

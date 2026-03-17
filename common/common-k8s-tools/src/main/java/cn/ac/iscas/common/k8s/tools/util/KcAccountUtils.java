@@ -19,9 +19,9 @@ import java.util.Objects;
  * 用户相关工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/1 19:25
- * @since jdk1.8
+
  */
 public class KcAccountUtils {
     private KcAccountUtils() {}

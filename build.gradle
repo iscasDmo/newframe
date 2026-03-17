@@ -88,6 +88,21 @@ subprojects {
         from javadoc
         archiveClassifier = 'javadoc'
     }
+
+    tasks.withType(Javadoc) {
+        // 解决中文注释乱码/报错
+        options.encoding = 'UTF-8'
+        options.charSet = 'UTF-8'
+        options.docEncoding = 'UTF-8'
+
+        // 可选：忽略 Javadoc 警告（如果只是警告导致失败）
+        options.addStringOption('Xdoclint:none', '-quiet')
+
+        options.addBooleanOption('html5', true)
+//        options.addStringOption('ignore-source-errors', 'true')
+//        options.addStringOption('module-path', classpath.asPath)
+    }
+
     sourceSets.main.resources.srcDirs = ["src/main/java", "src/main/resources"]
 //    sourceSets.main.resources.includes = ['**/*.xml']
 

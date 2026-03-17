@@ -10,8 +10,8 @@ import java.util.TimeZone;
 /**
  * <p>线程安全的时间转化工具类</p>
  * @author zhuquanwen
- * @version 1.0
- * @since jdk1.8
+
+ 
  * @date 2018/7/16
  **/
 @SuppressWarnings("unused")

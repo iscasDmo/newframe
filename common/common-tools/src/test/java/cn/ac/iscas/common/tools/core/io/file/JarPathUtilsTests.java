@@ -10,9 +10,9 @@ import java.io.UnsupportedEncodingException;
  * jar包路径测试类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2018/7/13
- * @since jdk1.8
+
  */
 public class JarPathUtilsTests {
     /**

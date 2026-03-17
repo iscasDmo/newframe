@@ -23,9 +23,9 @@ import java.util.List;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2019/12/2 15:59
- * @since jdk1.8
+
  */
 public class KcNamespaceUtils {
     private KcNamespaceUtils() {}

@@ -7,9 +7,9 @@ import org.zeromq.ZMQ;
  * zeromq-req rep模式的客户端
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/1/16 12:13
- * @since jdk1.8
+
  */
 public class ZmqReq {
 
@@ -41,8 +41,8 @@ public class ZmqReq {
 
     /**
      * 获取socket对象
-     * @version 1.0
-     * @since jdk1.8
+    
+
      * @date 2021/1/16
      * @param
      * @throws
@@ -54,8 +54,8 @@ public class ZmqReq {
 
     /**
      * 接受数据
-     * @version 1.0
-     * @since jdk1.8
+    
+
      * @date 2021/1/16
      * @param
      * @throws
@@ -68,8 +68,8 @@ public class ZmqReq {
 
     /**
      * 关闭
-     * @version 1.0
-     * @since jdk1.8
+    
+
      * @date 2021/1/16
      * @param
      * @throws
@@ -86,8 +86,8 @@ public class ZmqReq {
 
     /**
      * 发送字节数组
-     * @version 1.0
-     * @since jdk1.8
+    
+
      * @date 2021/1/16
      * @param msg
      * @throws

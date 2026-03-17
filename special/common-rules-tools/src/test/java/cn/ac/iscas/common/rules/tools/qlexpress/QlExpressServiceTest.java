@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  *
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2024/11/7 15:10
  */

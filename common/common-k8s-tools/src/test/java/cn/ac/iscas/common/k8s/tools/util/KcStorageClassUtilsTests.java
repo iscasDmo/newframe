@@ -15,9 +15,9 @@ import java.nio.file.Files;
  * storageclassUtils 测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/3/15 11:09
- * @since jdk1.8
+
  */
 public class KcStorageClassUtilsTests {
     private ApiClient apiClient;

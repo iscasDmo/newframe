@@ -12,9 +12,9 @@ import java.util.*;
  * 对象操作工具类
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/3/18 9:29
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 public class ObjectUtils {
@@ -36,7 +36,7 @@ public class ObjectUtils {
      * @return T
      * @throws Exception exception
      * @date 2021/1/6
-     * @since jdk1.8
+
      */
     public static <T> T deepCopy(Object oriObj, Class<T> targetClass) throws Exception {
         return deepCopy(oriObj, targetClass, true, null);
@@ -51,7 +51,7 @@ public class ObjectUtils {
      * @return T
      * @throws Exception exception
      * @date 2021/1/6
-     * @since jdk1.8
+
      */
     public static <T> T deepCopy(Object oriObj, Class<T> targetClass, boolean ignoreNonExistField) throws Exception {
         return deepCopy(oriObj, targetClass, ignoreNonExistField, null);
@@ -72,7 +72,7 @@ public class ObjectUtils {
      * @return T
      * @throws Exception exception
      * @date 2020/3/18
-     * @since jdk1.8
+
      */
     @SuppressWarnings({"unchecked", "ConstantConditions"})
     public static <T> T deepCopy(Object oriObj, Class<T> targetClass, boolean ignoreNonExistField, String[] skipFields) throws Exception {

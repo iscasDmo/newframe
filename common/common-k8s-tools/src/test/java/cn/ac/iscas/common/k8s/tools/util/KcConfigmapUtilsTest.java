@@ -12,7 +12,7 @@ import java.util.Map;
  * KcConfigmapUtils Tester.
  *
  * @author <Authors name>
- * @version 1.0
+
  * @since <pre>6月 10, 2021</pre>
  */
 public class KcConfigmapUtilsTest {

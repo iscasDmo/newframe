@@ -202,7 +202,7 @@ public class EtcdUtils {
      * @param leaseId 租约ID
      * @return java.lang.Boolean
      * @date 2021/10/28
-     * @since jdk1.8
+     
      */
     public static Boolean put(String key, String value, long leaseId) {
         if (null == key || "".equals(key)) {
@@ -228,7 +228,7 @@ public class EtcdUtils {
      * @param ttl   过期时间，毫秒
      * @return Boolean 是否设置成功
      * @date 2021/10/28
-     * @since jdk1.8
+     
      */
     public static Boolean putAndGrant(String key, String value, long ttl) {
         LeaseGrantResponse leaseGrantResponse;
@@ -247,7 +247,7 @@ public class EtcdUtils {
      *
      * @param leaseId 租约ID号
      * @date 2021/10/28
-     * @since jdk1.8
+     
      */
     public static void revokeLease(long leaseId) {
         try {
@@ -405,7 +405,7 @@ public class EtcdUtils {
      * @param lockTimeoutInSecond 锁超时时间
      * @return java.lang.Long
      * @date 2021/10/28
-     * @since jdk1.8
+     
      */
     public static LockData acquireLock(String lockName, long lockTimeoutInSecond) {
 //        return 1L;
@@ -442,7 +442,7 @@ public class EtcdUtils {
      * @param leaseId  租约ID
      * @return void
      * @date 2021/10/28
-     * @since jdk1.8
+     
      */
     public static boolean releaseLock(String lockId, Long leaseId) {
 //        return true;

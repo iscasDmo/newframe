@@ -57,7 +57,7 @@ public class CaffCacheUtils {
      * @param key   key
      * @param value value
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void set(String key, Object value) {
         getLocalCache().put(key, value);
@@ -70,7 +70,7 @@ public class CaffCacheUtils {
      * @param value        value
      * @param cacheSeconds 失效时间，单位秒
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void set(String key, Object value, int cacheSeconds) {
         if (Objects.equals(0, cacheSeconds)) {
@@ -87,7 +87,7 @@ public class CaffCacheUtils {
      * @param value        value
      * @param cacheSeconds 失效时间，单位秒
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void setnx(String key, Object value, int cacheSeconds) {
         long cache = cacheSeconds;
@@ -104,7 +104,7 @@ public class CaffCacheUtils {
      * @param key          key
      * @param cacheSeconds 失效时间，单位秒
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void expire(String key, int cacheSeconds) {
         long cache = cacheSeconds;
@@ -121,7 +121,7 @@ public class CaffCacheUtils {
      * @param key          key
      * @param cacheSeconds 失效时间
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void compute(String key, int cacheSeconds, BiFunction<String, Object, Object> remappingFunction) {
         getLocalCache().policy().expireVariably().ifPresent(e -> e.compute(key, remappingFunction, Duration.ofSeconds(cacheSeconds)));
@@ -136,7 +136,7 @@ public class CaffCacheUtils {
      * 清空所有缓存
      *
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void cleanup() {
         getLocalCache().invalidateAll();
@@ -148,7 +148,7 @@ public class CaffCacheUtils {
      * @param key 缓存的key
      * @return 缓存的值
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     @SuppressWarnings("AlibabaUndefineMagicConstant")
     public static Object get(String key) {
@@ -167,7 +167,7 @@ public class CaffCacheUtils {
 
     /**
      * 通过多个key获取
-     * @since jdk1.8
+
      * @date 2022/12/1
      * @param keys 多个key的集合
      * @return java.util.Map<java.lang.String,java.lang.Object>
@@ -178,7 +178,7 @@ public class CaffCacheUtils {
 
     /**
      * 获取所有缓存
-     * @since jdk1.8
+
      * @date 2022/12/1
      * @return java.util.Map<java.lang.String,java.lang.Object>
      */
@@ -195,7 +195,7 @@ public class CaffCacheUtils {
      *
      * @param key 缓存的key
      * @date 2022/12/1
-     * @since jdk1.8
+
      */
     public static void remove(String key) {
         if (key != null) {

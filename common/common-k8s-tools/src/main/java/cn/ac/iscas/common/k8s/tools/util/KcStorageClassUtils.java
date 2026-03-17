@@ -30,9 +30,9 @@ import java.util.Objects;
  * 存储资源管理Utils
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/3/15 11:06
- * @since jdk1.8
+
  */
 public class KcStorageClassUtils {
     private KcStorageClassUtils() {}

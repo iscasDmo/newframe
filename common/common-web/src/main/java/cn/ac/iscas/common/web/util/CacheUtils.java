@@ -13,9 +13,9 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * @author lirenshen
- * @version 1.0
+
  * @date 2021/3/1 10:41
- * @since jdk1.8
+
  */
 @SuppressWarnings({"unused", "rawtypes", "unchecked"})
 public class CacheUtils {

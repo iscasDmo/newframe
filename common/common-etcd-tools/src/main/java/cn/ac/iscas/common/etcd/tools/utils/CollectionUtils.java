@@ -6,9 +6,9 @@ import java.util.Map;
 /**
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2021/10/28 9:18
- * @since jdk1.8
+
  */
 @SuppressWarnings({"rawtypes", "unused", "BooleanMethodIsAlwaysInverted"})
 public class CollectionUtils {

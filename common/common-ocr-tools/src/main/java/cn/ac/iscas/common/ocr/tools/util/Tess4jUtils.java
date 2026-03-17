@@ -18,7 +18,7 @@ import java.util.Objects;
  * ITesseract线程不安全，不要在多线程中使用共享的ITesseract
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2022/11/18 19:57
  * @since jdk11
  */

@@ -9,9 +9,9 @@ import java.math.RoundingMode;
  * 使用BigDecimal代替直接浮点运算，在大量数据计算时效率低，谨慎使用
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/8/11 21:00
- * @since jdk1.8
+ 
  */
 @SuppressWarnings("unused")
 public class FloatExactArithUtils {

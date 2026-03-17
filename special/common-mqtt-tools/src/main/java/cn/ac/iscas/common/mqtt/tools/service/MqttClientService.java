@@ -7,7 +7,7 @@ import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 
 /**
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2023/4/17 9:14
  */
 public class MqttClientService {

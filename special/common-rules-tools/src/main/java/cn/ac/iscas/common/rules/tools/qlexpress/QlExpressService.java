@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 
 /**
  *
- * @version 1.0
+
  * @author zhuquanwen
  * @date 2024/11/7 14:53
  */
@@ -22,7 +22,7 @@ public class QlExpressService {
 
     /**
      * 添加自定义函数
-     * @since jdk1.8
+
      * @date 2024/11/7
      * @param name 名
      * @param method Method对象
@@ -33,7 +33,7 @@ public class QlExpressService {
 
     /**
      * 添加自定义函数
-     * @since jdk1.8
+
      * @date 2024/11/7
      * @param name 名
      * @param operator 操作
@@ -44,7 +44,7 @@ public class QlExpressService {
 
     /**
      * 执行表达式
-     * @since jdk1.8
+
      * @date 2024/11/7
      * @param express 表达式
      * @param context 上下文信息
@@ -57,7 +57,7 @@ public class QlExpressService {
 
     /**
      * 添加自定义操作符
-     * @since jdk1.8
+
      * @date 2024/11/7
      * @param name 名
      * @param operator 操作符

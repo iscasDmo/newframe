@@ -17,9 +17,9 @@ import java.util.concurrent.TimeUnit;
  * thrift测试
  *
  * @author zhuquanwen
- * @version 1.0
+
  * @date 2020/11/21 13:11
- * @since jdk1.8
+
  */
 public class ThriftCallTests {
 
