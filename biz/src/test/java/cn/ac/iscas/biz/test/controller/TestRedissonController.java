@@ -17,13 +17,13 @@ import java.util.concurrent.TimeUnit;
  */
 @SpringBootTest(classes = BizApp.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Slf4j
-public class TestRedissonController {
+class TestRedissonController {
     @Autowired
     private RedissonService redissonService;
 
     /**测试分布式锁*/
     @Test
-    public void testTryLock() {
+    void testTryLock() {
         String lockKey = "lock:user:create:1001";
         // 尝试获取锁（等待5秒，锁超时10秒）
         boolean locked = redissonService.tryLock(lockKey, 5, 10);
@@ -45,10 +45,10 @@ public class TestRedissonController {
 
     /**测试分布式锁，自动续期*/
     @Test
-    public void testLock() {
+    void testLock() {
         String lockKey = "lock:user:create:1001";
         try {
-            redissonService.lock(lockKey);
+            redissonService.getLock(lockKey).lock();
             log.info("-----执行业务逻辑...");
             try {
                 TimeUnit.SECONDS.sleep(20);
@@ -62,7 +62,7 @@ public class TestRedissonController {
 
     /**测试缓存*/
     @Test
-    public void testCache() {
+    void testCache() {
         String cacheKey = "cache:user:create:1001";
         String cacheVal = "1";
         redissonService.setCache(cacheKey, cacheVal, 100);
@@ -76,7 +76,7 @@ public class TestRedissonController {
 
     /**测试分布式map*/
     @Test
-    public void testMap() {
+    void testMap() {
         String cacheKey = "map:user:create:1001";
         String cacheVal = "1";
         String cacheField = "a";

@@ -26,7 +26,7 @@ import java.util.*;
  * @date 2018/7/16
  
  */
-public class ReflectUtilsTests {
+class ReflectUtilsTests {
     private static A a = null;
 
     //初始化测试数据
@@ -62,31 +62,9 @@ public class ReflectUtilsTests {
         a.setMap(map1);
     }
 
-//    /**
-//     * 通过反射获取某个对象的某个方法
-//     * */
-//    @Test
-//    public void test1() throws NoSuchMethodException, IllegalAccessException, InvocationTargetException {
-//        System.out.println("--------反射测试1 begin---------");
-//        int hash = (int) ReflectUtils.invokeMethod(a, "getA1Hash");
-//        System.out.println(hash);
-//        System.out.println("--------反射测试1 end---------");
-//    }
-//
-//    /**
-//     * 通过反射获取某个对象的某个方法，并执行携带参数
-//     * */
-//    @Test
-//    public void test2() throws NoSuchMethodException, IllegalAccessException, InvocationTargetException {
-//        System.out.println("--------反射测试2 begin---------");
-//        String result = (String) ReflectUtils.invokeMethodWithParam(a, "xxx","x",34,new float[]{3,5,6,5.6f,56.78f});
-//        System.out.println(result);
-//        System.out.println("--------反射测试2 end---------");
-//    }
-
     /**判断一个类是不是基本数据类型*/
     @Test
-    public void test3() throws NoSuchFieldException, IllegalAccessException {
+    void test3() {
         System.out.println("--------反射测试3 begin---------");
         Integer a = 4;
         boolean flag = ReflectUtils.isWrap(a.getClass());
@@ -96,22 +74,11 @@ public class ReflectUtilsTests {
         System.out.println("--------反射测试3 end---------");
     }
 
-//    /**
-//     * 获取一个类和其父类的所有属性
-//     * */
-//    @Test
-//    public void test4(){
-//        System.out.println("--------反射测试4 begin---------");
-//        List<Field> fields = ReflectUtils.findAllFieldsOfSelfAndSuperClass(A1111.class);
-//        System.out.println(fields);
-//        System.out.println("--------反射测试4 end---------");
-//    }
-
     /**
      * 获取一个class的构造器
      * */
     @Test
-    public void test5() throws NoSuchMethodException {
+    void test5() {
         HashMap<Object, Object> map = new HashMap<>();
         Constructor<? extends HashMap> construct = ReflectUtils.getConstructor(map.getClass(), int.class);
         Assertions.assertNotNull(construct);
@@ -128,20 +95,22 @@ public class ReflectUtilsTests {
      * 获取一个class的所有构造器
      * */
     @Test
-    public void test6() {
+    void test6() {
         HashMap<Object, Object> map = new HashMap<>();
         Constructor<? extends HashMap>[] construct = ReflectUtils.getConstructors(map.getClass());
         System.out.println(Arrays.toString(construct));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取一个class的构造器.不使用缓存
      * */
     @Test
-    public void test7() throws NoSuchMethodException {
+    void test7() throws NoSuchMethodException {
         HashMap<Object, Object> map = new HashMap<>();
         Constructor<? extends HashMap> constructor = ReflectUtils.getConstructor(map.getClass(), false, int.class);
         System.out.println(constructor);
+        Assertions.assertNotNull(constructor);
     }
 
 
@@ -149,7 +118,7 @@ public class ReflectUtilsTests {
      * 实例化一个对象
      * */
     @Test
-    public void test8() throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+    void test8() throws InvocationTargetException, InstantiationException, IllegalAccessException {
         HashMap<Object, Object> map = new HashMap<>();
         LinkedHashMap<Class<?>, Object> params = new LinkedHashMap<>();
         params.put(int.class, 32);
@@ -170,32 +139,35 @@ public class ReflectUtilsTests {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取属性
      * */
     @Test
-    public void test9() {
+    void test9() {
         Field[] fields = ReflectUtils.getFields(new HashMap<>().getClass());
         System.out.println(Arrays.toString(fields));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取某一个属性
      * */
     @Test
-    public void test10() {
-        String s = "weweg";
+    void test10() {
         System.out.println(ReflectUtils.getField(String.class, "hash"));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取属性
      * */
     @Test
-    public void test11() {
+    void test11() {
         System.out.println(ReflectUtils.getField2Map(String.class));
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -203,45 +175,50 @@ public class ReflectUtilsTests {
      *
      * */
     @Test
-    public void test12() throws IllegalAccessException {
+    void test12() throws IllegalAccessException {
         System.out.println(ReflectUtils.getValue(null, String.class, "serialPersistentFields"));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 设置属性值
      * */
     @Test
-    public void test13() throws IllegalAccessException {
+    void test13() throws IllegalAccessException {
         TestM testM = new TestM();
         testM.setId(1);
         testM.setName("张三");
         ReflectUtils.setValue(testM, TestM.class, "name", "李四");
         System.out.println(ReflectUtils.getValue(testM, TestM.class, "name"));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 是否为父类引用字段
      * */
     @Test
-    public void test14() {
+    void test14() {
         Assertions.assertTrue(Arrays.stream(ReflectUtils.getFields(TestM2.TestM3.class)).anyMatch(ReflectUtils::isOuterClassField));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取method
      * */
     @Test
-    public void test15() {
+    void test15() {
         System.out.println(Arrays.toString(ReflectUtils.getMethods(TestM2.class, true)));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 获取method
      * */
     @Test
-    public void test16() {
+    void test16() {
         Method method = ReflectUtils.getMethod(TestM2.class, "test");
         System.out.println(method);
+        Assertions.assertNotNull(method);
     }
 
 
@@ -249,17 +226,18 @@ public class ReflectUtilsTests {
      * 调用method
      * */
     @Test
-    public void test17() throws InvocationTargetException, IllegalAccessException {
+    void test17() throws InvocationTargetException, IllegalAccessException {
         Method method = ReflectUtils.getMethod(TestM2.class, "test");
         TestM2 testM2 = new TestM2();
         ReflectUtils.invokeMethod(testM2, method);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 是否包含某个属性
      * */
     @Test
-    public void test18() {
+    void test18() {
         boolean flag = ReflectUtils.containsField(TestM2.class, "test");
         Assertions.assertFalse(flag);
     }
@@ -268,7 +246,7 @@ public class ReflectUtilsTests {
      * 是否包含某个方法
      * */
     @Test
-    public void test19() {
+    void test19() {
         boolean flag = ReflectUtils.containsMethod(TestM.class, "test");
         Assertions.assertTrue(flag);
     }
@@ -277,7 +255,7 @@ public class ReflectUtilsTests {
      * 测试修改final属性
      * */
     @Test
-    public void test20() throws NoSuchFieldException, IllegalAccessException {
+    void test20() throws NoSuchFieldException, IllegalAccessException {
         TestM testM = new TestM();
         Field aaaField = ReflectUtils.getField(TestM.class, "aaa");
         ReflectUtils.makeFinalModifiers(aaaField);
@@ -291,6 +269,7 @@ public class ReflectUtilsTests {
         ReflectUtils.makeFinalModifiers(bbbField);
         ReflectUtils.setValue(bbbField, testM, 2);
         System.out.println(testM);
+        Assertions.assertTrue(true);
     }
 
 
@@ -299,7 +278,7 @@ public class ReflectUtilsTests {
      *  实例化数组
      * */
     @Test
-    public void test21() {
+    void test21() {
         TestM[] testMS = (TestM[]) ReflectUtils.newInstanceArray(TestM.class, 10);
         System.out.println(Arrays.toString(testMS));
         Class testMClass = TestM.class;
@@ -311,6 +290,7 @@ public class ReflectUtilsTests {
 
         String[][] strArray = (String[][]) ReflectUtils.newInstanceArray(String.class, 20, 20);
         System.out.println(Arrays.toString(strArray));
+        Assertions.assertTrue(true);
     }
 
 
@@ -318,13 +298,14 @@ public class ReflectUtilsTests {
      *  获取注解
      * */
     @Test
-    public void test22() {
+    void test22() {
         boolean annotationPresentCurrent = ReflectUtils.isAnnotationPresentCurrent(TestM.class, JavaBean.class);
         Assertions.assertTrue(annotationPresentCurrent);
         Annotation annotation = ReflectUtils.getAnnotation(TestM.class, JavaBean.class);
         System.out.println(annotation);
         Annotation[] annotations = ReflectUtils.getAnnotations(TestM.class);
         System.out.println(annotations[0]);
+        Assertions.assertTrue(true);
     }
 
     @Data

@@ -102,81 +102,82 @@ public class Template2DocxUtils {
             //================================获取 document.xml 输入流================================
 
 
-            ZipFile zipFile = new ZipFile(docxTemplateFile);
-            Enumeration<? extends ZipEntry> zipEntrys = zipFile.entries();
-            ZipOutputStream zipout = new ZipOutputStream(new FileOutputStream(outputFileName));
+            try (ZipFile zipFile = new ZipFile(docxTemplateFile)) {
+                Enumeration<? extends ZipEntry> zipEntrys = zipFile.entries();
+
+                try (ZipOutputStream zipout = new ZipOutputStream(new FileOutputStream(outputFileName))) {
 
 
-            //------------------覆盖文档------------------
-            int len;
-            byte[] buffer = new byte[1024];
-            while (zipEntrys.hasMoreElements()) {
-                ZipEntry next = zipEntrys.nextElement();
-                InputStream is = zipFile.getInputStream(next);
-                if (!next.toString().contains("media")) {
-                    // 把输入流的文件传到输出流中 如果是word/document.xml由我们输入
-                    zipout.putNextEntry(new ZipEntry(next.getName()));
-                    //写入图片配置类型
-                    if ("[Content_Types].xml".equals(next.getName())) {
-                        if (contentTypesInput != null) {
-                            while ((len = contentTypesInput.read(buffer)) != -1) {
-                                zipout.write(buffer, 0, len);
+                    //------------------覆盖文档------------------
+                    int len;
+                    byte[] buffer = new byte[1024];
+                    while (zipEntrys.hasMoreElements()) {
+                        ZipEntry next = zipEntrys.nextElement();
+                        InputStream is = zipFile.getInputStream(next);
+                        if (!next.toString().contains("media")) {
+                            // 把输入流的文件传到输出流中 如果是word/document.xml由我们输入
+                            zipout.putNextEntry(new ZipEntry(next.getName()));
+                            //写入图片配置类型
+                            if ("[Content_Types].xml".equals(next.getName())) {
+                                if (contentTypesInput != null) {
+                                    while ((len = contentTypesInput.read(buffer)) != -1) {
+                                        zipout.write(buffer, 0, len);
+                                    }
+                                    contentTypesInput.close();
+                                }
+
+                            } else if (next.getName().indexOf("document.xml.rels") > 0) {
+                                //写入填充数据后的主数据配置信息
+                                while ((len = documentXmlRelsInput.read(buffer)) != -1) {
+                                    zipout.write(buffer, 0, len);
+                                }
+                                documentXmlRelsInput.close();
+                            } else if ("word/document.xml".equals(next.getName())) {
+                                //写入填充数据后的主数据信息
+                                if (documentInput != null) {
+                                    while ((len = documentInput.read(buffer)) != -1) {
+                                        zipout.write(buffer, 0, len);
+                                    }
+                                    documentInput.close();
+                                }
+
+                            } else if ("word/header1.xml".equals(next.getName())) {
+                                //写入填充数据后的页眉信息
+                                if (headerInput != null) {
+                                    while ((len = headerInput.read(buffer)) != -1) {
+                                        zipout.write(buffer, 0, len);
+                                    }
+                                    headerInput.close();
+                                }
+
+                            } else {
+                                while ((len = is.read(buffer)) != -1) {
+                                    zipout.write(buffer, 0, len);
+                                }
+                                is.close();
                             }
-                            contentTypesInput.close();
+
                         }
 
-                    } else if (next.getName().indexOf("document.xml.rels") > 0) {
-                        //写入填充数据后的主数据配置信息
-                        while ((len = documentXmlRelsInput.read(buffer)) != -1) {
-                            zipout.write(buffer, 0, len);
-                        }
-                        documentXmlRelsInput.close();
-                    } else if ("word/document.xml".equals(next.getName())) {
-                        //写入填充数据后的主数据信息
-                        if (documentInput != null) {
-                            while ((len = documentInput.read(buffer)) != -1) {
-                                zipout.write(buffer, 0, len);
-                            }
-                            documentInput.close();
-                        }
-
-                    } else if ("word/header1.xml".equals(next.getName())) {
-                        //写入填充数据后的页眉信息
-                        if (headerInput != null) {
-                            while ((len = headerInput.read(buffer)) != -1) {
-                                zipout.write(buffer, 0, len);
-                            }
-                            headerInput.close();
-                        }
-
-                    } else {
-                        while ((len = is.read(buffer)) != -1) {
-                            zipout.write(buffer, 0, len);
-                        }
-                        is.close();
                     }
 
-                }
+                    //------------------覆盖文档------------------
 
-            }
-            //------------------覆盖文档------------------
-
-            //------------------写入新图片------------------
-            if (picList != null && !picList.isEmpty()) {
-                for (Map<String, String> pic : picList) {
-                    ZipEntry next = new ZipEntry("word" + "/" + "media" + "/" + pic.get("name"));
-                    zipout.putNextEntry(new ZipEntry(next.toString()));
-                    InputStream in = new FileInputStream(pic.get("path"));
-                    while ((len = in.read(buffer)) != -1) {
-                        zipout.write(buffer, 0, len);
+                    //------------------写入新图片------------------
+                    if (picList != null && !picList.isEmpty()) {
+                        for (Map<String, String> pic : picList) {
+                            ZipEntry next = new ZipEntry("word" + "/" + "media" + "/" + pic.get("name"));
+                            zipout.putNextEntry(new ZipEntry(next.toString()));
+                            try (InputStream in = new FileInputStream(pic.get("path"))) {
+                                while ((len = in.read(buffer)) != -1) {
+                                    zipout.write(buffer, 0, len);
+                                }
+                            }
+                        }
                     }
-                    in.close();
+                    //------------------写入新图片------------------
                 }
             }
-
-
-            //------------------写入新图片------------------
-            zipout.close();
         } catch (Exception e) {
             e.printStackTrace();
             throw new Exception("生成docx文件失败！");
@@ -300,7 +301,7 @@ public class Template2DocxUtils {
             String path = StrConstantEnum.SLASH.getValue();
             String name = templateName;
             if (templateName.contains(StrConstantEnum.SLASH.getValue())) {
-                path = StringUtils.substringBeforeLast(templateName, StrConstantEnum.SLASH.getValue()) + StrConstantEnum.SLASH.getValue() ;
+                path = StringUtils.substringBeforeLast(templateName, StrConstantEnum.SLASH.getValue()) + StrConstantEnum.SLASH.getValue();
                 name = StringUtils.substringAfterLast(templateName, StrConstantEnum.SLASH.getValue());
             }
             configuration.setDirectoryForTemplateLoading(new File(path));

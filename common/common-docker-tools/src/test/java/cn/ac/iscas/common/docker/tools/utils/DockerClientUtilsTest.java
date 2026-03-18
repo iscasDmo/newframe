@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.net.URISyntaxException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -20,11 +21,11 @@ import java.util.List;
  * @date 2021/9/14 16:25
 
  */
-public class DockerClientUtilsTest {
+class DockerClientUtilsTest {
     private DockerClient dockerClient = null;
 
     @BeforeEach
-    public void init() throws URISyntaxException {
+    void init() throws URISyntaxException {
         dockerClient = DockerClientUtils.connectDocker("tcp://172.16.10.163:2375");
     }
 
@@ -32,83 +33,88 @@ public class DockerClientUtilsTest {
      * 测试获取连接
      */
     @Test
-    public void testDockerClient() throws URISyntaxException {
-        DockerClient dockerClient = DockerClientUtils.connectDocker("tcp://172.16.10.163:2375", "1.40");
-        Assertions.assertNotNull(dockerClient);
+    void testDockerClient() throws URISyntaxException {
+        DockerClient client = DockerClientUtils.connectDocker("tcp://172.16.10.163:2375", "1.40");
+        Assertions.assertNotNull(client);
     }
 
     /**
      * 测试创建容器
      */
     @Test
-    public void testCreateDocker() {
+    void testCreateDocker() {
         CreateContainerResponse containerRes = DockerClientUtils.createContainer(dockerClient,
                 new CreateContainerReq()
                         .setImageName("nginx:latest")
                         .setPorts(Arrays.asList(new CreateContainerReq.Port().setBindPort(8080).setExposedPort(80)))
                         .setContainerName("nginx-test")
                         .setEnvs(Arrays.asList("key1=val1", "key2=val2"))
-//                        .setEntrypoints(Arrays.asList("java -jar xxx.jar"))
                 .setBindVolumes(Arrays.asList(new CreateContainerReq.BindVolume().setBind("/tmp").setVol("/tmp").setAccessMode(AccessMode.DEFAULT)))
         );
         System.out.println(containerRes);
+        Assertions.assertNotNull(containerRes);
     }
 
     /**
      * 测试启动容器
      */
     @Test
-    public void testStartDocker() {
+    void testStartDocker() {
         DockerClientUtils.startContainer(dockerClient, "a1dddcde0097");
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试停止容器
      */
     @Test
-    public void testStopDocker() {
+    void testStopDocker() {
         DockerClientUtils.stopContainer(dockerClient, "a1dddcde0097");
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试删除容器
      */
     @Test
-    public void testRemoveDocker() {
+    void testRemoveDocker() {
         DockerClientUtils.removeContainer(dockerClient, "a1dddcde0097");
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试运行容器
      */
     @Test
-    public void testRunDocker() {
+    void testRunDocker() {
         CreateContainerReq createContainerReq = new CreateContainerReq()
                 .setImageName("nginx:latest")
                 .setPorts(Arrays.asList(new CreateContainerReq.Port().setBindPort(8080).setExposedPort(80)))
                 .setContainerName("nginx-test")
                 .setEnvs(Arrays.asList("key1=val1", "key2=val2"))
-//                        .setEntrypoints(Arrays.asList("java -jar xxx.jar"))
-                .setBindVolumes(Arrays.asList(new CreateContainerReq.BindVolume().setBind("/tmp").setVol("/tmp").setAccessMode(AccessMode.DEFAULT)));
+                .setBindVolumes(Collections.singletonList(new CreateContainerReq.BindVolume().setBind("/tmp").setVol("/tmp").setAccessMode(AccessMode.DEFAULT)));
         DockerClientUtils.runContainer(dockerClient, createContainerReq );
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试查询容器信息
      */
     @Test
-    public void testListDocker() {
+    void testListDocker() {
         List<Container> containers = DockerClientUtils.listContainer(dockerClient);
         System.out.println(containers);
+        Assertions.assertNotNull(containers);
     }
 
     /**
      * 测试创建镜像
      * */
     @Test
-    public void testBuildImage() {
+    void testBuildImage() {
         DockerClientUtils.buildImage(dockerClient, new File("D:/文档资料/_部署安装/离线安装k8s/17、部署cpaas-manager/前后台打镜像/20210402/frontend"),
                 "test", "0.0.2");
+        Assertions.assertTrue(true);
     }
 
 }

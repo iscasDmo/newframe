@@ -7,6 +7,7 @@ import cn.ac.iscas.common.web.config.Constants;
 import cn.ac.iscas.common.web.util.SpringUtils;
 import cn.dev33.satoken.stp.StpUtil;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -28,9 +29,10 @@ import java.util.Objects;
 @Slf4j
 @Aspect
 @Component
+@RequiredArgsConstructor
 public class AuditLogAspect {
-    @Autowired
-    private AuditLogService auditLogService;
+
+    private final AuditLogService auditLogService;
 
     @Around("@annotation(auditLogRecord)")
     public Object around(ProceedingJoinPoint joinPoint, AuditLogRecord auditLogRecord) throws Throwable {

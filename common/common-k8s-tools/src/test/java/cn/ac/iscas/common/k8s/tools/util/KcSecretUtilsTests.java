@@ -3,6 +3,7 @@ package cn.ac.iscas.common.k8s.tools.util;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.model.secret.KcSecret;
 import io.fabric8.kubernetes.client.Config;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,9 +21,9 @@ import java.util.List;
  * @date 2021/2/18 16:06
  
  */
-public class KcSecretUtilsTests {
+class KcSecretUtilsTests {
     @BeforeEach
-    public void before() throws IOException {
+    void before() throws IOException {
         //初始化
         String configYAML = String.join("\n", Files.readAllLines(new File("C:\\ideaProjects\\cpaas-manager\\kube-config").toPath()));
         Config config = Config.fromKubeconfig(configYAML);
@@ -31,8 +32,9 @@ public class KcSecretUtilsTests {
     }
 
     @Test
-    public void testList() throws ParseException, UnsupportedEncodingException {
+    void testList() throws ParseException, UnsupportedEncodingException {
         List<KcSecret> kcSecrets = KcSecretUtils.getSecrets("default");
         kcSecrets.forEach(System.out::println);
+        Assertions.assertNotNull(kcSecrets);
     }
 }

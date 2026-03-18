@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.compress.tools.targz;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -16,14 +17,18 @@ import java.io.IOException;
 class TarGzUtilsTest {
 
     @Test
-    public void uncompress() throws IOException {
+    void uncompress() throws IOException {
+        File targetDir = new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\test");
         TarGzUtils.uncompress(new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\apache-tomcat-8.5.84.tar.gz"),
-                new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\test"));
+                targetDir);
+        Assertions.assertTrue(targetDir.exists());
     }
 
     @Test
-    public void compress() throws IOException {
+    void compress() throws IOException {
+        File targetFile = new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\apache-tomcat-8.5.84.tar.gz");
         TarGzUtils.compress(new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\apache-tomcat-8.5.84"),
-                new File("C:\\Users\\Administrator\\Desktop\\数据中台后台\\test\\apache-tomcat-8.5.84.tar.gz"));
+                targetFile);
+        Assertions.assertTrue(targetFile.exists());
     }
 }

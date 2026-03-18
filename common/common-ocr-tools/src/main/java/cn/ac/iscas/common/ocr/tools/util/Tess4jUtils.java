@@ -20,7 +20,7 @@ import java.util.Objects;
  * @author zhuquanwen
 
  * @date 2022/11/18 19:57
- * @since jdk11
+ 
  */
 public class Tess4jUtils {
     private Tess4jUtils() {
@@ -34,7 +34,7 @@ public class Tess4jUtils {
      * @param is       图片输入流
      * @return java.lang.String
      * @date 2022/11/23
-     * @since jdk11
+     
      */
     public static String getText(String dataPath, String language, InputStream is) throws IOException, TesseractException {
         ITesseract instance = getTesseract(dataPath, language);
@@ -48,7 +48,7 @@ public class Tess4jUtils {
      * @param is       图片输入流
      * @return java.lang.String
      * @date 2022/11/23
-     * @since jdk11
+     
      */
     public static String getText(String dataPath, InputStream is) throws IOException, TesseractException {
         return getText(dataPath, "chi_sim", is);
@@ -61,7 +61,7 @@ public class Tess4jUtils {
      * @param is       图片输入流
      * @return java.lang.String
      * @date 2022/11/23
-     * @since jdk11
+     
      */
     public static String getText(ITesseract instance, InputStream is) throws IOException, TesseractException {
         BufferedImage bufferedImage = ImageIO.read(is);
@@ -76,7 +76,7 @@ public class Tess4jUtils {
      * @param file     文件
      * @return java.util.Map<java.lang.String, java.lang.String>
      * @date 2022/11/23
-     * @since jdk11
+     
      */
     public static Map<String, String> getMultiText(String dataPath, String language, File file) throws IOException, TesseractException {
         Map<String, String> result = new HashMap<>(16);

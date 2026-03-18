@@ -19,7 +19,7 @@ import java.util.Map;
  * @author zhuquanwen
 
  * @date 2019/12/10 0010 下午 15:48
- * @since jdk11
+ 
  */
 @SuppressWarnings("unused")
 public class MybatisUnCommitUtils {
@@ -83,8 +83,7 @@ public class MybatisUnCommitUtils {
 
         Connection conn = sqlSession.getConnection();
         conn.setAutoCommit(false);
-        try {
-            Statement statement = conn.createStatement();
+        try (Statement statement = conn.createStatement()){
             for (String sql : sqls) {
                 statement.addBatch(sql);
             }
@@ -106,7 +105,6 @@ public class MybatisUnCommitUtils {
                 e.printStackTrace();
             }
         }
-
     }
 
 }

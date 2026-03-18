@@ -23,7 +23,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
@@ -47,11 +46,8 @@ import java.util.stream.Collectors;
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements SysUserService {
     private final TableDefinitionService tableDefinitionService;
     private final CacheService cacheService;
-
-    @Autowired
-    private SysRoleMapper sysRoleMapper;
-    @Autowired
-    private SysUserRoleMapper userRoleMapper;
+    private final SysRoleMapper sysRoleMapper;
+    private final SysUserRoleMapper userRoleMapper;
 
     @Override
     public TableHeaderResponse getHeader() throws BaseException {

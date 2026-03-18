@@ -13,7 +13,7 @@ import java.math.RoundingMode;
 public class MathUtils {
 
     public static double scale(double data, int scale) {
-        BigDecimal bg = new BigDecimal(data);
+        BigDecimal bg = BigDecimal.valueOf(data);
         return bg.setScale(scale, RoundingMode.HALF_UP).doubleValue();
     }
 }

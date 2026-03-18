@@ -1,10 +1,10 @@
 package cn.ac.iscas.common.k8s.tools.util;
 
-import cn.hutool.core.lang.Assert;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.exception.K8sClientException;
 import cn.ac.iscas.common.k8s.tools.model.KcNamespace;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,10 +17,10 @@ import java.util.List;
  * @date 2019/12/2 16:00
 
  */
-public class KcNamespaceUtilsTests {
+class KcNamespaceUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.94:6443")
@@ -33,10 +33,10 @@ public class KcNamespaceUtilsTests {
      * 获取所有命名空间
      */
     @Test
-    public void testGetNamespaces() throws K8sClientException {
+    void testGetNamespaces() throws K8sClientException {
         List<KcNamespace> namespaces = KcNamespaceUtils.getNamespaces();
         System.out.println(namespaces);
-        Assert.notNull(namespaces);
+        Assertions.assertNotNull(namespaces);
     }
 
     /**
@@ -44,11 +44,10 @@ public class KcNamespaceUtilsTests {
      * 按照命名空间名字获取命名空间
      */
     @Test
-    public void testGetNamespace() throws K8sClientException {
+    void testGetNamespace() throws K8sClientException {
         KcNamespace kcNs = KcNamespaceUtils.getNamespace("default");
         System.out.println(kcNs);
-        Assert.notNull(kcNs);
-
+        Assertions.assertNotNull(kcNs);
     }
 
     /**
@@ -56,9 +55,10 @@ public class KcNamespaceUtilsTests {
      * 测试创建一个命名空间
      */
     @Test
-    public void createNamespace() throws K8sClientException {
+    void createNamespace() throws K8sClientException {
         KcNamespaceUtils.createNamespace("test-ns");
         List<KcNamespace> namespaces = KcNamespaceUtils.getNamespaces();
+        Assertions.assertNotNull(namespaces);
     }
 
     /**
@@ -66,9 +66,10 @@ public class KcNamespaceUtilsTests {
      * 测试删除一个命名空间
      */
     @Test
-    public void deleteNamespace() throws K8sClientException {
+    void deleteNamespace() throws K8sClientException {
         KcNamespaceUtils.deleteNamespace("test-ns");
         List<KcNamespace> namespaces = KcNamespaceUtils.getNamespaces();
         System.out.println(namespaces);
+        Assertions.assertNotNull(namespaces);
     }
 }

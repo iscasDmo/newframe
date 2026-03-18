@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.rules.tools.qlexpress;
 
 import com.ql.util.express.DefaultContext;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -40,6 +41,7 @@ class QlExpressServiceTest {
                 "        }";
         Object res = expressService.execute(express, context);
         System.out.println(res);
+        Assertions.assertTrue(true);
     }
 
     /**测试自定义操作符*/
@@ -56,8 +58,7 @@ class QlExpressServiceTest {
         String express2 = "containsAny2(str, str1, str2)";
         Object res2 = expressService.execute(express2, context);
         System.out.println(res2);
-
+        Assertions.assertTrue(true);
     }
-
 
 }

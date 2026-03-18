@@ -77,7 +77,7 @@ public class TableOperateUtils {
      * @param t            实体数据
      * @param ruleCallback 需要特殊处理的一些校验的回调
      * @date 2022/12/29
-     * @since jdk11
+     
      */
     public static <T> void add(IService<T> service, T t, RuleCallback ruleCallback) throws ValidDataException, HeaderException {
         TableHeaderResponse header = getHeader(t.getClass());
@@ -93,7 +93,7 @@ public class TableOperateUtils {
      * @param t            实体数据
      * @param ruleCallback 需要特殊处理的一些校验的回调
      * @date 2022/12/29
-     * @since jdk11
+     
      */
     public static <T> void edit(IService<T> service, T t, RuleCallback ruleCallback) throws ValidDataException, HeaderException {
         TableHeaderResponse header = getHeader(t.getClass());

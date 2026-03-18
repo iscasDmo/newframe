@@ -13,7 +13,7 @@ import java.io.OutputStream;
  * @author zhuquanwen
 
  * @date 2022/7/9 12:58
- * @since jdk11
+ 
  */
 @SuppressWarnings("unused")
 public class WaterMarkUtils {
@@ -31,7 +31,7 @@ public class WaterMarkUtils {
      * @param text 水印文字
      * @param os   输出流
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void addDocxWatermarkText(InputStream is, String text, OutputStream os) throws Exception {
         addWatermarkText(is, text, os, SaveFormat.DOCX);
@@ -44,7 +44,7 @@ public class WaterMarkUtils {
      * @param text 水印文字
      * @param os   输出流
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void addDocWatermarkText(InputStream is, String text, OutputStream os) throws Exception {
         addWatermarkText(is, text, os, SaveFormat.DOC);
@@ -58,7 +58,7 @@ public class WaterMarkUtils {
      * @param os         输出流 输出文件的流
      * @param saveFormat 输出文档格式
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void addWatermarkText(InputStream is, String text, OutputStream os, int saveFormat) throws Exception {
         long old = System.currentTimeMillis();

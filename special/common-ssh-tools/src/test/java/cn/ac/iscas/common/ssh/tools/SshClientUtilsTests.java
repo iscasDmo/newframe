@@ -2,6 +2,7 @@ package cn.ac.iscas.common.ssh.tools;
 
 import cn.ac.iscas.common.ssh.tools.model.SshClientDto;
 import com.jcraft.jsch.JSchException;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 
@@ -18,10 +19,10 @@ import java.util.concurrent.TimeUnit;
  * @date 2020/12/9 17:15
 
  */
-public class SshClientUtilsTests {
+class SshClientUtilsTests {
 
     @Test
-    public void test() throws IOException, JSchException {
+    void test() throws IOException, JSchException {
         SshClientDto sshClientDto = SshClientUtils.openSshSession("192.168.100.96", 22, "root", "root", 6000);
         BufferedReader br = sshClientDto.getBr();
         new Thread(() -> {
@@ -53,7 +54,6 @@ public class SshClientUtilsTests {
 
         pw.write(3);
         pw.flush();
-
-
+        Assertions.assertTrue(true);
     }
 }

@@ -203,6 +203,8 @@ sa-token:
   is-jwt: false
   # jwt 秘钥,默认加密方式为HS256，如果要修改的话，需要重写SaJwtTemplate中方法
   jwt-secret-key: iscas
+  # 超级管理员密码
+  super-pwd: ENC(AsA2nfBYZKf3wiAdkxA/tn7BnMwUmfCPADLuHVM8hqV0PQFrpQfe9XK5hrnK4MVYqXUOaF9xpjz0JDdcnZtWFA==)
   global-login:
     # 是否全局开启所有接口都需登录
     enabled: false

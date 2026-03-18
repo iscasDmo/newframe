@@ -1,9 +1,11 @@
 package cn.ac.iscas.common.tools.core.io.serial;
 
 import lombok.Cleanup;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,9 +16,9 @@ import java.util.Map;
  * @date 2021/1/29 8:19
 
  */
-public class JdkSerializableUtilsTests {
+class JdkSerializableUtilsTests {
     @Test
-    public void test() throws IOException, ClassNotFoundException {
+    void test() throws IOException, ClassNotFoundException {
         System.out.println("--------JDK序列化测试-内存中 begin---------");
         long begin = System.currentTimeMillis();
         byte[] bytes = null;
@@ -33,10 +35,11 @@ public class JdkSerializableUtilsTests {
         Simple simple = JdkSerializableUtils.deserialize(bytes);
         System.out.printf("反序列化总计耗时:[%d]\n", (System.currentTimeMillis() - begin));
         System.out.println("--------JDK序列化测试-内存中 end---------");
+        Assertions.assertNotNull(simple);
     }
 
     @Test
-    public void test2() throws IOException, ClassNotFoundException {
+    void test2() throws IOException, ClassNotFoundException {
         System.out.println("--------JDK序列化测试-文件中 begin---------");
         long begin = System.currentTimeMillis();
         File file = File.createTempFile("jdk_data", ".bin");
@@ -58,6 +61,7 @@ public class JdkSerializableUtilsTests {
         @Cleanup ObjectInputStream objectInputStream = new ObjectInputStream(in);
         Simple simple = JdkSerializableUtils.deserialize(objectInputStream);
         System.out.printf("反序列化总计耗时:[%d]\n", (System.currentTimeMillis() - begin));
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertNotNull(simple);
     }
 }

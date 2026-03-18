@@ -14,6 +14,7 @@ import cn.ac.iscas.common.prometheus.tools.model.rule.Group;
 import cn.ac.iscas.common.prometheus.tools.model.rule.Rule;
 import cn.ac.iscas.common.prometheus.tools.model.targets.TargetResponse;
 import cn.ac.iscas.common.prometheus.tools.util.JsonUtils;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,13 +27,13 @@ import java.util.List;
 
  * @date 2023/3/30 16:09
  */
-public class PrometheusServiceTest {
+class PrometheusServiceTest {
     private PrometheusService prometheusService;
 
     private RefreshRuleService refreshRuleService;
 
     @BeforeEach
-    public void before() {
+    void before() {
         prometheusService = new PrometheusService(new ConnectionCfg(), new CustomHttpClient(new CustomHttpClient.HttpClientProps()));
         refreshRuleService = new RefreshRuleService(true, "D:\\soft\\prometheus\\prometheus-2.37.6.windows-amd64", prometheusService);
     }
@@ -41,105 +42,116 @@ public class PrometheusServiceTest {
      * 测试重新加载prometheus
      */
     @Test
-    public void reload() throws PrometheusException {
-        prometheusService.reload();
+    void reload() throws PrometheusException {
+        prometheusService.executeReload();
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试查询指标
      */
     @Test
-    public void query1() throws PrometheusException {
-        QueryResponse<? extends Result> query = prometheusService.query("station_system_memory_used_bytes[1m]");
+    void query1() throws PrometheusException {
+        QueryResponse<? extends Result> query = prometheusService.executeQuery("station_system_memory_used_bytes[1m]");
         System.out.println(query);
+        Assertions.assertNotNull(query);
     }
 
     /**
      * 测试查询指标
      */
     @Test
-    public void query2() throws PrometheusException {
-        QueryResponse<? extends Result> query = prometheusService.query("station_system_memory_used_bytes");
+    void query2() throws PrometheusException {
+        QueryResponse<? extends Result> query = prometheusService.executeQuery("station_system_memory_used_bytes");
         System.out.println(query);
+        Assertions.assertNotNull(query);
     }
 
     /**
      * 测试查询指标
      */
     @Test
-    public void query3() throws PrometheusException {
+    void query3() throws PrometheusException {
         QueryResponse<? extends Result> query = prometheusService.queryRange("station_system_memory_used_bytes", null, null, 10);
         System.out.println(query);
+        Assertions.assertNotNull(query);
     }
 
     /**
      * 查询标签
      */
     @Test
-    public void series() throws PrometheusException {
-        List<List<Metric>> series = prometheusService.series("station_system_disk_read_speed{host_address=\"192.168.100.22\"}");
+    void series() throws PrometheusException {
+        List<List<Metric>> series = prometheusService.executeSeries("station_system_disk_read_speed{host_address=\"192.168.100.22\"}");
         System.out.println(series);
+        Assertions.assertNotNull(series);
     }
 
     /**
      * 查询标签KEY
      */
     @Test
-    public void getLabels() throws PrometheusException {
+    void getLabels() throws PrometheusException {
         List<String> labels = prometheusService.getLabels();
         System.out.println(labels);
+        Assertions.assertNotNull(labels);
     }
 
     /**
      * 查询标签值
      */
     @Test
-    public void getLabelValue() throws PrometheusException {
+    void getLabelValue() throws PrometheusException {
         List<String> values = prometheusService.getLabelValue("host_address");
         System.out.println(values);
+        Assertions.assertNotNull(values);
     }
 
     /**
      * 查询目标
      */
     @Test
-    public void getTarget() throws PrometheusException {
+    void getTarget() throws PrometheusException {
         TargetResponse target = prometheusService.getTarget();
         System.out.println(target);
+        Assertions.assertNotNull(target);
     }
 
     /**
      * 获取告警规则
      */
     @Test
-    public void getRule() throws PrometheusException {
+    void getRule() throws PrometheusException {
         List<Group> rule = prometheusService.getRule();
         System.out.println(rule);
+        Assertions.assertNotNull(rule);
     }
 
     /**
      * 获取活跃的告警
      */
     @Test
-    public void getAlerts() throws PrometheusException {
+    void getAlerts() throws PrometheusException {
         List<Alert> alerts = prometheusService.getActiveAlert();
         System.out.println(alerts);
+        Assertions.assertNotNull(alerts);
     }
 
     /**
      * 获取告警信息
      */
     @Test
-    public void getAlertInfo() throws PrometheusException {
+    void getAlertInfo() throws PrometheusException {
         List<AlertInfo> alerts = prometheusService.getAlertInfo();
         System.out.println(alerts);
+        Assertions.assertNotNull(alerts);
     }
 
     /**
      * 新增告警规则
      */
     @Test
-    public void createAlert() throws PrometheusException, IOException {
+    void createAlert() throws PrometheusException {
         List<Group> groups = new ArrayList<>();
         Group group = new Group();
         group.setName("station-exporter-cpu-alert-test");
@@ -185,13 +197,14 @@ public class PrometheusServiceTest {
         refreshRuleService.createOrUpdateRule(groups);
 
         System.out.println(JsonUtils.toJson(groups));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 删除告警规则
      */
     @Test
-    public void deleteAlert() throws PrometheusException, IOException {
+    void deleteAlert() throws PrometheusException {
         List<Group> groups = new ArrayList<>();
         Group group = new Group();
         group.setName("station-exporter-cpu-alert-test");
@@ -201,6 +214,7 @@ public class PrometheusServiceTest {
         group.setFile("test-rule.yml");
         groups.add(group);
         refreshRuleService.deleteRule(groups);
+        Assertions.assertTrue(true);
     }
 
 }

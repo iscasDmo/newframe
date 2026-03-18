@@ -3,6 +3,7 @@ package cn.ac.iscas.common.k8s.tools.util;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.model.account.KcServiceAccount;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,10 +17,10 @@ import java.util.List;
  * @date 2021/01/01 10:32
  
  */
-public class KcAccountUtilsTests {
+class KcAccountUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.95:6443")
@@ -29,8 +30,9 @@ public class KcAccountUtilsTests {
     }
 
     @Test
-    public void testGet() {
+    void testGet() {
         List<KcServiceAccount> accounts = KcAccountUtils.getAccounts();
         accounts.forEach(System.out::println);
+        Assertions.assertNotNull(accounts);
     }
 }

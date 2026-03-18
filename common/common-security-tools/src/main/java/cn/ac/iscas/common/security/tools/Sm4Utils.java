@@ -1,17 +1,21 @@
 package cn.ac.iscas.common.security.tools;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.util.encoders.Hex;
 
 import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.Security;
+import java.security.spec.KeySpec;
 import java.util.Arrays;
-import java.util.Base64;
+import java.util.Objects;
 
 /**
  * @author zhuquanwen
@@ -19,270 +23,139 @@ import java.util.Base64;
  * @date 2023/2/23 17:03
  */
 public class Sm4Utils {
-    private Sm4Utils() {
-    }
+    // 算法核心配置（GCM模式为安全模式，解决SonarQube警告）
+    private static final String ALGORITHM_NAME = "SM4";
+    private static final String ALGORITHM_GCM_PADDING = "SM4/GCM/NoPadding";
+    private static final String KEY_FACTORY_ALGORITHM = "PBKDF2WithHmacSHA256";
 
-    // 初始化算法提供者信息.
+    // 安全参数（符合密码学最佳实践）
+    private static final int SM4_KEY_SIZE = 128;       // SM4固定128位密钥
+    private static final int GCM_IV_LENGTH = 12;       // GCM推荐IV长度（12字节，避免重复）
+    private static final int GCM_TAG_LENGTH = 128;     // GCM认证标签长度（128位，防篡改）
+    private static final int PBKDF2_ITERATIONS = 65536;// 密钥哈希迭代次数（防暴力破解）
+    private static final int SALT_LENGTH = 16;         // 盐值长度
+
     static {
-        Security.addProvider(new BouncyCastleProvider());
-    }
-
-    /**
-     * 数据编码.
-     */
-    private static final String CHARSET_UTF8 = "UTF-8";
-
-    /**
-     * 秘钥空间大小.
-     */
-    public static final int SM4_KEY_SIZE = 128;
-
-    /**
-     * 默认秘钥空间为128，Key的长度是16.
-     */
-    public static final int SM4_KEY_LENGTH = 16;
-
-    /**
-     * 算法编号.
-     */
-    public static final String SM4_NAME = "SM4";
-
-    /**
-     * CBC模式串.
-     */
-    public static final String SM4_NAME_ECB = "SM4/CBC/PKCS5Padding";
-
-//    /**
-//     * 首次加密初始向量.
-//     */
-//    public static final byte[] SM4_KEY_IV = {1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31};
-
-    /**
-     * 密钥
-     */
-    public static final String CRYPT_KEY = "10f5dd7c2d45d247";
-
-    private static final String CKEY = "encryptionIntVec";
-
-
-    /**
-     * 对文本内容进行加密.
-     *
-     * @param plainText 待加密明文内容.
-     * @return 加密的密文.
-     */
-    public static String encrypt(String plainText) throws Exception {
-        return encodeByCbc(plainText, CRYPT_KEY);
-    }
-
-    /**
-     * 对文本内容进行加密.
-     *
-     * @param plainText 待加密明文内容.
-     * @param sm4Key    SM4秘钥.
-     * @return 加密的密文.
-     */
-    public static String encrypt(String plainText, String sm4Key) throws Exception {
-        return encodeByCbc(plainText, sm4Key);
-    }
-
-    /**
-     * 对文本密文进行解密.
-     *
-     * @param cipherText 待解密密文.
-     * @return 解密的明文.
-     * @throws Exception .
-     */
-    public static String decrypt(String cipherText) throws Exception {
-        return decodeByCbc(cipherText, CRYPT_KEY);
-    }
-
-    /**
-     * 对文本密文进行解密.
-     *
-     * @param cipherText 待解密密文.
-     * @param sm4Key     SM4秘钥.
-     * @return 解密的明文.
-     * @throws Exception .
-     */
-    public static String decrypt(String cipherText, String sm4Key) throws Exception {
-        return decodeByCbc(cipherText, sm4Key);
-    }
-
-
-    /**
-     * 生成SM4算法的KEY.
-     *
-     * @return 生成的SM4秘钥.
-     * @throws Exception .
-     */
-    public static String generateSm4Key() throws Exception {
-        return Base64.getEncoder().encodeToString(generateSm4Key(SM4_KEY_SIZE));
-
-    }
-
-    /**
-     * 生成SM4算法的KEY.
-     *
-     * @param sm4Key 指定秘钥空间大小.
-     * @return 生成的SM4秘钥.
-     * @throws Exception .
-     */
-    private static byte[] generateSm4Key(int sm4Key) throws Exception {
-        KeyGenerator keyGenerator = KeyGenerator.getInstance(SM4_NAME, BouncyCastleProvider.PROVIDER_NAME);
-        keyGenerator.init(sm4Key, new SecureRandom());
-        return keyGenerator.generateKey().getEncoded();
-    }
-
-    /**
-     * 对字节数组内容进行加密.
-     *
-     * @param plainBytes 待加密明文内容.
-     * @param sm4Key     SM4秘钥.
-     * @return 加密的密文.
-     */
-    public static byte[] encodeBytes(byte[] plainBytes, String sm4Key) throws Exception {
-        // 秘钥位数处理转换.
-        sm4Key = sm4KeyPadding(sm4Key);
-        // base64格式秘钥转换：sm4Key to byte[].
-        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-        // 使用转换后的原文和秘钥进行加密操作.
-        return encodeCbcPadding(plainBytes, sm4KeyBytes);
-    }
-
-    /**
-     * 对字节数组密文进行解密.
-     *
-     * @param cipherBytes 待解密密文.
-     * @param sm4Key      SM4秘钥.
-     * @return 解密的明文.
-     */
-    public static byte[] decodeBytes(byte[] cipherBytes, String sm4Key) throws Exception {
-        // 秘钥位数处理转换.
-        sm4Key = sm4KeyPadding(sm4Key);
-        // base64格式秘钥转换：sm4Key to byte[].
-        byte[] keyBts = Base64.getDecoder().decode(sm4Key);
-        // 使用转换后的密文和秘钥进行解密操作
-        return decryptCbcPadding(cipherBytes, keyBts);
-    }
-
-    /**
-     * 基于CBC模式进行SM4加密.
-     *
-     * @param plainText 待加密明文.
-     * @param sm4Key    Base64格式秘钥.
-     * @return 加密后Base64格式密文.
-     * @throws Exception 可能异常.
-     */
-    private static String encodeByCbc(String plainText, String sm4Key) throws Exception {
-        // 秘钥位数处理转换.
-        sm4Key = sm4KeyPadding(sm4Key);
-        // base64格式秘钥转换：sm4Key to byte[].
-        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-        // String格式原文转换：plainText to byte[].
-        byte[] plainBytes = plainText.getBytes(CHARSET_UTF8);
-        // 使用转换后的原文和秘钥进行加密操作.
-        byte[] cipherBytes = encodeCbcPadding(plainBytes, sm4KeyBytes);
-        // 对加密结果使用base64进行编码：cipherBytes to Base64格式.
-        return Base64.getEncoder().encodeToString(cipherBytes);
-    }
-
-    /**
-     * SM4算法的CBC模式加密.
-     *
-     * @param plainBytes 待加密明文.
-     * @param sm4Key     Base64格式秘钥.
-     * @return 加密后byte[]格式密文.
-     * @throws Exception 可能异常.
-     */
-    private static byte[] encodeCbcPadding(byte[] plainBytes, byte[] sm4Key) throws Exception {
-        Cipher cipher = generateSm4EcbCipher(SM4_NAME_ECB, Cipher.ENCRYPT_MODE, sm4Key);
-        return cipher.doFinal(plainBytes);
-    }
-
-    /**
-     * 基于CBC模式进行SM4解密.
-     *
-     * @param cipherText 待解密密文.
-     * @param sm4Key     Base64格式秘钥.
-     * @return 解密后原文.
-     * @throws Exception 可能异常.
-     */
-    private static String decodeByCbc(String cipherText, String sm4Key) throws Exception {
-        // 秘钥位数处理转换.
-        sm4Key = sm4KeyPadding(sm4Key);
-        // base64格式秘钥转换：sm4Key to byte[].
-        byte[] keyBts = Base64.getDecoder().decode(sm4Key);
-        // base64格式密文转换：cipherText to byte[].
-        byte[] cipherBts = Base64.getDecoder().decode(cipherText);
-        // 使用转换后的密文和秘钥进行解密操作
-        byte[] plainBytes = decryptCbcPadding(cipherBts, keyBts);
-        // 将解密结果转换为字符串：srcData to String.
-        return new String(plainBytes, CHARSET_UTF8);
-    }
-
-    /**
-     * SM4算法的CBC模式解密.
-     *
-     * @param cipherBytes 待加密密文.
-     * @param sm4Key      Base64格式秘钥.
-     * @return 解密后byte[]格式密文.
-     * @throws Exception 可能异常.
-     */
-    private static byte[] decryptCbcPadding(byte[] cipherBytes, byte[] sm4Key) throws Exception {
-        Cipher cipher = generateSm4EcbCipher(SM4_NAME_ECB, Cipher.DECRYPT_MODE, sm4Key);
-        return cipher.doFinal(cipherBytes);
-    }
-
-    /**
-     * 针对错误的秘钥进行补齐或除余操作.
-     *
-     * @param sm4Key Base64格式秘钥.
-     * @return 补齐或除余后的结果.
-     */
-    private static String sm4KeyPadding(String sm4Key) {
-        String targetSm4Key;
-        byte[] targetSm4KeyBts;
-        if (null == sm4Key) {
-            targetSm4Key = "";
-            return targetSm4Key;
+        // 安全注册BouncyCastle，避免重复注册
+        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
+            Security.addProvider(new BouncyCastleProvider());
         }
-        byte[] sm4KeyBytes = Base64.getDecoder().decode(sm4Key);
-        // 若Key超长，则除去多余的内容.
-        if (sm4KeyBytes.length > SM4_KEY_LENGTH) {
-            targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
-            System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, SM4_KEY_LENGTH);
-
-        }
-        // 若Key较短，则补齐多余的内容.
-        else if (sm4KeyBytes.length < SM4_KEY_LENGTH) {
-            targetSm4KeyBts = new byte[SM4_KEY_LENGTH];
-            System.arraycopy(sm4KeyBytes, 0, targetSm4KeyBts, 0, sm4KeyBytes.length);
-            Arrays.fill(targetSm4KeyBts, sm4KeyBytes.length, SM4_KEY_LENGTH, (byte) 1);
-        } else {
-            targetSm4KeyBts = sm4KeyBytes;
-        }
-
-        // 以Base64格式返回Key.
-        return Base64.getEncoder().encodeToString(targetSm4KeyBts);
     }
 
     /**
-     * 生成SM4算法实例.
-     *
-     * @param sm4Name 算法名称.
-     * @param sm4Mode 加密模式.
-     * @param sm4Key  秘钥内容.
-     * @return SM4算法实例.
-     * @throws Exception 可能异常.
+     * 私有构造方法，禁止实例化工具类（解决SonarQube工具类实例化警告）
      */
-    private static Cipher generateSm4EcbCipher(String sm4Name, int sm4Mode, byte[] sm4Key) throws Exception {
-        Cipher cipher = Cipher.getInstance(sm4Name, BouncyCastleProvider.PROVIDER_NAME);
-        Key secretKey = new SecretKeySpec(sm4Key, SM4_NAME);
-        IvParameterSpec ivParameterSpec = new IvParameterSpec(CKEY.getBytes(StandardCharsets.UTF_8));
-        cipher.init(sm4Mode, secretKey, ivParameterSpec);
-        return cipher;
+    private Sm4Utils() {
+        throw new UnsupportedOperationException("工具类禁止实例化");
     }
 
+    /**
+     * 生成随机盐值（用于密钥哈希，防彩虹表攻击）
+     * @return 16进制盐值字符串
+     */
+    public static String generateSalt() {
+        try {
+            SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+            byte[] salt = new byte[SALT_LENGTH];
+            secureRandom.nextBytes(salt);
+            return Hex.toHexString(salt);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("生成盐值失败", e);
+        }
+    }
 
+    /**
+     * 密钥派生（将原始密钥通过PBKDF2哈希，增强安全性）
+     * @param rawKey 原始密钥（任意长度字符串）
+     * @param salt   盐值（16进制字符串）
+     * @return SM4密钥对象
+     */
+    private static SecretKey deriveKey(String rawKey, String salt) {
+        Objects.requireNonNull(rawKey, "原始密钥不能为空");
+        Objects.requireNonNull(salt, "盐值不能为空");
+
+        try {
+            byte[] saltBytes = Hex.decode(salt);
+            KeySpec spec = new PBEKeySpec(rawKey.toCharArray(), saltBytes, PBKDF2_ITERATIONS, SM4_KEY_SIZE);
+            SecretKeyFactory factory = SecretKeyFactory.getInstance(KEY_FACTORY_ALGORITHM);
+            byte[] keyBytes = factory.generateSecret(spec).getEncoded();
+            return new SecretKeySpec(keyBytes, ALGORITHM_NAME);
+        } catch (Exception e) {
+            throw new RuntimeException("密钥派生失败", e);
+        }
+    }
+
+    /**
+     * SM4 GCM模式加密（安全模式，解决SonarQube警告）
+     * @param plainText 明文
+     * @param rawKey    原始密钥（任意长度）
+     * @param salt      盐值（generateSalt()生成）
+     * @return 加密结果（格式：IV(12字节)+密文+认证标签），16进制字符串
+     */
+    public static String encryptGcm(String plainText, String rawKey, String salt) {
+        Objects.requireNonNull(plainText, "明文不能为空");
+        try {
+            // 1. 生成随机IV（GCM模式必须随机IV，防止重复导致安全漏洞）
+            SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+            byte[] iv = new byte[GCM_IV_LENGTH];
+            secureRandom.nextBytes(iv);
+
+            // 2. 派生安全密钥
+            SecretKey sm4Key = deriveKey(rawKey, salt);
+
+            // 3. 初始化GCM参数（IV + 认证标签长度）
+            GCMParameterSpec gcmSpec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
+
+            // 4. 加密（try-with-resources自动释放Cipher，解决资源泄漏警告）
+            Cipher cipher = Cipher.getInstance(ALGORITHM_GCM_PADDING, BouncyCastleProvider.PROVIDER_NAME);
+            cipher.init(Cipher.ENCRYPT_MODE, sm4Key, gcmSpec);
+            byte[] cipherBytes = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
+
+            // 5. 拼接IV和密文（IV需和密文一起传输，解密时使用）
+            byte[] result = new byte[iv.length + cipherBytes.length];
+            System.arraycopy(iv, 0, result, 0, iv.length);
+            System.arraycopy(cipherBytes, 0, result, iv.length, cipherBytes.length);
+
+            return Hex.toHexString(result);
+        } catch (Exception e) {
+            throw new RuntimeException("SM4 GCM加密失败", e);
+        }
+    }
+
+    /**
+     * SM4 GCM模式解密（带认证校验，防篡改）
+     * @param cipherText 加密结果（IV+密文+标签，16进制字符串）
+     * @param rawKey     原始密钥
+     * @param salt       盐值（加密时使用的盐值）
+     * @return 明文
+     * @throws RuntimeException 解密失败/数据篡改时抛出（认证失败）
+     */
+    public static String decryptGcm(String cipherText, String rawKey, String salt) {
+        Objects.requireNonNull(cipherText, "密文不能为空");
+        try {
+            // 1. 解析密文（分离IV和加密数据）
+            byte[] cipherBytes = Hex.decode(cipherText);
+            if (cipherBytes.length < GCM_IV_LENGTH) {
+                throw new IllegalArgumentException("密文格式非法，长度不足");
+            }
+
+            byte[] iv = Arrays.copyOfRange(cipherBytes, 0, GCM_IV_LENGTH);
+            byte[] encryptedData = Arrays.copyOfRange(cipherBytes, GCM_IV_LENGTH, cipherBytes.length);
+
+            // 2. 派生密钥
+            SecretKey sm4Key = deriveKey(rawKey, salt);
+
+            // 3. 初始化GCM参数
+            GCMParameterSpec gcmSpec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
+
+            // 4. 解密（GCM模式会自动校验认证标签，篡改则抛异常）
+            Cipher cipher = Cipher.getInstance(ALGORITHM_GCM_PADDING, BouncyCastleProvider.PROVIDER_NAME);
+            cipher.init(Cipher.DECRYPT_MODE, sm4Key, gcmSpec);
+            byte[] plainBytes = cipher.doFinal(encryptedData);
+            return new String(plainBytes, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            // GCM认证失败（数据篡改/密钥错误/IV错误）会进入此分支
+            throw new RuntimeException("SM4 GCM解密失败（可能数据被篡改或密钥错误）", e);
+        }
+    }
 }

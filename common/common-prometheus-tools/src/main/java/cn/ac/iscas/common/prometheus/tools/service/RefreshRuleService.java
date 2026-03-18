@@ -116,7 +116,7 @@ public class RefreshRuleService implements Constants {
 //
 //                }
             }
-            prometheusService.reload();
+            prometheusService.executeReload();
         } catch (PrometheusException e) {
             try {
                 rollback(backupFiles, new ArrayList<>());
@@ -235,7 +235,7 @@ public class RefreshRuleService implements Constants {
                 }
             }
             // reload prometheus
-            prometheusService.reload();
+            prometheusService.executeReload();
         } catch (PrometheusException e) {
             try {
                 rollback(backupFiles, deleteFiles);

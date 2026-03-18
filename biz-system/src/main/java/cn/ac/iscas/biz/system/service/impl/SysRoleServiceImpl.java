@@ -1,8 +1,8 @@
 package cn.ac.iscas.biz.system.service.impl;
 
-import cn.ac.iscas.biz.system.consts.UserPermissions;
 import cn.ac.iscas.biz.system.mapper.*;
 import cn.ac.iscas.biz.system.model.*;
+import cn.ac.iscas.biz.system.consts.UserPermissions;
 import cn.ac.iscas.biz.system.service.SysMenuService;
 import cn.ac.iscas.biz.system.service.SysRoleService;
 import cn.ac.iscas.common.mybatis.table.service.TableDefinitionService;
@@ -19,7 +19,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,17 +39,11 @@ import java.util.List;
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements SysRoleService {
     private final TableDefinitionService tableDefinitionService;
     private final CacheService cacheService;
-
-    @Autowired
-    private SysRoleMenuMapper roleMenuMapper;
-    @Autowired
-    private SysUserRoleMapper userRoleMapper;
-    @Autowired
-    private SysUserMapper userMapper;
-    @Autowired
-    private SysMenuMapper menuMapper;
-    @Autowired
-    private SysMenuService menuService;
+    private final SysRoleMenuMapper roleMenuMapper;
+    private final SysUserRoleMapper userRoleMapper;
+    private final SysUserMapper userMapper;
+    private final SysMenuMapper menuMapper;
+    private final SysMenuService menuService;
 
     @Override
     public TableHeaderResponse getHeader() throws BaseException {
@@ -95,10 +88,8 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 
         // 删除角色菜单关联关系
         roleMenuMapper.delete(Wrappers.lambdaQuery(SysRoleMenu.class).in(SysRoleMenu::getRoleId, ids));
-//        roleMenuMapper.deletePhysicallyByRoleIds(ids);
         // 删除角色用户关联关系
         userRoleMapper.delete(Wrappers.lambdaQuery(SysUserRole.class).in(SysUserRole::getRoleId, ids));
-//        userRoleMapper.deletePhysicallyByRoleIds(ids);
         // 删除角色
         tableDefinitionService.batchDeleteData(SysRole.class, ids);
 

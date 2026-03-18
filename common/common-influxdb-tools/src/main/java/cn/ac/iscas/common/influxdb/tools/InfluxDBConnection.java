@@ -60,7 +60,7 @@ public class InfluxDBConnection {
      *
      * @param dbName 数据库名称
      * @date 2022/8/26
-     * @since jdk11
+     
      */
     public void createDB(String dbName) {
         influxDB.query(new Query("CREATE DATABASE " + dbName, dbName));
@@ -71,7 +71,7 @@ public class InfluxDBConnection {
      *
      * @param dbName 数据库名称
      * @date 2022/8/26
-     * @since jdk11
+     
      */
     public void deleteDB(String dbName) {
         influxDB.query(new Query("DROP DATABASE " + dbName, dbName));
@@ -81,7 +81,7 @@ public class InfluxDBConnection {
      * 删除数据库连接是否正常
      *
      * @date 2022/8/26
-     * @since jdk11
+     
      */
     public boolean ping() {
         boolean isConnected = false;

@@ -19,7 +19,7 @@ public class BaseController {
 
     /**
      * 获取空的返回
-     * @since jdk11
+     
      * @date 2022/5/24
      * @return cn.ac.iscas.dmo.template.common.ResponseEntity
      */

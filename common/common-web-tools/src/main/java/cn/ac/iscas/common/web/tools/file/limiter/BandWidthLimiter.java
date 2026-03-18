@@ -61,9 +61,6 @@ public class BandWidthLimiter {
      * @param len len
      */
     public synchronized void limitNextBytes(int len) {
-//        int online = FileDownloadUtils.onlineDownloadNumber.get();
-//        int max =  online > 0 ? BandWidthLimiter.maxBandWith / online : BandWidthLimiter.maxBandWith;
-//        setMaxRate(max);
         this.bytesWillBeSentOrReceive += len;
         /* We have sent chunkLength bytes */
         while (this.bytesWillBeSentOrReceive > CHUNK_LENGTH) {
@@ -72,8 +69,7 @@ public class BandWidthLimiter {
                     - (nowTick - this.lastPieceSentOrReceiveTick);
             if (missedTime > 0) {
                 try {
-                    //noinspection BusyWait
-                    Thread.sleep(missedTime / 1000000,
+                    BandWidthLimiter.this.wait(missedTime / 1000000,
                             (int) (missedTime % 1000000));
                 } catch (InterruptedException e) {
                     e.printStackTrace();

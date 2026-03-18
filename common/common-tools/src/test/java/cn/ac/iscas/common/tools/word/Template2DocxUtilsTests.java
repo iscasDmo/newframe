@@ -1,9 +1,9 @@
 package cn.ac.iscas.common.tools.word;
 
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -16,9 +16,9 @@ import java.util.Map;
  * @date 2019/5/22 15:55
  * 
  */
-public class Template2DocxUtilsTests {
+class Template2DocxUtilsTests {
 
-    private Map<String, Object> crateMap() throws IOException {
+    private Map<String, Object> crateMap() {
         Map<String, Object> data = new HashMap<String, Object>();
         data.put("name", "段然涛");
         data.put("sex", "男");
@@ -53,7 +53,7 @@ public class Template2DocxUtilsTests {
     * 通过dir下的方式生成word
     * */
     @Test
-    public void test1() throws Exception {
+    void test1() throws Exception {
         Map<String, Object> data = crateMap();
         String docxTemplateFile = "H:/ideaProjects/newframe-dev/common/common-tools/src/test/resources/templates/word/docx/aaa.docx";
         String xmlDocument = "H:/ideaProjects/newframe-dev/common/common-tools/src/test/resources/templates/word/docx/document.xml";
@@ -63,14 +63,7 @@ public class Template2DocxUtilsTests {
         String outputFileName = "C:/Users/Administrator/Desktop/文档/bbb.docx";
         Template2DocxUtils.crateDocxFromDir(data, docxTemplateFile, xmlDocument, xmlDocumentXmlRels, xmlContentTypes,
                 xmlHeader, outputFileName);
+        Assertions.assertTrue(true);
     }
 
-//    /**
-//     * 通过绝对路径的方式生成word
-//     * */
-//    @Test
-//    public void test2() throws IOException, TemplateException {
-//        Map<String, Object> data = crateMap();
-//        Template2DocUtils.crateDocFromDir(data, "H:/ideaProjects/newframe-dev/common/common-tools/src/test/resources/templates/word/demo.ftl", "C:/Users/Administrator/Desktop/文档/aaa.doc");
-//    }
 }

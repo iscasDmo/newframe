@@ -109,7 +109,7 @@ public class FileDownloadUtils {
      * @param name     文件名称
      * @throws IOException e
      * @date 2018/7/14
-     * @since jdk11
+     
      */
     public static void downFile(HttpServletRequest request, HttpServletResponse response, File file,
                                 String name) throws IOException {
@@ -141,7 +141,7 @@ public class FileDownloadUtils {
      * @param maxRate  最大下载速率 kb/s
      * @throws IOException e
      * @date 2018/7/16
-     * @since jdk11
+     
      */
     public static void downFileWithLimiter(HttpServletRequest request, HttpServletResponse response, String path,
                                            String name, int maxRate) throws IOException {
@@ -189,7 +189,7 @@ public class FileDownloadUtils {
      * @throws IOException e
      * @date 2018/7/13
      * @see #setMaxRate(int)
-     * @since jdk11
+     
      */
     public static void downFileWithLimiter(HttpServletRequest request, HttpServletResponse response, String path,
                                            String name) throws IOException {
@@ -228,7 +228,7 @@ public class FileDownloadUtils {
      * @param name        文件名称
      * @throws IOException e
      * @date 2018/7/13
-     * @since jdk11
+     
      */
     public static void downByStream(HttpServletRequest request, HttpServletResponse response, InputStream inputStream,
                                     String name) throws IOException {

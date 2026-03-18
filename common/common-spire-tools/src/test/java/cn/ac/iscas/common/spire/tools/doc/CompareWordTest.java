@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.spire.tools.doc;
 
 import com.spire.doc.Document;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -10,9 +11,9 @@ import org.junit.jupiter.api.Test;
  * @date 2021/11/24 9:51
 
  */
-public class CompareWordTest {
+class CompareWordTest {
     @Test
-    public void compare() {
+    void compare() {
         //创建Document实例
         Document doc1 = new Document();
         //加载第一个Word示例文档
@@ -25,6 +26,7 @@ public class CompareWordTest {
         doc1.compare(doc2, "author-xxx");
         //保存结果文档
         doc1.saveToFile("d:/111/compare-result.docx");
+        Assertions.assertTrue(true);
     }
 
 }

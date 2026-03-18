@@ -5,6 +5,8 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.List;
+
 /**
  * 自动配置属性
  *
@@ -56,6 +58,11 @@ public class OkHttpProps {
      * 拦截器类的全限定名
      */
     private String interceptorClasses;
+
+    /**
+     * 自签证书的字节数组
+     * */
+    private List<byte[]> customCertBytes;
 
 
 }

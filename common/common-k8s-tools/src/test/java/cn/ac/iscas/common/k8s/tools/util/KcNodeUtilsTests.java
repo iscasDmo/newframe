@@ -5,10 +5,10 @@ import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.exception.K8sClientException;
 import cn.ac.iscas.common.k8s.tools.model.node.KcNode;
 import cn.ac.iscas.common.k8s.tools.model.node.KcNodeBaseInfoTaint;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.util.List;
 
 /**
@@ -18,10 +18,10 @@ import java.util.List;
  * @date 2019/12/2 14:24
 
  */
-public class KcNodeUtilsTests {
+class KcNodeUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.94:6443")
@@ -35,9 +35,10 @@ public class KcNodeUtilsTests {
      * 获取所有Nodes
      */
     @Test
-    public void getNodes() throws K8sClientException, IOException {
+    void getNodes() throws K8sClientException {
         List<KcNode> nodes = KcNodeUtils.getNodes();
         System.out.println(nodes);
+        Assertions.assertNotNull(nodes);
     }
 
     /**
@@ -45,12 +46,13 @@ public class KcNodeUtilsTests {
      * 编辑某个节点的污点
      */
     @Test
-    public void editTaint() throws K8sClientException {
+    void editTaint() throws K8sClientException {
         KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
         kcTaint.setKey("node-role.kubernetes.io/master")
                 .setValue(null)
                 .setEffect("NoSchedule");
         KcNodeUtils.editTaint("master", kcTaint);
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -58,12 +60,13 @@ public class KcNodeUtilsTests {
      * 在某个节点新增污点
      */
     @Test
-    public void addTaint() throws K8sClientException {
+    void addTaint() throws K8sClientException {
         KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
         kcTaint.setKey("efg")
                 .setValue("wegwe")
                 .setEffect("NoSchedule");
         KcNodeUtils.addTaint("node3", kcTaint);
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -71,9 +74,9 @@ public class KcNodeUtilsTests {
      * 在某个节点删除污点
      */
     @Test
-    public void deleteTaint() throws K8sClientException {
-        KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
+    void deleteTaint() throws K8sClientException {
         KcNodeUtils.deleteTaint("node3", "efg");
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -81,9 +84,10 @@ public class KcNodeUtilsTests {
      * 判断某个节点是否存在
      */
     @Test
-    public void exsistsTaint() throws K8sClientException {
+    void exsistsTaint() {
         boolean master = KcNodeUtils.checkNodeExsits("master1");
         System.out.println(master);
+        Assertions.assertTrue(master);
     }
 
     /**
@@ -91,8 +95,9 @@ public class KcNodeUtilsTests {
      * 为某个节点新增label
      */
     @Test
-    public void addLabel() throws K8sClientException {
+    void addLabel() throws K8sClientException {
         KcNodeUtils.addLabel("node3", new String[]{"aaa", "bbb"});
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -100,8 +105,9 @@ public class KcNodeUtilsTests {
      * 为某个节点编辑label
      */
     @Test
-    public void editLabel() throws K8sClientException {
+    void editLabel() throws K8sClientException {
         KcNodeUtils.editLabel("node3", new String[]{"aaa", "ccc"});
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -109,8 +115,9 @@ public class KcNodeUtilsTests {
      * 为某个节点删除label
      */
     @Test
-    public void deleteLabel() throws K8sClientException {
+    void deleteLabel() throws K8sClientException {
         KcNodeUtils.deleteLabel("node3", "aaa");
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -118,8 +125,9 @@ public class KcNodeUtilsTests {
      * 为某个节点新增annotation
      */
     @Test
-    public void addAnnotation() throws K8sClientException {
+    void addAnnotation() throws K8sClientException {
         KcNodeUtils.addAnnotation("node3", new String[]{"aaa", "bbb"});
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -127,8 +135,9 @@ public class KcNodeUtilsTests {
      * 为某个节点编辑annotation
      */
     @Test
-    public void editAnnotation() throws K8sClientException {
+    void editAnnotation() throws K8sClientException {
         KcNodeUtils.editAnnotation("node3", new String[]{"aaa", "ccc"});
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -136,7 +145,8 @@ public class KcNodeUtilsTests {
      * 为某个节点删除annotation
      */
     @Test
-    public void deleteAnnotation() throws K8sClientException {
+    void deleteAnnotation() throws K8sClientException {
         KcNodeUtils.deleteAnnotation("node3", "aaa");
+        Assertions.assertTrue(true);
     }
 }

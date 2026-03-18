@@ -25,6 +25,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -327,30 +328,31 @@ public class JGitUtils {
         try {
             git = Git.open(new File(localRepoPath + "/.git"));
             Repository repository = git.getRepository();
-            ObjectReader reader = repository.newObjectReader();
-            CanonicalTreeParser oldTreeIter = new CanonicalTreeParser();
+            try (ObjectReader reader = repository.newObjectReader()) {
+                CanonicalTreeParser oldTreeIter = new CanonicalTreeParser();
 
-            ObjectId old = repository.resolve(childId + "^{tree}");
-            ObjectId head = repository.resolve(parentId + "^{tree}");
-            oldTreeIter.reset(reader, old);
-            CanonicalTreeParser newTreeIter = new CanonicalTreeParser();
-            newTreeIter.reset(reader, head);
-            List<DiffEntry> diffs = git.diff()
-                    .setNewTree(newTreeIter)
-                    .setOldTree(oldTreeIter)
-                    .call();
-            List<String> diffStrs = new ArrayList<>();
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            try (DiffFormatter df = new DiffFormatter(out)) {
-                df.setRepository(git.getRepository());
-                for (DiffEntry diffEntry : diffs) {
-                    df.format(diffEntry);
-                    String diffText = out.toString(StandardCharsets.UTF_8);
-                    diffStrs.add(diffText);
-                    out.reset();
+                ObjectId old = repository.resolve(childId + "^{tree}");
+                ObjectId head = repository.resolve(parentId + "^{tree}");
+                oldTreeIter.reset(reader, old);
+                CanonicalTreeParser newTreeIter = new CanonicalTreeParser();
+                newTreeIter.reset(reader, head);
+                List<DiffEntry> diffs = git.diff()
+                        .setNewTree(newTreeIter)
+                        .setOldTree(oldTreeIter)
+                        .call();
+                List<String> diffStrs = new ArrayList<>();
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                try (DiffFormatter df = new DiffFormatter(out)) {
+                    df.setRepository(git.getRepository());
+                    for (DiffEntry diffEntry : diffs) {
+                        df.format(diffEntry);
+                        String diffText = out.toString(StandardCharsets.UTF_8);
+                        diffStrs.add(diffText);
+                        out.reset();
+                    }
                 }
+                return diffStrs;
             }
-            return diffStrs;
         } catch (IOException | GitAPIException e) {
             throw new JGitException(e);
         } finally {
@@ -364,7 +366,7 @@ public class JGitUtils {
      * @param newStr：新文本
      * @param oldStr：旧文本
      */
-    public static List<CompareResult> compare(String newStr, String oldStr) throws JGitException {
+    public static List<CompareResult> compare(String newStr, String oldStr) throws JGitException, IOException {
         File tmpFile = new File("tmp", UUID.randomUUID().toString());
         if (!tmpFile.exists()) {
             tmpFile.mkdirs();
@@ -480,16 +482,22 @@ public class JGitUtils {
      * If a deletion fails, the method stops attempting to
      * delete and returns "false".
      */
-    private static void deleteDir(File dir) {
+    private static boolean deleteDir(File dir) throws IOException {
         if (dir.isDirectory()) {
             String[] children = dir.list();
             //递归删除目录中的子目录下
             if (children != null) {
-                Arrays.stream(children).forEach(subDir -> deleteDir(new File(dir, subDir)));
+                Arrays.stream(children).forEach(subDir -> {
+                    try {
+                        deleteDir(new File(dir, subDir));
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                });
             }
         }
         // 目录此时为空，可以删除
-        dir.delete();
+        return Files.deleteIfExists(dir.toPath());
     }
 
     private static void close(Git git) {

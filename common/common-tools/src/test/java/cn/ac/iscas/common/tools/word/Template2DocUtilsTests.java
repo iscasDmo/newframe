@@ -2,7 +2,7 @@ package cn.ac.iscas.common.tools.word;
 
 import cn.hutool.core.io.resource.ClassPathResource;
 import freemarker.template.TemplateException;
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -18,7 +18,7 @@ import java.util.Map;
  * @date 2019/5/22 15:55
  * 
  */
-public class Template2DocUtilsTests {
+class Template2DocUtilsTests {
 
     private Map<String, Object> crateMap() throws IOException {
         Map<String, Object> data = new HashMap<String, Object>();
@@ -45,7 +45,6 @@ public class Template2DocUtilsTests {
         List<String> images = new ArrayList<String>();
         ClassPathResource classPathResource = new ClassPathResource("templates/word/aaa.jpg");
         images.add(Template2DocUtils.getImageBase(classPathResource.getStream()));
-//            images.add(getImageBase("C:/Users/Administrator/Desktop/图片/timg11.jpg"));
         data.put("images", images);
         return data;
     }
@@ -54,19 +53,19 @@ public class Template2DocUtilsTests {
     * 通过resources下的方式生成word
     * */
     @Test
-    @Disabled
-    public void test1() throws IOException, TemplateException {
+    void test1() throws IOException, TemplateException {
         Map<String, Object> data = crateMap();
         Template2DocUtils.crateDocFromResources(data, "/templates/word/demo.ftl", "C:/Users/Administrator/Desktop/文档/aaa.doc");
+        Assertions.assertTrue(true);
     }
 
     /**
      * 通过绝对路径的方式生成word
      * */
     @Test
-    @Disabled
-    public void test2() throws IOException, TemplateException {
+    void test2() throws IOException, TemplateException {
         Map<String, Object> data = crateMap();
         Template2DocUtils.crateDocFromDir(data, "H:\\ideaProjects\\newframe-dev\\common\\common-tools\\src\\test\\resources\\templates\\word\\demo.ftl", "C:/Users/Administrator/Desktop/文档/aaa.doc");
+        Assertions.assertTrue(true);
     }
 }

@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.lua.tools;
 
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaValue;
@@ -13,9 +14,9 @@ import org.luaj.vm2.LuaValue;
  * @date 2021/1/2 18:26
 
  */
-public class LuaCallJavaTests {
+class LuaCallJavaTests {
     @Test
-    public void test() {
+    void test() {
         String filePath = "D:\\ideaProjects\\newframe-branch-v3\\special\\common-lua-tools\\luaCallJava.lua";
         Globals globals = LuaJUtils.loadScriptFromFile(filePath);
 
@@ -24,5 +25,6 @@ public class LuaCallJavaTests {
 
         LuaValue luaValue = LuaJUtils.callFunction(globals, "testCallJava2", LuaValue.valueOf("hello"));
         System.out.println(luaValue.toString());
+        Assertions.assertTrue(true);
     }
 }

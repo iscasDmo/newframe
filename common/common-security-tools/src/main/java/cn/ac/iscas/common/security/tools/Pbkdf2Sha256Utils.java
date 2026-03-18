@@ -5,6 +5,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.KeySpec;
 import java.util.Arrays;
@@ -27,6 +28,8 @@ public class Pbkdf2Sha256Utils {
     private static final String ALGORITHM = "pbkdf2_sha256";
 
     private static final int FOUR = 4;
+
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     /**
      * 获取密文
@@ -67,16 +70,16 @@ public class Pbkdf2Sha256Utils {
      */
     private static String getsalt() {
         int length = 12;
-        Random rand = new Random();
+
         char[] rs = new char[length];
         for (int i = 0; i < length; i++) {
-            int t = rand.nextInt(3);
+            int t = RANDOM.nextInt(3);
             if (t == 0) {
-                rs[i] = (char) (rand.nextInt(10) + 48);
+                rs[i] = (char) (RANDOM.nextInt(10) + 48);
             } else if (t == 1) {
-                rs[i] = (char) (rand.nextInt(26) + 65);
+                rs[i] = (char) (RANDOM.nextInt(26) + 65);
             } else {
-                rs[i] = (char) (rand.nextInt(26) + 97);
+                rs[i] = (char) (RANDOM.nextInt(26) + 97);
             }
         }
         return new String(rs);

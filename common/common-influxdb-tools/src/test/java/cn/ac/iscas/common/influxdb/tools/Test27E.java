@@ -3,24 +3,25 @@ package cn.ac.iscas.common.influxdb.tools;
 import org.influxdb.dto.BatchPoints;
 import org.influxdb.dto.Point;
 import org.influxdb.dto.QueryResult;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-public class Test27E {
+class Test27E {
     private InfluxDBConnection influxDBConnection;
 
     @BeforeEach
-    public void before() {
+    void before() {
         influxDBConnection = new InfluxDBConnection("111", "111",
                 "http://192.168.100.22:8086", "test27e", "hour");
         influxDBConnection.createRetentionPolicy("test27e", "hour", 10, 1, true);
     }
 
     @Test
-    public void testBatchInsert() {
+    void testBatchInsert() {
         influxDBConnection.createDB("test27e");
         long start = System.currentTimeMillis();
         long l = System.currentTimeMillis();
@@ -67,6 +68,7 @@ public class Test27E {
         }
         long end = System.currentTimeMillis();
         System.out.println(">>>>>>>>>>>>>>>>>插入总计耗时:" + (end - start) + "毫秒");
+        Assertions.assertTrue(count > 0);
 
     }
 
@@ -75,29 +77,32 @@ public class Test27E {
      * 测试删除
      */
     @Test
-    public void testDel() {
+    void testDel() {
         QueryResult queryResult = influxDBConnection.executeCommand("DELETE FROM m1");
         System.out.println(queryResult);
+        Assertions.assertNotNull(queryResult);
     }
 
     /**
      * 测试获取count
      */
     @Test
-    public void testCount() {
+    void testCount() {
         QueryResult queryResult = influxDBConnection.executeCommand("select count(*) FROM m1");
         System.out.println(queryResult);
+        Assertions.assertNotNull(queryResult);
     }
 
     /**
      * 测试查询
      */
     @Test
-    public void testSelect() {
+    void testSelect() {
         long s = System.currentTimeMillis();
         QueryResult queryResult = influxDBConnection.executeCommand("SELECT * FROM m1 where time >= '2024-08-28T00:00:00Z' and time <= '2024-10-29T00:00:00Z' limit 10000 offset 100000");
         System.out.println("耗时：" + (System.currentTimeMillis() - s) + "毫秒");
-        System.out.println(queryResult.getResults().get(0).getSeries().get(0).getValues().size());
+        System.out.println(queryResult.getResults().getFirst().getSeries().getFirst().getValues().size());
+        Assertions.assertNotNull(queryResult);
     }
 
 }

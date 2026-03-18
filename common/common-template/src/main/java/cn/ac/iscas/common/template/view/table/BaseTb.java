@@ -13,7 +13,7 @@ import cn.ac.iscas.common.template.exception.HeaderException;
 public interface BaseTb {
     /**
      * 回调处理
-     * @since jdk11
+     
      * @date 2022/4/21
      * @param thrd 表头数据
      * @throws HeaderException 异常

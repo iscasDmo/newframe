@@ -13,7 +13,7 @@ import java.io.OutputStream;
  * @author zhuquanwen
 
  * @date 2022/7/9 11:30
- * @since jdk11
+ 
  */
 @SuppressWarnings("unused")
 public class ConvertUtils {
@@ -32,7 +32,7 @@ public class ConvertUtils {
      * @param os 输出流 转换后的pdf
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void excel2pdf(InputStream is, OutputStream os) throws Exception {
         long old = System.currentTimeMillis();
@@ -61,7 +61,7 @@ public class ConvertUtils {
      * @param os 输出流 转换后的docx
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void doc2docx(InputStream is, OutputStream os) throws Exception {
         convert(is, os, SaveFormat.DOCX);
@@ -74,7 +74,7 @@ public class ConvertUtils {
      * @param os 输出流 转换后的doc
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void docx2doc(InputStream is, OutputStream os) throws Exception {
         convert(is, os, SaveFormat.DOC);
@@ -87,7 +87,7 @@ public class ConvertUtils {
      * @param os       输出流 转换后的word，docx格式
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void html2docx(String htmlText, OutputStream os) throws Exception {
         html2Word(htmlText, os, SaveFormat.DOCX);
@@ -100,7 +100,7 @@ public class ConvertUtils {
      * @param os       输出流 转换后的word,doc格式
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void html2doc(String htmlText, OutputStream os) throws Exception {
         html2Word(htmlText, os, SaveFormat.DOC);
@@ -114,7 +114,7 @@ public class ConvertUtils {
      * @param saveFormat 输出的格式。{@link SaveFormat#DOC} 或 {@link SaveFormat#DOCX}
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void html2Word(String htmlText, OutputStream os, int saveFormat) throws Exception {
         long old = System.currentTimeMillis();
@@ -133,7 +133,7 @@ public class ConvertUtils {
      * @param os 输出流 转换后的html
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void word2html(InputStream is, OutputStream os) throws Exception {
         long old = System.currentTimeMillis();
@@ -154,7 +154,7 @@ public class ConvertUtils {
      * @param os 输出流
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void word2pdf(InputStream is, OutputStream os) throws Exception {
         convert(is, os, SaveFormat.PDF);
@@ -167,7 +167,7 @@ public class ConvertUtils {
      * @param os 输出流
      * @throws Exception 异常
      * @date 2022/11/29
-     * @since jdk11
+     
      */
     public static void pdf2docx(InputStream is, OutputStream os) throws Exception {
         long old = System.currentTimeMillis();
@@ -185,7 +185,7 @@ public class ConvertUtils {
      * @param saveFormat 文件格式,参见{@link SaveFormat}
      * @throws Exception 异常
      * @date 2022/7/9
-     * @since jdk11
+     
      */
     public static void convert(InputStream is, OutputStream os, int saveFormat) throws Exception {
         long old = System.currentTimeMillis();

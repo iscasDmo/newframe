@@ -428,9 +428,7 @@ public class ExcelUtils {
      * @throws ExcelHandlerException e
      */
     private static void readXlsToListMap(InputStream inputStream, Map<String, List> resultMap) throws ExcelHandlerException {
-        Workbook wb;
-        try {
-            wb = WorkbookFactory.create(inputStream);
+        try (Workbook wb = WorkbookFactory.create(inputStream)) {
             if (wb instanceof HSSFWorkbook hssfWorkbook) {
                 doReadXlsToListMap(hssfWorkbook, resultMap);
             } else {
@@ -499,8 +497,7 @@ public class ExcelUtils {
      */
     private static LinkedHashMap<String, List<String>> readXlsHeader(InputStream is) throws ExcelHandlerException {
         LinkedHashMap<String, List<String>> headerMap;
-        try {
-            Workbook wb = WorkbookFactory.create(is);
+        try (Workbook wb = WorkbookFactory.create(is)) {
             if (wb instanceof HSSFWorkbook hssfWorkbook) {
                 headerMap = doReadXlsHeader(hssfWorkbook);
             } else {

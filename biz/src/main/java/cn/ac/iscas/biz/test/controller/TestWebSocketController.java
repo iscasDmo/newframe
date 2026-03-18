@@ -1,8 +1,9 @@
 package cn.ac.iscas.biz.test.controller;
 
 import cn.ac.iscas.common.template.common.ResponseEntity;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.apache.commons.collections4.MapUtils;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.Header;
@@ -13,7 +14,6 @@ import org.springframework.messaging.simp.annotation.SubscribeMapping;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.simp.user.SimpUser;
 import org.springframework.messaging.simp.user.SimpUserRegistry;
-import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
@@ -27,18 +27,19 @@ import java.util.Map;
 @RestController
 @Slf4j
 @ConditionalOnProperty(prefix = "iscas.ws.stomp", name = "enabled", havingValue = "true")
+@RequiredArgsConstructor
 public class TestWebSocketController {
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate;
-    @Autowired
-    private SimpUserRegistry userRegistry;
+    private final SimpMessagingTemplate messagingTemplate;
+    private final SimpUserRegistry userRegistry;
+
+    private static final String QUEUE_MESSAGE = "/queue/message";;
 
     @SubscribeMapping("/getResponse")
     public String sub() {
         return "服务端收到了订阅";
     }
 
-    @SubscribeMapping("/queue/message")
+    @SubscribeMapping(QUEUE_MESSAGE)
     public String sub2() {
         return "服务端收到了订阅";
     }
@@ -50,7 +51,7 @@ public class TestWebSocketController {
     public void test(Principal principal) {
         record();
         //发送消息给指定用户
-        messagingTemplate.convertAndSendToUser(principal.getName(), "/queue/message", "lalala");
+        messagingTemplate.convertAndSendToUser(principal.getName(), QUEUE_MESSAGE, "wawawa");
     }
 
 
@@ -61,7 +62,7 @@ public class TestWebSocketController {
     public void templateTest(Principal principal, Map<String,String> data) {
         record();
         //发送消息给指定用户
-        messagingTemplate.convertAndSendToUser(principal.getName(), "/queue/message", "lalala");
+        messagingTemplate.convertAndSendToUser(principal.getName(), QUEUE_MESSAGE, "lalala");
 
     }
 
@@ -73,7 +74,7 @@ public class TestWebSocketController {
     public void pathTest(Principal principal, @DestinationVariable String name, @DestinationVariable String company) {
         record();
         //发送消息给指定用户
-        messagingTemplate.convertAndSendToUser(principal.getName(), "/queue/message", "lalala");
+        messagingTemplate.convertAndSendToUser(principal.getName(), QUEUE_MESSAGE, "zge");
     }
 
     /**
@@ -83,7 +84,7 @@ public class TestWebSocketController {
     public void headerTest(Principal principal, @Header String one, @Header String two) {
         record();
         //发送消息给指定用户
-        messagingTemplate.convertAndSendToUser(principal.getName(), "/queue/message", "lalala");
+        messagingTemplate.convertAndSendToUser(principal.getName(), QUEUE_MESSAGE, "hehe");
     }
 
     /**
@@ -91,8 +92,11 @@ public class TestWebSocketController {
      * */
     @MessageMapping(value = "/httpsession")
     public void httpsession(StompHeaderAccessor accessor) {
-        String name = (String) accessor.getSessionAttributes().get("name");
-        System.out.println(name);
+        Map<String, Object> sessionAttributes = accessor.getSessionAttributes();
+        if (MapUtils.isNotEmpty(sessionAttributes)) {
+            String name = (String) sessionAttributes.get("name");
+            System.out.println(name);
+        }
     }
 
 //    /**

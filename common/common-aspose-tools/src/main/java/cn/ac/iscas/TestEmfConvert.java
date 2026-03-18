@@ -30,9 +30,8 @@ public class TestEmfConvert {
         String outputPngPath = "d:/output.png";
 
         try (InputStream is = new FileInputStream(inputEmfPath);
-             EmfImage emfImage = (EmfImage) Image.load(is)) {
-            // 核心修复：创建EMF光栅化选项（必须）
-            EmfRasterizationOptions rasterizationOptions = new EmfRasterizationOptions();
+             EmfImage emfImage = (EmfImage) Image.load(is);
+             EmfRasterizationOptions rasterizationOptions = new EmfRasterizationOptions()) {
             // 设置画布尺寸（与原EMF一致）
             rasterizationOptions.setPageWidth(emfImage.getWidth());
             rasterizationOptions.setPageHeight(emfImage.getHeight());
@@ -42,16 +41,17 @@ public class TestEmfConvert {
 //            rasterizationOptions.setResolution(96);
 
             // PNG格式选项
-            PngOptions pngOptions = new PngOptions();
-            pngOptions.setColorType(PngColorType.TruecolorWithAlpha);
-            pngOptions.setCompressionLevel(6);
-            // 关键：将光栅化选项绑定到PNG选项
-            pngOptions.setVectorRasterizationOptions(rasterizationOptions);
+            try (PngOptions pngOptions = new PngOptions()) {
+                pngOptions.setColorType(PngColorType.TruecolorWithAlpha);
+                pngOptions.setCompressionLevel(6);
+                // 关键：将光栅化选项绑定到PNG选项
+                pngOptions.setVectorRasterizationOptions(rasterizationOptions);
 
-            // 执行转换
-            emfImage.save(outputPngPath, pngOptions);
+                // 执行转换
+                emfImage.save(outputPngPath, pngOptions);
 
-            emfImage.save(outputPngPath, pngOptions);
+                emfImage.save(outputPngPath, pngOptions);
+            }
             System.out.println("转换成功！");
         } catch (Exception e) {
             e.printStackTrace();

@@ -2,10 +2,13 @@ package cn.ac.iscas.common.harbor.tools.client;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * 自动配置属性
- **/
-
+ *
+ * @author zhuquanwen
+ */
 @Data
 public class OkHttpProps {
     /**
@@ -47,6 +50,11 @@ public class OkHttpProps {
      * 拦截器类的全限定名
      */
     private String interceptorClasses;
+
+    /**
+     * 自签证书的字节数组
+     * */
+    private List<byte[]> customCertBytes;
 
 
 }

@@ -16,36 +16,36 @@
             <groupId>com.aspose</groupId>
             <artifactId>pdf</artifactId>
             <version>11.7.0</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/aspose.pdf-11.7.0.jar</systemPath>
+           <!-- <scope>system</scope>
+            <systemPath>${project.basedir}/libs/aspose.pdf-11.7.0.jar</systemPath>-->
         </dependency>
         <dependency>
             <groupId>com.aspose</groupId>
             <artifactId>cad</artifactId>
             <version>19.5</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/aspose-cad-19.5-jdk19.03pojie.jar</systemPath>
+            <!--<scope>system</scope>
+            <systemPath>${project.basedir}/libs/aspose-cad-19.5-jdk19.03pojie.jar</systemPath>-->
         </dependency>
         <dependency>
             <groupId>com.aspose</groupId>
             <artifactId>cells</artifactId>
             <version>8.5.2</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/aspose-cells-8.5.2.jar</systemPath>
+            <!--<scope>system</scope>
+            <systemPath>${project.basedir}/libs/aspose-cells-8.5.2.jar</systemPath>-->
         </dependency>
         <dependency>
             <groupId>com.aspose</groupId>
             <artifactId>words</artifactId>
             <version>16.8.0</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/aspose-words-16.8.0.jar</systemPath>
+            <!--<scope>system</scope>
+            <systemPath>${project.basedir}/libs/aspose-words-16.8.0.jar</systemPath>-->
         </dependency>
         <dependency>
             <groupId>com.aspose</groupId>
             <artifactId>imaging</artifactId>
-            <version>20.3-jdk16</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/aspose-imaging-20.3-jdk16.jar</systemPath>
+            <version>20.3</version>
+           <!-- <scope>system</scope>
+            <systemPath>${project.basedir}/libs/aspose-imaging-20.3-jdk16.jar</systemPath>-->
         </dependency>
     </dependencies>
 

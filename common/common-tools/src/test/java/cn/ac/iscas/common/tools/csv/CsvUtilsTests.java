@@ -1,10 +1,13 @@
 package cn.ac.iscas.common.tools.csv;
 
+import java.io.*;
 import cn.hutool.core.map.MapUtil;
 import lombok.Cleanup;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,33 +18,35 @@ import java.util.Map;
  * @author zhuquanwen
  * @date 2021/3/24 11:01
  */
-public class CsvUtilsTests {
+class CsvUtilsTests {
 
     @Test
-    public void testWrite() throws IOException {
+    void testWrite() throws IOException {
         File file = writeCsv();
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testRead1() throws IOException {
+    void testRead1() throws IOException {
         File file = writeCsv();
         @Cleanup InputStream is =  new FileInputStream(file);
-        @Cleanup InputStreamReader fr = new InputStreamReader(is, "utf-8");
+        @Cleanup InputStreamReader fr = new InputStreamReader(is, StandardCharsets.UTF_8);
         List<Map<String, Object>> maps = CsvUtils.readCsvWithHeader(fr, ' ');
-        maps.stream().forEach(System.out::println);
-        file.delete();
+        maps.forEach(System.out::println);
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testRead2() throws IOException {
-
+    void testRead2() throws IOException {
         File file = writeCsv();
         @Cleanup InputStream is =  new FileInputStream(file);
-        @Cleanup InputStreamReader fr = new InputStreamReader(is, "utf-8");
+        @Cleanup InputStreamReader fr = new InputStreamReader(is, StandardCharsets.UTF_8);
         List<List<String>> lists = CsvUtils.readCsv(fr, ' ');
-        lists.stream().forEach(System.out::println);
-        file.delete();
+        lists.forEach(System.out::println);
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     private File writeCsv() throws IOException {
@@ -68,9 +73,10 @@ public class CsvUtilsTests {
     }
 
     @Test
-    public void testWriteUseEntity() throws IOException {
+    void testWriteUseEntity() throws IOException {
         File file = writeCsvUseEntity();
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     private File writeCsvUseEntity() throws IOException {

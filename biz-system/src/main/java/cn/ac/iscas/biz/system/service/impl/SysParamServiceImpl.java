@@ -11,15 +11,12 @@ import cn.ac.iscas.common.template.view.table.TableResponseData;
 import cn.ac.iscas.common.template.view.table.TableSearchRequest;
 import cn.ac.iscas.common.web.service.common.CacheService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
-import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,9 +32,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class SysParamServiceImpl extends ServiceImpl<SysParamMapper, SysParam> implements SysParamService {
     private final TableDefinitionService tableDefinitionService;
-
-    @Autowired
-    private CacheService cacheService;
+    private final CacheService cacheService;
 
     @Override
     public TableHeaderResponse getHeader() throws BaseException {

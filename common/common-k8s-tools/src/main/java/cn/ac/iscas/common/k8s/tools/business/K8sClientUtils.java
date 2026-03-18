@@ -3,6 +3,7 @@ package cn.ac.iscas.common.k8s.tools.business;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.exception.K8sClientException;
+import cn.ac.iscas.common.k8s.tools.model.Constants;
 import cn.ac.iscas.common.k8s.tools.model.KcContainer;
 import cn.ac.iscas.common.k8s.tools.model.KcContainerPort;
 import cn.ac.iscas.common.k8s.tools.model.deployment.KcDepBaseInfo;
@@ -28,13 +29,14 @@ import java.util.List;
 
  */
 public class K8sClientUtils {
+    private K8sClientUtils() {}
 
     /**K8s apiserver地址*/
-    private static final String APISERVER_PATH = "https://172.16.10.80:6443";
+    public static final String APISERVER_PATH = null;
     /**k8s CA证书下载到本地，存放的地址*/
-    private static final String CA_PATH = "H:\\ideaProjects\\newframe-dev\\common\\common-k8s-tools\\ca.crt";
+    private static final String CA_PATH = null;
     /**K8S集群有权限的TOKEN*/
-    private static final String TOKEN = "eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImNsdXN0ZXItYWRtaW4tZGFzaGJvYXJkLXRva2VuLXo0N3I4Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImNsdXN0ZXItYWRtaW4tZGFzaGJvYXJkIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQudWlkIjoiNWQyNDUwMTMtNTU3My00Nzg0LThmYTMtOGM3NmZiZGZhOTQ0Iiwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50OmRlZmF1bHQ6Y2x1c3Rlci1hZG1pbi1kYXNoYm9hcmQifQ.AN2fmgrGLP1Dqdt9PQTDHz0vJs92HLkb0D4fCmsdr_Oz0KFyxlO5AuVImzuLysLmpYe4iiOuIyeGpMjAJ8EHZ-EvOn3MROANy8RVRGM3npnLOj_COfi8iXAOPt4N55SU7maOkhM-7hnjZtcuYSJJU8rAmq4-u4liJ6xvbtkBbnoi4-HDszOKtG3Wi7pVPCDZhV-SBgCtqouvHuir1BMKY_KB14se__9g8jxpj-iEBcV9GkmeCDLax782DNY116JCtlzjVNkkEoU8nizhPdYbVkY251G5r2-z37Ph3t0r3CUxL3QI_1CFZ055DAvVlsbdI_JLVNpWjPg8q7l5du1YQw";
+    public static final String TOKEN = null;
 
     public static void initClient() {
         K8sConfig k8sConfig = new K8sConfig();
@@ -51,7 +53,7 @@ public class K8sClientUtils {
      * @param name deployment的name，也就是启动时传入的pattern {@link K8sClientUtils#startDeployment}
      */
     public static void stopServer(String name) {
-        KcDeploymentUtils.deleteDeployment("default", name);
+        KcDeploymentUtils.deleteDeployment(Constants.DEFAULT, name);
     }
 
     /**
@@ -99,7 +101,7 @@ public class K8sClientUtils {
         KcDepBaseInfo baseInfo = new KcDepBaseInfo();
         List<String[]> labels = new ArrayList<>();
         labels.add(new String[] {"app", pattern});
-        baseInfo.setNamespace("default")
+        baseInfo.setNamespace(Constants.DEFAULT)
                 .setPlanRepSum(1)
                 .setType("Deployment")
                 .setName(pattern)
@@ -149,7 +151,7 @@ public class K8sClientUtils {
      * 获取所有deployment，默认从default空间中获取
      * */
     public static List<KcDeployment> getServers() throws K8sClientException {
-        return KcDeploymentUtils.getDeployments("default");
+        return KcDeploymentUtils.getDeployments(Constants.DEFAULT);
     }
 
 }

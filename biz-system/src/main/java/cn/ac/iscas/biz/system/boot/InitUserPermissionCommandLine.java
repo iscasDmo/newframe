@@ -9,10 +9,11 @@ import cn.ac.iscas.biz.system.service.SysUserRoleService;
 import cn.ac.iscas.biz.system.service.SysUserService;
 import cn.ac.iscas.common.security.tools.BCryptUtils;
 import cn.ac.iscas.common.web.service.RedissonService;
+import cn.ac.iscas.common.web.util.SpringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -34,12 +35,18 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
     private final SysRoleService roleService;
     private final SysUserRoleService userRoleService;
     Pattern pwdRegex = Pattern.compile("ENC\\((.+)\\)");
-
-    @Autowired(required = false)
     private RedissonService redissonService;
+
+
+    @Value("${sa-token.super-pwd}")
+    private String superPwd;
 
     @Override
     public void run(String... args) {
+        this.redissonService = SpringUtils.getApplicationContext()
+                .getBeanProvider(RedissonService.class)
+                .getIfAvailable();
+
         // 初始化角色
         initRoles();
         // 初始化用户
@@ -53,7 +60,7 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
         try {
             if (redissonService != null) {
                 // 如果是分布式环境，加锁
-                redissonService.lock(lockKey);
+                redissonService.getLock(lockKey).lock();
             }
             // 初始化超级管理员用户
             LambdaQueryWrapper<SysUser> userWrapper = Wrappers.lambdaQuery(SysUser.class)
@@ -90,7 +97,7 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
         try {
             if (redissonService != null) {
                 // 如果是分布式环境，加锁
-                redissonService.lock(lockKey);
+                redissonService.getLock(lockKey).lock();
             }
             // 初始化超级管理员用户
             LambdaQueryWrapper<SysUser> wrapper = Wrappers.lambdaQuery(SysUser.class)
@@ -101,7 +108,7 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
                 SysUser sysUser = new SysUser();
                 sysUser.setUsername(UserPermissions.USER_NAME_ADMIN);
                 // 处理密码
-                String userPwdAdmin = UserPermissions.USER_PWD_ADMIN;
+                String userPwdAdmin = superPwd;
                 Matcher matcher = pwdRegex.matcher(userPwdAdmin);
                 if (matcher.find()) {
                     userPwdAdmin = matcher.group(1);
@@ -125,7 +132,7 @@ public class InitUserPermissionCommandLine implements CommandLineRunner {
         try {
             if (redissonService != null) {
                 // 如果是分布式环境，加锁
-                redissonService.lock(lockKey);
+                redissonService.getLock(lockKey).lock();
             }
             // 初始化超级管理员角色
             LambdaQueryWrapper<SysRole> wrapper = Wrappers.lambdaQuery(SysRole.class)

@@ -5,7 +5,7 @@ import cn.ac.iscas.biz.system.model.AuditLog;
 import cn.ac.iscas.common.tools.core.date.DateFormatSafeUtils;
 import com.baomidou.mybatisplus.core.metadata.TableInfo;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -17,9 +17,9 @@ import java.util.Date;
  * @date 2025/12/22 14:04
  */
 @Component
+@RequiredArgsConstructor
 public class CreateTableTask {
-    @Autowired
-    private AuditLogMapper auditLogMapper;
+    private final AuditLogMapper auditLogMapper;
 
     @Scheduled(cron = "0 0 3 L * ?")
     public void createAuditLogTable() {

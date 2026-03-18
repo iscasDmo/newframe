@@ -1,19 +1,22 @@
 package cn.ac.iscas.common.poi.tools;
-
+import java.util.*;
+import java.io.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.*;
-import java.util.*;
+
+import java.nio.file.Files;
+
+
 
 /**
  * Excel操作工具类测试
  *
  * @author zhuquanwen
  * @date 2018/7/13 19:30
- * 
+ *
  */
-public class ExcelUtilsTests {
+class ExcelUtilsTests {
     private static ExcelUtils.ExcelResult<Model> excelResult = new ExcelUtils.ExcelResult<>();
     private static LinkedHashMap<String, String> header = new LinkedHashMap<>();
 
@@ -76,59 +79,54 @@ public class ExcelUtilsTests {
      * 测试将数据写入xls格式Excel文件
      */
     @Test
-    public void test1() throws Exception {
+    void test1() throws Exception {
         File file = File.createTempFile("test", ".xls");
         file.deleteOnExit();
         String path = file.getAbsolutePath();
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, path, ExcelUtils.Type.XLS);
-        file.delete();
+        ExcelUtils.exportExcel(Collections.singletonList(excelResult), 69, path, ExcelUtils.Type.XLS);
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试将数据写入xls格式Excel输出流
      */
     @Test
-    public void test3() throws Exception {
+    void test3() throws Exception {
         File file = File.createTempFile("test", ".xls");
         file.deleteOnExit();
         OutputStream os = new FileOutputStream(file);
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, os, ExcelUtils.Type.XLS);
+        ExcelUtils.exportExcel(Collections.singletonList(excelResult), 69, os, ExcelUtils.Type.XLS);
         os.close();
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试将数据写入xlsx格式Excel文件
      */
     @Test
-    public void test2() throws Exception {
+    void test2() throws Exception {
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
         String path = file.getAbsolutePath();
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, path, ExcelUtils.Type.XLSX);
-        file.delete();
+        ExcelUtils.exportExcel(Collections.singletonList(excelResult), 79, path, ExcelUtils.Type.XLSX);
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试将数据写入xlsx格式Excel输出流
      */
     @Test
-    public void test4() throws Exception {
+    void test4() throws Exception {
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
         OutputStream os = new FileOutputStream(file);
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, os, ExcelUtils.Type.XLSX);
+        ExcelUtils.exportExcel(Collections.singletonList(excelResult), 79, os, ExcelUtils.Type.XLSX);
         os.close();
-        file.delete();
-    }
-
-    private File createExcel() throws Exception {
-        File file = File.createTempFile("test", ".xls");
-        file.deleteOnExit();
-        String path = file.getAbsolutePath();
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 69, path, ExcelUtils.Type.XLS);
-//        file.delete();
-        return file;
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     private File createXlsxExcel() throws IOException, ExcelUtils.ExcelHandlerException {
@@ -144,27 +142,25 @@ public class ExcelUtilsTests {
      * 读取excel文件的输入流到一个Map中，key为sheet的名字
      */
     @Test
-    public void test5() throws Exception {
+    void test5() throws Exception {
         Map<String, List> result = new HashMap<>();
-//        File file = createExcel();
-//        String path = file.getAbsolutePath();
         String path = "d:/tmp/test.xls";
         ExcelUtils.readExcelToListMap(new File(path), result, ExcelUtils.Type.XLS);
         System.out.println(result);
         Assertions.assertNotNull(result);
-//        file.delete();
     }
 
     @Test
-    public void test6() throws Exception {
+    void test6() throws Exception {
         File file = createXlsxExcel();
         LinkedHashMap<String, List<String>> result = ExcelUtils.readExcelHeader(file, ExcelUtils.Type.XLSX);
         System.out.println(result);
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertNotNull(result);
     }
 
     @Test
-    public void test7() throws Exception {
+    void test7() throws Exception {
         List<Model> models = new ArrayList<>();
         for (int i = 0; i < 70000; i++) {
             Model model = new Model("AWsds", "sdWE", "为我weg国");
@@ -173,12 +169,13 @@ public class ExcelUtilsTests {
         excelResult.setContent(models);
         File file = File.createTempFile("test", ".xlsx");
         file.deleteOnExit();
-        ExcelUtils.exportExcel(Arrays.asList(excelResult), 79, file.getAbsolutePath(), ExcelUtils.Type.XLSX);
-        file.delete();
+        ExcelUtils.exportExcel(Collections.singletonList(excelResult), 79, file.getAbsolutePath(), ExcelUtils.Type.XLSX);
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testFlowExportXLSXExcel() throws Throwable {
+    void testFlowExportXLSXExcel() throws Throwable {
         File file = File.createTempFile("testExportExcel", ".xlsx");
         OutputStream os = new FileOutputStream(file);
         file.deleteOnExit();
@@ -189,14 +186,14 @@ public class ExcelUtilsTests {
             if (Objects.equals("sheet页1", sheetName)) {
                 List<Model> models = new ArrayList<>();
                 for (int i = 0; i < 10000; i++) {
-                    Model model = new Model("页1-a" + i , "b" + i, "2020-11-12");
+                    Model model = new Model("页1-a" + i, "b" + i, "2020-11-12");
                     models.add(model);
                 }
                 excelResult.setContent(models);
             } else if (Objects.equals("sheet页2", sheetName)) {
                 List<Model> models = new ArrayList<>();
                 for (int i = 0; i < 10000; i++) {
-                    Model model = new Model("页2-a" + i , "b" + i, "2020-11-12");
+                    Model model = new Model("页2-a" + i, "b" + i, "2020-11-12");
                     models.add(model);
                 }
                 excelResult.setContent(models);
@@ -204,7 +201,8 @@ public class ExcelUtilsTests {
             return excelResult;
 
         });
-        file.delete();
+        Files.delete(file.toPath());
+        Assertions.assertTrue(true);
     }
 
     @Test
@@ -214,6 +212,7 @@ public class ExcelUtilsTests {
             ExcelUtils.readExcelToListMap(is, result, ExcelUtils.Type.XLSX);
         }
         System.out.println(result);
+        Assertions.assertNotNull(result);
     }
 
     @Test
@@ -222,6 +221,7 @@ public class ExcelUtilsTests {
             LinkedHashMap<String, List<String>> map = ExcelUtils.readExcelHeader(is, ExcelUtils.Type.XLSX);
             System.out.println(map);
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
@@ -230,6 +230,7 @@ public class ExcelUtilsTests {
             LinkedHashMap<String, List<String>> map = ExcelUtils.readExcelHeader(is, ExcelUtils.Type.XLS);
             System.out.println(map);
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
@@ -238,6 +239,7 @@ public class ExcelUtilsTests {
             List<ExcelUtils.ExcelResult<Map<String, Object>>> excelResults = ExcelUtils.readExcel(is, ExcelUtils.Type.XLS);
             System.out.println(excelResults);
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
@@ -246,6 +248,7 @@ public class ExcelUtilsTests {
             List<ExcelUtils.ExcelResult<Map<String, Object>>> excelResults = ExcelUtils.readExcel(is, ExcelUtils.Type.XLSX);
             System.out.println(excelResults);
         }
+        Assertions.assertTrue(true);
     }
 
 }

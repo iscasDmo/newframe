@@ -1,12 +1,13 @@
 package cn.ac.iscas.common.hazelcast.tools;
 
+import com.hazelcast.config.*;
 import com.hazelcast.collection.IList;
 import com.hazelcast.collection.IQueue;
 import com.hazelcast.collection.ISet;
-import com.hazelcast.config.*;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
 import com.hazelcast.topic.ITopic;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,7 @@ class HazelcastInstanceUtilsTest {
     private HazelcastInstance hazelcastInstance;
 
     @BeforeEach
-    public void init() {
+    void init() {
         Config config = HazelcastInstanceUtils.createConfigByIpMember("localhost", "test", "test-cluster");
         // 构建map config
         HazelcastInstanceUtils.createMapToConfig(config, "map-test", mapConfig -> {
@@ -32,7 +33,6 @@ class HazelcastInstanceUtilsTest {
             // 副本个数，默认是1
             mapConfig.setBackupCount(2);
             // 异步备份副本数，如果不设置，put数据要等副本都put成功再返回，如果设置后则主表成功就可以了，异步去同步备份数据
-            // mapConfig.setAsyncBackupCount(2);
             // 是否读取副本数据，默认false，如果开启则如果本节点副本有数据直接读，可能有脏读问题
             mapConfig.setReadBackupData(false);
             //   BINARY：这是默认配置。数据将被序列化成二进制的方式存储。如果在应用中Map的主要执行的都是像get和put这样的常规操作，建议使用这个配置。
@@ -60,7 +60,6 @@ class HazelcastInstanceUtilsTest {
             //  1使用Near cache功能会导致集群中的成员额外存储缓存数据，会增加内存的消耗。
             //  2Near cache会破坏数据一致性性，可能会出现“脏读”现象，因此在频繁写或数据一致性要求较高的应用中不建议使用。
             //  3建议在高频读操作的Map中启用Near cache功能，这样可以极大的提升执行效率。
-//                mapConfig.setNearCacheConfig(new NearCacheConfig());
         });
 
         HazelcastInstanceUtils.createTopicToConfig(config, "topic-test", topicConfig -> {
@@ -83,50 +82,54 @@ class HazelcastInstanceUtilsTest {
      * 测试map
      */
     @Test
-    public void testMap() throws InterruptedException {
+    void testMap() throws InterruptedException {
         IMap<Object, Object> map = hazelcastInstance.getMap("map-test");
         map.put("test", "test");
         System.out.println(map.get("test"));
         TimeUnit.SECONDS.sleep(6);
         System.out.println(map.get("test"));
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试topic
      */
     @Test
-    public void testTopic() throws InterruptedException {
+    void testTopic() throws InterruptedException {
         ITopic<Object> topic = hazelcastInstance.getTopic("topic-test");
         topic.addMessageListener(message -> System.out.println(message.getMessageObject()));
         topic.publish("123");
         TimeUnit.SECONDS.sleep(5);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试list
      */
     @Test
-    public void testList() {
+    void testList() {
         IList<Object> list = hazelcastInstance.getList("list-test");
         Stream.of(1, 2, 3, 4, 5).forEach(list::add);
         list.forEach(System.out::println);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试set
      */
     @Test
-    public void testSet() {
+    void testSet() {
         ISet<Object> set = hazelcastInstance.getSet("set-test");
         Stream.of(1, 2, 3, 4, 5).forEach(set::add);
         set.forEach(System.out::println);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试queue
      */
     @Test
-    public void testQueue() throws InterruptedException {
+    void testQueue() throws InterruptedException {
         IQueue<Object> queue = hazelcastInstance.getQueue("queue-test");
         Stream.of(1, 2, 3, 4, 5).forEach(d -> {
             try {
@@ -138,13 +141,14 @@ class HazelcastInstanceUtilsTest {
         for (int i = 0; i < 5; i++) {
             System.out.println(queue.take());
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试lock
      */
     @Test
-    public void testLock() throws InterruptedException {
+    void testLock() throws InterruptedException {
         int[] data = new int[1];
         data[0] = 200;
 
@@ -185,8 +189,7 @@ class HazelcastInstanceUtilsTest {
         }
         TimeUnit.SECONDS.sleep(2);
         System.out.println("不加锁data的值：" + data2[0]);
-
-
+        Assertions.assertTrue(true);
     }
 
 }

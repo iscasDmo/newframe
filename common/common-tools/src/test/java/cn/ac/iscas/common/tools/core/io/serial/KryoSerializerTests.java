@@ -4,9 +4,11 @@ package cn.ac.iscas.common.tools.core.io.serial;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import lombok.Cleanup;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,9 +19,9 @@ import java.util.Map;
  * @date 2021/1/28 21:33
 
  */
-public class KryoSerializerTests {
+class KryoSerializerTests {
     @Test
-    public void test() throws IOException {
+    void test() {
         System.out.println("--------Kryo序列化测试-内存中 begin---------");
         long begin = System.currentTimeMillis();
         byte[] bytes = null;
@@ -35,10 +37,11 @@ public class KryoSerializerTests {
         Simple simple = KryoSerializerUtils.deserialize(bytes, Simple.class);
         System.out.printf("反序列化总计耗时:[%d]\n", (System.currentTimeMillis() - begin));
         System.out.println("--------Kryo序列化测试-内存中 end---------");
+        Assertions.assertNotNull(simple);
     }
 
     @Test
-    public void test2() throws IOException {
+    void test2() throws IOException {
         System.out.println("--------Kryo序列化测试-文件中 begin---------");
         File file = File.createTempFile("kryo_data", ".bin");
         file.deleteOnExit();
@@ -51,7 +54,6 @@ public class KryoSerializerTests {
             map.put("zhang1", i);
             Simple simple = new Simple("zhang" + i, (i + 1), map);
             KryoSerializerUtils.serialize(simple, output);
-            Simple newmsg = null;
         }
         System.out.printf("序列化总计耗时:[%d]\n", (System.currentTimeMillis() - begin));
         begin = System.currentTimeMillis();
@@ -59,8 +61,9 @@ public class KryoSerializerTests {
         @Cleanup Input input = new Input(is);
         Simple simple = KryoSerializerUtils.deserialize(input, Simple.class);
         System.out.printf("反序列化总计耗时:[%d]\n", (System.currentTimeMillis() - begin));
-        file.delete();
+        Files.delete(file.toPath());
         System.out.println("--------Kryo序列化测试-文件中 end---------");
+        Assertions.assertNotNull(simple);
     }
 
 

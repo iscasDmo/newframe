@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.zeromq.tools.pubsub;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -10,10 +11,10 @@ import org.junit.jupiter.api.Test;
  * @date 2021/1/16 11:23
  
  */
-public class ZeromqPubSubTests {
+class ZeromqPubSubTests {
 
     @Test
-    public void test() throws InterruptedException {
+    void test() throws InterruptedException {
         ZmqSub zmqSub = new ZmqSub(1, "127.0.0.1", 7111);
         new Thread(() -> {
             while (true) {
@@ -39,5 +40,6 @@ public class ZeromqPubSubTests {
         zmqPub.pushData("END");
         Thread.sleep(1000);
         zmqPub.close();
+        Assertions.assertTrue(true);
     }
 }

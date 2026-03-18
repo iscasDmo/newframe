@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.prometheus.tools.util;
 
+import java.security.SecureRandom;
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 随机字符串工具类
@@ -10,6 +10,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * @date 2018/7/13 18:01
  **/
 public final class RandomStringUtils {
+    private static final Random RANDOM = new SecureRandom();
     private RandomStringUtils() {
     }
 
@@ -22,21 +23,17 @@ public final class RandomStringUtils {
      */
     public static String randomStr(int length) {
         StringBuilder sb = new StringBuilder();
-        Random random = ThreadLocalRandom.current();
+
         for (int i = 0; i < length; i++) {
             //选择从数字，大写,小写中随机
-            int r = random.nextInt(3);
-            int charInfo = -1;
-            switch (r) {
+            int r = RANDOM.nextInt(3);
+            int charInfo = switch (r) {
                 // 从数字中拿一个
-                case 0 :
-                    charInfo = 48 + random.nextInt(10);
+                case 0 -> 48 + RANDOM.nextInt(10);
                 // 从大写字母中拿一个
-                case 1 :
-                    charInfo = 65 + random.nextInt(26);
+                case 1 -> 65 + RANDOM.nextInt(26);
                 // 从小写字母中拿一个
-                default :
-                    charInfo = 97 + random.nextInt(26);
+                default -> 97 + RANDOM.nextInt(26);
             };
             sb.append((char) charInfo);
         }

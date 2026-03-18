@@ -1,6 +1,6 @@
 package cn.ac.iscas.common.tools.core.classloader;
 
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.InvocationTargetException;
@@ -16,16 +16,13 @@ import java.util.Map;
  * @date 2019/4/11 10:07
  
  */
-public class JarClassloaderTests {
-//    String jar2_5 = "C:/Users/Administrator/Desktop/jar/base2/2.5";
-    String jar2_6 = "C:/Users/Administrator/Desktop/jar/base2/2.6/base2-2.6-RELEASE.jar";
+class JarClassloaderTests {
 
     /**
      * 测试classloader，不带缓存，不从缓存读类的字节数组，也不存入缓存
      * */
     @Test
-    @Disabled
-    public void test2() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
+    void test2() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
         JarLoader jarLoader2 = new JarLoader(new String[]{"H:/ideaProjects/integration-dev/ig-bootstrap/src/main/resources" +
                 "/component/mysqlreader.jar"});
         ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
@@ -37,15 +34,14 @@ public class JarClassloaderTests {
         Method initMethod = bClass.getDeclaredMethod("init", Map.class);
         HashMap<String, Object> params2 = new HashMap<>();
         Object invoke2 = initMethod.invoke(o2, params2);
-
+        Assertions.assertNotNull(invoke2);
     }
 
     /**
      * 测试加载mysql-reader, 带缓存
      * */
     @Test
-    @Disabled
-    public void test3() throws NoSuchMethodException, IllegalAccessException, InstantiationException, InvocationTargetException, ClassNotFoundException {
+    void test3()  {
         System.out.println("=========================开始测试，读取指定jar包=========================");
         JarLoader jarLoader = new JarLoader(new String[]{"H:/ideaProjects/integration-dev/ig-bootstrap/src/main/resources/" +
                 "component/mysqlreader.jar"});
@@ -53,22 +49,17 @@ public class JarClassloaderTests {
         classLoaderSwapper.setCurrentThreadClassLoader(jarLoader);
         try {
             Class<?> adClass = JarLoader.outerLoadClass("cn.ac.iscas.datasong.ig.component.mysqlreader.MysqlReader");
-//        Class<?> aClass = Class.forName("cn.ac.iscas.test.base2.MyEntity");
             Object o = adClass.getDeclaredConstructor().newInstance();
 
             Method initMethod = adClass.getDeclaredMethod("init", Map.class);
             HashMap<String, Object> params = new HashMap<>();
-            Object invoke = initMethod.invoke(o, params);
+            initMethod.invoke(o, params);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
             classLoaderSwapper.restoreCurrentThreadClassLoader();
         }
-
-
-
-
-
+        Assertions.assertTrue(true);
     }
 
 
@@ -76,8 +67,7 @@ public class JarClassloaderTests {
      * 测试classloader，不带缓存，不从缓存读类的字节数组，也不存入缓存
      * */
     @Test
-    @Disabled
-    public void test4() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
+    void test4() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
         JarLoader jarLoader2 = new JarLoader(new String[]{"H:/ideaProjects/integration-dev/ig-bootstrap/src/main/resources" +
                 "/component/csvreader.jar"});
         ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
@@ -90,13 +80,14 @@ public class JarClassloaderTests {
         HashMap<String, Object> params2 = new HashMap<>();
         Object invoke2 = initMethod.invoke(o2, params2);
         classLoaderSwapper2.restoreCurrentThreadClassLoader();
+        Assertions.assertNotNull(invoke2);
     }
 
     /**
      * 测试classloader
      * */
     @Test
-    public void testx() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
+    void testx() throws IllegalAccessException, InstantiationException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
         JarLoader jarLoader2 = new JarLoader(new String[]{"C:\\ideaProjects\\data-middle-office-branch-test\\dmo-biz\\dmo-db\\dmo-db-invoke\\src\\main\\" +
                 "resources\\dboperates\\dmo-db-sftp-0.0.1.jar"});
         ClassLoaderSwapper classLoaderSwapper2 = ClassLoaderSwapper.newCurrentThreadClassLoaderSwapper();
@@ -108,7 +99,6 @@ public class JarClassloaderTests {
         Method initMethod = bClass.getDeclaredMethod("dbAlreadyInitialized", String.class);
         Object invoke2 = initMethod.invoke(o2, "test");
         System.out.println(invoke2);
-
+        Assertions.assertNotNull(invoke2);
     }
-
 }

@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author zhuquanwen
 
  * @date 2019/12/10 0010 下午 15:48
- * @since jdk11
+ 
  */
 @SuppressWarnings({"unused", "rawtypes"})
 public class MybatisGeneralUtils {
@@ -108,8 +108,6 @@ public class MybatisGeneralUtils {
      * forceExecute 表示是否强制提交，sqls的size小于batchSize
      * */
     public static void executeBatch(SqlSessionFactory sessionFactory, List<String> sqls, int batchSize, boolean forceExecute) throws SQLException {
-        SqlSession sqlSession;
-
         if (sqls == null) {
             return;
         }
@@ -117,30 +115,29 @@ public class MybatisGeneralUtils {
             return;
         }
 
-        sqlSession = sessionFactory.openSession();
-        Connection conn = sqlSession.getConnection();
-        conn.setAutoCommit(false);
-        try {
-            Statement statement = conn.createStatement();
-            for (String sql : sqls) {
-                statement.addBatch(sql);
-            }
-            statement.executeBatch();
-            conn.commit();
-            sqls.clear();
-        } catch (Exception e) {
-            try {
-                conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
-            }
-            throw e;
-        } finally {
-            try {
-                conn.setAutoCommit(true);
-                conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
+        try (SqlSession sqlSession = sessionFactory.openSession()) {
+            Connection conn = sqlSession.getConnection();
+            conn.setAutoCommit(false);
+            try (Statement statement = conn.createStatement()){
+                for (String sql : sqls) {
+                    statement.addBatch(sql);
+                }
+                statement.executeBatch();
+                conn.commit();
+                sqls.clear();
+            } catch (Exception e) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+                throw e;
+            } finally {
+                try {
+                    conn.setAutoCommit(true);
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
             }
         }
 

@@ -3,24 +3,25 @@ package cn.ac.iscas.common.influxdb.tools;
 import org.influxdb.dto.BatchPoints;
 import org.influxdb.dto.Point;
 import org.influxdb.dto.QueryResult;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-public class Test_linux {
+class Test_linux {
     private InfluxDBConnection influxDBConnection;
 
     @BeforeEach
-    public void before() {
+    void before() {
         influxDBConnection = new InfluxDBConnection("111", "111",
                 "http://172.16.10.192:8086", "test3", "hour");
         influxDBConnection.createRetentionPolicy("test3", "hour", 10, 1, true);
     }
 
     @Test
-    public void testBatchInsert() {
+    void testBatchInsert() {
         influxDBConnection.createDB("test3");
         long start = System.currentTimeMillis();
         long l = System.currentTimeMillis();
@@ -67,6 +68,7 @@ public class Test_linux {
         }
         long end = System.currentTimeMillis();
         System.out.println(">>>>>>>>>>>>>>>>>插入总计耗时:" + (end - start) + "毫秒");
+        Assertions.assertTrue(count > 0);
 
     }
 
@@ -75,18 +77,20 @@ public class Test_linux {
      * 测试删除
      */
     @Test
-    public void testDel() {
+    void testDel() {
         QueryResult queryResult = influxDBConnection.executeCommand("DELETE FROM test3");
         System.out.println(queryResult);
+        Assertions.assertNotNull(queryResult);
     }
 
     /**
      * 测试删除
      */
     @Test
-    public void testSelect() {
+    void testSelect() {
         QueryResult queryResult = influxDBConnection.executeCommand("SELECT * FROM test3");
         System.out.println(queryResult);
+        Assertions.assertNotNull(queryResult);
     }
 
 }

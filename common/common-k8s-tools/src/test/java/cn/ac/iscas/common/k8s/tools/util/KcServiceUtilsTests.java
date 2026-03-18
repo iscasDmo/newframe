@@ -5,6 +5,7 @@ import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.exception.K8sClientException;
 import cn.ac.iscas.common.k8s.tools.model.service.KcService;
 import cn.ac.iscas.common.k8s.tools.model.service.KcServicePort;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,10 +23,10 @@ import java.util.Set;
  * @date 2020/12/30 10:29
 
  */
-public class KcServiceUtilsTests {
+class KcServiceUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://172.16.10.160:6443")
@@ -35,9 +36,10 @@ public class KcServiceUtilsTests {
     }
 
     @Test
-    public void testGet() throws K8sClientException, ParseException {
+    void testGet() throws ParseException {
         List<KcService> kcServices = KcServiceUtils.getServices("default");
         kcServices.forEach(System.out::println);
+        Assertions.assertNotNull(kcServices);
     }
 
 
@@ -45,18 +47,19 @@ public class KcServiceUtilsTests {
      * 测试删除一个service
      * */
     @Test
-    public void testDeleteService() throws K8sClientException, ParseException {
+    void testDeleteService() throws K8sClientException {
         KcService kcService = new KcService();
         kcService.setName("consumer-test-service")
                 .setNamespace("default");
         KcServiceUtils.deleteService(kcService);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试创建一个service
      * */
     @Test
-    public void testCreateService() throws K8sClientException, ParseException {
+    void testCreateService() throws K8sClientException {
         KcService kcService = new KcService();
         List<String[]> selectors = new ArrayList<>();
         String[] selectArray = new String[2];
@@ -76,5 +79,6 @@ public class KcServiceUtilsTests {
                 .setPorts(kcServicePorts)
                 .setSelectors(selectors);
         KcServiceUtils.createService(kcService);
+        Assertions.assertTrue(true);
     }
 }

@@ -3,18 +3,20 @@ package cn.ac.iscas.common.web.service.common;
 
 import cn.ac.iscas.common.template.exception.Exceptions;
 import cn.ac.iscas.common.web.autoconfigure.okhttp.OkHttpProps;
+import cn.hutool.http.ssl.TrustAnyHostnameVerifier;
 import okhttp3.*;
 import okio.BufferedSink;
 
 import javax.net.ssl.*;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.lang.reflect.Array;
 import java.net.FileNameMap;
 import java.net.URLConnection;
+import java.nio.file.Files;
+import java.security.KeyStore;
 import java.security.SecureRandom;
+import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -43,11 +45,12 @@ public class OkHttpCustomClient {
                             .readTimeout(okHttpConfig.getReadTimeout(), TimeUnit.MILLISECONDS)
                             .writeTimeout(okHttpConfig.getWriteTimeout(), TimeUnit.MILLISECONDS)
                             .connectTimeout(okHttpConfig.getConnectTimeout(), TimeUnit.MILLISECONDS)
-                            .sslSocketFactory(createSSLSocketFactory(), new TrustAllCerts())
+                            .sslSocketFactory(createSSLSocketFactory(okHttpConfig.getCustomCertBytes()), new TrustAllCerts(okHttpConfig.getCustomCertBytes()))
                             .connectionPool(new ConnectionPool(okHttpConfig.getMaxIdleConnection(), okHttpConfig.getKeepAliveDuration(), TimeUnit.MINUTES))
                             .retryOnConnectionFailure(true)
+
                             //.cache(cache)
-                            .hostnameVerifier(new TrustAllHostnameVerifier());
+                            .hostnameVerifier(new TrustAnyHostnameVerifier());
 
                     //注册拦截器,暂时只支持默认构造函数构造
                     if (okHttpConfig.getInterceptorClasses() != null) {
@@ -651,32 +654,121 @@ public class OkHttpCustomClient {
 
 
     private static class TrustAllCerts implements X509TrustManager {
-        @Override
-        public void checkClientTrusted(X509Certificate[] chain, String authType) {
+        private final X509TrustManager defaultTrustManager;
+        private final List<X509Certificate> customCertificates = new ArrayList<>();
+
+        public TrustAllCerts(List<byte[]> customCertBytes) {
+            try {
+                // 获取系统默认的信任管理器
+                TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+                tmf.init((KeyStore) null); // 初始化时传入null，使用系统默认的信任库
+                this.defaultTrustManager = (X509TrustManager) tmf.getTrustManagers()[0];
+
+                if (customCertBytes != null) {
+                    // 加载自定义自签名证书
+                    CertificateFactory cf = CertificateFactory.getInstance("X.509");
+
+                    for (byte[] certBytes : customCertBytes) {
+                        if (certBytes != null && certBytes.length > 0) {
+                            X509Certificate cert = (X509Certificate) cf.generateCertificate(
+                                    new ByteArrayInputStream(certBytes));
+                            customCertificates.add(cert);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("初始化信任管理器失败", e);
+            }
         }
 
         @Override
-        public void checkServerTrusted(X509Certificate[] chain, String authType) {
+        public void checkClientTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            try {
+                // 先尝试系统默认校验
+                defaultTrustManager.checkClientTrusted(chain, authType);
+            } catch (CertificateException e) {
+                // 系统校验失败时，检查是否匹配自定义证书
+                checkCustomCertTrusted(chain);
+            }
+        }
+
+        @Override
+        public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            try {
+                // 先尝试系统默认校验（优先信任系统合法证书）
+                defaultTrustManager.checkServerTrusted(chain, authType);
+            } catch (CertificateException e) {
+                // 系统校验失败时，检查是否匹配自定义证书
+                checkCustomCertTrusted(chain);
+            }
         }
 
         @Override
         public X509Certificate[] getAcceptedIssuers() {
-            return new X509Certificate[0];
+            // 合并系统信任的CA和自定义证书
+            X509Certificate[] defaultIssuers = defaultTrustManager.getAcceptedIssuers();
+            X509Certificate[] allIssuers = Arrays.copyOf(defaultIssuers,
+                    defaultIssuers.length + customCertificates.size());
+
+            for (int i = 0; i < customCertificates.size(); i++) {
+                allIssuers[defaultIssuers.length + i] = customCertificates.get(i);
+            }
+            return allIssuers;
+        }
+
+        /**
+         * 校验证书链是否包含自定义的自签名证书
+         */
+        private void checkCustomCertTrusted(X509Certificate[] chain) throws CertificateException {
+            if (chain == null || chain.length == 0) {
+                throw new CertificateException("证书链为空");
+            }
+
+            // 检查证书链中的证书是否与自定义证书匹配
+            boolean certMatched = false;
+            for (X509Certificate certInChain : chain) {
+                for (X509Certificate customCert : customCertificates) {
+                    try {
+                        // 验证证书是否匹配（对比公钥+序列号，避免伪造）
+                        if (certInChain.getPublicKey().equals(customCert.getPublicKey())
+                                && certInChain.getSerialNumber().equals(customCert.getSerialNumber())) {
+                            // 额外校验证书有效期
+                            certInChain.checkValidity();
+                            certMatched = true;
+                            break;
+                        }
+                    } catch (Exception e) {
+                        // 单个证书匹配失败，继续检查下一个
+                        continue;
+                    }
+                }
+                if (certMatched) {
+                    break;
+                }
+            }
+
+            if (!certMatched) {
+                throw new CertificateException("证书校验失败：既不匹配系统信任库，也不匹配自定义自签名证书");
+            }
         }
     }
 
-    private static class TrustAllHostnameVerifier implements HostnameVerifier {
-        @Override
-        public boolean verify(String hostname, SSLSession session) {
-            return true;
-        }
-    }
+//    static void main() throws IOException {
+//        OkHttpProps okHttpConfig1 = new OkHttpProps();
+//        File file = new File("C:\\soft\\nginx\\nginx-1.24.0\\conf\\cert.pem");
+//        byte[] bytes = Files.readAllBytes(file.toPath());
+//        okHttpConfig1.setCustomCertBytes(List.of(bytes));
+//        OkHttpCustomClient customHttpClient = new OkHttpCustomClient(okHttpConfig1);
+//            String s = customHttpClient.doGet("https://localhost/DataCenter");
+//            System.out.println(s);
+//
+//    }
 
-    private static SSLSocketFactory createSSLSocketFactory() {
+    private static SSLSocketFactory createSSLSocketFactory(List<byte[]> customCertBytes) {
         SSLSocketFactory ssfFactory = null;
         try {
             SSLContext sc = SSLContext.getInstance("TLS");
-            sc.init(null, new TrustManager[]{new TrustAllCerts()}, new SecureRandom());
+            sc.init(null, new TrustManager[]{new TrustAllCerts(customCertBytes)}, new SecureRandom());
 
             ssfFactory = sc.getSocketFactory();
         } catch (Exception ignored) {
@@ -866,12 +958,12 @@ public class OkHttpCustomClient {
                             RequestBody.create(mediaType, new File((String) data)));
                 } else if (data instanceof File) {
                     //文件类型
-                    MediaType mediaType = MediaType.parse("multipart/form-data");
+                    MediaType mediaType = MediaType.parse(org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE);
                     builder.addFormDataPart(formKey, fileName,
                             RequestBody.create(mediaType, (File) data));
                 } else if (data instanceof byte[]) {
                     //文件字节流
-                    MediaType mediaType = MediaType.parse("multipart/form-data");
+                    MediaType mediaType = MediaType.parse(org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE);
                     builder.addFormDataPart(formKey, fileName,
                             RequestBody.create(mediaType, (byte[]) data));
                 } else if (data instanceof InputStream) {
@@ -880,7 +972,7 @@ public class OkHttpCustomClient {
                     RequestBody requestBody = new RequestBody() {
                         @Override
                         public MediaType contentType() {
-                            return MediaType.parse("multipart/form-data");
+                            return MediaType.parse(org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE);
                         }
 
                         @Override

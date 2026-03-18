@@ -34,7 +34,7 @@ import java.util.function.BiFunction;
  */
 public class HarborUtils {
     private static String username = "admin";
-    private static String pwd = "Harbor12345";
+    public static String pwd = null;
     private static String url = "http://172.16.10.160:88/api";
     private static OkHttpCustomClient httpClient = new OkHttpCustomClient(new OkHttpProps());
     private static String dateTimePattern = "yyyy-MM-dd'T'HH:mm:ss";

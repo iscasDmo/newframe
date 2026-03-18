@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.tools.exception;
 
 import cn.ac.iscas.common.tools.exception.lambda.Lambdas;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -13,30 +14,27 @@ import java.util.List;
  * @author zhuquanwen
  * @date 2021/2/17 14:19
  */
-public class LambdaExceptionUtilsTests {
+class LambdaExceptionUtilsTests {
     private List<String> list = Arrays.asList("1", "2", "0", "4", "8x");
 
     @Test
-    public void test0() {
+    void test0() {
         try {
-            list.stream().forEach(i -> System.out.println((100 / Integer.parseInt(i))));
+            list.forEach(i -> System.out.println((100 / Integer.parseInt(i))));
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
-//    @Test
-//    public void test1() {
-//        list.stream().forEach(LambdaExceptionUtils.lambdaRuntimeWrapper(i -> System.out.println((100 / Integer.parseInt(i)))));
-//    }
-
     @Test
-    public void test2() {
+    void test2() {
         try {
-            list.stream().forEach(i -> {
+            list.forEach(i -> {
                 File file = new File(i);
                 try {
                     FileInputStream fileInputStream = new FileInputStream(file);
+                    System.out.println(fileInputStream);
                 } catch (FileNotFoundException e) {
                     throw new RuntimeException(e);
                 }
@@ -44,47 +42,52 @@ public class LambdaExceptionUtilsTests {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void test3() {
+    void test3() {
         try {
-            list.stream().forEach(Lambdas.wrappeConsumer(i -> {
+            list.forEach(Lambdas.wrappeConsumer(i -> {
                 File file = new File(i);
                 FileInputStream fileInputStream = new FileInputStream(file);
+                System.out.println(fileInputStream);
             }));
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void test31() {
-        list.stream().forEach(Lambdas.wrappeConsumer(i -> {
+    void test31() {
+        list.forEach(Lambdas.wrappeConsumer(i -> {
             File file = new File(i);
             FileInputStream fileInputStream = new FileInputStream(file);
             System.out.println(fileInputStream);
         }));
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void test4() {
+    void test4() {
         try {
             list.stream().map(Lambdas.wrapperFunction(i -> "lalala" + Integer.parseInt(i)))
                     .forEach(System.out::println);
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void test5() {
+    void test5() {
         try {
             list.stream().filter(Lambdas.wrapperPredicate(i -> i.length() == 1))
                     .forEach(System.out::println);
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 }

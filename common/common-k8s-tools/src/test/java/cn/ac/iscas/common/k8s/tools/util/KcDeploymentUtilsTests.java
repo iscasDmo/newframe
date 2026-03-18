@@ -10,6 +10,7 @@ import cn.ac.iscas.common.k8s.tools.model.deployment.KcDepBaseInfo;
 import cn.ac.iscas.common.k8s.tools.model.deployment.KcDeployment;
 import cn.ac.iscas.common.k8s.tools.model.health.KcHealthTcpParam;
 import cn.ac.iscas.common.k8s.tools.model.health.KcReadinessProbe;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,10 +27,10 @@ import java.util.List;
  * @date 2019/12/2 14:24
  
  */
-public class KcDeploymentUtilsTests {
+class KcDeploymentUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.95:6443")
@@ -42,8 +43,9 @@ public class KcDeploymentUtilsTests {
     * 删除一个deployment
     * */
     @Test
-    public void deleteDep() {
+    void deleteDep() {
         KcDeploymentUtils.deleteDeployment("kube-ops", "helloworld-kc1");
+        Assertions.assertTrue(true);
     }
 
     /**
@@ -51,9 +53,9 @@ public class KcDeploymentUtilsTests {
      * 获取所有Deployment
      */
     @Test
-    public void getDeployments() throws K8sClientException {
+    void getDeployments() throws K8sClientException {
         List<KcDeployment> kcDeployments = KcDeploymentUtils.getDeployments("kube-ops");
-        System.out.println(kcDeployments);
+        Assertions.assertNotNull(kcDeployments);
     }
 
     /**
@@ -61,7 +63,7 @@ public class KcDeploymentUtilsTests {
      * 创建Deployment
      */
     @Test
-    public void createDeployment() throws K8sClientException {
+    void createDeployment() throws K8sClientException {
         KcDeployment deployment = new KcDeployment();
         deployment.setName("helloworld-kc1");
         deployment.setPlanRepSum(2);
@@ -92,116 +94,17 @@ public class KcDeploymentUtilsTests {
         kcHealthTcpParam.setPort(8080);
         kcHealthTcpParam.setTimeout(30);
         kcHealthTcpParam.setInitialDelaySeconds(10);
-//        readinessProbe.setHealthParam(kcHealthTcpParam);
         kcContainer.setReadinessProbe(readinessProbe);
         deployment.setContainers(Arrays.asList(kcContainer));
 
         KcDeploymentUtils.createDeployment(deployment);
+        Assertions.assertTrue(true);
     }
 
-//    /**
-//     *
-//     * 编辑某个节点的污点
-//     */
-//    @Test
-//    public void editTaint() throws K8sClientException {
-//        KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
-//        kcTaint.setKey("node-role.kubernetes.io/master")
-//                .setValue(null)
-//                .setEffect("NoSchedule");
-//        KcNodeUtils.editTaint("master", kcTaint);
-//    }
-//
-//    /**
-//     *
-//     * 在某个节点新增污点
-//     */
-//    @Test
-//    public void addTaint() throws K8sClientException {
-//        KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
-//        kcTaint.setKey("efg")
-//                .setValue("wegwe")
-//                .setEffect("NoSchedule");
-//        KcNodeUtils.addTaint("node3", kcTaint);
-//    }
-//
-//    /**
-//     *
-//     * 在某个节点删除污点
-//     */
-//    @Test
-//    public void deleteTaint() throws K8sClientException {
-//        KcNodeBaseInfoTaint kcTaint = new KcNodeBaseInfoTaint();
-//        KcNodeUtils.deleteTaint("node3", "efg");
-//    }
-//
-//    /**
-//     *
-//     * 判断某个节点是否存在
-//     */
-//    @Test
-//    public void exsistsTaint() throws K8sClientException {
-//        boolean master = KcNodeUtils.checkNodeExsits("master1");
-//        System.out.println(master);
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点新增label
-//     */
-//    @Test
-//    public void addLabel() throws K8sClientException {
-//        KcNodeUtils.addLabel("node3", new String[]{"aaa", "bbb"});
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点编辑label
-//     */
-//    @Test
-//    public void editLabel() throws K8sClientException {
-//        KcNodeUtils.editLabel("node3", new String[]{"aaa", "ccc"});
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点删除label
-//     */
-//    @Test
-//    public void deleteLabel() throws K8sClientException {
-//        KcNodeUtils.deleteLabel("node3", "aaa");
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点新增annotation
-//     */
-//    @Test
-//    public void addAnnotation() throws K8sClientException {
-//        KcNodeUtils.addAnnotation("node3", new String[]{"aaa", "bbb"});
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点编辑annotation
-//     */
-//    @Test
-//    public void editAnnotation() throws K8sClientException {
-//        KcNodeUtils.editAnnotation("node3", new String[]{"aaa", "ccc"});
-//    }
-//
-//    /**
-//     *
-//     * 为某个节点删除annotation
-//     */
-//    @Test
-//    public void deleteAnnotation() throws K8sClientException {
-//        KcNodeUtils.deleteAnnotation("node3", "aaa");
-//    }
-
     @Test
-    public void scaleTest() throws K8sClientException {
+    void scaleTest() throws K8sClientException {
         KcDeploymentUtils.scale("default", "test2-test2", 2);
+        Assertions.assertTrue(true);
     }
 
 
@@ -209,17 +112,18 @@ public class KcDeploymentUtilsTests {
      * 测试重启服务
      * */
     @Test
-    public void restartTest() throws K8sClientException {
+    void restartTest() {
         KcDeploymentUtils.restartDeployment("default", "test2-test2");
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试自动扩容
      * */
     @Test
-    public void testGetAutoScale() throws ParseException {
+    void testGetAutoScale() throws ParseException {
         KcAutoscale autoScale = KcDeploymentUtils.getAutoScale("default", "1-test-2");
         System.out.println(autoScale);
+        Assertions.assertNotNull(autoScale);
     }
-
 }

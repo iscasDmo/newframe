@@ -1,23 +1,21 @@
 package cn.ac.iscas.common.k8s.tools.util;
 
-import cn.hutool.core.lang.Assert;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.model.KcVersion;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
  *
  * @author zhuquanwen
-
  * @date 2019/12/2 14:24
-
  */
-public class KcCommonUtilsTests {
+class KcCommonUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.94:6443")
@@ -32,10 +30,10 @@ public class KcCommonUtilsTests {
      * 获取k8s版本号
      */
     @Test
-    public void testVersion() {
+    void testVersion() {
         String kcVersion = KcCommonUtils.getKcVersion();
         System.out.println(kcVersion);
-        Assert.notNull(kcVersion);
+        Assertions.assertNotNull(kcVersion);
     }
 
     /**
@@ -43,10 +41,10 @@ public class KcCommonUtilsTests {
      * 获取k8s版本详细信息
      */
     @Test
-    public void testVersionInfo() {
+    void testVersionInfo() {
         KcVersion kcVersion = KcCommonUtils.getKcVersionInfo();
         System.out.println(kcVersion);
-        Assert.notNull(kcVersion);
+        Assertions.assertNotNull(kcVersion);
     }
 
 

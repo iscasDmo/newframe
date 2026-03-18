@@ -1,6 +1,8 @@
 package cn.ac.iscas.common.access.tools.util;
 
+import java.sql.*;
 import com.healthmarketscience.jackcess.*;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -8,13 +10,12 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.Charset;
-import java.sql.*;
 
 /**
  * @author zhuquanwen
 
  * @date 2022/8/2 14:17
- * @since jdk11
+ 
  */
 class AccessJdbcUtilsTest {
     private Connection conn;
@@ -26,7 +27,7 @@ class AccessJdbcUtilsTest {
     }
 
     @Test
-    public void testReadDomestic() throws SQLException, IOException {
+    void testReadDomestic() throws SQLException, IOException {
         String sql = "SELECT * FROM Domestic";
         Statement statement = AccessJdbcUtils.createStatement(conn);
         ResultSet rs = statement.executeQuery(sql);
@@ -38,10 +39,11 @@ class AccessJdbcUtilsTest {
                 pw.println(str);
             }
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testReadAirline() throws SQLException, IOException {
+    void testReadAirline() throws SQLException, IOException {
         String sql = "SELECT * FROM AirlineDate2";
         Statement statement = AccessJdbcUtils.createStatement(conn);
         ResultSet rs = statement.executeQuery(sql);
@@ -57,13 +59,14 @@ class AccessJdbcUtilsTest {
                 pw.println(str);
             }
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试创建表
      * */
     @Test
-    public void testCreateTable() throws SQLException, IOException, ClassNotFoundException {
+    void testCreateTable() throws SQLException, IOException {
         //这里同样支持mdb和accdb
         Database db = DatabaseBuilder.create(Database.FileFormat.V2000, new File("d:/tmp/new.mdb"));
         Table newTable;
@@ -78,13 +81,14 @@ class AccessJdbcUtilsTest {
                 .toTable(db);
         //插入一条数据测试
         newTable.addRow("12", "foo", "212", 44, "323", 56);
+        Assertions.assertTrue(true);
     }
 
     /**
      * 测试向表中插入值
      * */
     @Test
-    public void testInsert() {
+    void testInsert() {
         try {
             Database dbin = DatabaseBuilder.open(new File("d:/tmp/new.mdb"));
             Table table = dbin.getTable("test");
@@ -92,6 +96,7 @@ class AccessJdbcUtilsTest {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
 }

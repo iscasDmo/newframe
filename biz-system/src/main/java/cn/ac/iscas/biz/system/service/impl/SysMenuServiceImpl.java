@@ -1,13 +1,12 @@
 package cn.ac.iscas.biz.system.service.impl;
 
 import cn.ac.iscas.biz.system.consts.UserPermissions;
+import cn.ac.iscas.biz.system.mapper.SysMenuMapper;
 import cn.ac.iscas.biz.system.mapper.SysRoleMapper;
 import cn.ac.iscas.biz.system.mapper.SysRoleMenuMapper;
 import cn.ac.iscas.biz.system.model.SysMenu;
-import cn.ac.iscas.biz.system.mapper.SysMenuMapper;
 import cn.ac.iscas.biz.system.model.SysRole;
 import cn.ac.iscas.biz.system.model.SysRoleMenu;
-import cn.ac.iscas.biz.system.model.SysUserRole;
 import cn.ac.iscas.biz.system.service.SysMenuService;
 import cn.ac.iscas.common.mybatis.table.service.TableDefinitionService;
 import cn.ac.iscas.common.template.exception.BaseException;
@@ -18,7 +17,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,11 +39,8 @@ import java.util.stream.Collectors;
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> implements SysMenuService {
     private final TableDefinitionService tableDefinitionService;
     private final CacheService cacheService;
-
-    @Autowired
-    private SysRoleMenuMapper roleMenuMapper;
-    @Autowired
-    private SysRoleMapper roleMapper;
+    private final SysRoleMenuMapper roleMenuMapper;
+    private final SysRoleMapper roleMapper;
 
     @Override
     public TreeResponseData<SysMenu> getMenuTree(Boolean withDeleted) {
@@ -94,7 +89,6 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         // 删除菜单与角色的关联关系
         List<Integer> menuIdList = menuIds.stream().map(Serializable::toString).map(Integer::valueOf).toList();
         roleMenuMapper.delete(Wrappers.lambdaQuery(SysRoleMenu.class).in(SysRoleMenu::getMenuId, menuIdList));
-//        roleMenuMapper.deletePhysicallyByMenuIds(menuIdList);
 
         // 删除菜单
         tableDefinitionService.batchDeleteData(SysMenu.class, menuIds);

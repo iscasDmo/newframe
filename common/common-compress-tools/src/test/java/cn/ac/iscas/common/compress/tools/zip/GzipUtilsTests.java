@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.compress.tools.zip;
 
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -18,12 +19,13 @@ import java.util.Base64;
  * @date 2019/7/12 15:00
  
  */
-public class GzipUtilsTests {
+class GzipUtilsTests {
     @Test
-    public void test1() throws IOException {
+    void test1() throws IOException {
         System.out.println("--------Gzip压缩 begin---------");
-        String str = "中国为各位各位个我我国围观围观围观威尔和人品【黄坤鹏【wgwegweg<>          " +
-                "\nwegwegwe\nwgweeeeeeeeeeeee                       wegwe              \n\r                ";
+        String str = new StringBuilder().append("中国为各位各位个我我国围观围观围观威尔和人品【黄坤鹏【wgwegweg<>          ")
+                .append("\nwegwegwe\nwgweeeeeeeeeeeee                       wegwe              \n\r                ")
+                .toString();
         byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
         byte[] compress = GzipUtils.compress(str);
         String str2 = GzipUtils.uncompress(compress);
@@ -39,29 +41,11 @@ public class GzipUtilsTests {
         System.out.println(bytes2);
         System.out.println(result2);
         System.out.println("--------Gzip压缩 end---------");
+        Assertions.assertNotNull(result2);
     }
 
-//    @Test
-//    public void test3() throws IOException {
-//        System.out.println("--------Gzip压缩 begin---------");
-//        Map<Object, Object> map = MapUtil.builder().put("name", "zhangsan")
-//                .put("age", 22)
-//                .put("address","china beijing")
-//                .put("email","zqw@sina.cn")
-//                .put("realName", "xiaozhang")
-//                .put("degree","doctor")
-//                .build();
-//        String str = JSONUtil.toJsonStr(map);
-//        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-//        byte[] compress = GzipUtils.compress(str);
-//        System.out.println(bytes.length);
-//        System.out.println(compress.length);
-//        System.out.println("--------Gzip压缩 end---------");
-//
-//    }
-
     @Test
-    public void test4() throws IOException {
+    void test4() throws IOException {
         System.out.println("--------Gzip压缩 begin---------");
         String str = Files.readString(Path.of(new File("d:/tmp/新建文件夹2/aaa.json").toURI()), StandardCharsets.UTF_8);
         byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
@@ -71,6 +55,6 @@ public class GzipUtilsTests {
         System.out.println(str.length());
         System.out.println(Base64.getEncoder().encodeToString(compress).length());
         System.out.println("--------Gzip压缩 end---------");
-
+        Assertions.assertNotNull(compress);
     }
 }

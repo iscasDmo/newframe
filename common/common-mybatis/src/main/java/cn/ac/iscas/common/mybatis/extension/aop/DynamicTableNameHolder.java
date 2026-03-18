@@ -5,7 +5,7 @@ package cn.ac.iscas.common.mybatis.extension.aop;
  * @author zhuquanwen
 
  * @date 2022/4/11 13:28
- * @since jdk11
+ 
  */
 public class DynamicTableNameHolder {
     private static final ThreadLocal<String> TABLE_NAME_HOLDER = new ThreadLocal<>();

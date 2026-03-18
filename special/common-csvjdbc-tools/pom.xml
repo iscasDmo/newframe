@@ -16,8 +16,8 @@
             <groupId>com.iscas</groupId>
             <artifactId>csvjdbc</artifactId>
             <version>1.0.4</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/csvjdbc-1.0.4.jar</systemPath>
+            <!--<scope>system</scope>
+            <systemPath>${project.basedir}/libs/csvjdbc-1.0.4.jar</systemPath>-->
         </dependency>
     </dependencies>
 

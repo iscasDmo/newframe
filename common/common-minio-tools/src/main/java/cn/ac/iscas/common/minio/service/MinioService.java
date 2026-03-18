@@ -489,7 +489,7 @@ public class MinioService {
      * @param objectName 文件名
      * @return boolean
      * @date 2022/6/23
-     * @since jdk11
+     
      */
     public boolean checkExist(String bucketName, String objectName) throws MinioServiceException {
         return checkFileIsExist(bucketName, objectName) || checkFolderIsExist(bucketName, objectName);

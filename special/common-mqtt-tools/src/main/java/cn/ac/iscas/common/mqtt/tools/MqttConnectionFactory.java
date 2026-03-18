@@ -55,15 +55,14 @@ public class MqttConnectionFactory extends BasePooledObjectFactory<MqttConnectio
         String clientId = this.getLosthostIp() + "_" + System.currentTimeMillis();
 
         // 创建MQTT连接对象
-        MqttClient mqttClient = new MqttClient(serverURI, clientId);
+        try (MqttClient mqttClient = new MqttClient(serverURI, clientId)) {
+            // 建立连接
+            mqttClient.connect(mqttConnectConfig);
 
-        // 建立连接
-        mqttClient.connect(mqttConnectConfig);
-
-        // 构建mqttConnection对象
-        MqttConnection mqttConnection = new MqttConnection(mqttClient);
-//        System.out.println("在对象池中创建对象 " + clientId);
-        return mqttConnection;
+            // 构建mqttConnection对象
+            MqttConnection mqttConnection = new MqttConnection(mqttClient);
+            return mqttConnection;
+        }
     }
 
     /**

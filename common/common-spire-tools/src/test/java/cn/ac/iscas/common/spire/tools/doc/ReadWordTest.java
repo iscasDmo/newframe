@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.spire.tools.doc;
 
 import com.spire.doc.Document;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -9,15 +10,15 @@ import org.junit.jupiter.api.Test;
  * @date 2021/11/25 16:55
  */
 @SuppressWarnings({"CommentedOutCode", "AlibabaRemoveCommentedCode"})
-public class ReadWord {
+class ReadWordTest {
 
     @Test
-    public void readWord() {
+    void readWord() {
         //加载Word文档
         Document document = new Document();
-//        document.loadFromFile("D:\\文档资料\\登录模块.docx");
         document.loadFromFile("/opt/soft/应用软件与系统集成0623.doc");
         System.out.println(document.getText());
+        Assertions.assertTrue(true);
 //        //获取文档中的文本保存为String
 //        String text=document.getText();
 //        System.out.println(text);

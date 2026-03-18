@@ -65,14 +65,14 @@ public class RedissonService {
     }
 
 
-    /**
-     * 获取锁，自动续期
-     * @param lockKey 锁名称
-     */
-    public void lock(String lockKey) {
-        RLock lock = getLock(lockKey);
-        lock.lock();
-    }
+//    /**
+//     * 获取锁，自动续期
+//     * @param lockKey 锁名称
+//     */
+//    public void lock(String lockKey) {
+//        RLock lock = getLock(lockKey);
+//        lock.lock();
+//    }
 
     /**
      * 释放锁（安全释放，避免释放其他线程的锁）

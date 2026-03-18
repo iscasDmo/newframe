@@ -52,7 +52,7 @@ public class JarLoader extends URLClassLoader {
     }
 
     public JarLoader(String[] paths, ClassLoader parent, boolean useCache) {
-        super(getUrls(paths), parent);
+        super(doGetUrls(paths), parent);
         //暂时先这样
         allUrl = THREAD_LOCAL.get();
         this.useCache = useCache;
@@ -85,7 +85,7 @@ public class JarLoader extends URLClassLoader {
         return Thread.currentThread().getContextClassLoader().loadClass(name);
     }
 
-    private static URL[] getUrls(String[] paths) {
+    private static URL[] doGetUrls(String[] paths) {
         if (null == paths || 0 == paths.length) {
             throw new RuntimeException("jar包路径不能为空.");
         }

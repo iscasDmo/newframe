@@ -1,13 +1,12 @@
 package cn.ac.iscas.common.template.view.table;
 
-import cn.ac.iscas.common.template.exception.Exceptions;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import java.io.*;
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -60,36 +59,4 @@ public class TableHeaderResponseData implements Serializable {
 
     }
 
-
-    @SuppressWarnings("MethodDoesntCallSuperMethod")
-    @Override
-    public TableHeaderResponseData clone() {
-
-        ByteArrayOutputStream byteOut;
-        ObjectOutputStream objOut = null;
-        ByteArrayInputStream byteIn;
-        ObjectInputStream objIn = null;
-        try {
-            byteOut = new ByteArrayOutputStream();
-            objOut = new ObjectOutputStream(byteOut);
-            objOut.writeObject(this);
-            byteIn = new ByteArrayInputStream(byteOut.toByteArray());
-            objIn = new ObjectInputStream(byteIn);
-            return (TableHeaderResponseData) objIn.readObject();
-        } catch (IOException e) {
-            throw Exceptions.runtimeException("Clone Object failed in IO.", e);
-        } catch (ClassNotFoundException e) {
-            throw Exceptions.runtimeException("Class not found.", e);
-        } finally {
-            try {
-                if (objOut != null) {
-                    objOut.close();
-                }
-                if (objIn != null) {
-                    objIn.close();
-                }
-            } catch (IOException ignored) {
-            }
-        }
-    }
 }

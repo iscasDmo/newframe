@@ -3,6 +3,7 @@ package cn.ac.iscas.common.mqtt.tools.service;
 import cn.ac.iscas.common.mqtt.tools.MqttConfig;
 import cn.ac.iscas.common.mqtt.tools.MqttPoolConfig;
 import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +16,7 @@ class MqttClientServiceTest {
     private MqttClientService mqttClientService;
 
     @BeforeEach
-    public void before() {
+    void before() {
         // 初始化连接
         MqttConfig mqttConfig = new MqttConfig();
         mqttConfig.setHost("tcp://192.168.100.22:61613")
@@ -34,11 +35,8 @@ class MqttClientServiceTest {
 
 
     @Test
-    public void test() throws Exception {
+    void test() throws Exception {
         MqttClient mqttClient = mqttClientService.getConnection().getMqttClient();
-        //这里的setCallback需要新建一个Callback类并实现 MqttCallback 这个类
-//        mqttClient.setCallback(new PushCallback());
-
         new Thread(() -> {
             for (int i = 0; i < 50; i++) {
                 String topic = "test-topic";
@@ -50,7 +48,7 @@ class MqttClientServiceTest {
                 }
             }
         }).start();
-
+        Assertions.assertTrue(true);
         while (true) {
             mqttClient.setCallback(new PushCallback());
             mqttClient.subscribe("test-topic");

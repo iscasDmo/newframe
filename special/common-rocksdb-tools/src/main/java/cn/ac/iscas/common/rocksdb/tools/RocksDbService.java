@@ -3,7 +3,10 @@ package cn.ac.iscas.common.rocksdb.tools;
 import org.rocksdb.*;
 
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.stream.Collectors;
@@ -15,7 +18,7 @@ import java.util.stream.IntStream;
  * @author zhuquanwen
 
  * @date 2022/12/27 15:00
- 
+
  */
 public class RocksDbService {
     private RocksDB rocksDB;
@@ -88,7 +91,7 @@ public class RocksDbService {
             columnFamilyHandleMap.remove(cfName);
             System.out.println("deleteCfIfExists success!! cfName:" + cfName);
         } else {
-           System.out.println("deleteCfIfExists containsKey!! cfName:" + cfName);
+            System.out.println("deleteCfIfExists containsKey!! cfName:" + cfName);
         }
     }
 
@@ -107,12 +110,13 @@ public class RocksDbService {
     public void batchPut(String cfName, Map<String, String> map) throws RocksDBException {
         // 获取列族Handle
         ColumnFamilyHandle columnFamilyHandle = addCfIfNotExists(cfName);
-        WriteOptions writeOptions = new WriteOptions();
-        WriteBatch writeBatch = new WriteBatch();
-        for (Map.Entry<String, String> entry : map.entrySet()) {
-            writeBatch.put(columnFamilyHandle, entry.getKey().getBytes(), entry.getValue().getBytes());
+        try (WriteOptions writeOptions = new WriteOptions();
+             WriteBatch writeBatch = new WriteBatch()) {
+            for (Map.Entry<String, String> entry : map.entrySet()) {
+                writeBatch.put(columnFamilyHandle, entry.getKey().getBytes(), entry.getValue().getBytes());
+            }
+            rocksDB.write(writeOptions, writeBatch);
         }
-        rocksDB.write(writeOptions, writeBatch);
     }
 
     /**

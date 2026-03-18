@@ -14,30 +14,26 @@ class Sm4UtilsTest {
      * */
     @Test
     void encrypt() throws Exception {
-        String encrypt = Sm4Utils.encrypt("123456");
-        System.out.println(encrypt);
-        Assertions.assertNotNull(encrypt);
-    }
+        // 原始密钥（任意长度，无需强制16字节）
+        String rawKey = "mySecureKey123456";
+        // 生成随机盐值（建议保存到配置/数据库，加密和解密使用同一个盐值）
+        String salt = Sm4Utils.generateSalt();
+        // 明文
+        String plainText = "测试SM4 GCM加解密";
 
-    /**
-     * 默认秘钥解密
-     * */
-    @Test
-    void decrypt() throws Exception {
-        String encrypt = Sm4Utils.encrypt("123456");
-        String decrypt = Sm4Utils.decrypt(encrypt);
-        Assertions.assertEquals(decrypt, "123456");
-    }
+        // 加密
+        String cipherText = Sm4Utils.encryptGcm(plainText, rawKey, salt);
+        System.out.println("GCM加密结果：" + cipherText);
 
-    /**
-     * 自定义秘钥加解密
-     * */
-    @Test
-    void test3() throws Exception {
-        String enKey = Sm4Utils.generateSm4Key();
-        String encrypt = Sm4Utils.encrypt("123456", enKey);
-        System.out.println(encrypt);
-        String decrypt = Sm4Utils.decrypt(encrypt, enKey);
-        Assertions.assertEquals(decrypt, "123456");
+        // 解密
+        String decryptedText = Sm4Utils.decryptGcm(cipherText, rawKey, salt);
+        System.out.println("GCM解密结果：" + decryptedText);
+
+        // 验证一致性
+        if (!plainText.equals(decryptedText)) {
+            throw new RuntimeException("加解密结果不一致");
+        }
+        System.out.println("加解密验证通过！");
+        Assertions.assertTrue(true);
     }
 }

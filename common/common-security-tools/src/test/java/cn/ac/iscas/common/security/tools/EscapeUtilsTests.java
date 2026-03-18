@@ -1,27 +1,30 @@
 package cn.ac.iscas.common.security.tools;
 
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
  * 编码工具类测试
  * @author zhuquanwen
  **/
-public class EscapeUtilsTests {
-    private static final String stest = "人生得意需尽欢1234 abcd[]()<+>,.~\"";
+class EscapeUtilsTests {
     /**
      * 编码
     * */
     @Test
-    public void encode(){
-        String xx = EscapeUtils.escape(stest);
+    void encode(){
+        String xx = EscapeUtils.escape("人生得意需尽欢~112fw\"");
         System.out.println(xx);
+        Assertions.assertNotNull(xx);
     }
     /**
      * 解码
      * */
     @Test
-    public void decode(){
-        System.out.println(EscapeUtils.unescape(EscapeUtils.escape(stest)));
+    void decode(){
+        String unescape = EscapeUtils.unescape(EscapeUtils.escape("人生得意需尽欢~112fw\""));
+        System.out.println(unescape);
+        Assertions.assertNotNull(unescape);
     }
 }

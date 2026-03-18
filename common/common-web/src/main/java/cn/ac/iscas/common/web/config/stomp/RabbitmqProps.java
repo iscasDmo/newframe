@@ -12,7 +12,7 @@ public class RabbitmqProps {
     private String virtualHost = "/";
     private String replayHost = "localhost";
     private String username = "guest";
-    private String password = "guest";
+    private String password;
     private long heartbeatSendInterval = 5000;
     private long heartbeatReceiveInterval = 5000;
     private int stompPort = 61613;

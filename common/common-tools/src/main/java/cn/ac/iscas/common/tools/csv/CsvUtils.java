@@ -157,23 +157,24 @@ public class CsvUtils {
      * @date 2021/3/24
      * 
      */
-    public static List<Map<String, Object>> readCsvWithHeader(Reader reader, char fieldSeparator) {
+    public static List<Map<String, Object>> readCsvWithHeader(Reader reader, char fieldSeparator) throws IOException {
         CsvReadConfig csvReadConfig = new CsvReadConfig();
         csvReadConfig.setFieldSeparator(fieldSeparator);
-        CsvReader csvReader = new CsvReader(csvReadConfig);
-        CsvData csvData = csvReader.read(reader);
-        List<String> header = csvData.getRow(0);
-        Optional<List<Map<String, Object>>> optionalMaps = Optional.of(csvData.getRows())
-                .map(row -> row.stream()
-                        .skip(1)
-                        .map(csvRow -> {
-                            Map<String, Object> dataMap = new HashMap<>(16);
-                            int[] i = new int[1];
-                            header.forEach(h -> dataMap.put(h, csvRow.get(i[0]++)));
-                            return dataMap;
-                        }).toList()
-                );
-        return optionalMaps.orElse(null);
+        try (CsvReader csvReader = new CsvReader(csvReadConfig)) {
+            CsvData csvData = csvReader.read(reader);
+            List<String> header = csvData.getRow(0);
+            Optional<List<Map<String, Object>>> optionalMaps = Optional.of(csvData.getRows())
+                    .map(row -> row.stream()
+                            .skip(1)
+                            .map(csvRow -> {
+                                Map<String, Object> dataMap = new HashMap<>(16);
+                                int[] i = new int[1];
+                                header.forEach(h -> dataMap.put(h, csvRow.get(i[0]++)));
+                                return dataMap;
+                            }).toList()
+                    );
+            return optionalMaps.orElse(null);
+        }
     }
 
     /**
@@ -185,17 +186,18 @@ public class CsvUtils {
      * @date 2021/3/24
      * 
      */
-    public static List<List<String>> readCsv(Reader reader, char fieldSeparator) {
+    public static List<List<String>> readCsv(Reader reader, char fieldSeparator) throws IOException {
         CsvReadConfig csvReadConfig = new CsvReadConfig();
         csvReadConfig.setFieldSeparator(fieldSeparator);
-        CsvReader csvReader = new CsvReader(csvReadConfig);
-        CsvData csvData = csvReader.read(reader);
-        Optional<List<List<String>>> optional = Optional.of(csvData.getRows())
-                .map(vd -> vd.stream()
-                        .map(CsvRow::getRawList)
-                        .toList()
-                );
-        return optional.orElse(null);
+        try (CsvReader csvReader = new CsvReader(csvReadConfig)) {
+            CsvData csvData = csvReader.read(reader);
+            Optional<List<List<String>>> optional = Optional.of(csvData.getRows())
+                    .map(vd -> vd.stream()
+                            .map(CsvRow::getRawList)
+                            .toList()
+                    );
+            return optional.orElse(null);
+        }
     }
 
     /**

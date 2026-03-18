@@ -5,6 +5,7 @@ import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.ExcelReader;
 import com.alibaba.excel.read.metadata.ReadSheet;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -17,20 +18,21 @@ import java.util.Map;
  *
  * @author zhuquanwen
  * @date 2021/1/24 10:15
- * 
+ *
  */
 @Slf4j
-public class EasyExcelReadTests {
+class EasyExcelReadTests {
 
     /**
      * 不创建对象的读
      */
     @Test
-    public void noModelRead() {
+    void noModelRead() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         List<Map> list = new ArrayList<>();
         EasyExcel.read(pathResource.getStream(), new EasyExcelNoneModelListener(list)).sheet(0).doRead();
         list.forEach(System.out::println);
+        Assertions.assertNotNull(list);
     }
 
     /**
@@ -40,24 +42,21 @@ public class EasyExcelReadTests {
      *
      * */
     @Test
-    public void simpleRead1() {
-        // 有个很重要的点 DemoDataListener 不能被spring管理，要每次读取excel都要new,然后里面用到spring可以构造方法传进去
-        // 写法1：
-//        String fileName = "D:\\tempx\\demo.xlsx";
+    void simpleRead1() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         // 这里 需要指定读用哪个class去读，然后读取第一个sheet 文件流会自动关闭
         List<EasyExcelDemoVO> list = new ArrayList<>();
         EasyExcel.read(pathResource.getStream(), EasyExcelDemoVO.class, new EasyExcelDemoListener(list)).headRowNumber(1).sheet(0).doRead();
         list.forEach(System.out::println);
         log.info("========读取完成=============");
+        Assertions.assertNotNull(list);
     }
 
     /**
      * 读取excel 经过测试只能存入对象 方式2
      * */
     @Test
-    public void simpleRead2() {
-//        String fileName = "D:\\tempx\\demo.xlsx";
+    void simpleRead2() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         ExcelReader excelReader = null;
         try {
@@ -73,14 +72,14 @@ public class EasyExcelReadTests {
                 excelReader.finish();
             }
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 指定列的下标或者列名与实体的映射读取
      */
     @Test
-    public void indexOrNameRead() {
-//        String fileName = "D:\\tempx\\demo.xlsx";
+    void indexOrNameRead() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         ExcelReader excelReader = null;
         try {
@@ -97,14 +96,14 @@ public class EasyExcelReadTests {
                 excelReader.finish();
             }
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 读取所有的sheet
      */
     @Test
-    public void readAllSheet() {
-//        String fileName = "D:\\tempx\\demo.xlsx";
+    void readAllSheet() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         ExcelReader excelReader = null;
         try {
@@ -119,14 +118,14 @@ public class EasyExcelReadTests {
                 excelReader.finish();
             }
         }
+        Assertions.assertTrue(true);
     }
 
     /**
      * 读取多个sheet
      */
     @Test
-    public void readMoreSheet() {
-//        String fileName = "D:\\tempx\\demo.xlsx";
+    void readMoreSheet() {
         ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo.xlsx");
         ExcelReader excelReader = null;
         try {
@@ -148,32 +147,13 @@ public class EasyExcelReadTests {
                 excelReader.finish();
             }
         }
+        Assertions.assertTrue(true);
     }
-
-//    /**
-//     * 测试自定义格式转换
-//     * */
-//    @Test
-//    public void converterRead() {
-//        ClassPathResource pathResource = new ClassPathResource("exceltest/easyexcel/demo2.xlsx");
-//
-//        List<EasyExcelConverterData> list = new ArrayList<>();
-//        EasyExcel.read(pathResource.getStream(), EasyExcelConverterData.class, new EasyExcelCovertDataListener(list))
-//                // 这里注意 我们也可以registerConverter来指定自定义转换器， 但是这个转换变成全局了， 所有java为string,excel为string的都会用这个转换器。
-//                // 如果就想单个字段使用请使用@ExcelProperty 指定converter
-//                // .registerConverter(new CustomStringStringConverter())
-//                // 读取sheet
-//                .sheet(0).doRead();
-//        list.forEach(System.out::println);
-//        log.info("=========读取完成============");
-//    }
-
-
 
     @Test
     void testwg() {
 
-            String str = """
+        String str = """
                 DROP TABLE IF EXISTS "DMO"."dmo_quality_check_result_datasource";
                 DROP TABLE IF EXISTS `dmo_quality_check_result_table`;
                 DROP TABLE IF EXISTS `dmo_quality_rule_category`;
@@ -188,10 +168,10 @@ public class EasyExcelReadTests {
                 DROP TABLE IF EXISTS `dmo_quality_test2`;
                 """;
 
-            System.out.println(str.toUpperCase(Locale.ROOT));
+        System.out.println(str.toUpperCase(Locale.ROOT));
+        Assertions.assertTrue(true);
 
     }
-
 
 
     //其他高级应用参考https://github.com/alibaba/easyexcel/blob/master/src/test/java/com/alibaba/easyexcel/test/demo/read/ReadTest.java

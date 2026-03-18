@@ -8,7 +8,7 @@ import java.util.Properties;
  * @author zhuquanwen
 
  * @date 2022/8/2 14:12
- * @since jdk11
+ 
  */
 @SuppressWarnings("unused")
 public class AccessJdbcUtils {

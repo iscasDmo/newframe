@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.docker.tools.utils;
 
+import cn.ac.iscas.common.docker.tools.model.CreateContainerReq;
 import com.github.dockerjava.api.DockerClient;
 import com.github.dockerjava.api.command.BuildImageResultCallback;
 import com.github.dockerjava.api.command.CreateContainerCmd;
@@ -10,7 +11,6 @@ import com.github.dockerjava.core.DockerClientImpl;
 import com.github.dockerjava.core.command.PushImageResultCallback;
 import com.github.dockerjava.httpclient5.ApacheDockerHttpClient;
 import com.github.dockerjava.transport.DockerHttpClient;
-import cn.ac.iscas.common.docker.tools.model.CreateContainerReq;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
@@ -185,10 +185,10 @@ public class DockerClientUtils {
      * 构建docker镜像
      */
     public static String buildImage(DockerClient client, File dockerFileOrFolder, String imageName, String imageTag) {
+        HashSet<String> tags = new HashSet<>();
+        tags.add(imageName + ":" + imageTag);
         String imageId = client.buildImageCmd(dockerFileOrFolder)
-                .withTags(new HashSet<String>() {{
-                    add(imageName + ":" + imageTag);
-                }})
+                .withTags(tags)
                 .exec(new BuildImageResultCallback() {
                     @Override
                     public void onNext(BuildResponseItem item) {

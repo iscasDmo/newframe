@@ -1,9 +1,9 @@
 package cn.ac.iscas.common.tools.core.date;
 
+import java.time.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.time.*;
 import java.util.Date;
 import java.util.Locale;
 
@@ -95,7 +95,7 @@ class LocalDateTimeUtilsTest {
         LocalDateTime start = LocalDateTime.of(LocalDate.of(2012, 12, 12), LocalTime.of(12, 14));
         LocalDateTime end = LocalDateTime.of(LocalDate.of(2012, 12, 12), LocalTime.of(12, 18));
         long time = LocalDateTimeUtils.acquireMinutesBetween(start, end);
-        Assertions.assertEquals(time, 4);
+        Assertions.assertEquals(time, 4L);
     }
 
     @Test
@@ -155,6 +155,7 @@ class LocalDateTimeUtilsTest {
         LocalDateTime now = LocalDateTime.now();
         String format = LocalDateTimeUtils.format(now);
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
@@ -162,6 +163,7 @@ class LocalDateTimeUtilsTest {
         LocalDateTime now = LocalDateTime.now();
         String format = LocalDateTimeUtils.format(now, "yyyy-MM-dd HH:mm");
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
@@ -169,6 +171,7 @@ class LocalDateTimeUtilsTest {
         LocalDateTime now = LocalDateTime.now();
         String format = LocalDateTimeUtils.format(now, "yyyy-MM-dd HH:mm", Locale.getDefault());
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
@@ -176,6 +179,7 @@ class LocalDateTimeUtilsTest {
         LocalDate now = LocalDate.now();
         String format = LocalDateTimeUtils.format(now);
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
@@ -183,6 +187,7 @@ class LocalDateTimeUtilsTest {
         LocalDate now = LocalDate.now();
         String format = LocalDateTimeUtils.format(now, "yyyy-MM-dd");
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
@@ -190,57 +195,78 @@ class LocalDateTimeUtilsTest {
         LocalDate now = LocalDate.now();
         String format = LocalDateTimeUtils.format(now, "yyyy-MM-dd", Locale.getDefault());
         System.out.println(format);
+        Assertions.assertNotNull(format);
     }
 
     @Test
     void toEpochMilli() {
-        System.out.println(LocalDateTimeUtils.toEpochMilli(LocalDateTime.now()));
+        long epochMilli = LocalDateTimeUtils.toEpochMilli(LocalDateTime.now());
+        System.out.println(epochMilli);
+        Assertions.assertTrue(epochMilli > 0);
     }
 
     @Test
     void testToEpochMilli() {
-        System.out.println(LocalDateTimeUtils.toEpochMilli(LocalDate.now()));
+        long epochMilli = LocalDateTimeUtils.toEpochMilli(LocalDate.now());
+        System.out.println(epochMilli);
+        Assertions.assertTrue(epochMilli > 0);
     }
 
     @Test
     void dateToLocalDateTime() {
-        System.out.println(LocalDateTimeUtils.dateToLocalDateTime(new Date()));
+        LocalDateTime x = LocalDateTimeUtils.dateToLocalDateTime(new Date());
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void dateToLocalDateTime2() {
-        System.out.println(LocalDateTimeUtils.dateToLocalDateTime(new Date(), ZoneId.of("GMT")));
+        LocalDateTime x = LocalDateTimeUtils.dateToLocalDateTime(new Date(), ZoneId.of("GMT"));
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void dateToLocalDate() {
-        System.out.println(LocalDateTimeUtils.dateToLocalDate(new Date()));
+        LocalDate x = LocalDateTimeUtils.dateToLocalDate(new Date());
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void dateToLocalDate2() {
-        System.out.println(LocalDateTimeUtils.dateToLocalDate(new Date(), ZoneId.of("GMT")));
+        LocalDate x = LocalDateTimeUtils.dateToLocalDate(new Date(), ZoneId.of("GMT"));
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void localDateTimeToDate() {
-        System.out.println(LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now()));
+        Date x = LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now());
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void localDateTimeToDate2() {
-        System.out.println(LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now(), ZoneId.of("GMT")));
+        Date x = LocalDateTimeUtils.localDateTimeToDate(LocalDateTime.now(), ZoneId.of("GMT"));
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
 
     @Test
     void localDateToDate() {
-        System.out.println(LocalDateTimeUtils.localDateToDate(LocalDate.now()));
+        Date x = LocalDateTimeUtils.localDateToDate(LocalDate.now());
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
     @Test
     void localDateToDate2() {
-        System.out.println(LocalDateTimeUtils.localDateToDate(LocalDate.now(), ZoneId.of("GMT")));
+        Date x = LocalDateTimeUtils.localDateToDate(LocalDate.now(), ZoneId.of("GMT"));
+        System.out.println(x);
+        Assertions.assertNotNull(x);
     }
 
 

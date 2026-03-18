@@ -5,7 +5,7 @@ import cn.ac.iscas.common.web.config.satoken.SaTokenGlobalLoginProps;
 import cn.ac.iscas.common.web.interceptor.AccessLogInterceptor;
 import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.stp.StpUtil;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.servlet.config.annotation.*;
@@ -17,15 +17,11 @@ import org.springframework.web.servlet.config.annotation.*;
  */
 @SuppressWarnings("unused")
 @Configuration
+@RequiredArgsConstructor
 public class WebMvcConfig implements WebMvcConfigurer {
-    @Autowired
-    private ThreadPoolTaskExecutor asyncExecutor;
-
-    @Autowired
-    private ApiPrefix apiPrefix;
-
-    @Autowired
-    private SaTokenGlobalLoginProps saTokenGlobalLoginProps;
+    private final ThreadPoolTaskExecutor asyncExecutor;
+    private final ApiPrefix apiPrefix;
+    private final SaTokenGlobalLoginProps saTokenGlobalLoginProps;
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

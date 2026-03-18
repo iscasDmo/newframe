@@ -2,6 +2,8 @@ package cn.ac.iscas.common.nexus.tools;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * 自动配置属性
  *
@@ -48,6 +50,11 @@ public class OkHttpProps {
      * 拦截器类的全限定名
      */
     private String interceptorClasses;
+
+    /**
+     * 自签证书的字节数组
+     * */
+    private List<byte[]> customCertBytes;
 
 
 }

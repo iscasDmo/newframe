@@ -1,8 +1,10 @@
 package cn.ac.iscas.common.aspose.tools;
 
 import com.aspose.pdf.Document;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 
@@ -13,11 +15,13 @@ import java.io.FileOutputStream;
  * @date 2022/11/29 15:17
 
  */
-public class PdfOperateUtilsTest {
+class PdfOperateUtilsTest {
 
     @Test
-    public void test() throws FileNotFoundException {
+    void test() throws FileNotFoundException {
+        String out = "C:\\Users\\Administrator\\Desktop\\三亚测试\\合并结果.pdf";
         PdfOperateUtils.merge(new Document("C:\\Users\\Administrator\\Desktop\\三亚测试\\一.pdf"),
-                new Document("C:\\Users\\Administrator\\Desktop\\三亚测试\\二.pdf"), new FileOutputStream("C:\\Users\\Administrator\\Desktop\\三亚测试\\合并结果.pdf"));
+                new Document("C:\\Users\\Administrator\\Desktop\\三亚测试\\二.pdf"), new FileOutputStream(out));
+        Assertions.assertTrue(new File(out).exists());
     }
 }

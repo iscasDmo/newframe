@@ -44,7 +44,7 @@ public class PrometheusService implements ApiPaths, Constants {
      *
      * @date 2023/3/30
      */
-    public void reload() throws PrometheusException {
+    public void executeReload() throws PrometheusException {
         String url = connectionCfg.getPrometheusUrl() + RELOAD;
         HttpResponse<String> response;
         try {
@@ -64,7 +64,7 @@ public class PrometheusService implements ApiPaths, Constants {
      * @return cn.ac.iscas.common.prometheus.tools.model.query.QueryResponse<T>
      * @date 2023/3/30
      */
-    public QueryResponse<? extends Result> query(String promSql) throws PrometheusException {
+    public QueryResponse<? extends Result> executeQuery(String promSql) throws PrometheusException {
         String url = connectionCfg.getPrometheusUrl() + GET_QUERY + "?query=" + URLEncoder.encode(promSql, StandardCharsets.UTF_8);
         HttpResponse<String> response;
         try {
@@ -123,7 +123,7 @@ public class PrometheusService implements ApiPaths, Constants {
      * @return 标签
      * @date 2023/3/30
      */
-    public List<List<Metric>> series(String promSql) throws PrometheusException {
+    public List<List<Metric>> executeSeries(String promSql) throws PrometheusException {
         String url = connectionCfg.getPrometheusUrl() + SERIES + "?match[]=" + URLEncoder.encode(promSql, StandardCharsets.UTF_8);
         HttpResponse<String> response;
         try {

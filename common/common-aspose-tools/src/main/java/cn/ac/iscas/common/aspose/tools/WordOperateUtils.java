@@ -1,8 +1,10 @@
 package cn.ac.iscas.common.aspose.tools;
 
-import com.aspose.words.*;
-
 import java.awt.*;
+import com.aspose.words.*;
+import cn.ac.iscas.common.aspose.exception.AsposeRuntimeException;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -10,13 +12,14 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.stream.StreamSupport;
 
 /**
  * @author zhuquanwen
 
  * @date 2022/7/11 13:29
- * @since jdk11
+ 
  */
 @SuppressWarnings({"rawtypes", "unused"})
 public class WordOperateUtils {
@@ -38,7 +41,7 @@ public class WordOperateUtils {
      * @param val  书签值
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void setBookmarkVal(InputStream is, OutputStream os, int saveFormat, String name, String val) throws Exception {
         Document doc = new Document(is);
@@ -60,7 +63,7 @@ public class WordOperateUtils {
      * @param val  书签值
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void setBookmarkVal(Document doc, String name, String val) throws Exception {
         BookmarkCollection bookmarkCollection = doc.getRange().getBookmarks();
@@ -70,7 +73,7 @@ public class WordOperateUtils {
                 return;
             }
         }
-        throw new Exception("未找到书签:" + name);
+        throw new AsposeRuntimeException("未找到书签:" + name);
     }
 
     /**
@@ -81,7 +84,7 @@ public class WordOperateUtils {
      * @return java.util.List<com.aspose.words.Bookmark>
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static Bookmark getBookmark(InputStream is, String name) throws Exception {
         return getBookMarks(is).stream().filter(b -> Objects.equals(name, b.getName())).findFirst().orElse(null);
@@ -93,11 +96,10 @@ public class WordOperateUtils {
      * @param doc   文档
      * @param name 书签名称
      * @return java.util.List<com.aspose.words.Bookmark>
-     * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
-    public static Bookmark getBookmark(Document doc, String name) throws Exception {
+    public static Bookmark getBookmark(Document doc, String name) {
         return getBookMarks(doc).stream().filter(b -> Objects.equals(name, b.getName())).findFirst().orElse(null);
     }
 
@@ -108,7 +110,7 @@ public class WordOperateUtils {
      * @return java.util.List<com.aspose.words.Bookmark>
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static java.util.List<Bookmark> getBookMarks(InputStream is) throws Exception {
         return getBookMarks(new Document(is));
@@ -119,11 +121,10 @@ public class WordOperateUtils {
      *
      * @param doc 文档
      * @return java.util.List<com.aspose.words.Bookmark>
-     * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
-    public static java.util.List<Bookmark> getBookMarks(Document doc) throws Exception {
+    public static java.util.List<Bookmark> getBookMarks(Document doc) {
         BookmarkCollection bookmarkCollection = doc.getRange().getBookmarks();
         java.util.List<Bookmark> bookmarks = new ArrayList<>();
         return StreamSupport.stream(bookmarkCollection.spliterator(), false).toList();
@@ -138,7 +139,7 @@ public class WordOperateUtils {
      * @param saveFormat 文件输出格式，{@link SaveFormat#DOC} 或 {@link SaveFormat#DOCX}
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static void cleanWord(InputStream is, OutputStream os, int saveFormat) throws Exception {
         Document doc = new Document(is);
@@ -160,7 +161,7 @@ public class WordOperateUtils {
      * @param isPortrait 是否纵向纸张
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     @SuppressWarnings("AlibabaRemoveCommentedCode")
     public static void appendWord(InputStream mainIs, InputStream addIs, OutputStream os, int saveFormat, boolean isPortrait) throws Exception {
@@ -178,7 +179,7 @@ public class WordOperateUtils {
      * @param bookmark   从书签位置拼接
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     @SuppressWarnings("AlibabaRemoveCommentedCode")
     public static void appendWord(InputStream mainIs, InputStream addIs, OutputStream os, int saveFormat, boolean isPortrait, String bookmark) throws Exception {
@@ -199,7 +200,7 @@ public class WordOperateUtils {
      * @param bookmark   从书签位置拼接
      * @throws Exception 异常
      * @date 2022/11/29
-     * @since jdk11
+     
      */
     @SuppressWarnings("AlibabaRemoveCommentedCode")
     public static void appendPdf(InputStream mainIs, InputStream addIs, OutputStream os, int saveFormat, boolean isPortrait, String bookmark) throws Exception {
@@ -218,7 +219,7 @@ public class WordOperateUtils {
      * @return com.aspose.words.Document
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     public static Document appendWord(Document mainDoc, Document addDoc, boolean isPortrait) throws Exception {
         return appendWord(mainDoc, addDoc, isPortrait, null);
@@ -234,13 +235,13 @@ public class WordOperateUtils {
      * @return com.aspose.words.Document
      * @throws Exception 异常
      * @date 2022/7/11
-     * @since jdk11
+     
      */
     @SuppressWarnings("AlibabaRemoveCommentedCode")
     public static Document appendWord(Document mainDoc, Document addDoc, boolean isPortrait, String bookmark) throws Exception {
         long old = System.currentTimeMillis();
         DocumentBuilder builder = new DocumentBuilder(mainDoc);
-        if (bookmark != null && bookmark.length() > 0) {
+        if (bookmark != null && !bookmark.isEmpty()) {
             //获取到书签
             BookmarkCollection bms = mainDoc.getRange().getBookmarks();
             Bookmark bm = bms.get(bookmark);
@@ -250,7 +251,6 @@ public class WordOperateUtils {
         } else {
             builder.moveToDocumentEnd();
         }
-        //            builder.writeln();
         builder.getPageSetup().setPaperSize(PaperSize.A4);
         Node insertAfterNode = builder.getCurrentParagraph().getPreviousSibling();
         insertDocumentAfterNode(insertAfterNode, mainDoc, addDoc);
@@ -261,15 +261,12 @@ public class WordOperateUtils {
             // 横向纸张
             builder.getPageSetup().setOrientation(Orientation.LANDSCAPE);
         }
-//        builder.insertBreak(BreakType.SECTION_BREAK_NEW_PAGE);
         long now = System.currentTimeMillis();
-        System.out.println("拼接成功，共耗时：" + (now - old) + "毫秒");
         return mainDoc;
     }
 
     /**
      * 拼接多个word，在每个尾部另起一页按顺序拼接
-
      * @date 2022/12/28
      * @param docs 待拼接的Document
      * @return com.aspose.words.Document
@@ -293,13 +290,13 @@ public class WordOperateUtils {
      * @return com.aspose.words.Document
      * @throws Exception 异常
      * @date 2022/11/29
-     * @since jdk11
+     
      */
     @SuppressWarnings("AlibabaRemoveCommentedCode")
     public static Document appendPdf(Document mainDoc, com.aspose.pdf.Document addDoc, boolean isPortrait, String bookmark) throws Exception {
         long old = System.currentTimeMillis();
         DocumentBuilder builder = new DocumentBuilder(mainDoc);
-        if (bookmark != null && bookmark.length() > 0) {
+        if (bookmark != null && !bookmark.isEmpty()) {
             //获取到书签
             BookmarkCollection bms = mainDoc.getRange().getBookmarks();
             Bookmark bm = bms.get(bookmark);
@@ -311,12 +308,11 @@ public class WordOperateUtils {
         }
 
         // pdf转为word
-        File word = Files.createTempFile("word", ".docx").toFile();
+        File word = new File(UUID.randomUUID() + ".docx");
         try (FileOutputStream os = new FileOutputStream(word)) {
             addDoc.save(os, com.aspose.pdf.SaveFormat.DocX);
             os.flush();
         }
-        //            builder.writeln();
         builder.getPageSetup().setPaperSize(PaperSize.A4);
         Node insertAfterNode = builder.getCurrentParagraph().getPreviousSibling();
         insertDocumentAfterNode(insertAfterNode, mainDoc, new Document(word.getAbsolutePath()));
@@ -328,17 +324,16 @@ public class WordOperateUtils {
             builder.getPageSetup().setOrientation(Orientation.LANDSCAPE);
         }
         builder.insertBreak(BreakType.SECTION_BREAK_NEW_PAGE);
-        word.delete();
+        Files.delete(word.toPath());
         long now = System.currentTimeMillis();
-        System.out.println("拼接成功，共耗时：" + (now - old) + "毫秒");
         return mainDoc;
     }
 
 
     @SuppressWarnings("rawtypes")
     private static void insertDocumentAfterNode(Node insertAfterNode, Document mainDoc, Document srcDoc) throws Exception {
-        if (insertAfterNode.getNodeType() != 8 & insertAfterNode.getNodeType() != 5) {
-            throw new Exception("The destination node should be either a paragraph or table.");
+        if (insertAfterNode.getNodeType() != 8 && insertAfterNode.getNodeType() != 5) {
+            throw new AsposeRuntimeException("The destination node should be either a paragraph or table.");
         } else {
             CompositeNode dstStory = insertAfterNode.getParentNode();
             while (null != srcDoc.getLastSection().getBody().getLastParagraph()
@@ -360,24 +355,47 @@ public class WordOperateUtils {
         }
     }
 
+    /**
+     *   sectionIndex section索引
+     *   tableIndex   表的索引
+     *   srcFilePath  原始模板路径
+     *   dstFilePath  目标路径
+     *   rowOffset    行下标
+     *   copyRowCount 行数
+     *   colOffset    需要处理的列开始下标
+     *   colEnd       需要处理的列结束下标
+     *   colCount     需处理的几个列处理后变为的列数
+     * */
+    @Data
+    @AllArgsConstructor
+    public static class CpCellParams {
+        private int sectionIndex;
+        private int tableIndex;
+        private String srcFilePath;
+        private String dstFilePath;
+        private int rowOffset;
+        private int copyRowCount;
+        private int colOffset;
+        private int colEnd;
+        private int colCount;
+    }
 
     /**
      * 复制列
      *
-     * @param sectionIndex section索引
-     * @param tableIndex   表的索引
-     * @param srcFilePath  原始模板路径
-     * @param dstFilePath  目标路径
-     * @param rowOffset    行下标
-     * @param copyRowCount 行数
-     * @param colOffset    需要处理的列开始下标
-     * @param colEnd       需要处理的列结束下标
-     * @param colCount     需处理的几个列处理后变为的列数
+     * @param cpCellParams 复制列的参数
      * @date 2022/11/29
-
      */
-    public static void copyCell(int sectionIndex, int tableIndex, String srcFilePath, String dstFilePath, int rowOffset,
-                                int copyRowCount, int colOffset, int colEnd, int colCount) throws Exception {
+    public static void copyCell(CpCellParams cpCellParams) throws Exception {
+        int sectionIndex = cpCellParams.sectionIndex;
+        int tableIndex = cpCellParams.tableIndex;
+        String srcFilePath = cpCellParams.srcFilePath;
+        String dstFilePath = cpCellParams.dstFilePath;
+        int rowOffset = cpCellParams.rowOffset;
+        int copyRowCount = cpCellParams.copyRowCount;
+        int colOffset = cpCellParams.colOffset;
+        int colEnd = cpCellParams.colEnd;
+        int colCount = cpCellParams.colCount;
         com.aspose.words.Document document = new com.aspose.words.Document(srcFilePath);
         NodeCollection childNodes = document.getChildNodes(NodeType.TABLE, true);
         com.aspose.words.Table tb = (com.aspose.words.Table) childNodes.get(tableIndex);
@@ -423,28 +441,20 @@ public class WordOperateUtils {
         Rectangle mergeRange = new Rectangle(Math.min(startCellPos.x, endCellPos.x), Math.min(startCellPos.y, endCellPos.y), Math.abs(endCellPos.x - startCellPos.x) + 1,
                 Math.abs(endCellPos.y - startCellPos.y) + 1);
 
-        for (Row row : parentTable.getRows()) {
-            for (Cell cell : row.getCells()) {
+        RowCollection rows = parentTable.getRows();
+        for (Row row : rows) {
+            CellCollection cells = row.getCells();
+            for (Cell cell : cells) {
                 Point currentPos = new Point(row.indexOf(cell), parentTable.indexOf(row));
 
                 // Check if the current cell is inside our merge range then merge it.
                 if (mergeRange.contains(currentPos)) {
-                    if (currentPos.x == mergeRange.x) {
-                        cell.getCellFormat().setHorizontalMerge(CellMerge.FIRST);
-                    } else {
-                        cell.getCellFormat().setHorizontalMerge(CellMerge.PREVIOUS);
-                    }
-
-                    if (currentPos.y == mergeRange.y) {
-                        cell.getCellFormat().setVerticalMerge(CellMerge.FIRST);
-                    } else {
-                        cell.getCellFormat().setVerticalMerge(CellMerge.PREVIOUS);
-                    }
+                    setMerge(currentPos, mergeRange, cell);
                 }
             }
         }
     }
-
+    
     /**
      * 生成目录
      * */
@@ -484,5 +494,19 @@ public class WordOperateUtils {
 
         // 目录字体样式变更后再次更新域
         doc.updateFields();
+    }
+    
+    private static void setMerge(Point currentPos, Rectangle mergeRange, Cell cell) {
+        if (currentPos.x == mergeRange.x) {
+            cell.getCellFormat().setHorizontalMerge(CellMerge.FIRST);
+        } else {
+            cell.getCellFormat().setHorizontalMerge(CellMerge.PREVIOUS);
+        }
+
+        if (currentPos.y == mergeRange.y) {
+            cell.getCellFormat().setVerticalMerge(CellMerge.FIRST);
+        } else {
+            cell.getCellFormat().setVerticalMerge(CellMerge.PREVIOUS);
+        }
     }
 }

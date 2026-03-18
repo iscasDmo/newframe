@@ -1,9 +1,9 @@
 package cn.ac.iscas.common.tools.core.object;
 
+import java.util.*;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import java.util.*;
 
 /**
  *
@@ -11,12 +11,12 @@ import java.util.*;
  * @date 2020/3/18 10:26
  * 
  */
-public class ObjectsUtilsTests {
+class ObjectsUtilsTests {
 
     private static List<A> as = new ArrayList<>();
 
     @BeforeAll
-    public static void before() {
+    static void before() {
         C c1 = new C();
         c1.setP1(11);
         c1.setP2("xxx");
@@ -67,7 +67,7 @@ public class ObjectsUtilsTests {
      * 测试单个对象
      * */
     @Test
-    public void test() throws Exception {
+    void test() throws Exception {
         System.out.println("--------深度克隆测试 begin---------");
         System.out.println("==================原来的====================");
         System.out.println(as.get(0));
@@ -77,10 +77,11 @@ public class ObjectsUtilsTests {
         System.out.println("==================原来的====================");
         System.out.println(copyA);
         System.out.println("--------深度克隆测试 end---------");
+        Assertions.assertNotNull(copyA);
     }
 
     @Test
-    public void test2() throws Exception {
+    void test2() throws Exception {
         System.out.println("--------深度克隆测试List begin---------");
         System.out.println("==================原来的====================");
         System.out.println(as);
@@ -90,10 +91,7 @@ public class ObjectsUtilsTests {
         System.out.println("==================原来的====================");
         System.out.println(copyA);
         System.out.println("--------深度克隆测试List end---------");
+        Assertions.assertNotNull(copyA);
     }
-
-
-
-
 
 }

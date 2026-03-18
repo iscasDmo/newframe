@@ -5,11 +5,10 @@ import cn.ac.iscas.biz.system.model.AuditLog;
 import cn.ac.iscas.common.tools.core.date.DateFormatSafeUtils;
 import com.baomidou.mybatisplus.core.metadata.TableInfo;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-
 
 import java.util.Date;
 
@@ -20,9 +19,9 @@ import java.util.Date;
  */
 @Component
 @Slf4j
+@RequiredArgsConstructor
 public class CreateTableService implements CommandLineRunner {
-    @Autowired
-    private AuditLogMapper auditLogMapper;
+    private final AuditLogMapper auditLogMapper;
 
     @Override
     public void run(String... args) {

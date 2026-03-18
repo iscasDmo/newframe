@@ -13,6 +13,7 @@ import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Random;
 
@@ -28,6 +29,8 @@ public final class MD5Utils {
     private static final int LENGTH_16 = 16;
     private static final int LENGTH_48 = 48;
     private static final int NUMBER_3 = 3;
+
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     private static final String DEFAULT_CHARSET = "UTF-8";
 
@@ -78,9 +81,8 @@ public final class MD5Utils {
     @SuppressWarnings("AlibabaUndefineMagicConstant")
     public static String saltMD5(String str, String charset) throws NoSuchAlgorithmException, UnsupportedEncodingException {
         assert StringUtils.isNotBlank(str);
-        Random r = new Random();
         StringBuilder sb = new StringBuilder(16);
-        sb.append(r.nextInt(99999999)).append(r.nextInt(99999999));
+        sb.append(RANDOM.nextInt(99999999)).append(RANDOM.nextInt(99999999));
         int len = sb.length();
         if (len < LENGTH_16) {
             sb.append("0".repeat(Math.max(0, LENGTH_16 - len)));

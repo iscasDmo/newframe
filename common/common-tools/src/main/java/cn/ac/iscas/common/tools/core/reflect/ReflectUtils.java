@@ -90,7 +90,7 @@ public class ReflectUtils {
      *
      * @param field field
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     @SuppressWarnings({"AlibabaAvoidComplexCondition", "deprecation"})
     public static void makeAccessible(Field field) {
@@ -107,7 +107,7 @@ public class ReflectUtils {
      * @param field field
      * @param obj   对象
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static void makeAccessible(Field field, Object obj) {
         if ((!Modifier.isPublic(field.getModifiers()) ||
@@ -517,7 +517,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean isAnnotationPresent(Field field, Class<? extends Annotation> annotationClass) {
         return field.isAnnotationPresent(annotationClass);
@@ -530,7 +530,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean isAnnotationPresent(Method method, Class<? extends Annotation> annotationClass) {
         return method.isAnnotationPresent(annotationClass);
@@ -543,7 +543,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean isAnnotationPresentCurrent(Class<?> clazz, Class<? extends Annotation> annotationClass) {
         return clazz.isAnnotationPresent(annotationClass);
@@ -556,7 +556,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean isAnnotationPresent(Class<?> clazz, Class<? extends Annotation> annotationClass) {
         return getAnnotation(clazz, annotationClass) != null;
@@ -569,7 +569,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return T
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static <T extends Annotation> T getAnnotation(Field field, Class<? extends Annotation> annotationClass) {
         if (isAnnotationPresent(field, annotationClass)) {
@@ -585,7 +585,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return T
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static <T extends Annotation> T getAnnotation(Method method, Class<? extends Annotation> annotationClass) {
         if (isAnnotationPresent(method, annotationClass)) {
@@ -601,7 +601,7 @@ public class ReflectUtils {
      * @param annotationClass 注解的class类型
      * @return T
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static <T extends Annotation> T getAnnotationCurrent(Class<?> clazz, Class<? extends Annotation> annotationClass) {
         if (isAnnotationPresent(clazz, annotationClass)) {
@@ -617,7 +617,7 @@ public class ReflectUtils {
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Class<?> clazz, boolean useCache) {
         if (useCache) {
@@ -633,7 +633,7 @@ public class ReflectUtils {
      * @param clazz 类
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Class<?> clazz) {
         return getAnnotations(clazz, true);
@@ -646,7 +646,7 @@ public class ReflectUtils {
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation getAnnotation(Class<?> clazz, Class<? extends Annotation> annotationClass, boolean useCache) {
         Annotation[] annotations = getAnnotations(clazz, useCache);
@@ -665,7 +665,7 @@ public class ReflectUtils {
      * @param clazz 类
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation getAnnotation(Class<?> clazz, Class<? extends Annotation> annotationClass) {
         return getAnnotation(clazz, annotationClass, true);
@@ -678,7 +678,7 @@ public class ReflectUtils {
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Method method, boolean useCache) {
         if (useCache) {
@@ -694,7 +694,7 @@ public class ReflectUtils {
      * @param method 方法
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Method method) {
         return getAnnotations(method, true);
@@ -707,7 +707,7 @@ public class ReflectUtils {
      * @param useCache 是否使用缓存
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Field field, boolean useCache) {
         if (useCache) {
@@ -723,7 +723,7 @@ public class ReflectUtils {
      * @param field 属性
      * @return Annotation[]
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Annotation[] getAnnotations(Field field) {
         return getAnnotations(field, true);
@@ -781,7 +781,7 @@ public class ReflectUtils {
      * @param paramClasses 构造参数
      * @return java.lang.reflect.Constructor<T>
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Constructor<T> getConstructor(Class<T> clazz, Class<?>... paramClasses) {
         return getConstructor(clazz, true, paramClasses);
@@ -795,7 +795,7 @@ public class ReflectUtils {
      * @param paramClasses 构造参数
      * @return java.lang.reflect.Constructor<T>
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Constructor<T> getConstructor(Class<T> clazz, boolean useCache, Class<?>... paramClasses) {
         if (useCache) {
@@ -823,7 +823,7 @@ public class ReflectUtils {
      * @param clazz 类
      * @return java.lang.reflect.Constructor<T>
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Constructor<T>[] getConstructors(Class<T> clazz) {
         return getConstructors(clazz, true);
@@ -836,7 +836,7 @@ public class ReflectUtils {
      * @param useCache 是否使用缓存
      * @return java.lang.reflect.Constructor<T>
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Constructor<T>[] getConstructors(Class<T> clazz, boolean useCache) {
         if (useCache) {
@@ -856,7 +856,7 @@ public class ReflectUtils {
      * @throws InstantiationException    异常
      * @throws IllegalAccessException    异常
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> T newInstance(Constructor<T> constructor, Object... params) throws InvocationTargetException,
             InstantiationException, IllegalAccessException {
@@ -873,7 +873,7 @@ public class ReflectUtils {
      * @throws InstantiationException    异常
      * @throws IllegalAccessException    异常
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> T newInstance(Class<T> clazz, LinkedHashMap<Class<?>, Object> paramMap) throws InvocationTargetException,
             InstantiationException, IllegalAccessException {
@@ -891,7 +891,7 @@ public class ReflectUtils {
      * @throws InstantiationException    异常
      * @throws IllegalAccessException    异常
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> T newInstance(Class<T> clazz, boolean useCache, LinkedHashMap<Class<?>, Object> paramMap) throws InvocationTargetException,
             InstantiationException, IllegalAccessException {
@@ -992,7 +992,7 @@ public class ReflectUtils {
      * @param useCache  是否使用缓存
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsField(Class<?> beanClass, String fieldName, boolean useCache) {
         return getField(beanClass, fieldName, useCache) != null;
@@ -1005,7 +1005,7 @@ public class ReflectUtils {
      * @param fieldName 属性名
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsField(Class<?> beanClass, String fieldName) {
         return containsField(beanClass, fieldName, true);
@@ -1020,7 +1020,7 @@ public class ReflectUtils {
      * @param useCache  是否使用缓存
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsCurrentField(Class<?> beanClass, String fieldName, boolean useCache) {
         return getCurrentField(beanClass, fieldName, useCache) != null;
@@ -1033,7 +1033,7 @@ public class ReflectUtils {
      * @param fieldName 属性名
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsCurrentField(Class<?> beanClass, String fieldName) {
         return containsCurrentField(beanClass, fieldName, true);
@@ -1365,7 +1365,7 @@ public class ReflectUtils {
      * @param paramTypes 参数类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsMethod(Class<?> beanClass, String methodName, boolean useCache, Class<?>... paramTypes) {
         return getMethod(beanClass, useCache, methodName, paramTypes) != null;
@@ -1379,7 +1379,7 @@ public class ReflectUtils {
      * @param paramTypes 参数类型
      * @return boolean
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static boolean containsMethod(Class<?> beanClass, String methodName, Class<?>... paramTypes) {
         return containsMethod(beanClass, methodName, true, paramTypes);
@@ -1448,7 +1448,7 @@ public class ReflectUtils {
      * @param len   长度
      * @return T[]
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Object newInstanceArray(Class<T> clazz, int len) {
         return Array.newInstance(clazz, len);
@@ -1461,7 +1461,7 @@ public class ReflectUtils {
      * @param len   长度
      * @return Object
      * @date 2022/6/29
-     * @since jdk11
+     
      */
     public static <T> Object newInstanceArray(Class<T> clazz, int... len) {
         return Array.newInstance(clazz, len);
@@ -1634,7 +1634,7 @@ public class ReflectUtils {
      * @param propertyName 属性名称
      * @return java.lang.Object
      * @date 2022/6/30
-     * @since jdk11
+     
      */
     public static Object invokeGet(Object obj, String propertyName) throws Exception {
         assert obj != null;

@@ -12,7 +12,7 @@ import java.util.Locale;
  * @author zhuquanwen
 
  * @date 2022/4/6 18:17
- * @since jdk11
+ 
  */
 @SuppressWarnings("unused")
 public class LocalDateTimeUtils {
@@ -265,7 +265,7 @@ public class LocalDateTimeUtils {
      * @param zoneOffset    时区偏移
      * @return long
      * @date 2022/6/9
-     * @since jdk11
+     
      */
     public static long toEpochMilli(LocalDateTime localDateTime, ZoneOffset zoneOffset) {
         return localDateTime.toInstant(zoneOffset).toEpochMilli();
@@ -277,7 +277,7 @@ public class LocalDateTimeUtils {
      * @param localDateTime 时间
      * @return long
      * @date 2022/6/9
-     * @since jdk11
+     
      */
     public static long toEpochMilli(LocalDateTime localDateTime) {
         return toEpochMilli(localDateTime, OffsetDateTime.now().getOffset());
@@ -290,7 +290,7 @@ public class LocalDateTimeUtils {
      * @param zoneOffset 时区偏移
      * @return long
      * @date 2022/6/9
-     * @since jdk11
+     
      */
     public static long toEpochMilli(LocalDate localDate, ZoneOffset zoneOffset) {
         return localDate.atStartOfDay(zoneOffset).toInstant().toEpochMilli();
@@ -302,7 +302,7 @@ public class LocalDateTimeUtils {
      * @param localDate 时间
      * @return long
      * @date 2022/6/9
-     * @since jdk11
+     
      */
     public static long toEpochMilli(LocalDate localDate) {
         return toEpochMilli(localDate, OffsetDateTime.now().getOffset());

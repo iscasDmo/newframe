@@ -8,6 +8,7 @@ import io.fabric8.kubernetes.client.http.HttpResponse;
 
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 /**
  * K8S自定义访问请求<br/>
@@ -26,18 +27,18 @@ public class K8sCustomUtils {
     /**
      * GET请求
      * */
-    public static String doGet(String url) throws IOException {
+    public static String doGet(String url) throws IOException, InterruptedException {
         return getStrResult(url);
     }
 
     /**
      * POST请求
      * */
-    public static String doPost(String url) throws IOException {
+    public static String doPost(String url) throws IOException, InterruptedException {
         return getStrResult(url);
     }
 
-    private static String getStrResult(String url) throws IOException {
+    private static String getStrResult(String url) throws IOException, InterruptedException {
         KubernetesClient kc = K8sClient.getInstance();
         HttpClient httpClient = kc.getHttpClient();
         HttpRequest httpRequest = httpClient.newHttpRequestBuilder()
@@ -46,7 +47,7 @@ public class K8sCustomUtils {
         HttpResponse<String> response = null;
         try {
             response = responseFuture.get();
-        } catch (Exception e) {
+        } catch (ExecutionException e) {
             throw new BaseRuntimeException(e);
         }
         return response.bodyString();

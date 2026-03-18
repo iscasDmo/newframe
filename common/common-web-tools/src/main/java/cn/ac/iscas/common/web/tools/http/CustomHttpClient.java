@@ -1,16 +1,12 @@
 package cn.ac.iscas.common.web.tools.http;
 
+import javax.net.ssl.*;
 import org.apache.hc.client5.http.entity.mime.FileBody;
 import org.apache.hc.client5.http.entity.mime.HttpMultipartMode;
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpEntity;
-
-import javax.net.ssl.*;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.net.Authenticator;
 import java.net.CookieHandler;
 import java.net.ProxySelector;
@@ -21,8 +17,11 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.security.KeyManagementException;
+import java.security.KeyStore;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
 import java.time.Duration;
@@ -44,6 +43,8 @@ public class CustomHttpClient {
     private static final int TWO = 2;
 
     private volatile static CustomHttpClient httpClient;
+
+    private static final String CONTENT_TYPE = "Content-Type";
 
     /**
      * 单例模式获取HttpClient
@@ -67,7 +68,7 @@ public class CustomHttpClient {
                     this.httpClientProps = httpClientProps;
                     SSLContext sslContext;
                     try {
-                        sslContext = getSslContext();
+                        sslContext = getSslContext(httpClientProps);
                     } catch (NoSuchAlgorithmException | KeyManagementException e) {
                         throw new RuntimeException(e);
                     }
@@ -86,31 +87,109 @@ public class CustomHttpClient {
         }
     }
 
-    private SSLContext getSslContext() throws NoSuchAlgorithmException, KeyManagementException {
+    private SSLContext getSslContext(HttpClientProps httpClientProps) throws NoSuchAlgorithmException, KeyManagementException {
         SSLContext sc = SSLContext.getInstance("TLS");
-        sc.init(null, new TrustManager[]{new TrustAllCerts()}, new SecureRandom());
+        sc.init(null, new TrustManager[]{new TrustAllCerts(httpClientProps.getCustomCertBytes())}, new SecureRandom());
         return sc;
     }
 
     private static class TrustAllCerts implements X509TrustManager {
-        @Override
-        public void checkClientTrusted(X509Certificate[] chain, String authType) {
+        private final X509TrustManager defaultTrustManager;
+        private final List<X509Certificate> customCertificates = new ArrayList<>();
+
+        public TrustAllCerts(List<byte[]> customCertBytes) {
+            try {
+                // 获取系统默认的信任管理器
+                TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+                tmf.init((KeyStore) null); // 初始化时传入null，使用系统默认的信任库
+                this.defaultTrustManager = (X509TrustManager) tmf.getTrustManagers()[0];
+
+                if (customCertBytes != null) {
+                    // 加载自定义自签名证书
+                    CertificateFactory cf = CertificateFactory.getInstance("X.509");
+
+                    for (byte[] certBytes : customCertBytes) {
+                        if (certBytes != null && certBytes.length > 0) {
+                            X509Certificate cert = (X509Certificate) cf.generateCertificate(
+                                    new ByteArrayInputStream(certBytes));
+                            customCertificates.add(cert);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("初始化信任管理器失败", e);
+            }
         }
 
         @Override
-        public void checkServerTrusted(X509Certificate[] chain, String authType) {
+        public void checkClientTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            try {
+                // 先尝试系统默认校验
+                defaultTrustManager.checkClientTrusted(chain, authType);
+            } catch (CertificateException e) {
+                // 系统校验失败时，检查是否匹配自定义证书
+                checkCustomCertTrusted(chain);
+            }
+        }
+
+        @Override
+        public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            try {
+                // 先尝试系统默认校验（优先信任系统合法证书）
+                defaultTrustManager.checkServerTrusted(chain, authType);
+            } catch (CertificateException e) {
+                // 系统校验失败时，检查是否匹配自定义证书
+                checkCustomCertTrusted(chain);
+            }
         }
 
         @Override
         public X509Certificate[] getAcceptedIssuers() {
-            return new X509Certificate[0];
-        }
-    }
+            // 合并系统信任的CA和自定义证书
+            X509Certificate[] defaultIssuers = defaultTrustManager.getAcceptedIssuers();
+            X509Certificate[] allIssuers = Arrays.copyOf(defaultIssuers,
+                    defaultIssuers.length + customCertificates.size());
 
-    private static class TrustAllHostnameVerifier implements HostnameVerifier {
-        @Override
-        public boolean verify(String hostname, SSLSession session) {
-            return true;
+            for (int i = 0; i < customCertificates.size(); i++) {
+                allIssuers[defaultIssuers.length + i] = customCertificates.get(i);
+            }
+            return allIssuers;
+        }
+
+        /**
+         * 校验证书链是否包含自定义的自签名证书
+         */
+        private void checkCustomCertTrusted(X509Certificate[] chain) throws CertificateException {
+            if (chain == null || chain.length == 0) {
+                throw new CertificateException("证书链为空");
+            }
+
+            // 检查证书链中的证书是否与自定义证书匹配
+            boolean certMatched = false;
+            for (X509Certificate certInChain : chain) {
+                for (X509Certificate customCert : customCertificates) {
+                    try {
+                        // 验证证书是否匹配（对比公钥+序列号，避免伪造）
+                        if (certInChain.getPublicKey().equals(customCert.getPublicKey())
+                                && certInChain.getSerialNumber().equals(customCert.getSerialNumber())) {
+                            // 额外校验证书有效期
+                            certInChain.checkValidity();
+                            certMatched = true;
+                            break;
+                        }
+                    } catch (Exception e) {
+                        // 单个证书匹配失败，继续检查下一个
+                        continue;
+                    }
+                }
+                if (certMatched) {
+                    break;
+                }
+            }
+
+            if (!certMatched) {
+                throw new CertificateException("证书校验失败：既不匹配系统信任库，也不匹配自定义自签名证书");
+            }
         }
     }
 
@@ -1289,12 +1368,12 @@ public class CustomHttpClient {
     private String[] createHeader(Map<String, String> headerMap, String contentType) {
         if (headerMap == null) {
             headerMap = new HashMap<>(2);
-            headerMap.put("Content-Type", contentType);
+            headerMap.put(CONTENT_TYPE, contentType);
         } else {
             headerMap = new HashMap<>(headerMap);
             Set<String> headerKeys = headerMap.keySet();
-            if (headerKeys.stream().noneMatch("Content-Type"::equalsIgnoreCase)) {
-                headerMap.put("Content-Type", contentType);
+            if (headerKeys.stream().noneMatch(CONTENT_TYPE::equalsIgnoreCase)) {
+                headerMap.put(CONTENT_TYPE, contentType);
             }
         }
         String[] result = new String[headerMap.size() * 2];
@@ -1368,6 +1447,11 @@ public class CustomHttpClient {
          */
         private String defaultContentType = "application/json";
 
+        /**
+         * 自签证书的字节数组
+         * */
+        private List<byte[]> customCertBytes;
+
 
         public HttpClientProps() {
 //            TrustManager[] trustAllCertificates = new TrustManager[]{new X509TrustManager() {
@@ -1386,32 +1470,41 @@ public class CustomHttpClient {
 //            }};
             sslParameters = new SSLParameters();
             sslParameters.setEndpointIdentificationAlgorithm("");
+            System.setProperty("jdk.internal.httpclient.disableHostnameVerification", "true");//取消主机名验证
 
-            try {
-                sslContext = SSLContext.getInstance("TLS");
-                System.setProperty("jdk.internal.httpclient.disableHostnameVerification", "true");//取消主机名验证
-                sslContext.init(null, new TrustManager[]{new TrustAllCerts()}, new SecureRandom());
-            } catch (NoSuchAlgorithmException | KeyManagementException e) {
-                e.printStackTrace();
-            }
+//            try {
+//                sslContext = SSLContext.getInstance("TLS");
+//                System.setProperty("jdk.internal.httpclient.disableHostnameVerification", "true");//取消主机名验证
+//                sslContext.init(null, new TrustManager[]{new TrustAllCerts()}, new SecureRandom());
+//            } catch (NoSuchAlgorithmException | KeyManagementException e) {
+//                e.printStackTrace();
+//            }
 
         }
 
-        private static class TrustAllCerts implements X509TrustManager {
-            @Override
-            public void checkClientTrusted(X509Certificate[] chain, String authType) {
-            }
+//        private static class TrustAllCerts implements X509TrustManager {
+//            @Override
+//            public void checkClientTrusted(X509Certificate[] chain, String authType) {
+//            }
+//
+//            @Override
+//            public void checkServerTrusted(X509Certificate[] chain, String authType) {
+//            }
+//
+//            @Override
+//            public X509Certificate[] getAcceptedIssuers() {
+//                return new X509Certificate[0];
+//            }
+//        }
 
-            @Override
-            public void checkServerTrusted(X509Certificate[] chain, String authType) {
-            }
 
-            @Override
-            public X509Certificate[] getAcceptedIssuers() {
-                return new X509Certificate[0];
-            }
+        public List<byte[]> getCustomCertBytes() {
+            return customCertBytes;
         }
 
+        public void setCustomCertBytes(List<byte[]> customCertBytes) {
+            this.customCertBytes = customCertBytes;
+        }
 
         public HttpClient.Version getVersion() {
             return version;

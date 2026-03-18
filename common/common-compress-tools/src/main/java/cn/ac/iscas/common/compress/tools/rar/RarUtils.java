@@ -24,33 +24,35 @@ public class RarUtils {
      * @param callback    callback
      * @throws Exception 异常
      */
-    public static void unrar(String rarFileName, String outFilePath, UnrarCallback callback) throws Exception {
-        Archive archive = new Archive(new File(rarFileName), callback);
-        if (archive.isEncrypted()) {
-            throw new Exception(rarFileName + " IS ENCRYPTED!");
-        }
-        List<FileHeader> files = archive.getFileHeaders();
-        for (FileHeader fh : files) {
-            if (fh.isEncrypted()) {
+    public static boolean unrar(String rarFileName, String outFilePath, UnrarCallback callback) throws Exception {
+        try (Archive archive = new Archive(new File(rarFileName), callback)) {
+            if (archive.isEncrypted()) {
                 throw new Exception(rarFileName + " IS ENCRYPTED!");
             }
-            String fileName = fh.getFileNameString();
-            if (fileName != null && !fileName.trim().isEmpty()) {
-                String saveFileName = outFilePath + File.separator + fileName;
-                File saveFile = new File(saveFileName);
-                File parent = saveFile.getParentFile();
-                if (!parent.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    parent.mkdirs();
+            List<FileHeader> files = archive.getFileHeaders();
+            for (FileHeader fh : files) {
+                if (fh.isEncrypted()) {
+                    throw new Exception(rarFileName + " IS ENCRYPTED!");
                 }
-                if (!saveFile.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    saveFile.createNewFile();
-                }
-                try (FileOutputStream fos = new FileOutputStream(saveFile)) {
-                    archive.extractFile(fh, fos);
+                String fileName = fh.getFileNameString();
+                if (fileName != null && !fileName.trim().isEmpty()) {
+                    String saveFileName = outFilePath + File.separator + fileName;
+                    File saveFile = new File(saveFileName);
+                    File parent = saveFile.getParentFile();
+                    if (!parent.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        parent.mkdirs();
+                    }
+                    if (!saveFile.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        return saveFile.createNewFile();
+                    }
+                    try (FileOutputStream fos = new FileOutputStream(saveFile)) {
+                        archive.extractFile(fh, fos);
+                    }
                 }
             }
         }
+        return true;
     }
 }

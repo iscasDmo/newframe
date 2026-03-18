@@ -11,7 +11,7 @@ package cn.ac.iscas.common.tools.exception.lambda;
 public interface ThrowingBiConsumer<T, U> {
     /**
      * accept
-     * @since jdk11
+     
      * @date 2022/4/18
      * @param t t
      * @param u u

@@ -17,11 +17,9 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -36,12 +34,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SysDictTypeServiceImpl extends ServiceImpl<SysDictTypeMapper, SysDictType> implements SysDictTypeService {
     private final TableDefinitionService tableDefinitionService;
-
-    @Autowired
-    private CacheService cacheService;
-
-    @Autowired
-    private SysDictItemMapper dictItemMapper;
+    private final CacheService cacheService;
+    private final SysDictItemMapper dictItemMapper;
 
     @Override
     public TableHeaderResponse getHeader() throws BaseException {

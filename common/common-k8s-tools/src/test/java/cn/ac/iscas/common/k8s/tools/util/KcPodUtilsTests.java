@@ -3,10 +3,10 @@ package cn.ac.iscas.common.k8s.tools.util;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.cfg.K8sConfig;
 import cn.ac.iscas.common.k8s.tools.model.pod.KcPod;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.text.ParseException;
 import java.util.List;
 
@@ -18,10 +18,10 @@ import java.util.List;
  * @date 2020/12/31 17:56
 
  */
-public class KcPodUtilsTests {
+class KcPodUtilsTests {
 
     @BeforeEach
-    public void before() {
+    void before() {
         //初始化
         K8sConfig k8sConfig = new K8sConfig();
         k8sConfig.setApiServerPath("https://192.168.100.95:6443")
@@ -31,8 +31,9 @@ public class KcPodUtilsTests {
     }
 
     @Test
-    public void test() throws ParseException, IOException {
+    void test() throws ParseException {
         List<KcPod> kcPods = KcPodUtils.getPods("default", true);
         kcPods.forEach(System.out::println);
+        Assertions.assertNotNull(kcPods);
     }
 }

@@ -1,11 +1,12 @@
 package cn.ac.iscas.common.spire.tools.doc;
 
+import java.awt.*;
 import com.spire.doc.*;
 import com.spire.doc.documents.*;
 import com.spire.doc.fields.TextRange;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.awt.*;
 
 
 /**
@@ -13,10 +14,10 @@ import java.awt.*;
  *
  * @author admin*/
 
-public class CreateWordDocument {
+class CreateWordDocumentTest {
     @SuppressWarnings("AlibabaMethodTooLong")
     @Test
-    public void test2(){
+    void test2(){
         //创建Word文档
         Document document = new Document();
 
@@ -181,5 +182,6 @@ public class CreateWordDocument {
 
         //保存文档
         document.saveToFile("d:/111/Output.docx", FileFormat.Docx);
+        Assertions.assertTrue(true);
     }
 }

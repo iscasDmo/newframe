@@ -29,16 +29,6 @@ public class UserPermissions {
     public static final String USER_NAME_ADMIN = "admin";
 
     /**
-     * 超级管理员初始密码(admin)
-     * */
-    public static final String USER_PWD_ADMIN = "ENC(AsA2nfBYZKf3wiAdkxA/tn7BnMwUmfCPADLuHVM8hqV0PQFrpQfe9XK5hrnK4MVYqXUOaF9xpjz0JDdcnZtWFA==)";
-
-    /**
-     * 普通用户初始密码(123456)
-     * */
-    public static final String USER_NORMAL_PWD_ADMIN = "ENC(guq3+hCPtjCZINxphyyEgjLOMbGTQyo5GeX7l+gp0BZ7wNcTnSSWKKefs37AgcwHxd6zmrib9iIlCzK/xTGjWA==)";
-
-    /**
      * 权限缓存前缀
      * */
     public static final String CACHE_PREFIX_PERMISSIONS = "permission";

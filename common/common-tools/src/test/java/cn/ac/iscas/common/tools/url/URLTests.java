@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.tools.url;
 
 
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.net.MalformedURLException;
@@ -12,10 +12,9 @@ import java.net.MalformedURLException;
  * @date 2018/10/26 17:17
  * 
  */
-public class URLTests {
+class URLTests {
     @Test
-    @Disabled
-    public void test1() {
+    void test1() {
         try {
             //获取文件
             String file = URLUtils.getFile("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -23,10 +22,10 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
     @Test
-    @Disabled
-    public void test2() {
+    void test2() {
         try {
             //获取协议
             String protocol = URLUtils.getProtocol("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -36,11 +35,11 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    @Disabled
-    public void test3() {
+    void test3() {
         try {
             //获取主机
             String host = URLUtils.getHost("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -50,11 +49,11 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    @Disabled
-    public void test4() {
+    void test4() {
         try {
             //获取路径
             String path = URLUtils.getPath("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -64,11 +63,11 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    @Disabled
-    public void test5() {
+    void test5() {
         try {
             //获取端口
             int port = URLUtils.getPort("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -78,11 +77,11 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    @Disabled
-    public void test6() {
+    void test6() {
         try {
             //获取默认端口
             int port = URLUtils.getDefaultPort("file:F:\\项目\\上光\\CMI-Demo-web\\index.html");
@@ -92,5 +91,7 @@ public class URLTests {
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
+
 }

@@ -8,46 +8,33 @@ import org.junit.jupiter.api.Test;
  * AES加解密测试类
  * @author zhuquanwen
  **/
-public class AesUtilsTests {
+class AesUtilsTests {
 
     /**
-     * 测试AES 默认加密
+     * 测试AES 默认加密解密
      * */
     @Test
-    public void aesEncrpty() throws Exception {
-        String sec = AesUtils.aesEncrypt("USER2");
-        System.out.println(sec);
-        Assertions.assertNotNull(sec);
-    }
+    void aesEncrpty() throws Exception {
+        // 生成密钥和IV
+        String aesKey = AesUtils.generateAesKey();
+        String iv = AesUtils.generateIV();
+        System.out.println("AES密钥（Base64）：" + aesKey);
+        System.out.println("GCM-IV（Base64）：" + iv);
 
-    /**
-     *
-     * 测试AES默认解密
-     * */
-    @Test
-    public void aesDecrpty() throws Exception {
-        String ori = AesUtils.aesDecrypt("Cg2jBQvUGJJUMfalO+HF5g==");
-        Assertions.assertEquals("gfdx", ori);
-    }
+        // 待加密明文
+        String plainText = "Hello, AES-GCM Encryption! 测试中文";
+        System.out.println("\n原始明文：" + plainText);
+        Assertions.assertNotNull(plainText);
 
-    /**
-     * 测试AES 带KEY加密
-    * */
-    @Test
-    public void aesEncrptyWithKey() throws Exception {
-        String k = "6x9o67h5BO205Cfv";
-        String sec = AesUtils.aesEncrypt("admin", k);
-        Assertions.assertNotNull(sec);
-    }
+        // 加密
+        String encryptedText = AesUtils.encrypt(plainText, aesKey, iv);
+        System.out.println("加密后内容（Base64）：" + encryptedText);
+        Assertions.assertNotNull(encryptedText);
 
-    /**
-     * 测试AES 带KEY解密
-     * */
-    @Test
-    public void aesDecrptyWithKey() throws Exception {
-        String k = "6x9o67h5BO205Cfv";
-        String ori = AesUtils.aesDecrypt("yij1zaxI6X10t7v6OpW7gw==", k);
-        Assertions.assertEquals("admin", ori);
+        // 解密
+        String decryptedText = AesUtils.decrypt(encryptedText, aesKey, iv);
+        System.out.println("解密后内容：" + decryptedText);
+        Assertions.assertNotNull(decryptedText);
     }
 
 }

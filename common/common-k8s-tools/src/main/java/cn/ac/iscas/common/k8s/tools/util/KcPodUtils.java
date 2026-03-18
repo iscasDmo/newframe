@@ -265,7 +265,7 @@ public class KcPodUtils {
         return kcPods;
     }
 
-    private static JSONObject getPodsMetrics(String namespace) throws IOException {
+    private static JSONObject getPodsMetrics(String namespace) throws IOException, InterruptedException {
         String url = K8sClient.getConfig().getApiServerPath() + ApiPaths.API_PATH_METRICS_PODS;
         url = url.replaceAll("//+", "/")
                 .replace("{namespace}", namespace);

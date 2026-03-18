@@ -38,7 +38,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      * @param wrapper wrapper
      * @param handler 处理
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     void fetchByStream(@Param(Constants.WRAPPER) Wrapper<T> wrapper, ResultHandler<T> handler);
 
@@ -77,7 +77,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      * @param sql SQL
      * @return java.util.Map
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Select("${sql}")
     Map selectOneBySql(@Param("sql") String sql);
@@ -88,7 +88,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      * @param sql SQL
      * @return java.util.List<java.util.Map>
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Select("${sql}")
     List<Map> selectBySql(@Param("sql") String sql);
@@ -98,7 +98,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      *
      * @param sql SQL语句
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Insert("${sql}")
     void insertBySql(@Param("sql") String sql);
@@ -108,7 +108,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      *
      * @param sql SQL语句
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Update("${sql}")
     void updateBySql(@Param("sql") String sql);
@@ -118,7 +118,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      *
      * @param sql SQL
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Delete("${sql}")
     void deleteBySql(@Param("sql") String sql);
@@ -129,7 +129,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      * @param sql     SQL语句
      * @param handler handler
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Select("${sql}")
     @Options(resultSetType = ResultSetType.FORWARD_ONLY, fetchSize = 1000)
@@ -141,7 +141,7 @@ public interface DynamicMapper<T> extends BaseMapper<T> {
      *
      * @param sqls SQL集合
      * @date 2022/4/22
-     * @since jdk11
+     
      */
     @Update("<script><foreach close=\"\" collection=\"sqls\" index=\"index\" item=\"item\" open=\"\" separator=\";\">  " +
             "     ${item}       " +

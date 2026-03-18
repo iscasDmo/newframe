@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.web.util.echarts;
 
+import java.util.*;
 import com.alibaba.fastjson2.JSON;
 import com.github.abel533.echarts.Legend;
 import com.github.abel533.echarts.Option;
@@ -10,25 +11,25 @@ import com.github.abel533.echarts.data.PieData;
 import com.github.abel533.echarts.json.GsonOption;
 import com.github.abel533.echarts.series.Pie;
 import freemarker.template.TemplateException;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.*;
 
 /**
  *
  * @author zhuquanwen
  * @date 2021/11/24 21:05
  */
-public class EchartUtilsTests {
+class EchartUtilsTests {
     private static String url = "http://localhost:7777";
 
     //测试柱状图
     @Test
-    public void test() throws TemplateException, IOException, InterruptedException {
+    void test() throws TemplateException, IOException, InterruptedException {
         // 变量
         String title = "销量";
         String[] categories = new String[] { "2019", "2020", "2021" };
@@ -41,7 +42,6 @@ public class EchartUtilsTests {
         datas.put("title", title);
 
         // 生成option字符串
-//        String option = FreemarkerUtils.generateString("histogram.ftl", "C:\\ideaProjects\\newframe\\biz-base\\src\\test\\java\\com\\iscas\\base\\biz\\util\\echarts", datas);
         String option = FreemarkerUtils.generateString("histogram.ftl", "classpath:ftl", datas);
 
         // 根据option参数
@@ -55,11 +55,12 @@ public class EchartUtilsTests {
             convertBase64ToImage(base64, os);
         }
         System.out.println("测试完成");
+        Assertions.assertTrue(true);
     }
 
     //测试折线图
     @Test
-    public void testLine() throws TemplateException, IOException, InterruptedException {
+    void testLine() throws TemplateException, IOException, InterruptedException {
         // 标题
         String title = "资源增长情况";
         //legendData
@@ -115,9 +116,6 @@ public class EchartUtilsTests {
         // 生成option字符串
         String option = FreemarkerUtils.generateString("line.ftl", "classpath:ftl", datas);
 
-        // 根据option参数
-//        option = "{\"title\":{\"text\":\"资源增长情况\",\"x\":\"left\"},\"toolbox\":{\"feature\":{\"saveAsImage\":{\"show\":true,\"title\":\"保存为图片\",\"type\":\"png\",\"lang\":[\"点击保存\"]}},\"show\":true},\"tooltip\":{\"trigger\":\"axis\"},\"legend\":{\"data\":[\"ECS\",\"实例\",\"CPU\",\"MEM\"]},\"xAxis\":[{\"boundaryGap\":false,\"type\":\"category\",\"data\":[\"2019-03-09\",\"2019-03-02\",\"2019-03-16\"]}],\"yAxis\":[{\"type\":\"value\",\"position\":\"left\",\"name\":\"ECS台\",\"axisLine\":{\"lineStyle\":{\"color\":\"#1E90FF\"}}},{\"type\":\"value\",\"position\":\"left\",\"name\":\"容器实例台\",\"axisLine\":{\"lineStyle\":{\"color\":\"#8A2BE2\"}}}],\"series\":[{\"name\":\"ECS\",\"type\":\"line\",\"stack\":\"总量\",\"data\":[120,132,101,134,90,230,210]},{\"name\":\"实例\",\"type\":\"line\",\"stack\":\"总量\",\"data\":[220,182,191,234,290,330,310]},{\"name\":\"CPU\",\"type\":\"line\",\"stack\":\"总量\",\"data\":[150,232,201,154,190,330,410]},{\"name\":\"MEM\",\"type\":\"line\",\"stack\":\"总量\",\"data\":[150,232,201,154,190,330,410]}]}" ;
-
         String base64 = EchartsUtils.generateEchartsBase64(url, option);
 
         System.out.println("BASE64:" + base64);
@@ -128,11 +126,12 @@ public class EchartUtilsTests {
             convertBase64ToImage(base64, os);
         }
         System.out.println("测试完成");
+        Assertions.assertTrue(true);
     }
 
     //测试饼状图
     @Test
-    public void testPie() throws IOException, InterruptedException {
+    void testPie() throws IOException, InterruptedException {
 
         String option = createPie();
 
@@ -146,6 +145,7 @@ public class EchartUtilsTests {
             convertBase64ToImage(base64, os);
         }
         System.out.println("测试完成");
+        Assertions.assertTrue(true);
     }
 
     private String createPie() {

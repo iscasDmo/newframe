@@ -30,18 +30,19 @@ public class TarGzUtils {
      *
      */
     public static void uncompress(File sourceTarGzFile, File targetDir) throws IOException {
-        TarArchiveInputStream tarArchiveInputStream = new TarArchiveInputStream(new GzipCompressorInputStream(Files.newInputStream(sourceTarGzFile.toPath())));
-        TarArchiveEntry entry;
-        while ((entry = tarArchiveInputStream.getNextTarEntry()) != null) {
-            if (entry.isDirectory()) {
-                File dir = new File(targetDir, entry.getName());
-                // 创建文件夹
-                dir.mkdirs();
-            } else {
-                File file = new File(targetDir, entry.getName());
-                // 拷贝文件
-                try (OutputStream outputStream = Files.newOutputStream(file.toPath())) {
-                    IOUtils.copy(tarArchiveInputStream, outputStream);
+        try (TarArchiveInputStream tarArchiveInputStream = new TarArchiveInputStream(new GzipCompressorInputStream(Files.newInputStream(sourceTarGzFile.toPath())))) {
+            TarArchiveEntry entry;
+            while ((entry = tarArchiveInputStream.getNextTarEntry()) != null) {
+                if (entry.isDirectory()) {
+                    File dir = new File(targetDir, entry.getName());
+                    // 创建文件夹
+                    dir.mkdirs();
+                } else {
+                    File file = new File(targetDir, entry.getName());
+                    // 拷贝文件
+                    try (OutputStream outputStream = Files.newOutputStream(file.toPath())) {
+                        IOUtils.copy(tarArchiveInputStream, outputStream);
+                    }
                 }
             }
         }

@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.security.SecureRandom;
 import java.util.Random;
 import java.util.stream.IntStream;
 
@@ -42,6 +43,8 @@ public class CaptchaUtils {
     private static final int RADNOM_STR_NUM = 4;
 
     private static final int MAX_COLOR = 255;
+
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     /**
      * <p>生成验证码图片，使用默认值</p>
@@ -104,16 +107,15 @@ public class CaptchaUtils {
      */
     @SuppressWarnings("SameParameterValue")
     private static Color getRandColor(int fc, int bc) {
-        Random random = new Random();
         if (fc > MAX_COLOR) {
             fc = MAX_COLOR;
         }
         if (bc > MAX_COLOR) {
             bc = MAX_COLOR;
         }
-        int r = fc + random.nextInt(bc - fc - 16);
-        int g = fc + random.nextInt(bc - fc - 14);
-        int b = fc + random.nextInt(bc - fc - 18);
+        int r = fc + RANDOM.nextInt(bc - fc - 16);
+        int g = fc + RANDOM.nextInt(bc - fc - 14);
+        int b = fc + RANDOM.nextInt(bc - fc - 18);
         return new Color(r, g, b);
     }
 
@@ -121,11 +123,10 @@ public class CaptchaUtils {
      * 绘制干扰线
      */
     private static void drowLine(Graphics g, int width, int height) {
-        Random random = new Random();
-        int x = random.nextInt(width);
-        int y = random.nextInt(height);
-        int xl = random.nextInt(13);
-        int yl = random.nextInt(15);
+        int x = RANDOM.nextInt(width);
+        int y = RANDOM.nextInt(height);
+        int xl = RANDOM.nextInt(13);
+        int yl = RANDOM.nextInt(15);
         g.drawLine(x, y, x + xl, y + yl);
     }
 
@@ -134,14 +135,13 @@ public class CaptchaUtils {
      * 绘制字符串
      */
     private static String drowString(Graphics g, String randomString, int i) {
-        Random random = new Random();
         g.setFont(getFont());
-        g.setColor(new Color(random.nextInt(101), random.nextInt(111), random
+        g.setColor(new Color(RANDOM.nextInt(101), RANDOM.nextInt(111), RANDOM
                 .nextInt(121)));
-        String rand = getRandomString(random.nextInt(RANDOM_STRING
+        String rand = getRandomString(RANDOM.nextInt(RANDOM_STRING
                 .length()));
         randomString += rand;
-        g.translate(random.nextInt(3), random.nextInt(3));
+        g.translate(RANDOM.nextInt(3), RANDOM.nextInt(3));
         g.drawString(rand, 13 * i, 16);
         return randomString;
     }

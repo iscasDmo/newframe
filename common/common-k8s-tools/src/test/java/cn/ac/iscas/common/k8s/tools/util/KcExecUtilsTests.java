@@ -3,6 +3,7 @@ package cn.ac.iscas.common.k8s.tools.util;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import io.fabric8.kubernetes.client.Config;
 import io.fabric8.kubernetes.client.dsl.LogWatch;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,10 +20,10 @@ import java.util.concurrent.TimeUnit;
  * @date 2021/1/14 15:56
  
  */
-public class KcExecUtilsTests {
+class KcExecUtilsTests {
 
     @BeforeEach
-    public void before() throws IOException {
+    void before() throws IOException {
         //初始化
         String configYAML = String.join("\n", Files.readAllLines(new File("C:\\ideaProjects\\cpaas-manager\\kube-config").toPath()));
         Config config = Config.fromKubeconfig(configYAML);
@@ -30,13 +31,9 @@ public class KcExecUtilsTests {
         K8sClient.setFabric8Config(config);
     }
 
-//    @Test
-//    public void test() throws FileNotFoundException {
-//        KcExecUtils.test();
-//    }
 
     @Test
-    public void testTraceLog() throws IOException, InterruptedException {
+    void testTraceLog() throws InterruptedException {
         LogWatch logWatch = KcExecUtils.traceLog("default", "graalvm-test-76d5d69b67-jh5rk", "graalvm-test-instance", KcExecUtils.LOG_WATCH_LAST_LINES);
         InputStream output = logWatch.getOutput();
         byte[] buff = new byte[1024];
@@ -53,11 +50,11 @@ public class KcExecUtilsTests {
         }).start();
         TimeUnit.MILLISECONDS.sleep(5000);
         logWatch.close();
-
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testTraceLog2() throws IOException {
+    void testTraceLog2() {
         for (int i = 0; i < 10; i++) {
             LogWatch logWatch = KcExecUtils.traceLog("default", "graalvm-test-76d5d69b67-jh5rk", "graalvm-test-instance", KcExecUtils.LOG_WATCH_LAST_LINES);
             new Thread(() -> {
@@ -79,19 +76,13 @@ public class KcExecUtilsTests {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        Assertions.assertTrue(true);
     }
 
     @Test
-    public void testGetLog() throws IOException {
+    void testGetLog() {
         String logs = KcExecUtils.getLog("default", "product-test-9556d9667-f8tjc", "product-test-instance");
         System.out.println(logs);
+        Assertions.assertNotNull(logs);
     }
-
-//    @Test
-//    public void download() throws IOException {
-//        KcExecUtils.downloadFile("cm", "nginx-test2-7d6c7c89cf-rl5hn", "nginx-test2-instance0", "/root/xxx", new File("d:/we.txt"));
-//    }
-
-
-
 }

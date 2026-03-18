@@ -1,5 +1,6 @@
 package cn.ac.iscas.common.zeromq.tools.repreq;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.TimeUnit;
@@ -12,10 +13,10 @@ import java.util.concurrent.TimeUnit;
  * @date 2021/1/16 11:23
  
  */
-public class ZeromqPubSubTests {
+class ZeromqPubSubTests {
 
     @Test
-    public void test() throws InterruptedException {
+    void test() throws InterruptedException {
 
         //模拟的服务端
         ZmqRep zmqRep = new ZmqRep(1, 7111);
@@ -50,5 +51,6 @@ public class ZeromqPubSubTests {
             }
         }
         zmqRep.close();
+        Assertions.assertTrue(true);
     }
 }

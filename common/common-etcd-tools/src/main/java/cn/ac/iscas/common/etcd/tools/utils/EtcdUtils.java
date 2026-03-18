@@ -44,7 +44,6 @@ public class EtcdUtils {
     public static String etcdAddr = "https://172.16.10.160:2379";
     public static String etcdDomain = "172.16.10.160";
 
-    private static volatile Client client;
     private static long TIME_OUT = 3000L;
     private final static TimeUnit TIME_UNIT = TimeUnit.MILLISECONDS;
     private static KV kvClient;
@@ -83,26 +82,30 @@ public class EtcdUtils {
 
     public static void replaceClient() throws EtcdClientException {
         Client tmpClient = doGetClient();
-        client.close();
-        client = tmpClient;
+        ClientHolder.client.close();
+        ClientHolder.client = tmpClient;
         kvClient = tmpClient.getKVClient();
         lockClient = tmpClient.getLockClient();
         leaseClient = tmpClient.getLeaseClient();
         log.info("etcd客户端已替换!");
     }
 
-    public static Client getClient() throws EtcdClientException {
-        if (client == null) {
-            synchronized (EtcdUtils.class) {
-                if (client == null) {
-                    client = doGetClient();
-                    kvClient = client.getKVClient();
-                    lockClient = client.getLockClient();
-                    leaseClient = client.getLeaseClient();
-                }
+    private static class ClientHolder {
+        private static Client client;
+        static {
+            try {
+                client = doGetClient();
+                kvClient = client.getKVClient();
+                lockClient = client.getLockClient();
+                leaseClient = client.getLeaseClient();
+            } catch (EtcdClientException e) {
+                throw new ExceptionInInitializerError(e);
             }
         }
-        return client;
+    }
+
+    public static Client getClient() throws EtcdClientException {
+        return ClientHolder.client;
     }
 
     @SuppressWarnings("AlibabaRemoveCommentedCode")
@@ -156,7 +159,7 @@ public class EtcdUtils {
      * @param key key
      */
     @SuppressWarnings("DuplicatedCode")
-    public static Boolean exists(String key) {
+    public static Boolean exists(String key) throws InterruptedException {
         if (null == key || "".equals(key)) {
             return false;
         }
@@ -164,10 +167,10 @@ public class EtcdUtils {
         GetResponse response;
         try {
             response = kvClient.get(byteKey).get(TIME_OUT, TIME_UNIT);
-        } catch (InterruptedException | ExecutionException e) {
-            throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
+        } catch (ExecutionException e) {
+            throw new EtcdClientException("操作ETCD出错", e);
         }
         return response.getCount() > 0;
     }
@@ -178,8 +181,8 @@ public class EtcdUtils {
      * @param key k
      * @param value v
      */
-    public static Boolean put(String key, String value) {
-        if (null == key || "".equals(key)) {
+    public static Boolean put(String key, String value) throws InterruptedException {
+        if (null == key || key.isEmpty()) {
             throw new NullPointerException();
         }
 
@@ -187,10 +190,10 @@ public class EtcdUtils {
         try {
             PutResponse response = future.get(TIME_OUT, TIME_UNIT);
             return null != response;
-        } catch (InterruptedException | ExecutionException e) {
-            throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
+        } catch (ExecutionException e) {
+            throw new EtcdClientException("操作ETCD出错", e);
         }
     }
 
@@ -204,7 +207,7 @@ public class EtcdUtils {
      * @date 2021/10/28
      
      */
-    public static Boolean put(String key, String value, long leaseId) {
+    public static Boolean put(String key, String value, long leaseId) throws InterruptedException {
         if (null == key || "".equals(key)) {
             throw new NullPointerException();
         }
@@ -213,7 +216,7 @@ public class EtcdUtils {
         try {
             putResponse = future.get(TIME_OUT, TIME_UNIT);
             return !Objects.equals(null, putResponse);
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -230,15 +233,15 @@ public class EtcdUtils {
      * @date 2021/10/28
      
      */
-    public static Boolean putAndGrant(String key, String value, long ttl) {
+    public static Boolean putAndGrant(String key, String value, long ttl) throws InterruptedException {
         LeaseGrantResponse leaseGrantResponse;
         try {
             leaseGrantResponse = leaseClient.grant(ttl).get(TIME_OUT, TIME_UNIT);
             return put(key, value, leaseGrantResponse.getID());
-        } catch (InterruptedException | ExecutionException e) {
-            throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
+        } catch (ExecutionException e) {
+            throw new EtcdClientException(e.getMessage(), e);
         }
     }
 
@@ -249,13 +252,11 @@ public class EtcdUtils {
      * @date 2021/10/28
      
      */
-    public static void revokeLease(long leaseId) {
+    public static void revokeLease(long leaseId) throws InterruptedException {
         try {
             leaseClient.revoke(leaseId).get(TIME_OUT, TIME_UNIT);
-        } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
-        } catch (TimeoutException e) {
-            throw new EtcdClientException("操作ETCD超时", e);
+        } catch (ExecutionException | TimeoutException e) {
+            throw new EtcdClientException("操作ETCD出错", e);
         }
     }
 
@@ -265,8 +266,8 @@ public class EtcdUtils {
      *
      * @param key k
      */
-    public static String getSingle(String key) {
-        if (null == key || "".equals(key)) {
+    public static String getSingle(String key) throws InterruptedException {
+        if (null == key || key.isEmpty()) {
             throw new NullPointerException();
         }
 
@@ -274,7 +275,7 @@ public class EtcdUtils {
         GetResponse response;
         try {
             response = kvClient.get(byteKey).get(TIME_OUT, TIME_UNIT);
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -291,7 +292,7 @@ public class EtcdUtils {
      *
      * @param prefix key前缀
      */
-    public static Map<String, String> getWithPrefix(String prefix) {
+    public static Map<String, String> getWithPrefix(String prefix) throws InterruptedException {
         if (null == prefix || "".equals(prefix)) {
             throw new NullPointerException();
         }
@@ -301,7 +302,7 @@ public class EtcdUtils {
         GetResponse response;
         try {
             response = kvClient.get(prefixByte, getOption).get(TIME_OUT, TIME_UNIT);
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -317,14 +318,14 @@ public class EtcdUtils {
     /**
      * 删除指定Key
      */
-    public static Boolean delSingle(String key) {
+    public static Boolean delSingle(String key) throws InterruptedException {
         if (null == key || "".equals(key)) {
             throw new NullPointerException();
         }
         long deleted;
         try {
             deleted = kvClient.delete(bytesOf(key)).get(TIME_OUT, TIME_UNIT).getDeleted();
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -335,7 +336,7 @@ public class EtcdUtils {
     /**
      * 删除指定前缀的Key,返回删除的数量
      */
-    public static long delWithPrefix(String prefix) {
+    public static long delWithPrefix(String prefix) throws InterruptedException {
         if (null == prefix || "".equals(prefix)) {
             throw new NullPointerException();
         }
@@ -347,7 +348,7 @@ public class EtcdUtils {
         long deleted;
         try {
             deleted = kvClient.delete(prefixByte, deleteOption).get(TIME_OUT, TIME_UNIT).getDeleted();
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -359,7 +360,7 @@ public class EtcdUtils {
      * 开启事务进行批量增删改操作(发布/回滚操作一定要开启事务执行批量操作)
      */
     @SuppressWarnings("AlibabaLowerCamelCaseVariableNaming")
-    public static boolean operationWithTxn(List<String> delKeys, Map<String, String> addOrUpdateKV, String keyPrefix) {
+    public static boolean operationWithTxn(List<String> delKeys, Map<String, String> addOrUpdateKV, String keyPrefix) throws InterruptedException {
         Txn txn = kvClient.txn();
         if (!CollectionUtils.isEmpty(delKeys)) {
             List<Op.DeleteOp> delOps = new ArrayList<>();
@@ -388,7 +389,7 @@ public class EtcdUtils {
         TxnResponse txnResponse;
         try {
             txnResponse = txn.commit().get(TIME_OUT, TIME_UNIT);
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -407,13 +408,13 @@ public class EtcdUtils {
      * @date 2021/10/28
      
      */
-    public static LockData acquireLock(String lockName, long lockTimeoutInSecond) {
+    public static LockData acquireLock(String lockName, long lockTimeoutInSecond) throws InterruptedException {
 //        return 1L;
         long leaseId;
         // 创建一个租约，租约有效期为ttlOfLease
         try {
             leaseId = leaseClient.grant(lockTimeoutInSecond).get(TIME_OUT, TimeUnit.MILLISECONDS).getID();
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
             throw new EtcdClientException("操作ETCD超时", e);
@@ -423,8 +424,7 @@ public class EtcdUtils {
             LockResponse lockResponse = lockClient.lock(bytesOf(lockName), leaseId).get(TIME_OUT, TimeUnit.MILLISECONDS);
             String lockId = toString(lockResponse.getKey());
             return new LockData(lockId, leaseId);
-        } catch (InterruptedException | ExecutionException e) {
-
+        } catch (ExecutionException e) {
             revokeLease(leaseId);
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {
@@ -444,7 +444,7 @@ public class EtcdUtils {
      * @date 2021/10/28
      
      */
-    public static boolean releaseLock(String lockId, Long leaseId) {
+    public static boolean releaseLock(String lockId, Long leaseId) throws InterruptedException {
 //        return true;
         try {
             // 释放锁
@@ -457,7 +457,7 @@ public class EtcdUtils {
                 revokeLease(leaseId);
             }
             return true;
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (ExecutionException e) {
             revokeLease(leaseId);
             throw new EtcdClientException(e.getMessage(), e);
         } catch (TimeoutException e) {

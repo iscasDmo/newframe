@@ -187,7 +187,10 @@ public class ZipUtils {
                     if (!targetFile.getParentFile().exists()) {
                         targetFile.getParentFile().mkdirs();
                     }
-                    targetFile.createNewFile();
+                    boolean newFile = targetFile.createNewFile();
+                    if (!newFile) {
+                        throw new RuntimeException("unzip error, create targetFile error");
+                    }
                     // 将压缩文件内容写入到这个文件中
                     try (InputStream is = zipFile.getInputStream(entry);
                          FileOutputStream fos = new FileOutputStream(targetFile)) {
@@ -243,7 +246,10 @@ public class ZipUtils {
                     if (!targetFile.getParentFile().exists()) {
                         targetFile.getParentFile().mkdirs();
                     }
-                    targetFile.createNewFile();
+                    boolean newFile = targetFile.createNewFile();
+                    if (!newFile) {
+                        throw new RuntimeException("unzip error, create targetFile error");
+                    }
                     // 将压缩文件内容写入到这个文件中
                     try (FileOutputStream fos = new FileOutputStream(targetFile)) {
                         zis.transferTo(fos);
