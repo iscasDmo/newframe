@@ -72,7 +72,7 @@ public class BandWidthLimiter {
                     BandWidthLimiter.this.wait(missedTime / 1000000,
                             (int) (missedTime % 1000000));
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    System.err.println(e.getMessage());
                     Thread.currentThread().interrupt();
                 }
             }

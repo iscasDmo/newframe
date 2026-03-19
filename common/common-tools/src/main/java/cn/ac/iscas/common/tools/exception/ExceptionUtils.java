@@ -34,7 +34,7 @@ public class ExceptionUtils {
             }
             return info.length() > 300 ? info.substring(0, 300) + "..." : info;
         } catch (Exception e2) {
-            e2.printStackTrace();
+            System.err.println(e2.getMessage());
         }
         return "analyze Exception error";
     }
@@ -51,7 +51,7 @@ public class ExceptionUtils {
             String stackTrace = sw.toString();
             return stackTrace.length() > maxSize ? stackTrace.substring(0, maxSize) + "..." : stackTrace;
         } catch (Exception e2) {
-            e2.printStackTrace();
+            System.err.println(e2.getMessage());
         }
         return "analyze Exception error";
     }

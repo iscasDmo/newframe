@@ -180,8 +180,7 @@ public class Template2DocxUtils {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
-            throw new Exception("生成docx文件失败！");
+            throw new Exception("生成docx文件失败！", e);
         } finally {
             for (File file1 : delFileList) {
                 if (file1.exists()) {
@@ -224,10 +223,8 @@ public class Template2DocxUtils {
             //生成文件
             template.process(dataMap, swriter);
             result = swriter.toString();
-
-
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
         return result;
     }
@@ -277,7 +274,7 @@ public class Template2DocxUtils {
             out.flush();
             out.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 
@@ -316,7 +313,7 @@ public class Template2DocxUtils {
             in = new ByteArrayInputStream(swriter.toString().getBytes());
 
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
         return in;
     }

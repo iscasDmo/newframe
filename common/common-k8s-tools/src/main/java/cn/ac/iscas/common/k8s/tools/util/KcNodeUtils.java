@@ -509,7 +509,7 @@ public class KcNodeUtils {
             Method put = storeService.getClass().getDeclaredMethod("put", String.class, Object.class);
             put.invoke(storeService, "CACHE_KEY_METRICS_TIMEOUT", timeoutFlag);
         } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 
@@ -521,7 +521,6 @@ public class KcNodeUtils {
             reflectSetMetricsTimeout(false);
         } catch (Exception e) {
             System.err.println("调用metrics-server出错：" + e.getMessage());
-            e.printStackTrace();
             reflectSetMetricsTimeout(true);
             return;
         }

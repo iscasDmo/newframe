@@ -27,7 +27,7 @@ public class Test3 {
                 try {
                     line = br.readLine();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    System.err.println(e.getMessage());
                 }
                 System.out.println(line);
             }

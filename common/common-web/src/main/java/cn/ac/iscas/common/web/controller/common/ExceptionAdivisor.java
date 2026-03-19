@@ -243,7 +243,8 @@ public class ExceptionAdivisor implements Constants {
 //                origin = corsProps.getOriginPattern();
 //            }
 //            response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, origin);
-            response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, "*");
+            String allowedOriginPatterns = corsProps.getAllowedOriginPatterns();
+            response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, allowedOriginPatterns);
         }
         if (response.getHeader(ACCESS_CONTROL_ALLOW_CREDENTIALS) == null) {
             //服务器同意客户端发送cookies

@@ -1,10 +1,5 @@
 package cn.ac.iscas.common.k8s.tools.util;
 
-import cn.ac.iscas.common.k8s.tools.model.health.*;
-import cn.ac.iscas.common.k8s.tools.model.pod.*;
-import cn.ac.iscas.common.tools.core.date.DateFormatSafeUtils;
-import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
 import cn.ac.iscas.common.k8s.tools.ApiPaths;
 import cn.ac.iscas.common.k8s.tools.K8sClient;
 import cn.ac.iscas.common.k8s.tools.K8sCustomUtils;
@@ -14,6 +9,11 @@ import cn.ac.iscas.common.k8s.tools.model.env.KcEnv;
 import cn.ac.iscas.common.k8s.tools.model.env.KcEnvConfigMap;
 import cn.ac.iscas.common.k8s.tools.model.env.KcEnvKvConfigMap;
 import cn.ac.iscas.common.k8s.tools.model.env.KcEnvKvV;
+import cn.ac.iscas.common.k8s.tools.model.health.*;
+import cn.ac.iscas.common.k8s.tools.model.pod.*;
+import cn.ac.iscas.common.tools.core.date.DateFormatSafeUtils;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import io.fabric8.kubernetes.api.model.*;
 import io.fabric8.kubernetes.api.model.metrics.v1beta1.ContainerMetrics;
 import io.fabric8.kubernetes.api.model.metrics.v1beta1.PodMetrics;
@@ -249,8 +249,7 @@ public class KcPodUtils {
                         try {
                             podMetrics = kc.top().pods().metrics();
                         } catch (Exception e) {
-                            System.err.println("获取pod metrics出错");
-                            e.printStackTrace();
+                            System.err.println("获取pod metrics出错:" + e.getMessage());
                         }
                     }
 
@@ -276,7 +275,7 @@ public class KcPodUtils {
         try {
             return JSONUtil.parseObj(s);
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
         return null;
     }

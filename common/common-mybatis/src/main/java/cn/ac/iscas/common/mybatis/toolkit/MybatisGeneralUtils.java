@@ -134,14 +134,14 @@ public class MybatisGeneralUtils {
                 try {
                     conn.rollback();
                 } catch (SQLException ex) {
-                    ex.printStackTrace();
+                    System.err.println(e.getMessage());
                 }
                 throw e;
             } finally {
                 try {
                     conn.setAutoCommit(true);
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    System.err.println(e.getMessage());
                 }
             }
         }
@@ -176,14 +176,14 @@ public class MybatisGeneralUtils {
             try {
                 sqlSession.rollback();
             } catch (Exception ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw e;
         } finally {
             try {
                 sqlSession.close();
             } catch (Exception e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
 

@@ -714,7 +714,7 @@ public class PrometheusService implements ApiPaths, Constants {
                     try {
                         lastScrapTime = LocalDateTime.parse(lastScrap, DateTimeFormatter.ofPattern(TIME_PATTERN));
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        System.err.println(e.getMessage());
                     }
                     target.setLastScrape(lastScrapTime);
                 }

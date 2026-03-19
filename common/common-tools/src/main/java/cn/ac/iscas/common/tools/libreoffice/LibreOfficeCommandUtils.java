@@ -40,7 +40,7 @@ public class LibreOfficeCommandUtils {
             public void onProcessFailed(ExecuteException e) {
                 semaphore.release();
                 //转换失败逻辑
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         };
         String command = libreofficePath + File.separator + "soffice --invisible --convert-to pdf --outdir \"" + tempFolder.getAbsolutePath() + "\" \"" + officeFile.getAbsolutePath() + "\"";

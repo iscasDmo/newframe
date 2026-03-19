@@ -42,13 +42,13 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.type.TypeReference;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,7 +58,6 @@ import java.lang.reflect.Field;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.*;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -74,19 +73,34 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 //@ConditionalOnMybatis
-@RequiredArgsConstructor
 public class TableDefinitionService {
 
-    private final TableDefinitionMapper tableDefinitionMapper;
+    private TableDefinitionMapper tableDefinitionMapper;
 
-    private final TableDefinitionConfig tableDefinitionConfig;
+    private TableDefinitionConfig tableDefinitionConfig;
 
-    private final ColumnDefinitionMapper columnDefinitionMapper;
+    private ColumnDefinitionMapper columnDefinitionMapper;
 
-    private final TableDefinitionSqlContext tableDefinitionSqlContext;
+    private TableDefinitionSqlContext tableDefinitionSqlContext;
+
+    private Pattern tableIdentityPattern = Pattern.compile("^[A-Za-z_]+$");
+
+    public TableDefinitionService() {
+
+    }
+
+    @Autowired
+    public TableDefinitionService(TableDefinitionSqlContext tableDefinitionSqlContext, ColumnDefinitionMapper columnDefinitionMapper,
+                                  TableDefinitionConfig tableDefinitionConfig, TableDefinitionMapper tableDefinitionMapper) {
+        this.tableDefinitionSqlContext = tableDefinitionSqlContext;
+        this.columnDefinitionMapper = columnDefinitionMapper;
+        this.tableDefinitionConfig = tableDefinitionConfig;
+        this.tableDefinitionMapper = tableDefinitionMapper;
+    }
 
     private static class CustomHttpClientHodler {
         private static final CustomHttpClient httpClient;
+
         static {
             httpClient = new CustomHttpClient(new CustomHttpClient.HttpClientProps());
         }
@@ -122,7 +136,7 @@ public class TableDefinitionService {
                             ReflectUtils.setValue(field, obj, o.toString().trim());
                         }
                     } catch (IllegalAccessException e) {
-                        e.printStackTrace();
+                        System.err.println(e.getMessage());
                     }
                 });
     }
@@ -672,9 +686,7 @@ public class TableDefinitionService {
 
 
     public void convertAnnotationToTableDefinition(Class clazz,
-                                                   Connection connection,
-                                                   String tableDefinitionName,
-                                                   String colDefinitionName) throws HeaderException, SQLException {
+                                                   Connection connection) throws HeaderException, SQLException {
         TableHeaderResponseData headerResponseData = HeaderHelper.convertToHeader(clazz);
         List<TableField> cols = headerResponseData.getCols();
         TableSetting setting = headerResponseData.getSetting();
@@ -684,11 +696,19 @@ public class TableDefinitionService {
         } else {
             tableName = StringRaiseUtils.convertToUnderline(clazz.getSimpleName()).toLowerCase();
         }
-        try (Statement statement = connection.createStatement()) {
+
+        String deleteSql1 = "DELETE FROM xxtable_definition WHERE table_identity=?";
+        try (PreparedStatement statement = connection.prepareStatement(deleteSql1)) {
+            statement.setString(1, tableName);
             // 删除表中的定义
-            statement.executeUpdate(String.format("DELETE FROM %s WHERE table_identity='%s'", tableDefinitionName, tableName));
+            statement.executeUpdate();
+        }
+
+        String deleteSql2 = "DELETE FROM xxcolumn_definition WHERE table_identity=?";
+        try (PreparedStatement statement = connection.prepareStatement(deleteSql2)) {
+            statement.setString(1, tableName);
             // 删除列中的定义
-            statement.executeUpdate(String.format("DELETE FROM %s WHERE table_identity='%s'", colDefinitionName, tableName));
+            statement.executeUpdate();
         }
         // 新增表的定义
         String insertSql = "INSERT INTO xxtable_definition (table_identity, title, table_name, sql_statement, checkbox, back_info, " +

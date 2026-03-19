@@ -26,8 +26,7 @@ class TableOperateGenerator {
     @Test
     void insertTableDefinition() throws SQLException, ClassNotFoundException, HeaderException {
         try (Connection connection = JdbcUtils.getConnection(driverClassName, jdbcUrl, username, password)) {
-            new TableDefinitionService().convertAnnotationToTableDefinition(MysqlTable1.class, connection,
-                    "xxtable_definition", "xxcolumn_definition");
+            new TableDefinitionService().convertAnnotationToTableDefinition(MysqlTable1.class, connection);
         }
         Assertions.assertTrue(true);
     }

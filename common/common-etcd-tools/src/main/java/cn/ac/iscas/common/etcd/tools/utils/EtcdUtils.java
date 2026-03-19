@@ -41,8 +41,8 @@ public class EtcdUtils {
     public static String trustManagerPath = "classpath:ca.crt";
     public static String keyCertChainPath = "classpath:peer.crt";
     public static String keyPath = "classpath:peer-pkcs8.key";
-    public static String etcdAddr = "https://172.16.10.160:2379";
-    public static String etcdDomain = "172.16.10.160";
+    public static String etcdAddr;
+    public static String etcdDomain;
 
     private static long TIME_OUT = 3000L;
     private final static TimeUnit TIME_UNIT = TimeUnit.MILLISECONDS;

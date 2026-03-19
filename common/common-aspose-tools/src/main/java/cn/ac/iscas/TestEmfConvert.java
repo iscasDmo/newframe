@@ -54,7 +54,7 @@ public class TestEmfConvert {
             }
             System.out.println("转换成功！");
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 

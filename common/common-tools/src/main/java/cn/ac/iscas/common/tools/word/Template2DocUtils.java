@@ -80,8 +80,7 @@ public class Template2DocUtils {
                     out.close();
                 }
             } catch (IOException e) {
-                System.err.println("关闭Write对象出错");
-                e.printStackTrace();
+                System.err.println("关闭Write对象出错:" + e.getMessage());
             }
         }
         return outFile;
@@ -117,7 +116,7 @@ public class Template2DocUtils {
             try {
                 in.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
         Base64.Encoder encoder = Base64.getEncoder();

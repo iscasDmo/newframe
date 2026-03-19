@@ -120,14 +120,14 @@ public class RefreshRuleService implements Constants {
             try {
                 rollback(backupFiles, new ArrayList<>());
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw e;
         } catch (Exception e) {
             try {
                 rollback(backupFiles, new ArrayList<>());
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw new PrometheusException("删除告警规则出错", e);
         }
@@ -239,14 +239,14 @@ public class RefreshRuleService implements Constants {
             try {
                 rollback(backupFiles, deleteFiles);
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw e;
         } catch (Exception e) {
             try {
                 rollback(backupFiles, deleteFiles);
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw new PrometheusException("创建或修改告警规则出错", e);
         }

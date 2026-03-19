@@ -74,7 +74,7 @@ public class WebSocketServer {
             try {
                 webSocket.session.getAsyncRemote().sendText(message);
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error(e.getMessage(), e);
             }
         }
     }
@@ -90,7 +90,7 @@ public class WebSocketServer {
             try {
                 session.getBasicRemote().sendText(message);
             } catch (Exception e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         } else {
             redisPublisher.publishMessage(key, message);
@@ -106,7 +106,7 @@ public class WebSocketServer {
             try {
                 session.getBasicRemote().sendText(message);
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error(e.getMessage(), e);
             }
         }
     }

@@ -94,7 +94,7 @@ public class MybatisUnCommitUtils {
             try {
                 conn.rollback();
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
             throw e;
         } finally {
@@ -102,7 +102,7 @@ public class MybatisUnCommitUtils {
                 conn.setAutoCommit(true);
                 conn.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
     }

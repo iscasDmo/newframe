@@ -59,6 +59,8 @@ public class CookieUtils {
         value = URLEncoder.encode(value, StandardCharsets.UTF_8);
         // new一个Cookie对象,键值对为参数
         Cookie cookie = new Cookie(name, value);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(true);
         cookie.setPath(("/" + path).replaceAll("/+", "/"));
 
         cookie.setMaxAge(time);

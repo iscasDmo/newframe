@@ -208,7 +208,7 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
                 ipAddress = ipAddress.substring(0, ipAddress.indexOf(","));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
             ipAddress = "";
         }
         return ipAddress;

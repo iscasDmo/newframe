@@ -35,7 +35,7 @@ public class MysqlUtils {
             try {
                 JdbcUtils.closeConn(conn);
             } catch (SQLException throwables) {
-                throwables.printStackTrace();
+                System.err.println(throwables.getMessage());
             }
         }
 
@@ -77,10 +77,9 @@ public class MysqlUtils {
             try {
                 JdbcUtils.closeConn(conn);
             } catch (SQLException throwables) {
-                throwables.printStackTrace();
+                System.err.println(throwables.getMessage());
             }
         }
-
     }
 
     public static List<MysqlTable> getTables(Connection conn, String dbName) throws SQLException {
@@ -96,7 +95,7 @@ public class MysqlUtils {
             try {
                 JdbcUtils.closeConn(conn);
             } catch (SQLException throwables) {
-                throwables.printStackTrace();
+                System.err.println(throwables.getMessage());
             }
         }
     }
@@ -132,7 +131,7 @@ public class MysqlUtils {
             try {
                 JdbcUtils.closeConn(conn);
             } catch (SQLException throwables) {
-                throwables.printStackTrace();
+                System.err.println(throwables.getMessage());
             }
         }
     }

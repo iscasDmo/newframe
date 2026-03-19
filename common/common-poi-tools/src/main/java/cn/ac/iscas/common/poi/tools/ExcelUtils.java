@@ -170,7 +170,7 @@ public class ExcelUtils {
             try {
                 workbook.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
     }
@@ -403,7 +403,11 @@ public class ExcelUtils {
     public static void flowExportXLSXExcel(List<String> sheetNames, OutputStream os,
                                            FlowExcelDataProducer flowExcelDataProducer) throws Throwable {
         //通过POI生成一个临时excel，这里可以不用POI，使用一个模板的Excel文件也可以
-        File tmpFile = File.createTempFile("tmpExcel", ".xlsx");
+        File tmpFile = new File("tmpExcel");
+        if (!tmpFile.exists()) {
+            tmpFile.mkdir();
+        }
+        tmpFile = new File(tmpFile, UUID.randomUUID() + ".xlsx");
         try {
             try (
                     XSSFWorkbook wb = new XSSFWorkbook();

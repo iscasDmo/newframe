@@ -42,8 +42,7 @@ public class MqttClientService {
             mqttPool = new MqttConnectionPool<>(connectionFactory, poolConfig);
 
         } catch (Exception e) {
-//            System.err.println(e.getMessage());
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 

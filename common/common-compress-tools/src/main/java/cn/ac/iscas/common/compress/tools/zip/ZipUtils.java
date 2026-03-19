@@ -107,9 +107,6 @@ public class ZipUtils {
                 zip = new ZipOutputStream(new FileOutputStream(result), Charset.forName(fileNameCharset));
             }
             compress(sourceFile, zip, sourceFileName, true);
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw e;
         } finally {
             /*确保文件被释放*/
             try {
@@ -207,7 +204,7 @@ public class ZipUtils {
                 try {
                     zipFile.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    System.err.println(e.getMessage());
                 }
             }
         }

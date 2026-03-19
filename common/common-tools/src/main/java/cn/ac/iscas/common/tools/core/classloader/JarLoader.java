@@ -254,7 +254,7 @@ public class JarLoader extends URLClassLoader {
                         }
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    System.err.println(e.getMessage());
                 } finally {
                     try {
                         if (is != null) {
@@ -262,7 +262,7 @@ public class JarLoader extends URLClassLoader {
                         }
                         baos.close();
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        System.err.println(e.getMessage());
                     }
                 }
 

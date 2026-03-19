@@ -41,8 +41,7 @@ public class MqttConnection {
             }
             this.mqttClient.close();
         } catch (Exception e) {
-//            System.err.println("MqttConnection destroy ERROR ; errorMsg=" + e.getMessage());
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 

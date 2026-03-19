@@ -270,7 +270,7 @@ public final class MD5Utils {
             }
             return new String(Hex.encodeHex(MD5.digest()));
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
             return null;
         } finally {
             try {
@@ -278,7 +278,7 @@ public final class MD5Utils {
                     is.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
     }
