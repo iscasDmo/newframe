@@ -19,7 +19,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.TimeZone;
 
 /**
@@ -28,15 +27,10 @@ import java.util.TimeZone;
  * @author LiangJian
  * @date 2018-08-29 09:56
  **/
-@SuppressWarnings({"rawtypes", "unchecked", "unused"})
 public class JsonUtils {
     public static String timePattern = "yyyy-MM-dd HH:mm:ss";
 
     public static TimeZone timeZone = null;
-
-    private static final ThreadLocal<ObjectMapper> OBJECT_MAPPER_THREAD_LOCAL = new ThreadLocal<>();
-
-    private static volatile ObjectMapper mapper;
 
 
     public static void setTimePattern(String timePattern) {
@@ -47,9 +41,6 @@ public class JsonUtils {
         JsonUtils.timeZone = timeZone;
     }
 
-    public static void setObjectMapper(ObjectMapper objectMapper) {
-        OBJECT_MAPPER_THREAD_LOCAL.set(objectMapper);
-    }
 
     /**
      * 对象转json
@@ -123,56 +114,50 @@ public class JsonUtils {
         }
     }
 
-    @SuppressWarnings("deprecation")
-    private static ObjectMapper getMapper() {
-        if (!Objects.isNull(OBJECT_MAPPER_THREAD_LOCAL.get())) {
-            return OBJECT_MAPPER_THREAD_LOCAL.get();
-        }
+    private static class ObjectMapperHolder {
+        private static final ObjectMapper mapper;
 
-        synchronized (JsonUtils.class) {
-            if (mapper == null) {
-                synchronized (JsonUtils.class) {
-                    mapper = new ObjectMapper();
-                    //为null的不输出
-                    mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-                    //大小写问题
-                    mapper.configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES, true);
+        static {
+            mapper = new ObjectMapper();
+            //为null的不输出
+            mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+            //大小写问题
+            mapper.configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES, true);
 
-                    //设置等同于@JsonIgnoreProperties(ignoreUnknown = true)
-                    mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
-                    //防止转为json是首字母大写的属性会出现两次
-                    mapper.setVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.NONE);
-                    mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+            //设置等同于@JsonIgnoreProperties(ignoreUnknown = true)
+            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+            //防止转为json是首字母大写的属性会出现两次
+            mapper.setVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.NONE);
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-                    //设置JSON时间格式
-                    SimpleDateFormat myDateFormat = new SimpleDateFormat(timePattern);
-                    mapper.setDateFormat(myDateFormat);
+            //设置JSON时间格式
+            SimpleDateFormat myDateFormat = new SimpleDateFormat(timePattern);
+            mapper.setDateFormat(myDateFormat);
 
-                    if (timeZone != null) {
-                        mapper.setTimeZone(timeZone);
-                    }
-
-                    // 添加对LocalDateTime类型和LocalDate类型支持
-                    JavaTimeModule module = new JavaTimeModule();
-                    LocalDateTimeDeserializer dateTimeDeserializer = new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-                    LocalDateTimeSerializer dateTimeSerializer = new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-                    module.addDeserializer(LocalDateTime.class, dateTimeDeserializer);
-                    module.addSerializer(LocalDateTime.class, dateTimeSerializer);
-
-                    LocalDateDeserializer dateDeserializer = new LocalDateDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-                    LocalDateSerializer dateSerializer = new LocalDateSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-                    module.addDeserializer(LocalDate.class, dateDeserializer);
-                    module.addSerializer(LocalDate.class, dateSerializer);
-                    mapper.registerModules(module);
-
-                    // 处理mybatis延迟加载造成序列化失败的问题
-                    mapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
-
-//			mapper.configure(SerializationFeature.WRAP_ROOT_VALUE CLOSE_CLOSEABLE)
-                }
+            if (timeZone != null) {
+                mapper.setTimeZone(timeZone);
             }
+
+            // 添加对LocalDateTime类型和LocalDate类型支持
+            JavaTimeModule module = new JavaTimeModule();
+            LocalDateTimeDeserializer dateTimeDeserializer = new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+            LocalDateTimeSerializer dateTimeSerializer = new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+            module.addDeserializer(LocalDateTime.class, dateTimeDeserializer);
+            module.addSerializer(LocalDateTime.class, dateTimeSerializer);
+
+            LocalDateDeserializer dateDeserializer = new LocalDateDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            LocalDateSerializer dateSerializer = new LocalDateSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            module.addDeserializer(LocalDate.class, dateDeserializer);
+            module.addSerializer(LocalDate.class, dateSerializer);
+            mapper.registerModules(module);
+
+            // 处理mybatis延迟加载造成序列化失败的问题
+            mapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
         }
-        return mapper;
+    }
+
+    private static ObjectMapper getMapper() {
+        return ObjectMapperHolder.mapper;
     }
 
     /**
@@ -311,9 +296,6 @@ public class JsonUtils {
         return toJson(map);
 
     }
-
-
-
 
 
     //==========================Json序列化和反序列化扩展方法　add by zqw======================================

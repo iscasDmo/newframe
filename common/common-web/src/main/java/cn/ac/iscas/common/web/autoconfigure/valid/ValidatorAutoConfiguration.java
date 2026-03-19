@@ -1,8 +1,8 @@
 package cn.ac.iscas.common.web.autoconfigure.valid;
 
 import jakarta.validation.Validator;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.validator.HibernateValidator;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -17,9 +17,9 @@ import java.util.Properties;
  */
 @SuppressWarnings("unused")
 @AutoConfiguration
+@RequiredArgsConstructor
 public class ValidatorAutoConfiguration {
-    @Autowired
-    private MessageSource messageSource;
+    private final MessageSource messageSource;
 
     /**
      * 配置校验框架 快速返回模式

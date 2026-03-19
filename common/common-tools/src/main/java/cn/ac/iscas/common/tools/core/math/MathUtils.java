@@ -26,7 +26,7 @@ public class MathUtils {
      */
 
     public static double scale(double data, int scale) {
-        BigDecimal bg = new BigDecimal(data);
+        BigDecimal bg = BigDecimal.valueOf(data);
         return bg.setScale(scale, RoundingMode.HALF_UP).doubleValue();
     }
 
@@ -36,7 +36,7 @@ public class MathUtils {
             return pattern;
         }
         DecimalFormat df = new DecimalFormat(pattern);
-        BigDecimal bg = new BigDecimal(data);
+        BigDecimal bg = BigDecimal.valueOf(data);
         return df.format(bg);
     }
 

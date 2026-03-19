@@ -90,7 +90,6 @@ public class RefreshRuleService implements Constants {
                                 }
                             }
                         }
-                        break;
                     }
                 }
                 // 遍历一下，如果group的rules为空，将此group删除
@@ -296,7 +295,7 @@ public class RefreshRuleService implements Constants {
             }
         }
         for (File deleteFile : deleteFiles) {
-            deleteFile.delete();
+            Files.delete(deleteFile.toPath());
         }
     }
 

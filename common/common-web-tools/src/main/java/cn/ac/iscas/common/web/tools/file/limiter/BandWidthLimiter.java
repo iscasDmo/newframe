@@ -73,6 +73,7 @@ public class BandWidthLimiter {
                             (int) (missedTime % 1000000));
                 } catch (InterruptedException e) {
                     e.printStackTrace();
+                    Thread.currentThread().interrupt();
                 }
             }
             this.bytesWillBeSentOrReceive -= CHUNK_LENGTH;

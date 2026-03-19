@@ -27,11 +27,16 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @SuppressWarnings({"unused", "rawtypes"})
 public class MybatisGeneralUtils {
+    private MybatisGeneralUtils() {}
     private static final Map<String, SqlSessionFactory> SQL_SESSION_FACTORY_MAP = new ConcurrentHashMap<>();
+    // 为每个 envId 维护专属的锁对象，避免使用全局字符串常量池对象
+    private static final Map<String, Object> LOCK_MAP = new ConcurrentHashMap<>();
 
     public static SqlSessionFactory getSessionFactory(String envId, DataSource dataSource) {
         if (!SQL_SESSION_FACTORY_MAP.containsKey(envId)) {
-            synchronized (envId.intern()) {
+            // 获取/创建当前 envId 专属的锁对象
+            Object lock = LOCK_MAP.computeIfAbsent(envId, k -> new Object());
+            synchronized (lock) {
                 if (!SQL_SESSION_FACTORY_MAP.containsKey(envId)) {
                     Configuration configuration = new Configuration();
                     configuration.addMapper(DynamicMapper.class);

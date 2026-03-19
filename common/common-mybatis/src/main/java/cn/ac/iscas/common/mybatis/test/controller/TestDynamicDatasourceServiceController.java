@@ -5,7 +5,7 @@ import cn.ac.iscas.common.mybatis.service.DynamicDatasourceService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,11 +22,10 @@ import java.util.Map;
 @RestController
 @RequestMapping("/test/dynamic-ds")
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TestDynamicDatasourceServiceController {
-    @Autowired
-    private DynamicDatasourceService datasourceService;
-    @Autowired
-    private DynamicMapper dynamicMapper;
+    private final DynamicDatasourceService datasourceService;
+    private final DynamicMapper dynamicMapper;
 
     @GetMapping("/addDatasource")
     public ResponseEntity<List<Map<String, Object>>> testAddDatasource() {

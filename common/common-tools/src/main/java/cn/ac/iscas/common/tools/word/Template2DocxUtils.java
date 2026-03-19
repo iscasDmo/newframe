@@ -12,6 +12,7 @@ import org.dom4j.Element;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -184,7 +185,7 @@ public class Template2DocxUtils {
         } finally {
             for (File file1 : delFileList) {
                 if (file1.exists()) {
-                    file1.delete();
+                    Files.delete(file1.toPath());
                 }
             }
         }

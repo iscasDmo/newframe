@@ -1,4 +1,5 @@
 package cn.ac.iscas.common.ehcache2.tools;
+
 import net.sf.ehcache.Cache;
 import net.sf.ehcache.CacheManager;
 import net.sf.ehcache.Element;
@@ -17,8 +18,8 @@ import java.util.function.Supplier;
  * @date 2023/02/24 15:12
  **/
 public class EhCacheUtils {
-    private static volatile CacheManager cacheManager = null;
-    private static volatile Map<String, Cache> CACHE_MAP = new ConcurrentHashMap<>();
+    private static CacheManager cacheManager = null;
+    private static final Map<String, Cache> CACHE_MAP = new ConcurrentHashMap<>();
 
     private EhCacheUtils() {
     }
@@ -64,7 +65,7 @@ public class EhCacheUtils {
      * 放入键值对
      * */
     public static void put(String cacheName, Serializable key, Serializable value) {
-        Cache cache =  getCache(cacheName);
+        Cache cache = getCache(cacheName);
         Element element = new Element(key, value);
         cache.put(element);
         cache.flush();
@@ -83,7 +84,7 @@ public class EhCacheUtils {
      * 删除键值对
      * */
     public static void remove(String cacheName, Serializable key) {
-        Cache cache =  getCache(cacheName);
+        Cache cache = getCache(cacheName);
         cache.remove(key);
         cache.flush();
     }
@@ -189,14 +190,10 @@ public class EhCacheUtils {
      * */
     public static void init(Class<?> clazz, String xmlName) {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    //从配置文件创建配置对象
-                    InputStream resourceAsStream = clazz.getResourceAsStream("/" + xmlName);
-                    //创建缓存管理器
-                    EhCacheUtils.cacheManager = CacheManager.create(resourceAsStream);
-                }
-            }
+            //从配置文件创建配置对象
+            InputStream resourceAsStream = clazz.getResourceAsStream("/" + xmlName);
+            //创建缓存管理器
+            EhCacheUtils.cacheManager = CacheManager.create(resourceAsStream);
         }
     }
 
@@ -204,14 +201,10 @@ public class EhCacheUtils {
      * 初始化一个CacheManager，读取外部配置的XML配置文件
      * @param is 文件输入流
      * */
-    public static void init(InputStream is) throws MalformedURLException {
+    public static void init(InputStream is) {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    //创建缓存管理器
-                    EhCacheUtils.cacheManager = CacheManager.create(is);
-                }
-            }
+            //创建缓存管理器
+            EhCacheUtils.cacheManager = CacheManager.create(is);
         }
     }
 

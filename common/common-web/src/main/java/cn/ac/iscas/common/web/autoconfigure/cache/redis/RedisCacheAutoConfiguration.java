@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -40,11 +40,11 @@ import java.util.Map;
 @AutoConfiguration
 @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis")
 @EnableConfigurationProperties(CacheSpec.class)
+@RequiredArgsConstructor
 public class RedisCacheAutoConfiguration {
     @Value("${spring.cache.redis.time-to-live}")
     private Duration timeToLive;
-    @Autowired
-    private CacheSpec cacheSpec;
+    private final CacheSpec cacheSpec;
 
     /**
      * 序列化配置

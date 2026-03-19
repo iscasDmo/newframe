@@ -4,7 +4,7 @@ import cn.ac.iscas.common.mybatis.test.db1.service.TestDsSwitchService1;
 import cn.ac.iscas.common.mybatis.test.db2.service.TestDsSwitchService2;
 import cn.ac.iscas.common.mybatis.test.service.TestDsSwitchService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,14 +21,11 @@ import java.util.Map;
 @RestController
 @RequestMapping("/test/switch-ds")
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TestDsSwitchController {
-    @Autowired
-    private TestDsSwitchService testDsSwitchService;
-
-    @Autowired
-    private TestDsSwitchService1 testDsSwitchService1;
-    @Autowired
-    private TestDsSwitchService2 testDsSwitchService2;
+    private final TestDsSwitchService testDsSwitchService;
+    private final TestDsSwitchService1 testDsSwitchService1;
+    private final TestDsSwitchService2 testDsSwitchService2;
 
     /**
      * DS注解访问第一个数据源

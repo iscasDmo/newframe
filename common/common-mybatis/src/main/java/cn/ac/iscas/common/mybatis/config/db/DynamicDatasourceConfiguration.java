@@ -1,17 +1,15 @@
 package cn.ac.iscas.common.mybatis.config.db;
 
 import cn.ac.iscas.common.mybatis.extension.aop.DynamicTableNameHolder;
-import cn.ac.iscas.common.mybatis.config.enable.EnableMapWrapperFactory;
 import cn.ac.iscas.common.mybatis.extension.injector.CustomSqlInjector;
-import cn.ac.iscas.common.mybatis.mapwrapper.MapWrapperType;
 import com.baomidou.mybatisplus.core.injector.ISqlInjector;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,10 +21,9 @@ import org.springframework.context.annotation.Configuration;
 
 @Slf4j
 @Configuration
+@RequiredArgsConstructor
 public class DynamicDatasourceConfiguration {
-
-    @Autowired
-    private TableDefinitionConfig tableDefinitionConfig;
+    private final TableDefinitionConfig tableDefinitionConfig;
 
     /**
      * 配置Mybatis-Plus拦截器

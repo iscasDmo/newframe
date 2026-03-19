@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.mybatis.test.db1.service;
 
 import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,9 +15,9 @@ import java.util.Map;
  */
 @Service
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TestDsSwitchService1 {
-    @Autowired
-    private DynamicMapper dynamicMapper;
+    private final DynamicMapper dynamicMapper;
 
     /**
      * 访问第一个数据源

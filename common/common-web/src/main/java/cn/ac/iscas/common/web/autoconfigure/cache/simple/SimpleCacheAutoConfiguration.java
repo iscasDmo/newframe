@@ -3,6 +3,7 @@ package cn.ac.iscas.common.web.autoconfigure.cache.simple;
 import cn.ac.iscas.common.web.autoconfigure.cache.CacheSpec;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Ticker;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -23,10 +24,9 @@ import java.util.concurrent.TimeUnit;
 @AutoConfiguration
 @ConditionalOnProperty(name = "spring.cache.type", havingValue = "simple")
 @EnableConfigurationProperties(CacheSpec.class)
+@RequiredArgsConstructor
 public class SimpleCacheAutoConfiguration {
-
-    @Autowired
-    private CacheSpec cacheSpec;
+    private final CacheSpec cacheSpec;
 
     @Bean
     public CacheManager cacheManager(Ticker ticker) {

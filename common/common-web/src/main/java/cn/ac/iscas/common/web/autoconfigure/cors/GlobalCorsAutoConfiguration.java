@@ -1,6 +1,6 @@
 package cn.ac.iscas.common.web.autoconfigure.cors;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -13,9 +13,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  */
 @AutoConfiguration
 @EnableConfigurationProperties(CorsProps.class)
+@RequiredArgsConstructor
 public class GlobalCorsAutoConfiguration implements WebMvcConfigurer {
-    @Autowired
-    private CorsProps corsProps;
+    private final CorsProps corsProps;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {

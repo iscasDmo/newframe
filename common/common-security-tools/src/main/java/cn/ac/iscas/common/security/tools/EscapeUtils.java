@@ -122,14 +122,14 @@ public class EscapeUtils {
             } else if (ch == '%') {
                 int cint = 0;
                 if ('u' != s.charAt(i + 1)) {
-                    cint = (cint << 4) | VAL[s.charAt(i + 1)];
-                    cint = (cint << 4) | VAL[s.charAt(i + 2)];
+                    cint = (cint << 4) | VAL[s.charAt(i + 1)] & 0xff;
+                    cint = (cint << 4) | VAL[s.charAt(i + 2)] & 0xff;
                     i += 2;
                 } else {
-                    cint = (cint << 4) | VAL[s.charAt(i + 2)];
-                    cint = (cint << 4) | VAL[s.charAt(i + 3)];
-                    cint = (cint << 4) | VAL[s.charAt(i + 4)];
-                    cint = (cint << 4) | VAL[s.charAt(i + 5)];
+                    cint = (cint << 4) | VAL[s.charAt(i + 2)] & 0xff;
+                    cint = (cint << 4) | VAL[s.charAt(i + 3)] & 0xff;
+                    cint = (cint << 4) | VAL[s.charAt(i + 4)] & 0xff;
+                    cint = (cint << 4) | VAL[s.charAt(i + 5)] & 0xff;
                     i += 5;
                 }
                 sbuf.append((char) cint);

@@ -22,44 +22,39 @@ public class CacheUtils {
     private CacheUtils() {
     }
 
-    private static volatile CacheManager cacheManager;
-    private static volatile RedisTemplate redisTemplate;
-    private static volatile TimedCache<String, Object> memoryCache;
+    private static class CacheManagerHolder {
+        private static final CacheManager cacheManager;
+        static {
+            cacheManager = SpringUtils.getBean(CacheManager.class);
+        }
+    }
 
     public static CacheManager getCacheManager() {
-        // 获取CacheManager 改为单例 update by zqw 2023-02-22
-        if (cacheManager == null) {
-            synchronized (CacheUtils.class) {
-                if (cacheManager == null) {
-                    cacheManager = SpringUtils.getBean(CacheManager.class);
-                }
-            }
+        return CacheManagerHolder.cacheManager;
+    }
+
+    private static class RedisTemplateHolder {
+        private static final RedisTemplate redisTemplate;
+        static {
+            redisTemplate = SpringUtils.getBean(RedisTemplate.class);
         }
-        return cacheManager;
     }
 
     public static RedisTemplate getRedisTemplate() {
-        if (redisTemplate == null) {
-            synchronized (CacheUtils.class) {
-                if (redisTemplate == null) {
-                    redisTemplate = SpringUtils.getBean(RedisTemplate.class);
-                }
-            }
-        }
+        return RedisTemplateHolder.redisTemplate;
+    }
 
-        return redisTemplate;
+    private static class MemoryCacheHolder {
+        private static final TimedCache<String, Object> memoryCache;
+        static {
+            TimedCache<String, Object> tempCache = new TimedCache<>(10 * 365 * 24 * 60 * 60 * 1000L);
+            tempCache.schedulePrune(50);
+            memoryCache = tempCache;
+        }
     }
 
     public static TimedCache<String, Object> getMemoryCache() {
-        if (memoryCache == null) {
-            synchronized (CacheUtils.class) {
-                if (memoryCache == null) {
-                    memoryCache = new TimedCache<>(10 * 365 * 24 * 60 * 60 * 1000L);
-                    memoryCache.schedulePrune(50);
-                }
-            }
-        }
-        return memoryCache;
+        return MemoryCacheHolder.memoryCache;
     }
 
     /**

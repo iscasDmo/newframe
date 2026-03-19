@@ -73,7 +73,8 @@ public class RocketMQProducer {
                 buildBaseMessage(topic, tags, keys, body),
                 (mqs, msg, arg) -> {
                     // 根据分片键选择队列（保证同一shardingKey的消息进入同一队列）
-                    int index = Math.abs(arg.hashCode()) % mqs.size();
+                    int hash = arg.hashCode();
+                    int index = Math.abs(hash) % mqs.size();
                     return mqs.get(index);
                 },
                 shardingKey
@@ -103,7 +104,8 @@ public class RocketMQProducer {
         defaultProducer.send(
                 buildBaseMessage(topic, tags, keys, body),
                 (mqs, msg, arg) -> {
-                    int index = Math.abs(arg.hashCode()) % mqs.size();
+                    int hash = arg.hashCode();
+                    int index = Math.abs(hash) % mqs.size();
                     return mqs.get(index);
                 },
                 shardingKey,

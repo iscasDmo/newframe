@@ -1,7 +1,5 @@
 package cn.ac.iscas.common.prometheus.tools.service;
 
-import cn.ac.iscas.common.prometheus.tools.model.query.*;
-import com.fasterxml.jackson.core.type.TypeReference;
 import cn.ac.iscas.common.prometheus.tools.CustomHttpClient;
 import cn.ac.iscas.common.prometheus.tools.constant.ApiPaths;
 import cn.ac.iscas.common.prometheus.tools.constant.Constants;
@@ -12,11 +10,13 @@ import cn.ac.iscas.common.prometheus.tools.model.Label;
 import cn.ac.iscas.common.prometheus.tools.model.alert.Alert;
 import cn.ac.iscas.common.prometheus.tools.model.alert.AlertInfo;
 import cn.ac.iscas.common.prometheus.tools.model.alert.AlertInfoStatus;
+import cn.ac.iscas.common.prometheus.tools.model.query.*;
 import cn.ac.iscas.common.prometheus.tools.model.rule.Group;
 import cn.ac.iscas.common.prometheus.tools.model.rule.Rule;
 import cn.ac.iscas.common.prometheus.tools.model.targets.Target;
 import cn.ac.iscas.common.prometheus.tools.model.targets.TargetResponse;
 import cn.ac.iscas.common.prometheus.tools.util.JsonUtils;
+import com.fasterxml.jackson.core.type.TypeReference;
 import lombok.RequiredArgsConstructor;
 
 import java.io.IOException;
@@ -49,7 +49,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doPostResponse(url, null, "{}", connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         if (!Objects.equals(response.statusCode(), 200)) {
@@ -69,7 +72,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -105,7 +111,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -128,7 +137,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -164,7 +176,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -191,7 +206,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -218,7 +236,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -245,7 +266,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -272,7 +296,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -299,7 +326,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();
@@ -330,7 +360,10 @@ public class PrometheusService implements ApiPaths, Constants {
         HttpResponse<String> response;
         try {
             response = httpClient.doGetResponse(url, null, connectionCfg.getTimeout(), String.class);
-        } catch (IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PrometheusException("调用prometheus rest api 出错", e);
+        } catch (IOException e) {
             throw new PrometheusException("调用prometheus rest api 出错", e);
         }
         String resBody = response.body();

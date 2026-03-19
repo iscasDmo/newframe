@@ -32,7 +32,10 @@ public class ResponseUtils {
      */
     public static void returnStream(InputStream is, HttpServletResponse response) throws IOException, BaseException {
         byte[] buf = new byte[FileTypeUtils.FILE_PREFIX_LENGTH];
-        is.read(buf);
+        int read = is.read(buf);
+        if (read < 0) {
+            System.err.println("read none bytes");
+        }
 
         FileTypeEnum fileType = FileTypeUtils.getFileType(buf);
         String contentType = switch (fileType) {

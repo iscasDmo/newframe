@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.web.config.referer;
 
 import cn.ac.iscas.common.web.filter.RefererFilter;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -17,11 +17,10 @@ import org.springframework.core.Ordered;
 @Configuration
 @ConditionalOnProperty(prefix = "referer", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(RefererProps.class)
-@SuppressWarnings({"unused", "rawtypes", "unchecked"})
+@RequiredArgsConstructor
 public class RefererFilterConfig {
 
-    @Autowired
-    private RefererProps refererProps;
+    private final RefererProps refererProps;
 
     @Bean
     public FilterRegistrationBean refereFilterRegistrationBean() {

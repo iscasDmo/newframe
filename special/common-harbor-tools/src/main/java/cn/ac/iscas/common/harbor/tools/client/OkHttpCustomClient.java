@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
  **/
 @SuppressWarnings({"unused", "resource", "RedundantCast", "InfiniteRecursion", "rawtypes", "deprecation", "unchecked"})
 public class OkHttpCustomClient {
-    private volatile OkHttpClient client;
+    private final OkHttpClient client;
     @SuppressWarnings("FieldCanBeLocal")
     private final OkHttpProps okHttpConfig;
 
@@ -37,38 +37,33 @@ public class OkHttpCustomClient {
     @SuppressWarnings("all")
     public OkHttpCustomClient(OkHttpProps okHttpConfig) {
         this.okHttpConfig = okHttpConfig;
-        if (client == null) {
-            synchronized (OkHttpCustomClient.class) {
-                if (client == null) {
-                    OkHttpClient.Builder builder = new OkHttpClient().newBuilder()
-                            .readTimeout(okHttpConfig.getReadTimeout(), TimeUnit.MILLISECONDS)
-                            .writeTimeout(okHttpConfig.getWriteTimeout(), TimeUnit.MILLISECONDS)
-                            .connectTimeout(okHttpConfig.getConnectTimeout(), TimeUnit.MILLISECONDS)
-                            .sslSocketFactory(createSSLSocketFactory(okHttpConfig.getCustomCertBytes()), new TrustAllCerts(okHttpConfig.getCustomCertBytes()))
-                            .connectionPool(new ConnectionPool(okHttpConfig.getMaxIdleConnection(), okHttpConfig.getKeepAliveDuration(), TimeUnit.MINUTES))
-                            .retryOnConnectionFailure(true)
 
-                            //.cache(cache)
-                            .hostnameVerifier(new TrustAnyHostnameVerifier());
+        OkHttpClient.Builder builder = new OkHttpClient().newBuilder()
+                .readTimeout(okHttpConfig.getReadTimeout(), TimeUnit.MILLISECONDS)
+                .writeTimeout(okHttpConfig.getWriteTimeout(), TimeUnit.MILLISECONDS)
+                .connectTimeout(okHttpConfig.getConnectTimeout(), TimeUnit.MILLISECONDS)
+                .sslSocketFactory(createSSLSocketFactory(okHttpConfig.getCustomCertBytes()), new TrustAllCerts(okHttpConfig.getCustomCertBytes()))
+                .connectionPool(new ConnectionPool(okHttpConfig.getMaxIdleConnection(), okHttpConfig.getKeepAliveDuration(), TimeUnit.MINUTES))
+                .retryOnConnectionFailure(true)
 
-                    //注册拦截器,暂时只支持默认构造函数构造
-                    if (okHttpConfig.getInterceptorClasses() != null) {
-                        Arrays.stream(okHttpConfig.getInterceptorClasses().split(","))
-                                .map(className -> {
-                                    try {
-                                        return Class.forName(className).getConstructor().newInstance();
-                                    } catch (Exception e) {
-                                        throw new RuntimeException(e);
-                                    }
-                                }).forEach(interceptor -> builder.addInterceptor((Interceptor) interceptor));
-                    }
+                //.cache(cache)
+                .hostnameVerifier(new TrustAnyHostnameVerifier());
 
-                    client = builder.build();
-                    client.dispatcher().setMaxRequests(okHttpConfig.getMaxRequests());
-                    client.dispatcher().setMaxRequestsPerHost(okHttpConfig.getMaxRequestsPerHost());
-                }
-            }
+        //注册拦截器,暂时只支持默认构造函数构造
+        if (okHttpConfig.getInterceptorClasses() != null) {
+            Arrays.stream(okHttpConfig.getInterceptorClasses().split(","))
+                    .map(className -> {
+                        try {
+                            return Class.forName(className).getConstructor().newInstance();
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
+                        }
+                    }).forEach(interceptor -> builder.addInterceptor((Interceptor) interceptor));
         }
+
+        client = builder.build();
+        client.dispatcher().setMaxRequests(okHttpConfig.getMaxRequests());
+        client.dispatcher().setMaxRequestsPerHost(okHttpConfig.getMaxRequestsPerHost());
     }
 
 

@@ -1,6 +1,6 @@
 package cn.ac.iscas.common.mybatis.table.controller;
 
-
+import org.springframework.web.bind.annotation.*;
 import cn.ac.iscas.common.mybatis.table.service.TableDefinitionService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.template.exception.BaseException;
@@ -10,9 +10,8 @@ import cn.ac.iscas.common.template.view.table.TableResponse;
 import cn.ac.iscas.common.template.view.table.TableSearchRequest;
 import com.baomidou.mybatisplus.core.metadata.TableInfo;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.*;
 
 import java.io.Serializable;
 import java.util.List;
@@ -29,10 +28,10 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/table")
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TableDefinitionController {
 
-    @Autowired
-    private TableDefinitionService tableDefinitionService;
+    private final TableDefinitionService tableDefinitionService;
 
     @GetMapping(value = "/{tableIdentity}/header", produces = {MediaType.APPLICATION_JSON_VALUE})
     public TableHeaderResponse getTableHeader(@PathVariable String tableIdentity,

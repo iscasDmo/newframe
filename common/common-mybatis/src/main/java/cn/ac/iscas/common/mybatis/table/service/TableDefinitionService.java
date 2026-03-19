@@ -8,7 +8,6 @@ import cn.ac.iscas.common.mybatis.table.model.ColumnDefinition;
 import cn.ac.iscas.common.mybatis.table.model.TableDefinition;
 import cn.ac.iscas.common.mybatis.toolkit.EnvironmentHolder;
 import cn.ac.iscas.common.mybatis.toolkit.MapperUtils;
-import cn.ac.iscas.common.mybatis.toolkit.TableOperateUtils;
 import cn.ac.iscas.common.template.annotation.table.TbField;
 import cn.ac.iscas.common.template.annotation.table.TbFieldRule;
 import cn.ac.iscas.common.template.annotation.table.TbSetting;
@@ -43,13 +42,13 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.type.TypeReference;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -75,35 +74,30 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TableDefinitionService {
 
-    @Autowired
-    private TableDefinitionMapper tableDefinitionMapper;
+    private final TableDefinitionMapper tableDefinitionMapper;
 
-    @Autowired
-    private TableDefinitionConfig tableDefinitionConfig;
+    private final TableDefinitionConfig tableDefinitionConfig;
 
-    @Autowired
-    private ColumnDefinitionMapper columnDefinitionMapper;
+    private final ColumnDefinitionMapper columnDefinitionMapper;
 
-    private volatile static CustomHttpClient httpClient;
+    private final TableDefinitionSqlContext tableDefinitionSqlContext;
 
-    @Autowired
-    private TableDefinitionSqlContext tableDefinitionSqlContext;
+    private static class CustomHttpClientHodler {
+        private static final CustomHttpClient httpClient;
+        static {
+            httpClient = new CustomHttpClient(new CustomHttpClient.HttpClientProps());
+        }
+    }
 
     /**
      * 单例模式获取HttpClient
      *
      */
     private static CustomHttpClient getHttpClient() {
-        if (httpClient == null) {
-            synchronized (TableOperateUtils.class) {
-                if (httpClient == null) {
-                    httpClient = new CustomHttpClient(new CustomHttpClient.HttpClientProps());
-                }
-            }
-        }
-        return httpClient;
+        return CustomHttpClientHodler.httpClient;
     }
 
     /**
@@ -774,6 +768,9 @@ public class TableDefinitionService {
                         });
                         tableField.setOption(comboboxResponse.getValue());
                     }
+                } catch (InterruptedException e) {
+                    log.warn("InterruptedException", e);
+                    Thread.currentThread().interrupt();
                 } catch (Exception e) {
                     throw Exceptions.formatHeaderException(e, "获取[%s]失败", url);
                 }

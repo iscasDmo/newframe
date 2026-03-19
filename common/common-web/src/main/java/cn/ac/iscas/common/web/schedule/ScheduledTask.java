@@ -10,12 +10,11 @@ import java.util.concurrent.ScheduledFuture;
  */
 public final class ScheduledTask {
 
-    public volatile ScheduledFuture<?> future;
+    public ScheduledFuture<?> future;
     /**
      * 取消定时任务
      */
-    public void cancel() {
-        ScheduledFuture<?> future = this.future;
+    public synchronized void cancel() {
         if (future != null) {
             future.cancel(true);
         }

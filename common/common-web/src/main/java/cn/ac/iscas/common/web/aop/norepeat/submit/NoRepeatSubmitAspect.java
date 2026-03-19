@@ -7,6 +7,7 @@ import cn.ac.iscas.common.web.service.RedissonService;
 import cn.ac.iscas.common.web.util.SpringUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -33,11 +34,10 @@ import static cn.ac.iscas.common.web.config.norepeat.submit.NoRepeatSubmitLockTy
 @Component
 @ConditionalOnProperty(prefix = "iscas.norepeat.submit", name = "enabled", havingValue = "true")
 @Slf4j
+@RequiredArgsConstructor
 public class NoRepeatSubmitAspect {
-    @Autowired
-    private ApplicationContext applicationContext;
-    @Autowired
-    private NoRepeatSubmitProps noRepeatSubmitProps;
+    private final ApplicationContext applicationContext;
+    private final NoRepeatSubmitProps noRepeatSubmitProps;
 
     @Pointcut(value = "@annotation(cn.ac.iscas.common.web.aop.norepeat.submit.NoRepeatSubmit) || " +
             "@within(cn.ac.iscas.common.web.aop.norepeat.submit.NoRepeatSubmit)")
@@ -47,13 +47,6 @@ public class NoRepeatSubmitAspect {
     @Around("pointcut()")
     public Object around(final ProceedingJoinPoint joinPoint) throws Throwable {
 
-//        String token = AuthUtils.getToken();
-//        HttpServletRequest request = SpringUtils.getRequest();
-//        String key;
-//        if (token == null) {
-//            //如果token为空，使用HttpSession的ID
-//            token = request.getSession().getId();
-//        }
         HttpServletRequest request = SpringUtils.getRequest();
         // 绑定一个此次Http请求,多次嵌套调用的次数
         Integer callMethodCount = (Integer) request.getAttribute("callMethodCount");

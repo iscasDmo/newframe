@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.web.listener;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -18,9 +18,9 @@ import org.springframework.stereotype.Component;
 @SuppressWarnings({"unused", "CommentedOutCode"})
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class MyApplicationStartedListener implements ApplicationListener<ApplicationStartedEvent> {
-    @Autowired
-    private ListenerStartedHelper listenerStartedHelper;
+    private final ListenerStartedHelper listenerStartedHelper;
     @Override
     public void onApplicationEvent(ApplicationStartedEvent event) {
         ConfigurableApplicationContext applicationContext = event.getApplicationContext();

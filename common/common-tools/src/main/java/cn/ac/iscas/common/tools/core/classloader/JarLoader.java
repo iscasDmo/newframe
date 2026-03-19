@@ -21,8 +21,7 @@ import java.util.stream.Collectors;
  * @author admin*/
 @SuppressWarnings({"rawtypes", "unused"})
 public class JarLoader extends URLClassLoader {
-    @SuppressWarnings("AlibabaThreadLocalShouldRemove")
-    private static final ThreadLocal<URL[]> THREAD_LOCAL = new ThreadLocal<>();
+
     @SuppressWarnings("FieldMayBeFinal")
     private URL[] allUrl;
     @SuppressWarnings("FieldMayBeFinal")
@@ -34,6 +33,10 @@ public class JarLoader extends URLClassLoader {
     private String dbType;
     /**缓存当前类加载器加载的类*/
     private final Map<String, Class<?>>  jarLoaderClasses = new ConcurrentHashMap<>();
+
+    private static final Map<Long, URL[]> URL_MAP = new ConcurrentHashMap<>();
+
+    private static final Map<String, Object> LOCK_MAP = new ConcurrentHashMap<>();
 
     /**
      * 缓存对应类型的加载的类
@@ -54,7 +57,7 @@ public class JarLoader extends URLClassLoader {
     public JarLoader(String[] paths, ClassLoader parent, boolean useCache) {
         super(doGetUrls(paths), parent);
         //暂时先这样
-        allUrl = THREAD_LOCAL.get();
+        allUrl = URL_MAP.remove(Thread.currentThread().threadId());
         this.useCache = useCache;
         this.paths = paths;
         pathStr = String.join(";", paths);
@@ -118,7 +121,7 @@ public class JarLoader extends URLClassLoader {
         }
 
         URL[] urls1 = urls.toArray(new URL[0]);
-        THREAD_LOCAL.set(urls1);
+        URL_MAP.put(Thread.currentThread().threadId(), urls1);
         return urls1;
     }
 
@@ -193,7 +196,7 @@ public class JarLoader extends URLClassLoader {
     public Class<?> findClass(String name) {
         //如果开启了缓存，查看class文件对应字节数组有没有缓存起来，如果有缓存，直接使用缓存的字节数组
         if (useCache) {
-            synchronized (name.intern()) {
+            synchronized (LOCK_MAP.computeIfAbsent(name, k -> new Object())) {
                 Map<String, byte[]> cacheMap = CLASS_BYTES.get(pathStr);
                 if (MapUtils.isNotEmpty(cacheMap)) {
                     byte[] bytes = cacheMap.get(name);
@@ -230,11 +233,12 @@ public class JarLoader extends URLClassLoader {
                                 baos.write(buff, 0, c);
                             }
                             data = baos.toByteArray();
-                            CodeSource codeSource = new CodeSource(url, (Certificate[]) null); // 获取类的代码来源
+                            // 获取类的代码来源
+                            CodeSource codeSource = new CodeSource(url, (Certificate[]) null);
                             ProtectionDomain protectionDomain = new ProtectionDomain(codeSource, null, this, null);
                             aClass = this.defineClass(name, data, 0, data.length, protectionDomain);
 
-                            synchronized (name.intern()) {
+                            synchronized (LOCK_MAP.computeIfAbsent(name, k -> new Object())) {
                                 if (useCache && aClass != null) {
                                     System.out.println("写入缓存---");
                                     Map<String, byte[]> classByteMap = CLASS_BYTES.get(pathStr);

@@ -3,7 +3,7 @@ package cn.ac.iscas.common.mybatis.test.controller;
 import cn.ac.iscas.common.mybatis.test.db1.service.MysqlTable2Service;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import cn.ac.iscas.common.template.view.table.ComboboxData;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,9 +21,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/test/mysqlTable2")
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class MysqlTable2Controller {
-    @Autowired
-    private MysqlTable2Service mysqlTable2Service;
+    private final MysqlTable2Service mysqlTable2Service;
 
     @GetMapping("/children")
     public ResponseEntity<List<ComboboxData<Void>>> children() {

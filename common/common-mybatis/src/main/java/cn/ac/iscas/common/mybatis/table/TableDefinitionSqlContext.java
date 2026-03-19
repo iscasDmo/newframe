@@ -12,8 +12,8 @@ import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.ds.ItemDataSource;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.baomidou.mybatisplus.annotation.DbType;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -32,23 +32,20 @@ import java.util.Objects;
  */
 @SuppressWarnings("unused")
 @Component
+@RequiredArgsConstructor
 public class TableDefinitionSqlContext implements CommandLineRunner {
     public static final Map<String, DbType> DB_TYPE_MAP = new HashMap<>();
     private static List<TableDefinitionSqlCreatorService> tableDefinitionSqlCreatorServices;
     private static String pDs;
 
-    @Autowired
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
-    @Autowired
-    private ObjectProvider<TableDefinitionSqlCreatorService> tableDefinitionSqlCreatorServiceObjectProvider;
+    private final ObjectProvider<TableDefinitionSqlCreatorService> tableDefinitionSqlCreatorServiceObjectProvider;
 
     @Value("${spring.datasource.dynamic.primary}")
     private String primaryDs;
 
 
-    public TableDefinitionSqlContext() {
-    }
 
     public String getRefTableSql() {
         return getCreatorService().getRefTableSql();

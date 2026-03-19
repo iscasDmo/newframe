@@ -15,8 +15,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class EhCacheUtils {
-    private static volatile CacheManager cacheManager = null;
-    private static volatile Map<String, Cache<?, ?>> CACHE_MAP = new ConcurrentHashMap<>();
+    private static CacheManager cacheManager = null;
+    private final static Map<String, Cache<?, ?>> CACHE_MAP = new ConcurrentHashMap<>();
 
     private EhCacheUtils() {
     }
@@ -25,7 +25,7 @@ public class EhCacheUtils {
      * 获取Cache
      *
      * */
-    public static <K,V> Cache<K, V> getCache(String cacheName, Class<K> kClass, Class<V> vClass) {
+    public static <K, V> Cache<K, V> getCache(String cacheName, Class<K> kClass, Class<V> vClass) {
         Cache<K, V> cache = null;
         if (!CACHE_MAP.containsKey(cacheName)) {
             synchronized (EhCacheUtils.class) {
@@ -119,7 +119,7 @@ public class EhCacheUtils {
     /**
      * 设置多个值
      * */
-    public static <K, V> void putAll(String cacheName, Map<K,V> keyValues) {
+    public static <K, V> void putAll(String cacheName, Map<K, V> keyValues) {
         Set<Map.Entry<K, V>> entries = keyValues.entrySet();
         Map.Entry<K, V> entry = entries.iterator().next();
         Cache<K, V> cache = (Cache<K, V>) getCache(cacheName, entry.getKey().getClass(), entry.getValue().getClass());
@@ -132,12 +132,8 @@ public class EhCacheUtils {
      * */
     public static void init(CacheManager cacheManager) {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    EhCacheUtils.cacheManager = cacheManager;
-                    EhCacheUtils.cacheManager.init();
-                }
-            }
+            EhCacheUtils.cacheManager = cacheManager;
+            EhCacheUtils.cacheManager.init();
         }
     }
 
@@ -147,16 +143,12 @@ public class EhCacheUtils {
      * */
     public static void init(Class<?> clazz) {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    //从配置文件创建配置对象
-                    Configuration xmlConf = new XmlConfiguration(clazz.getResource("/ehcache.xml"));
-                    //创建缓存管理器
-                    CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
-                    EhCacheUtils.cacheManager = cacheManager;
-                    EhCacheUtils.cacheManager.init();
-                }
-            }
+            //从配置文件创建配置对象
+            Configuration xmlConf = new XmlConfiguration(clazz.getResource("/ehcache.xml"));
+            //创建缓存管理器
+            CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
+            cacheManager.init();
+            EhCacheUtils.cacheManager = cacheManager;
         }
     }
 
@@ -167,16 +159,12 @@ public class EhCacheUtils {
      * */
     public static void init(Class<?> clazz, String xmlName) {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    //从配置文件创建配置对象
-                    Configuration xmlConf = new XmlConfiguration(clazz.getResource("/" + xmlName));
-                    //创建缓存管理器
-                    CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
-                    EhCacheUtils.cacheManager = cacheManager;
-                    EhCacheUtils.cacheManager.init();
-                }
-            }
+            //从配置文件创建配置对象
+            Configuration xmlConf = new XmlConfiguration(clazz.getResource("/" + xmlName));
+            //创建缓存管理器
+            CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
+            cacheManager.init();
+            EhCacheUtils.cacheManager = cacheManager;
         }
     }
 
@@ -186,16 +174,12 @@ public class EhCacheUtils {
      * */
     public static void init(File xmlFile) throws MalformedURLException {
         if (cacheManager == null) {
-            synchronized (EhCacheUtils.class) {
-                if (cacheManager == null) {
-                    //从配置文件创建配置对象
-                    Configuration xmlConf = new XmlConfiguration(xmlFile.toURI().toURL());
-                    //创建缓存管理器
-                    CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
-                    EhCacheUtils.cacheManager = cacheManager;
-                    EhCacheUtils.cacheManager.init();
-                }
-            }
+            //从配置文件创建配置对象
+            Configuration xmlConf = new XmlConfiguration(xmlFile.toURI().toURL());
+            //创建缓存管理器
+            CacheManager cacheManager = CacheManagerBuilder.newCacheManager(xmlConf);
+            cacheManager.init();
+            EhCacheUtils.cacheManager = cacheManager;
         }
     }
 
@@ -264,7 +248,8 @@ public class EhCacheUtils {
 //
 //
 //        Cache<Long, String> threeTieredCache =cacheManager.getCache("cache", Long.class, String.class);
-////        threeTieredCache.put(1L, "stillAvailableAfterRestart");
+
+    ////        threeTieredCache.put(1L, "stillAvailableAfterRestart");
 //        System.out.println("args = [" +   threeTieredCache.get(1L) + "]");
 //        cacheManager.close();
 //    }

@@ -34,21 +34,21 @@ public class CaffCacheUtils {
      */
     private static final int MAXIMUM_SIZE = 10000;
 
-    private static volatile LoadingCache<String, Object> localCache = null;
+    private static class LocalCacheHolder {
+        private static final LoadingCache<String, Object> localCache;
+        static {
+            localCache = Caffeine.newBuilder()
+                    .expireAfter(new MyExpiry())
+                    .initialCapacity(INITIAL_CAPCITY)
+                    .maximumSize(MAXIMUM_SIZE)
+                    .build(s -> null);
+            // 动态调整缓存容量
+            localCache.policy().eviction().ifPresent(eviction -> eviction.setMaximum(2 * eviction.getMaximum()));
+        }
+    }
 
     public static LoadingCache<String, Object> getLocalCache() {
-        if (localCache == null) {
-            synchronized (CaffCacheUtils.class) {
-                localCache = Caffeine.newBuilder()
-                        .expireAfter(new MyExpiry())
-                        .initialCapacity(INITIAL_CAPCITY)
-                        .maximumSize(MAXIMUM_SIZE)
-                        .build(s -> null);
-                // 动态调整缓存容量
-                localCache.policy().eviction().ifPresent(eviction -> eviction.setMaximum(2 * eviction.getMaximum()));
-            }
-        }
-        return localCache;
+        return LocalCacheHolder.localCache;
     }
 
     /**

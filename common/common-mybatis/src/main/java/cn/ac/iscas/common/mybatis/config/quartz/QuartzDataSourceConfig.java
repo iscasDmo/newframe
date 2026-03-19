@@ -1,8 +1,8 @@
 package cn.ac.iscas.common.mybatis.config.quartz;
 
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
+import lombok.RequiredArgsConstructor;
 import org.quartz.utils.ConnectionProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.quartz.SchedulerFactoryBean;
@@ -16,9 +16,9 @@ import java.sql.SQLException;
  * @author zhuquanwen
  * @date 2025/12/8 15:00
  */
+@RequiredArgsConstructor
 public class QuartzDataSourceConfig {
-    @Autowired
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
     @Value("${iscas.quartz.datasource-name}")
     private String datasourceName;
@@ -63,12 +63,4 @@ public class QuartzDataSourceConfig {
         return factoryBean;
     }
 
-
-//    /**
-//     * 配置事务管理器（动态数据源）
-//     */
-//    @Bean
-//    public PlatformTransactionManager transactionManager() {
-//        return new DataSourceTransactionManager(dataSource);
-//    }
 }

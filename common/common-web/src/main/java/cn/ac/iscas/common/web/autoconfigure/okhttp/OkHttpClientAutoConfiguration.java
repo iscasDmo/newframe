@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.web.autoconfigure.okhttp;
 
 import cn.ac.iscas.common.web.service.common.OkHttpCustomClient;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -21,9 +22,9 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnClass(OkHttpCustomClient.class)
 @ConditionalOnProperty(prefix = "okhttp", value = "enabled", matchIfMissing = true)
 @Slf4j
+@RequiredArgsConstructor
 public class OkHttpClientAutoConfiguration {
-    @Autowired
-    private OkHttpProps okHttpConfig;
+    private final OkHttpProps okHttpConfig;
 
     /**
      * 容器中没有OkHttpCustomClient的Bean的条件下配置该Bean

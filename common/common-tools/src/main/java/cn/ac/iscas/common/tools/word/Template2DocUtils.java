@@ -108,7 +108,10 @@ public class Template2DocUtils {
         byte[] data;
         try {
             data = new byte[in.available()];
-            in.read(data);
+            int readBytes = in.read(data);
+            if (readBytes < 0) {
+                System.err.println("read length less than zero");
+            }
             in.close();
         } finally {
             try {

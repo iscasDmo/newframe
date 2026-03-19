@@ -3,7 +3,6 @@ package cn.ac.iscas.common.web.config.stomp;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -32,10 +31,7 @@ public class StompProps {
     /**
      * stomp端点
      */
-    private List<String> endpoints = new ArrayList<>(){{
-        add("/webSocketServer");
-        add("/webSsh");
-    }};
+    private List<String> endpoints;
 
     /**
      * 如果使用了rabbitmq，对应的配置

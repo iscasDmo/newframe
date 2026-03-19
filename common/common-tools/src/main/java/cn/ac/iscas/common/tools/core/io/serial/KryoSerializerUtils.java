@@ -7,6 +7,8 @@ import org.objenesis.strategy.StdInstantiatorStrategy;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author zhuquanwen
@@ -15,32 +17,22 @@ import java.io.ByteArrayOutputStream;
 
  */
 public class KryoSerializerUtils {
+    private KryoSerializerUtils() {}
 
-    private static final ThreadLocal<Kryo> KRYO_THREAD_LOCAL = new ThreadLocal<>();
-
+    private static final Map<Long, Kryo> KRYO_MAP = new ConcurrentHashMap<>();
 
     private static Kryo getKryo() {
-        Kryo kryo = KRYO_THREAD_LOCAL.get();
-        if (kryo == null) {
-            synchronized (KryoSerializerUtils.class) {
-                //noinspection ConstantConditions
-                if (kryo == null) {
-                    kryo = new Kryo();
-
-                    //支持对象循环引用（否则会栈溢出）
-                    //默认值就是 true，添加此行的目的是为了提醒维护者，不要改变这个配置
-                    kryo.setReferences(true);
-
-                    //不强制要求注册类（注册行为无法保证多个 JVM 内同一个类的注册编号相同；而且业务系统中大量的 Class 也难以一一注册）
-                    //默认值就是 false，添加此行的目的是为了提醒维护者，不要改变这个配置
-                    kryo.setRegistrationRequired(false);
-
-                    kryo.setInstantiatorStrategy(new StdInstantiatorStrategy());
-                    KRYO_THREAD_LOCAL.set(kryo);
-                }
-            }
-        }
-        return kryo;
+        return KRYO_MAP.computeIfAbsent(Thread.currentThread().threadId(), k -> {
+            Kryo kryo = new Kryo();
+            //支持对象循环引用（否则会栈溢出）
+            //默认值就是 true，添加此行的目的是为了提醒维护者，不要改变这个配置
+            kryo.setReferences(true);
+            //不强制要求注册类（注册行为无法保证多个 JVM 内同一个类的注册编号相同；而且业务系统中大量的 Class 也难以一一注册）
+            //默认值就是 false，添加此行的目的是为了提醒维护者，不要改变这个配置
+            kryo.setRegistrationRequired(false);
+            kryo.setInstantiatorStrategy(new StdInstantiatorStrategy());
+            return kryo;
+        });
     }
 
     /**

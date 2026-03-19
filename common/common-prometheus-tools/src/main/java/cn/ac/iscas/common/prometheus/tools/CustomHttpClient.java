@@ -36,36 +36,30 @@ import java.util.concurrent.Executor;
  */
 @SuppressWarnings({"unused", "unchecked", "rawtypes"})
 public class CustomHttpClient {
-    private volatile HttpClient client;
-    private HttpClientProps httpClientProps;
+    private final HttpClient client;
+    private final HttpClientProps httpClientProps;
     private static final int TWO = 2;
 
     private static final String CONTENT_TYPE = "Content-Type";
 
     public CustomHttpClient(HttpClientProps httpClientProps) {
-        if (client == null) {
-            synchronized (CustomHttpClient.class) {
-                if (client == null) {
-                    this.httpClientProps = httpClientProps;
-                    SSLContext sslContext;
-                    try {
-                        sslContext = getSslContext(httpClientProps);
-                    } catch (NoSuchAlgorithmException | KeyManagementException e) {
-                        throw new RuntimeException(e);
-                    }
-                    HttpClient.Builder builder = HttpClient.newBuilder()
-                            .version(httpClientProps.getVersion())
-                            .connectTimeout(Duration.ofMillis(httpClientProps.getConnectTimeout()))
-                            .sslContext(sslContext)
-                            .followRedirects(httpClientProps.getRedirect());
-                    Optional.ofNullable(httpClientProps.getAuthenticator()).ifPresent(builder::authenticator);
-                    Optional.ofNullable(httpClientProps.getCookieHandler()).ifPresent(builder::cookieHandler);
-                    Optional.ofNullable(httpClientProps.getProxySelector()).ifPresent(builder::proxy);
-                    Optional.ofNullable(httpClientProps.getExecutor()).ifPresent(builder::executor);
-                    client = builder.build();
-                }
-            }
+        this.httpClientProps = httpClientProps;
+        SSLContext sslContext;
+        try {
+            sslContext = getSslContext(httpClientProps);
+        } catch (NoSuchAlgorithmException | KeyManagementException e) {
+            throw new RuntimeException(e);
         }
+        HttpClient.Builder builder = HttpClient.newBuilder()
+                .version(httpClientProps.getVersion())
+                .connectTimeout(Duration.ofMillis(httpClientProps.getConnectTimeout()))
+                .sslContext(sslContext)
+                .followRedirects(httpClientProps.getRedirect());
+        Optional.ofNullable(httpClientProps.getAuthenticator()).ifPresent(builder::authenticator);
+        Optional.ofNullable(httpClientProps.getCookieHandler()).ifPresent(builder::cookieHandler);
+        Optional.ofNullable(httpClientProps.getProxySelector()).ifPresent(builder::proxy);
+        Optional.ofNullable(httpClientProps.getExecutor()).ifPresent(builder::executor);
+        client = builder.build();
     }
 
     private SSLContext getSslContext(HttpClientProps httpClientProps) throws NoSuchAlgorithmException, KeyManagementException {
@@ -1358,7 +1352,7 @@ public class CustomHttpClient {
                     needN = true;
                 }
             });
-            if (paramStrBuilder.length() > 0) {
+            if (!paramStrBuilder.isEmpty()) {
                 paramsBytes = paramStrBuilder.toString().getBytes(StandardCharsets.UTF_8);
             }
             lastBytes = (boundary + "--").getBytes(StandardCharsets.UTF_8);
@@ -1370,12 +1364,12 @@ public class CustomHttpClient {
         public int read() throws IOException {
             int res = -1;
             if (paramsBytesIndex < paramsBytes.length) {
-                return paramsBytes[paramsBytesIndex++];
+                return paramsBytes[paramsBytesIndex++] & 0xFF;
             } else if (tmpFileHeaderIndex < tmpFileHeader.length) {
-                return tmpFileHeader[tmpFileHeaderIndex];
-            } else if (tmpInputStream != null && (res = tmpInputStream.read()) >= 0 ){
+                return tmpFileHeader[tmpFileHeaderIndex] & 0xFF;
+            } else if (tmpInputStream != null && (res = tmpInputStream.read()) >= 0) {
                 return res;
-            } else if (fileInfoLinkedHashMap.size() > 0) {
+            } else if (!fileInfoLinkedHashMap.isEmpty()) {
                 String key = fileInfoLinkedHashMap.keySet().iterator().next();
                 FileInfo fileInfo = fileInfoLinkedHashMap.remove(key);
                 Object data = fileInfo.getData();
@@ -1408,10 +1402,10 @@ public class CustomHttpClient {
                 } else {
                     throw new UnsupportedOperationException(MessageFormat.format("不支持的文件格式：[{0}]", data.getClass()));
                 }
-                return tmpFileHeader[tmpFileHeaderIndex++];
-            } else if (lastBytesIndex < lastBytes.length){
+                return tmpFileHeader[tmpFileHeaderIndex++] & 0xFF;
+            } else if (lastBytesIndex < lastBytes.length) {
                 // 结尾
-                return lastBytes[lastBytesIndex++];
+                return lastBytes[lastBytesIndex++] & 0xFF;
             }
             return -1;
         }

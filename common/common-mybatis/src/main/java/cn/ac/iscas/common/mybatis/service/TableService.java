@@ -6,9 +6,9 @@ import cn.ac.iscas.common.template.view.table.*;
 import cn.ac.iscas.common.template.view.validator.Rule;
 import cn.ac.iscas.common.template.view.validator.RuleCallback;
 import cn.ac.iscas.common.tools.core.reflect.ReflectUtils;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -31,9 +31,9 @@ import java.util.Objects;
 @Slf4j
 @Transactional(rollbackFor = Throwable.class)
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TableService {
-    @Autowired
-    private DynamicMapper dynamicMapper;
+    private final DynamicMapper dynamicMapper;
 
     /**
      * 根据TableSearchRequest 生成一个动态SQL

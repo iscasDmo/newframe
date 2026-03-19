@@ -358,8 +358,8 @@ public class ObjectUtils {
         } else {
             // 时间类型的不做处理
             if (targetClass.getName().startsWith(JAVA_TIME) ||
-                    "java.util.Date".equals(targetClass.getName()) ||
-                    "java.sql.Date".equals(targetClass.getName())) {
+                    java.util.Date.class == targetClass ||
+                    java.sql.Date.class == targetClass) {
                 return (T) oriObj;
             }
 

@@ -1,8 +1,8 @@
 package cn.ac.iscas.common.mybatis.quartz.service;
 
-import cn.ac.iscas.common.mybatis.config.enable.ConditionalOnQuartz;
 import org.quartz.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import cn.ac.iscas.common.mybatis.config.enable.ConditionalOnQuartz;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
@@ -13,9 +13,9 @@ import org.springframework.stereotype.Service;
 @Service
 //@ConditionalOnMybatis
 @ConditionalOnQuartz
+@RequiredArgsConstructor
 public class QuartzJobService {
-    @Autowired
-    private Scheduler scheduler;
+    private final Scheduler scheduler;
 
     /**
      * 添加定时任务

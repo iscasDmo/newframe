@@ -17,6 +17,8 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.*;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.esotericsoftware.minlog.Log;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.core.env.Environment;
 import org.springframework.util.ObjectUtils;
@@ -32,6 +34,7 @@ import java.util.stream.Collectors;
  * @date 2022/12/29 16:12
  * 
  */
+@Slf4j
 public class TableOperateUtils {
 
     private TableOperateUtils() {
@@ -439,7 +442,10 @@ public class TableOperateUtils {
                             comboboxDatas = JSON.parseArray(options, ComboboxData.class);
                         }
                         col.setOption(comboboxDatas);
-                    } catch (Exception e) {
+                    } catch (InterruptedException e) {
+                        log.warn("interrupted", e);
+                        Thread.currentThread().interrupt();
+                    }catch (Exception e) {
                         throw Exceptions.formatHeaderException(e, "获取[%s]失败", url);
                     }
                 }

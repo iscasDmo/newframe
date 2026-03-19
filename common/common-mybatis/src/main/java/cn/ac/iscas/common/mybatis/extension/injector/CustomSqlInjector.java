@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 
 public class CustomSqlInjector extends DefaultSqlInjector {
-    private volatile Map<Class, List<AbstractMethod>> methodCache = new ConcurrentHashMap<>();
+    private Map<Class, List<AbstractMethod>> methodCache = new ConcurrentHashMap<>();
 
     @Override
     public List<AbstractMethod> getMethodList(Class<?> mapperClass, TableInfo tableInfo) {

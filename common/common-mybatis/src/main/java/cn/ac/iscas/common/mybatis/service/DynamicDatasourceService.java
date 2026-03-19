@@ -6,7 +6,7 @@ import com.alibaba.druid.pool.DruidDataSource;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.baomidou.dynamic.datasource.creator.druid.DruidDataSourceCreator;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.sql.DataSource;
@@ -18,11 +18,10 @@ import javax.sql.DataSource;
  */
 @Service
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class DynamicDatasourceService {
-    @Autowired
-    private DataSource dataSource;
-    @Autowired
-    private DruidDataSourceCreator druidDataSourceCreator;
+    private final DataSource dataSource;
+    private final DruidDataSourceCreator druidDataSourceCreator;
 
     /**
      * 动态添加一个数据源

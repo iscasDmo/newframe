@@ -1,9 +1,9 @@
 package cn.ac.iscas.common.web.service;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -21,9 +21,9 @@ import java.util.concurrent.TimeUnit;
 @Service
 @Slf4j
 @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis")
+@RequiredArgsConstructor
 public class RedissonService {
-    @Autowired
-    private RedissonClient redissonClient;
+    private final RedissonClient redissonClient;
 
 
     // ====================== 分布式锁相关 ======================

@@ -15,17 +15,13 @@ import org.springframework.messaging.support.MessageHeaderAccessor;
  * @author admin*/
 public class UserInterceptor implements ChannelInterceptor {
 
-  private volatile UserAccessor userAccessor = null;
+  private UserAccessor userAccessor = null;
 
     @SuppressWarnings({"AlibabaRemoveCommentedCode", "StatementWithEmptyBody"})
     @Override
     public Message<?> preSend(@NotNull Message<?> message, @NotNull MessageChannel channel) {
         if (userAccessor == null) {
-            synchronized (UserInterceptor.class) {
-                if (userAccessor == null) {
-                    userAccessor = SpringUtils.getApplicationContext().getBean(UserAccessor.class);
-                }
-            }
+            userAccessor = SpringUtils.getApplicationContext().getBean(UserAccessor.class);
         }
         StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
         assert accessor != null;

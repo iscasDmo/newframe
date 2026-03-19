@@ -1,15 +1,15 @@
 package cn.ac.iscas.common.nexus.tools.raw.util;
 
-import cn.ac.iscas.common.nexus.tools.util.CollectionUtils;
-import cn.ac.iscas.common.nexus.tools.util.HttpBasicUtils;
-import cn.ac.iscas.common.nexus.tools.util.JsonUtils;
-import cn.ac.iscas.common.nexus.tools.util.StringUtils;
-import com.fasterxml.jackson.core.type.TypeReference;
 import cn.ac.iscas.common.nexus.tools.CustomHttpClient;
 import cn.ac.iscas.common.nexus.tools.OkHttpCustomClient;
 import cn.ac.iscas.common.nexus.tools.OkHttpProps;
 import cn.ac.iscas.common.nexus.tools.exception.NexusException;
 import cn.ac.iscas.common.nexus.tools.raw.model.FileInfo;
+import cn.ac.iscas.common.nexus.tools.util.CollectionUtils;
+import cn.ac.iscas.common.nexus.tools.util.HttpBasicUtils;
+import cn.ac.iscas.common.nexus.tools.util.JsonUtils;
+import cn.ac.iscas.common.nexus.tools.util.StringUtils;
+import com.fasterxml.jackson.core.type.TypeReference;
 import okhttp3.Response;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -202,11 +202,11 @@ public class RawUtils {
         uploadInfo.setData(is);
         uploadInfo.setFileName(fileName);
         uploadInfo.setFormKey("raw.asset1");
+        HashMap<String, String> params = new HashMap<>();
+        params.put("raw.asset1.filename", fileName);
+        params.put("raw.directory", path);
         try (Response response = getOkHttpClient().doUploadWithRes(uploadUrl, createHttpBasicHeader(username, pwd),
-                List.of(uploadInfo), new HashMap<>() {{
-                    put("raw.asset1.filename", fileName);
-                    put("raw.directory", path);
-                }})) {
+                List.of(uploadInfo), params)) {
             int code = response.code();
             if (code < 200 || code >= 300) {
                 throw new NexusException(response.body() == null ? "null" : response.body().string());
@@ -227,9 +227,9 @@ public class RawUtils {
     public static void deleteFile(String nexusAddress, String username, String pwd, String fileId, long timeout) throws IOException, InterruptedException, NexusException {
         String url = nexusAddress + "/service/rest/v1/components/" + fileId;
         String authorizationVal = HttpBasicUtils.createAuthorizationVal(username, pwd);
-        HttpResponse<String> response = getHttpClient().doDeleteResponse(url, new HashMap<>() {{
-            put("Authorization", authorizationVal);
-        }}, timeout, String.class);
+        HashMap<String, String> headerMap = new HashMap<>();
+        headerMap.put("Authorization", authorizationVal);
+        HttpResponse<String> response = getHttpClient().doDeleteResponse(url, headerMap, timeout, String.class);
         int code = response.statusCode();
         if (code < 200 || code >= 300) {
             throw new NexusException(response.body());
@@ -266,9 +266,9 @@ public class RawUtils {
 
     private static Map<String, String> createHttpBasicHeader(String username, String pwd) {
         String authorizationVal = HttpBasicUtils.createAuthorizationVal(username, pwd);
-        return new HashMap<>() {{
-            put("Authorization", authorizationVal);
-        }};
+        HashMap<String, String> map = new HashMap<>();
+        map.put("Authorization", authorizationVal);
+        return map;
     }
 
     /**

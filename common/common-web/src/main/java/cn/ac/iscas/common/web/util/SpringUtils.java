@@ -3,6 +3,7 @@ package cn.ac.iscas.common.web.util;
 import cn.ac.iscas.common.tools.assertion.AssertObjUtils;
 import cn.ac.iscas.common.tools.constants.HeaderKey;
 import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -46,7 +47,9 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
     private static ApplicationContext applicationContext;
 
     public static ServletContext getServletContext() {
-        return getRequest().getServletContext();
+        return Optional.ofNullable(getRequest())
+                .map(ServletRequest::getServletContext)
+                .orElse(null);
     }
 
     /**
@@ -56,8 +59,9 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
      * @return String 值
      */
     public static String getReqHeader(String headerName) {
-        HttpServletRequest request = getRequest();
-        return request.getHeader(headerName);
+        return Optional.ofNullable(getRequest())
+                .map(req -> req.getHeader(headerName))
+                .orElse(null);
     }
 
     /**
@@ -67,8 +71,9 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
      * @return String 值
      */
     public static String getResHeader(String headerName) {
-        HttpServletResponse response = getResponse();
-        return response.getHeader(headerName);
+        return Optional.ofNullable(getResponse())
+                .map(res -> res.getHeader(headerName))
+                .orElse(null);
     }
 
     /**
@@ -78,8 +83,8 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
      * @param headerVal  value
      */
     public static void setResHeader(String headerName, String headerVal) {
-        HttpServletResponse response = getResponse();
-        response.setHeader(headerName, headerVal);
+        Optional.ofNullable(getResponse())
+                .ifPresent(res -> res.setHeader(headerName, headerVal));
     }
 
     /**
@@ -89,8 +94,8 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
      * @param val value
      */
     public static void setReqAttr(String key, Object val) {
-        HttpServletRequest request = getRequest();
-        request.setAttribute(key, val);
+        Optional.ofNullable(getRequest())
+                .ifPresent(req -> req.setAttribute(key, val));
     }
 
     /**
@@ -100,8 +105,10 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
      * @param val value
      */
     public static <T> T getReqAttr(String key, Class<T> val) {
-        HttpServletRequest request = getRequest();
-        return (T) request.getAttribute(key);
+        return Optional.ofNullable(getRequest())
+                .map(req -> (T) req.getAttribute(key))
+                .orElse(null);
+
     }
 
     /**
@@ -259,7 +266,7 @@ public class SpringUtils implements ApplicationContextAware, HeaderKey {
         if (method != null && method.isAnnotationPresent(tClass)) {
             t = method.getAnnotation(tClass);
         }
-        if (t == null && method.getDeclaringClass().isAnnotationPresent(tClass)) {
+        if (t == null && Objects.nonNull(method) && method.getDeclaringClass().isAnnotationPresent(tClass)) {
             t = method.getDeclaringClass().getAnnotation(tClass);
         }
         return t;

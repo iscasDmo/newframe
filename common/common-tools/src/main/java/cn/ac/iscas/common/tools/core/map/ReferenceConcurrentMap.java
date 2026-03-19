@@ -263,7 +263,7 @@ public class ReferenceConcurrentMap<K, V> implements ConcurrentMap<K, V>, Iterab
             if (other == this) {
                 return true;
             } else if (other instanceof WeakKey) {
-                return equal(((WeakKey<?>) other).get(), get());
+                return doEqual(((WeakKey<?>) other).get(), get());
             }
             return false;
         }
@@ -298,7 +298,7 @@ public class ReferenceConcurrentMap<K, V> implements ConcurrentMap<K, V>, Iterab
             if (other == this) {
                 return true;
             } else if (other instanceof SoftKey) {
-                return equal(((SoftKey<?>) other).get(), get());
+                return doEqual(((SoftKey<?>) other).get(), get());
             }
             return false;
         }
@@ -332,7 +332,7 @@ public class ReferenceConcurrentMap<K, V> implements ConcurrentMap<K, V>, Iterab
      * @return 是否相等
      * @see Objects#equals(Object, Object)
      */
-    public static boolean equal(Object obj1, Object obj2) {
+    public static boolean doEqual(Object obj1, Object obj2) {
         if (obj1 instanceof BigDecimal && obj2 instanceof BigDecimal) {
             if (obj1 == obj2) {
                 // 如果用户传入同一对象，省略compareTo以提高性能。

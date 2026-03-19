@@ -3,9 +3,9 @@ package cn.ac.iscas.common.mybatis.test.controller;
 import cn.ac.iscas.common.mybatis.config.enable.ConditionalOnQuartz;
 import cn.ac.iscas.common.mybatis.quartz.service.QuartzJobService;
 import cn.ac.iscas.common.mybatis.test.job.MyQuartzJob;
+import lombok.RequiredArgsConstructor;
 import org.quartz.JobDataMap;
 import org.quartz.SchedulerException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/test-quartz")
 @ConditionalOnQuartz
+@RequiredArgsConstructor
 public class QuartzJobTestController {
-    @Autowired
-    private QuartzJobService quartzJobService;
+    private final QuartzJobService quartzJobService;
 
     // 添加任务示例
     @GetMapping("/addJob")

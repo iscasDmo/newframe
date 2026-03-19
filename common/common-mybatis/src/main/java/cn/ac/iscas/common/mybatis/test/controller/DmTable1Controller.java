@@ -4,6 +4,7 @@ import cn.ac.iscas.common.mybatis.test.db2.model.DmTable1;
 import cn.ac.iscas.common.mybatis.test.db2.service.DmTable1Service;
 import cn.ac.iscas.common.template.common.ResponseEntity;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,10 +19,10 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/dmTable1")
+@RequiredArgsConstructor
 //@ConditionalOnMybatis
 public class DmTable1Controller {
-    @Autowired
-    private DmTable1Service dmTable1Service;
+    private final DmTable1Service dmTable1Service;
 
     @GetMapping("/page")
     public ResponseEntity<List<DmTable1>> page(int pageNumber, int pageSize) {

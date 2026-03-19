@@ -1,9 +1,12 @@
 package cn.ac.iscas.common.nexus.tools;
 
+import javax.net.ssl.*;
+import java.security.*;
+import java.util.*;
+import java.io.*;
+
 import cn.ac.iscas.common.nexus.tools.util.RandomStringUtils;
 
-import javax.net.ssl.*;
-import java.io.*;
 import java.net.Authenticator;
 import java.net.CookieHandler;
 import java.net.ProxySelector;
@@ -13,13 +16,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.security.*;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
 import java.time.Duration;
-import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
@@ -29,40 +30,36 @@ import java.util.concurrent.Executor;
  * @author zhuquanwen
 
  * @date 2021/11/29 20:27
- 
+
  */
 @SuppressWarnings({"unused", "unchecked", "rawtypes"})
 public class CustomHttpClient {
-    private volatile HttpClient client;
-    private HttpClientProps httpClientProps;
+    private final HttpClient client;
+    private final HttpClientProps httpClientProps;
     private static final int TWO = 2;
     private static final String CONTENT_TYPE = "Content-Type";
 
+
     public CustomHttpClient(HttpClientProps httpClientProps) {
-        if (client == null) {
-            synchronized (CustomHttpClient.class) {
-                if (client == null) {
-                    this.httpClientProps = httpClientProps;
-                    SSLContext sslContext;
-                    try {
-                        sslContext = getSslContext(httpClientProps);
-                    } catch (NoSuchAlgorithmException | KeyManagementException | CertificateException |
-                             KeyStoreException | IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                    HttpClient.Builder builder = HttpClient.newBuilder()
-                            .version(httpClientProps.getVersion())
-                            .connectTimeout(Duration.ofMillis(httpClientProps.getConnectTimeout()))
-                            .sslContext(sslContext)
-                            .followRedirects(httpClientProps.getRedirect());
-                    Optional.ofNullable(httpClientProps.getAuthenticator()).ifPresent(builder::authenticator);
-                    Optional.ofNullable(httpClientProps.getCookieHandler()).ifPresent(builder::cookieHandler);
-                    Optional.ofNullable(httpClientProps.getProxySelector()).ifPresent(builder::proxy);
-                    Optional.ofNullable(httpClientProps.getExecutor()).ifPresent(builder::executor);
-                    client = builder.build();
-                }
-            }
+        this.httpClientProps = httpClientProps;
+        SSLContext sslContext;
+        try {
+            sslContext = getSslContext(httpClientProps);
+        } catch (NoSuchAlgorithmException | KeyManagementException | CertificateException |
+                 KeyStoreException | IOException e) {
+            throw new RuntimeException(e);
         }
+        HttpClient.Builder builder = HttpClient.newBuilder()
+                .version(httpClientProps.getVersion())
+                .connectTimeout(Duration.ofMillis(httpClientProps.getConnectTimeout()))
+                .sslContext(sslContext)
+                .followRedirects(httpClientProps.getRedirect());
+        Optional.ofNullable(httpClientProps.getAuthenticator()).ifPresent(builder::authenticator);
+        Optional.ofNullable(httpClientProps.getCookieHandler()).ifPresent(builder::cookieHandler);
+        Optional.ofNullable(httpClientProps.getProxySelector()).ifPresent(builder::proxy);
+        Optional.ofNullable(httpClientProps.getExecutor()).ifPresent(builder::executor);
+        client = builder.build();
+
     }
 
     private SSLContext getSslContext(HttpClientProps httpClientProps) throws NoSuchAlgorithmException, KeyManagementException, CertificateException, KeyStoreException, IOException {
@@ -71,7 +68,7 @@ public class CustomHttpClient {
         return sc;
     }
 
-     private static class TrustAllCerts implements X509TrustManager {
+    private static class TrustAllCerts implements X509TrustManager {
         private final X509TrustManager defaultTrustManager;
         private final List<X509Certificate> customCertificates = new ArrayList<>();
 
@@ -134,41 +131,41 @@ public class CustomHttpClient {
             return allIssuers;
         }
 
-         /**
-          * 校验证书链是否包含自定义的自签名证书
-          */
-         private void checkCustomCertTrusted(X509Certificate[] chain) throws CertificateException {
-             if (chain == null || chain.length == 0) {
-                 throw new CertificateException("证书链为空");
-             }
+        /**
+         * 校验证书链是否包含自定义的自签名证书
+         */
+        private void checkCustomCertTrusted(X509Certificate[] chain) throws CertificateException {
+            if (chain == null || chain.length == 0) {
+                throw new CertificateException("证书链为空");
+            }
 
-             // 检查证书链中的证书是否与自定义证书匹配
-             boolean certMatched = false;
-             for (X509Certificate certInChain : chain) {
-                 for (X509Certificate customCert : customCertificates) {
-                     try {
-                         // 验证证书是否匹配（对比公钥+序列号，避免伪造）
-                         if (certInChain.getPublicKey().equals(customCert.getPublicKey())
-                                 && certInChain.getSerialNumber().equals(customCert.getSerialNumber())) {
-                             // 额外校验证书有效期
-                             certInChain.checkValidity();
-                             certMatched = true;
-                             break;
-                         }
-                     } catch (Exception e) {
-                         // 单个证书匹配失败，继续检查下一个
-                         continue;
-                     }
-                 }
-                 if (certMatched) {
-                     break;
-                 }
-             }
+            // 检查证书链中的证书是否与自定义证书匹配
+            boolean certMatched = false;
+            for (X509Certificate certInChain : chain) {
+                for (X509Certificate customCert : customCertificates) {
+                    try {
+                        // 验证证书是否匹配（对比公钥+序列号，避免伪造）
+                        if (certInChain.getPublicKey().equals(customCert.getPublicKey())
+                                && certInChain.getSerialNumber().equals(customCert.getSerialNumber())) {
+                            // 额外校验证书有效期
+                            certInChain.checkValidity();
+                            certMatched = true;
+                            break;
+                        }
+                    } catch (Exception e) {
+                        // 单个证书匹配失败，继续检查下一个
+                        continue;
+                    }
+                }
+                if (certMatched) {
+                    break;
+                }
+            }
 
-             if (!certMatched) {
-                 throw new CertificateException("证书校验失败：既不匹配系统信任库，也不匹配自定义自签名证书");
-             }
-         }
+            if (!certMatched) {
+                throw new CertificateException("证书校验失败：既不匹配系统信任库，也不匹配自定义自签名证书");
+            }
+        }
     }
 
 
@@ -256,7 +253,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doGetResponse(String url, Map<String, String> headerMap, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildGetRequest(url, headerMap, timeout);
@@ -271,7 +268,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doGetByteResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildGetRequest(url, headerMap, timeout);
@@ -286,7 +283,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doGetStringResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildGetRequest(url, headerMap, timeout);
@@ -301,7 +298,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doGetInputStreamResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildGetRequest(url, headerMap, timeout);
@@ -320,7 +317,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, String requestBody) throws IOException, InterruptedException {
         return doPost(url, Map.of(), requestBody, httpClientProps.getDefaultReadTimeout());
@@ -335,7 +332,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, Map<String, Object> form) throws IOException, InterruptedException {
         return doPost(url, Map.of(), form, httpClientProps.getDefaultReadTimeout());
@@ -351,7 +348,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, Map<String, String> headerMap, String requestBody) throws IOException, InterruptedException {
         return doPost(url, headerMap, requestBody, httpClientProps.getDefaultReadTimeout());
@@ -367,7 +364,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, Map<String, String> headerMap, Map<String, Object> form) throws IOException, InterruptedException {
         return doPost(url, headerMap, form, httpClientProps.getDefaultReadTimeout());
@@ -384,7 +381,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, Map<String, String> headerMap, String requestBody, long timeout) throws IOException, InterruptedException {
         return doPost(url, headerMap, requestBody, timeout, String.class);
@@ -401,7 +398,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPost(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) throws IOException, InterruptedException {
         return doPost(url, headerMap, form, timeout, String.class);
@@ -419,7 +416,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> T doPost(String url, Map<String, String> headerMap, String requestBody, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, requestBody, timeout);
@@ -438,7 +435,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> T doPost(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         return doPostResponse(url, headerMap, form, timeout, resClass).body();
@@ -456,7 +453,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPostResponse(String url, Map<String, String> headerMap, String requestBody, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         return doPostResponse(url, headerMap, HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8), timeout, resClass);
@@ -474,7 +471,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPostResponse(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         String[] headers = createHeader(headerMap, "application/x-www-form-urlencoded");
@@ -498,7 +495,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPostResponse(String url, Map<String, String> headerMap, HttpRequest.BodyPublisher bodyPublisher, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, bodyPublisher, timeout);
@@ -514,7 +511,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doPostByteResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, form, timeout);
@@ -530,7 +527,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doPostInputStreamResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, form, timeout);
@@ -546,7 +543,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doPostStringResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, form, timeout);
@@ -562,7 +559,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doPostByteResponse(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, requestBody, timeout);
@@ -578,7 +575,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doPostInputStreamResponse(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, requestBody, timeout);
@@ -594,7 +591,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doPostStringResponseAsync(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPostRequest(url, headerMap, requestBody, timeout);
@@ -615,7 +612,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doUploadResponse(String url, Map<String, String> headerMap, Map<String, Object> formData, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildUploadRequest(url, headerMap, formData, timeout);
@@ -633,7 +630,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> T doUpload(String url, Map<String, String> headerMap, Map<String, Object> formData, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         return doUploadResponse(url, headerMap, formData, timeout, resClass).body();
@@ -649,7 +646,7 @@ public class CustomHttpClient {
      * @return java.net.http.HttpResponse<T>
      * @throws IOException IO异常
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doUploadByteResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) throws IOException {
         HttpRequest httpRequest = buildUploadRequest(url, headerMap, form, timeout);
@@ -666,7 +663,7 @@ public class CustomHttpClient {
      * @return java.net.http.HttpResponse<T>
      * @throws IOException IO异常
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doUploadInputStreamResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) throws IOException {
         HttpRequest httpRequest = buildUploadRequest(url, headerMap, form, timeout);
@@ -683,7 +680,7 @@ public class CustomHttpClient {
      * @return java.net.http.HttpResponse<T>
      * @throws IOException IO异常
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doUploadStringResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) throws IOException {
         HttpRequest httpRequest = buildUploadRequest(url, headerMap, form, timeout);
@@ -705,7 +702,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public Path doDownload(HttpRequest httpRequest, String filePath) throws IOException, InterruptedException {
         HttpResponse<Path> httpResponse = client.send(httpRequest, HttpResponse.BodyHandlers.ofFile(new File(filePath).toPath()));
@@ -724,7 +721,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public HttpResponse<Path> doDownloadResponse(HttpRequest httpRequest, String filePath) throws IOException, InterruptedException {
         return client.send(httpRequest, HttpResponse.BodyHandlers.ofFile(new File(filePath).toPath()));
@@ -743,7 +740,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, String requestBody) throws IOException, InterruptedException {
         return doPut(url, Map.of(), requestBody, httpClientProps.getDefaultReadTimeout());
@@ -758,7 +755,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, Map<String, Object> form) throws IOException, InterruptedException {
         return doPut(url, Map.of(), form, httpClientProps.getDefaultReadTimeout());
@@ -774,7 +771,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, Map<String, String> headerMap, String requestBody) throws IOException, InterruptedException {
         return doPut(url, headerMap, requestBody, httpClientProps.getDefaultReadTimeout());
@@ -790,7 +787,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, Map<String, String> headerMap, Map<String, Object> form) throws IOException, InterruptedException {
         return doPut(url, headerMap, form, httpClientProps.getDefaultReadTimeout());
@@ -807,7 +804,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, Map<String, String> headerMap, String requestBody, long timeout) throws IOException, InterruptedException {
         return doPut(url, headerMap, requestBody, timeout, String.class);
@@ -824,7 +821,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public String doPut(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) throws IOException, InterruptedException {
         return doPut(url, headerMap, form, timeout, String.class);
@@ -842,7 +839,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> T doPut(String url, Map<String, String> headerMap, String requestBody, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, requestBody, timeout);
@@ -861,7 +858,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> T doPut(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         return doPutResponse(url, headerMap, form, timeout, resClass).body();
@@ -879,7 +876,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPutResponse(String url, Map<String, String> headerMap, String requestBody, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         return doPutResponse(url, headerMap, HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8), timeout, resClass);
@@ -897,7 +894,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPutResponse(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         String[] headers = createHeader(headerMap, "application/x-www-form-urlencoded");
@@ -921,7 +918,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doPutResponse(String url, Map<String, String> headerMap, HttpRequest.BodyPublisher bodyPublisher, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, bodyPublisher, timeout);
@@ -937,7 +934,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doPutByteResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, form, timeout);
@@ -953,7 +950,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doPutInputStreamResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, form, timeout);
@@ -969,7 +966,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doPutStringResponseAsync(String url, Map<String, String> headerMap, Map<String, Object> form, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, form, timeout);
@@ -985,7 +982,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doPutByteResponse(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, requestBody, timeout);
@@ -1001,7 +998,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doPutInputStreamResponse(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, requestBody, timeout);
@@ -1017,7 +1014,7 @@ public class CustomHttpClient {
      * @param timeout     超时时间
      * @return java.net.http.HttpResponse<T>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doPutStringResponseAsync(String url, Map<String, String> headerMap, String requestBody, long timeout) {
         HttpRequest httpRequest = buildPutRequest(url, headerMap, requestBody, timeout);
@@ -1098,7 +1095,7 @@ public class CustomHttpClient {
      * @throws IOException          IO异常
      * @throws InterruptedException e
      * @date 2021/11/30
-     
+
      */
     public <T> HttpResponse<T> doDeleteResponse(String url, Map<String, String> headerMap, long timeout, Class<T> resClass) throws IOException, InterruptedException {
         HttpRequest httpRequest = buildDeleteRequest(url, headerMap, timeout);
@@ -1113,7 +1110,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<byte[]>> doDeleteByteResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildDeleteRequest(url, headerMap, timeout);
@@ -1128,7 +1125,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<String>> doDeleteStringResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildDeleteRequest(url, headerMap, timeout);
@@ -1143,7 +1140,7 @@ public class CustomHttpClient {
      * @param timeout   超时时间
      * @return java.util.concurrent.CompletableFuture<java.net.http.HttpResponse < byte [ ]>>
      * @date 2021/11/30
-     
+
      */
     public CompletableFuture<HttpResponse<InputStream>> doDeleteInputStreamResponseAsync(String url, Map<String, String> headerMap, long timeout) {
         HttpRequest httpRequest = buildDeleteRequest(url, headerMap, timeout);
@@ -1157,7 +1154,7 @@ public class CustomHttpClient {
      *
      * @return HttpClient
      * @date 2021/11/29
-     
+
      */
     public HttpClient getClient() {
         return client;
@@ -1356,7 +1353,7 @@ public class CustomHttpClient {
                     needN = true;
                 }
             });
-            if (paramStrBuilder.length() > 0) {
+            if (!paramStrBuilder.isEmpty()) {
                 paramsBytes = paramStrBuilder.toString().getBytes(StandardCharsets.UTF_8);
             }
             lastBytes = (boundary + "--").getBytes(StandardCharsets.UTF_8);
@@ -1368,12 +1365,12 @@ public class CustomHttpClient {
         public int read() throws IOException {
             int res = -1;
             if (paramsBytesIndex < paramsBytes.length) {
-                return paramsBytes[paramsBytesIndex++];
+                return paramsBytes[paramsBytesIndex++] & 0xFF;
             } else if (tmpFileHeaderIndex < tmpFileHeader.length) {
-                return tmpFileHeader[tmpFileHeaderIndex];
-            } else if (tmpInputStream != null && (res = tmpInputStream.read()) >= 0 ){
+                return tmpFileHeader[tmpFileHeaderIndex] & 0xFF;
+            } else if (tmpInputStream != null && (res = tmpInputStream.read()) >= 0) {
                 return res;
-            } else if (fileInfoLinkedHashMap.size() > 0) {
+            } else if (!fileInfoLinkedHashMap.isEmpty()) {
                 String key = fileInfoLinkedHashMap.keySet().iterator().next();
                 FileInfo fileInfo = fileInfoLinkedHashMap.remove(key);
                 Object data = fileInfo.getData();
@@ -1404,10 +1401,10 @@ public class CustomHttpClient {
                 } else {
                     throw new UnsupportedOperationException(MessageFormat.format("不支持的文件格式：[{0}]", data.getClass()));
                 }
-                return tmpFileHeader[tmpFileHeaderIndex++];
-            } else if (lastBytesIndex < lastBytes.length){
+                return tmpFileHeader[tmpFileHeaderIndex++] & 0xFF;
+            } else if (lastBytesIndex < lastBytes.length) {
                 // 结尾
-                return lastBytes[lastBytesIndex++];
+                return lastBytes[lastBytesIndex++] & 0xFF;
             }
             return -1;
         }

@@ -52,14 +52,14 @@ public class LoginService {
                 StpUtil.login(username);
             } else {
                 // 30分钟有效期
-                StpUtil.login(username, 30 * 60);
+                StpUtil.login(username, 30 * 60L);
             }
             return StpUtil.getTokenValue();
         } else {
             // 记录错误次数和时间
             int errorCount = recordErrorCount(username);
             if (errorCount >= MAX_ERROR_COUNT) {
-                StpUtil.disable(username, "login", LOCK_MINUTES * 60);
+                StpUtil.disable(username, "login", LOCK_MINUTES * 60L);
                 throw Exceptions.loginException("密码错误" + errorCount + "次，账号已被封禁" + LOCK_MINUTES + "分钟");
             }
             throw new LoginException("用户名或密码错误");

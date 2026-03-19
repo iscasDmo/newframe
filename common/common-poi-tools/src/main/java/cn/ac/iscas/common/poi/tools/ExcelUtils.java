@@ -30,6 +30,7 @@ import java.io.*;
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -415,7 +416,7 @@ public class ExcelUtils {
             flowExportXLSXExcel(sheetNames, os, flowExcelDataProducer, tmpFile);
         } finally {
             //删除临时文件
-            tmpFile.delete();
+            Files.delete(tmpFile.toPath());
         }
     }
 

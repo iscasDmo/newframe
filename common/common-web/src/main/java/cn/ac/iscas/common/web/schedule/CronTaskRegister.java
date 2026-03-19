@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.web.schedule;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.DisposableBean;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.TaskScheduler;
 import org.springframework.scheduling.config.CronTask;
 import org.springframework.stereotype.Component;
@@ -17,13 +17,13 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @SuppressWarnings("unused")
 @Component
+@RequiredArgsConstructor
 public class CronTaskRegister implements DisposableBean {
 
     private final Map<Runnable, ScheduledTask> scheduledTasks = new ConcurrentHashMap<>(16);
     private final Map<String, Runnable> scheduledTaskIds = new ConcurrentHashMap<>(16);
 
-    @Autowired
-    private TaskScheduler taskScheduler;
+    private final TaskScheduler taskScheduler;
 
     public TaskScheduler getScheduler() {
         return this.taskScheduler;

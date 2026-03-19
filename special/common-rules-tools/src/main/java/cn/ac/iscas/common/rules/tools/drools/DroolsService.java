@@ -22,16 +22,14 @@ import java.util.jar.JarFile;
 
 /**
  *  https://blog.csdn.net/chy_18883701161/article/details/124027004
-
  * @author zhuquanwen
  * @date 2024/11/8 8:48
  */
 
 public class DroolsService {
-    private volatile KieContainer kieContainer;
+    private KieContainer kieContainer;
 
     public KieContainer getKieContainer(List<Resource> resources) {
-
         KieServices kieServices = KieServices.Factory.get();
         KieFileSystem kieFileSystem = kieServices.newKieFileSystem();
         resources.forEach(kieFileSystem::write);
@@ -41,47 +39,43 @@ public class DroolsService {
         return kieServices.newKieContainer(kieModule.getReleaseId());
     }
 
-    public KieContainer getKieContainer() throws IOException {
+    public synchronized KieContainer getKieContainer() throws IOException {
         if (kieContainer == null) {
-            synchronized (this) {
-                if (kieContainer == null) {
-                    List<Resource> resources = new ArrayList<>();
-                    // 获取resources下rules中的文件
-                    Enumeration<URL> urls = Thread.currentThread().getContextClassLoader().getResources("rules");
-                    while (urls.hasMoreElements()) {
-                        URL url = urls.nextElement();
-                        if (url != null) {
-                            String protocol = url.getProtocol();
-                            if ("file".equals(protocol)) {
-                                String packagePath = url.getPath().replaceAll("%20", " ");
-                                // 遍历文件并加入到resources
-                                File[] files = new File(packagePath).listFiles(file -> (file.isFile() && file.getName().endsWith(".drl")));
-                                if (files != null) {
-                                    Arrays.stream(files).forEach(file -> resources.add(ResourceFactory.newFileResource(file)));
-                                }
-                            } else if ("jar".equals(protocol)) {
-                                JarURLConnection jarUrlConnection = (JarURLConnection) url.openConnection();
-                                if (jarUrlConnection != null) {
-                                    JarFile jarFile = jarUrlConnection.getJarFile();
-                                    if (jarFile != null) {
-                                        Enumeration<JarEntry> jarEntries = jarFile.entries();
-                                        while (jarEntries.hasMoreElements()) {
-                                            JarEntry jarEntry = jarEntries.nextElement();
-                                            String jarEntryName = jarEntry.getName();
-                                            if (jarEntryName.endsWith(".drl") && !jarEntry.isDirectory()) {
-                                                InputStream inputStream = jarFile.getInputStream(jarEntry);
-                                                // 加入到resources
-                                                resources.add(ResourceFactory.newInputStreamResource(inputStream));
-                                            }
-                                        }
+            List<Resource> resources = new ArrayList<>();
+            // 获取resources下rules中的文件
+            Enumeration<URL> urls = Thread.currentThread().getContextClassLoader().getResources("rules");
+            while (urls.hasMoreElements()) {
+                URL url = urls.nextElement();
+                if (url != null) {
+                    String protocol = url.getProtocol();
+                    if ("file".equals(protocol)) {
+                        String packagePath = url.getPath().replaceAll("%20", " ");
+                        // 遍历文件并加入到resources
+                        File[] files = new File(packagePath).listFiles(file -> (file.isFile() && file.getName().endsWith(".drl")));
+                        if (files != null) {
+                            Arrays.stream(files).forEach(file -> resources.add(ResourceFactory.newFileResource(file)));
+                        }
+                    } else if ("jar".equals(protocol)) {
+                        JarURLConnection jarUrlConnection = (JarURLConnection) url.openConnection();
+                        if (jarUrlConnection != null) {
+                            JarFile jarFile = jarUrlConnection.getJarFile();
+                            if (jarFile != null) {
+                                Enumeration<JarEntry> jarEntries = jarFile.entries();
+                                while (jarEntries.hasMoreElements()) {
+                                    JarEntry jarEntry = jarEntries.nextElement();
+                                    String jarEntryName = jarEntry.getName();
+                                    if (jarEntryName.endsWith(".drl") && !jarEntry.isDirectory()) {
+                                        InputStream inputStream = jarFile.getInputStream(jarEntry);
+                                        // 加入到resources
+                                        resources.add(ResourceFactory.newInputStreamResource(inputStream));
                                     }
                                 }
                             }
                         }
                     }
-                    kieContainer = getKieContainer(resources);
                 }
             }
+            kieContainer = getKieContainer(resources);
         }
         return kieContainer;
     }

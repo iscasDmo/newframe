@@ -50,7 +50,11 @@ public class FileTypeUtils {
         //读取FILE_PREFIX_LENGTH个字节，少于FILE_PREFIX_LENGTH，后面都是0
         int length = FILE_PREFIX_LENGTH;
         byte[] b = new byte[length];
-        is.read(b);
+        int bytesRead = is.read(b);
+        if (bytesRead == -1) {
+            System.err.println("read length less than zero");
+        }
+
         return getFileType(b);
     }
 

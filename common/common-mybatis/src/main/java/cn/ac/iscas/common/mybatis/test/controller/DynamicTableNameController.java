@@ -4,6 +4,7 @@ import cn.ac.iscas.common.mybatis.extension.aop.DynamicTableNameHolder;
 import cn.ac.iscas.common.mybatis.test.db1.model.DynamicTableName;
 import cn.ac.iscas.common.mybatis.test.db1.service.DynamicTableNameService;
 import cn.ac.iscas.common.template.common.ResponseEntity;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,9 +20,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/test/dynamicTableName")
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class DynamicTableNameController {
-    @Autowired
-    private DynamicTableNameService dynamicTableNameService;
+    private final DynamicTableNameService dynamicTableNameService;
     @GetMapping("/2025")
     public ResponseEntity<List<DynamicTableName>> table2025() {
         try {

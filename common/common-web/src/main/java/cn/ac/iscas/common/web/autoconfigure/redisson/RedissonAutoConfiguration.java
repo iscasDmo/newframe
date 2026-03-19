@@ -1,6 +1,7 @@
 package cn.ac.iscas.common.web.autoconfigure.redisson;
 
 import cn.ac.iscas.common.tools.core.string.StringUtils;
+import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.Nullable;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
@@ -8,7 +9,6 @@ import org.redisson.config.ClusterServersConfig;
 import org.redisson.config.Config;
 import org.redisson.config.SentinelServersConfig;
 import org.redisson.config.SingleServerConfig;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.EnvironmentAware;
@@ -19,6 +19,7 @@ import org.springframework.core.env.Environment;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -27,9 +28,10 @@ import java.util.List;
  */
 @AutoConfiguration
 @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis")
+@RequiredArgsConstructor
 public class RedissonAutoConfiguration implements EnvironmentAware {
-    @Autowired
-    private ConversionService conversionService;
+
+    private final ConversionService conversionService;
 
     private Environment env;
 
@@ -55,7 +57,9 @@ public class RedissonAutoConfiguration implements EnvironmentAware {
             }
             if (StringUtils.isNotBlank(timeoutStr)) {
                 Duration duration = getTimeoutDuration(timeoutStr);
-                singleServerConfig.setTimeout((int) duration.toMillis());
+                if (Objects.nonNull(duration)) {
+                    singleServerConfig.setTimeout((int) duration.toMillis());
+                }
             }
         } else if (StringUtils.isNotBlank(sentinelMaster)) {
             // 哨兵模式
@@ -76,7 +80,9 @@ public class RedissonAutoConfiguration implements EnvironmentAware {
             }
             if (StringUtils.isNotBlank(timeoutStr)) {
                 Duration duration = getTimeoutDuration(timeoutStr);
-                sentinelServersConfig.setTimeout((int) duration.toMillis());
+                if (Objects.nonNull(duration)) {
+                    sentinelServersConfig.setTimeout((int) duration.toMillis());
+                }
             }
             if (StringUtils.isNotBlank(password)) {
                 sentinelServersConfig.setSentinelPassword(password);
@@ -97,7 +103,9 @@ public class RedissonAutoConfiguration implements EnvironmentAware {
             }
             if (StringUtils.isNotBlank(timeoutStr)) {
                 Duration duration = getTimeoutDuration(timeoutStr);
-                clusterServersConfig.setTimeout((int) duration.toMillis());
+                if (Objects.nonNull(duration)) {
+                    clusterServersConfig.setTimeout((int) duration.toMillis());
+                }
             }
         }
         return Redisson.create(config);
@@ -105,12 +113,15 @@ public class RedissonAutoConfiguration implements EnvironmentAware {
 
     @Nullable
     private Duration getTimeoutDuration(String timeoutStr) {
-        timeoutStr = timeoutStr.toUpperCase();
-        if (!timeoutStr.startsWith("PT")) {
-            timeoutStr = "PT" + timeoutStr;
+        if (Objects.nonNull(timeoutStr)) {
+            timeoutStr = timeoutStr.toUpperCase();
+            if (!timeoutStr.startsWith("PT")) {
+                timeoutStr = "PT" + timeoutStr;
+            }
+            Duration duration = conversionService.convert(timeoutStr, Duration.class);
+            return duration;
         }
-        Duration duration = conversionService.convert(timeoutStr, Duration.class);
-        return duration;
+        return null;
     }
 
     @Override

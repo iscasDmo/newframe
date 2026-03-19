@@ -1,7 +1,7 @@
 package cn.ac.iscas.common.web.config.stomp;
 
 import cn.ac.iscas.common.web.autoconfigure.cors.CorsProps;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -24,11 +24,10 @@ import org.springframework.web.socket.server.support.HttpSessionHandshakeInterce
 @EnableConfigurationProperties(StompProps.class)
 @ConditionalOnProperty(prefix = "iscas.ws.stomp", name = "enabled", havingValue = "true")
 @ConditionalOnProperty(prefix = "iscas.ws.stomp", name = "type", havingValue = "RABBITMQ")
+@RequiredArgsConstructor
 public class WebSocketStompProxyRabbitmqConfig implements WebSocketMessageBrokerConfigurer {
-    @Autowired
-    private StompProps stompProps;
-    @Autowired
-    private CorsProps corsProps;
+    private final StompProps stompProps;
+    private final CorsProps corsProps;
 
     /**
      * 注册stomp的端点

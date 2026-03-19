@@ -4,7 +4,7 @@ import cn.ac.iscas.common.mybatis.mapper.common.DynamicMapper;
 import cn.ac.iscas.common.template.exception.BaseRuntimeException;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.dynamic.datasource.annotation.DSTransactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,14 +18,12 @@ import java.util.Map;
  */
 @Service
 //@ConditionalOnMybatis
+@RequiredArgsConstructor
 public class TestTransactionService {
 
-    @Autowired
-    private DynamicMapper dynamicMapper;
-    @Autowired
-    private Db1Service db1Service;
-    @Autowired
-    private Db2Service db2Service;
+    private final DynamicMapper dynamicMapper;
+    private final Db1Service db1Service;
+    private final Db2Service db2Service;
 
 
     /**
@@ -52,9 +50,9 @@ public class TestTransactionService {
     @Service
     @DS("db1")
     //@ConditionalOnMybatis
+    @RequiredArgsConstructor
     public static class Db1Service {
-        @Autowired
-        private DynamicMapper dynamicMapper;
+        private final DynamicMapper dynamicMapper;
 
         public void testDb1Transaction() {
             dynamicMapper.insertBySql("insert into dmo_code(name, description) values('test2', 'test2') ");
@@ -64,9 +62,9 @@ public class TestTransactionService {
     @Service
     @DS("db2")
     //@ConditionalOnMybatis
+    @RequiredArgsConstructor
     public static class Db2Service {
-        @Autowired
-        private DynamicMapper dynamicMapper;
+        private final DynamicMapper dynamicMapper;
 
         public void testDb2Transaction() {
             dynamicMapper.deleteBySql("delete from de_engine where id = 'zzzz'");
