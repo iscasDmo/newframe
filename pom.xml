@@ -24,7 +24,7 @@
     <packaging>pom</packaging>
 
     <properties>
-        <revision>3.3.0-20260228-1</revision>
+        <revision>3.3.1-20260320-1</revision>
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>

@@ -1,12 +1,12 @@
 package cn.ac.iscas.common.tools.core.io.file;
 
+import java.util.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.JarURLConnection;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
